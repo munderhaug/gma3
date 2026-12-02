@@ -56,11 +56,15 @@ W = wash, V = VDO, P = spot, S = strobe, D = dummy (fixture type Dummy, no DMX).
 - **Method:** renumber the old fixtures, copy-paste in the Patch where a role grows (this clones the show data), then change the fixture type. No donor fixtures.
 - **Strobes:** Atomics are the strobes. They match the old strobes in family and count.
 - **Blinders and plate:** the VDO beams are the blinders and the plate. Blinder cues are **amber** and plate cues use other colours. Each cue part with a BLINDER line gets a `BLINDER group + AMBER` line.
-- **VDOs as strobes per cue:** add a recipe line with a BLINDER group and SHUTTER FAST, or use a `STROBE ALL` group (301–305 + 401–412).
+- **VDOs as strobes per cue:** add a recipe line with a BLINDER group and SHUTTER FAST, or use a `STROBE ALL` group (all the Atomics: 301–305, dummy 306 and 401–412).
 - **Spot dummy:** 206, beside the centre spot 204, keeps the spot groups at 6 entries, so spot effects are unchanged. Numbered like the strobes: riser first, then floor, then the dummy. Decided 2026-12-02.
 - **Strobe dummy:** 306, beside the centre strobe 302, so the strobe groups have an even 6 entries and mirrored effects stay even. Decided 2026-12-02.
 - **Washes:** use Option A, a true 8-wide layout. Effects that were Groups 3 / Wings 2 become **Groups 4 / Wings 2**, which gives 4 even steps of 2 units. Effects locked to the step get **speed × 3/4**. Effects locked to the bar or cycle keep their speed.
 - **Blinder grid:** 4 × 3. Effects built for 4 blinders keep their timing, with the three rows moving together.
+- **Strobes, no clone (proposed 2026-12-03):** the new 302 plays every strobe cue once it's in the groups. Four MAtricks rules fix the 39 strobe lines that step over 4 strobes. Details: `strobes.md`.
+- **3D positions (2026-12-03):** from the plot, in `rules.yaml` (`space3d`). X = (column − 9) × 0.45 m. Z from the ground: stage floor 0.8 m, riser 1.8 m, LX truss 5.8 m (Martin). `WOT_Tools positions` sets them.
+- **Layout views:** the plot's front view. Plan: `layout-plan.md`.
+- **701–704:** arena lights (PL-1), out of scope. Martin handles them (2026-12-03).
 
 ## Open
 - [x] **Fixture type change in 2.5:** keeps preset data; only attributes the new type lacks are lost (`reports/patched/`).
@@ -70,6 +74,7 @@ W = wash, V = VDO, P = spot, S = strobe, D = dummy (fixture type Dummy, no DMX).
 - [x] **Viper:** MAC Viper Profile, mode 2 Extended (stage map).
 - [x] **DMX modes:** VDO Atomic Bold 5 Basic, Mini-B 6 Basic RGBW (stage map). Addresses to confirm with the venue.
 - [ ] **Dummy fixture type in groups:** check in onPC that a fixture of type Dummy keeps its slot in group grids and MAtricks.
+- [ ] **MAtricks and empty grid columns:** do they count? Test by hand (`strobes.md`).
 - [ ] Which wash effects are step-locked and which are bar-locked? Tag them in the rules file.
 - [x] **BLINDER/PLATE LIN order:** top to bottom within each column (LX, riser, floor). Decided 2026-12-02.
 - [x] **Dummy grid cells:** column 10, beside the centre units in column 9 (stage map).

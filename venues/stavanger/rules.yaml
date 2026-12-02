@@ -1,4 +1,4 @@
-# Draft rules for the next venue (format: rules/SCHEMA.md).
+# Rules for Stavanger (format: rules/SCHEMA.md).
 # Recipe-line property names are verified (CLAUDE.md, "Verified object model"):
 # XGroup/XWings below map to XGROUP/XWINGS on the line; speed is SPEEDX.
 # Layout is from stage-map.png (Martin's stage map, 2026-12-02), drawn from plot.png. See rig.md.
@@ -10,6 +10,33 @@ layout:
   rows: [LX, RISER, FLOOR]          # top to bottom; Y order for XY/SYM/GRID. The riser is 1 m high.
   columns: 17                       # 1..17, left to right; all rows share them
   centre_column: 9                  # every row shares centre column 9
+
+# 3D positions (Patch PosX/PosY/PosZ in metres, RotX/RotY/RotZ in degrees), made by tools/rig.py.
+# Scale from plot.png: the riser (1 m) and the LX height (5 m) give 55 px/m, so one stage-map
+# column is 0.45 m and neighbouring units stand 0.90 m apart. X = (column - 9) * 0.45; X 0 is the centre.
+# Z is measured from the ground (Martin, 2026-12-03): stage floor 0.8 m, riser 1.8 m (1 m above the
+# stage floor), LX truss 5.8 m (5 m above the stage floor). Stand heights for the VDOs are read off the plot.
+# Y (depth) isn't on the plot: 0 for every unit for now. The audience is at -Y.
+# Rotation follows the base show: 0/0/0 points the beam down (hanging). Moving heads on the truss
+# 0/0/180; Atomics 90/0/180 and VDOs -90/0/0 point at the audience; standing moving heads 180/0/180
+# (upside down from hanging; check in the 3D view).
+space3d:
+  column_pitch_m: 0.45
+  y_m: 0.0
+  mounts:                           # Z (m) and [RotX, RotY, RotZ] per role and row
+    WASH:    {LX: {z: 5.8, rot: [0, 0, 180]}}                 # hanging under the truss
+    SPOT:    {RISER: {z: 1.8, rot: [180, 0, 180]}, FLOOR: {z: 0.8, rot: [180, 0, 180]}}   # standing
+    STROBE:  {RISER: {z: 1.8, rot: [90, 0, 180]}, FLOOR: {z: 0.8, rot: [90, 0, 180]}}
+    BLINDER: {LX: {z: 6.2, rot: [-90, 0, 0]},                # on top of the truss
+              RISER: {z: 2.75, rot: [-90, 0, 0]},            # on stands, about 0.95 m above the riser
+              FLOOR: {z: 1.5, rot: [-90, 0, 0]}}             # on stands, about 0.7 m above the stage floor
+
+# Patched fixtures this project leaves alone.
+out_of_scope:
+  701: "arena light (Martin handles it)"
+  702: "arena light (Martin handles it)"
+  703: "arena light (Martin handles it)"
+  704: "arena light (Martin handles it)"
 
 # FID numbering (stage map): within a role, riser units first, then floor units,
 # each tier left to right; the dummy takes the next FID after the real units (206, 306).
@@ -104,35 +131,53 @@ roles:
     positions: "role:BLINDER"
     colour: other                   # plate cues keep their own colour lines
 
-# Group rules:
+# Group rules (the group builder writes them; names are matched with NBSP read as a space,
+# and written back exactly as stored):
 # - Order by position, never by FID.
 # - layout: lin  = one row in column order (units in the same column: top to bottom, LX -> RISER -> FLOOR).
-# - layout: grid = X x Y with the rows LX / RISER / FLOOR and the 17 columns above.
+# - layout: grid = X = column rank within the group (no empty columns), Y = row (LX / RISER / FLOOR).
+#   XY uses grid too until onPC shows whether MAtricks count empty grid columns (strobes.md).
+# - layout: sym  = centre-out mirror, as WASH SYM and SPOT SYM in the base show: the left half
+#   from the centre outwards, then the right half from the outside in.
+# - side: left / right = units left / right of centre column 9. The centre column and dummies are in neither.
 # - The first matching entry wins (e.g. PLATE LIN before PLATE .*).
 groups:
   - {match: "WASH LIN",              fixtures: "role:WASH", layout: lin}
-  - {match: "WASH (GRID|XY|SYM)",    fixtures: "role:WASH", layout: grid}
+  - {match: "WASH (GRID|XY)",        fixtures: "role:WASH", layout: grid}
+  - {match: "WASH SYM",              fixtures: "role:WASH", layout: sym}
   - {match: "WASH LX",               fixtures: "role:WASH", layout: lin}
   - {match: "WASH LEFT",  fixtures: [101, 102, 103, 104], layout: lin}
   - {match: "WASH RIGHT", fixtures: [105, 106, 107, 108], layout: lin}
   - {match: "WASH FLOOR", fixtures: []}
   - {match: "SPOT LIN",              fixtures: "role:SPOT", layout: lin}
-  - {match: "SPOT (GRID|XY|SYM)",    fixtures: "role:SPOT", layout: grid}
-  - {match: "SPOT FLOOR",            fixtures: "role:SPOT", layout: lin}
+  - {match: "SPOT (GRID|XY)",        fixtures: "role:SPOT", layout: grid}
+  - {match: "SPOT SYM",              fixtures: "role:SPOT", layout: sym}
+  - {match: "SPOT LEFT",             fixtures: "role:SPOT", side: left, layout: lin}
+  - {match: "SPOT RIGHT",            fixtures: "role:SPOT", side: right, layout: lin}
+  - {match: "SPOT FLOOR",            fixtures: "role:SPOT", layout: lin}     # FLOOR = everything not on the LX
   - {match: "SPOT LX", fixtures: []}
   - {match: "STROBE LIN",            fixtures: "role:STROBE", layout: lin}
-  - {match: "STROBE (GRID|XY|SYM)",  fixtures: "role:STROBE", layout: grid}
+  - {match: "STROBE (GRID|XY|SYM)",  fixtures: "role:STROBE", layout: grid}  # base show: STROBE SYM = LIN order
+  - {match: "STROBE LEFT",           fixtures: "role:STROBE", side: left, layout: lin}    # 301, 304
+  - {match: "STROBE RIGHT",          fixtures: "role:STROBE", side: right, layout: lin}   # 305, 303
   - {match: "STROBE FLOOR",          fixtures: "role:STROBE", layout: lin}
   - {match: "STROBE LX", fixtures: []}
   - {match: "BLINDER LIN",           fixtures: "role:BLINDER", layout: lin}
   - {match: "BLINDER (GRID|XY|SYM)", fixtures: "role:BLINDER", layout: grid}
-  - {match: "BLINDER LX",    fixtures: [401, 402, 403, 404], layout: lin}
-  - {match: "BLINDER FLOOR", fixtures: [405, 406, 407, 408, 409, 410, 411, 412], layout: grid}
+  - {match: "BLINDER LEFT",          fixtures: "role:BLINDER", side: left, layout: grid}
+  - {match: "BLINDER RIGHT",         fixtures: "role:BLINDER", side: right, layout: grid}
+  - {match: "BLINDER LX",    fixtures: [401, 402, 403, 404], layout: lin}      # VDO 1-4
+  - {match: "BLINDER FLOOR", fixtures: [405, 406, 407, 408, 409, 410, 411, 412], layout: grid}   # VDO 5-12
   - {match: "PLATE LIN",             fixtures: "role:PLATE", layout: lin}
-  - {match: "PLATE .*",              fixtures: "role:PLATE", layout: grid}
+  - {match: "PLATE LEFT",            fixtures: "role:PLATE", side: left, layout: grid}
+  - {match: "PLATE RIGHT",           fixtures: "role:PLATE", side: right, layout: grid}
+  - {match: "PLATE LX",    fixtures: [401, 402, 403, 404], layout: lin}
+  - {match: "PLATE FLOOR", fixtures: [405, 406, 407, 408, 409, 410, 411, 412], layout: grid}
+  - {match: "PLATE .*",              fixtures: "role:PLATE", layout: grid}   # LIN/GRID/XY/SYM: all 12 VDOs
   - {match: "COLOR 1|row1", fixtures: ["role:WASH", "role:PLATE"]}
   - {match: "COLOR 2|row2", fixtures: "role:SPOT"}
-  - {new: "STROBE ALL", fixtures: ["role:STROBE", "role:BLINDER"]}
+  # All the Atomics: Atomic 3000 (301-305, dummy 306) and VDO Atomic Bold (401-412).
+  - {new: "STROBE ALL", fixtures: ["role:STROBE", "role:BLINDER"], layout: grid}
 
 effects:
   - id: wash-width
@@ -145,6 +190,30 @@ effects:
   - id: stunt-matricks-range
     note: "STUNT macros/buttons set XBLOCK/XWINGS/XGROUP 0-6; add 8 for washes"
     manual: true
+  # Strobes 4 -> 5 + dummy (proposal, strobes.md). New LIN slots: 1=301, 2=304, 3=302, 4=306 (dummy), 5=305, 6=303.
+  - id: strobe-steps
+    role: STROBE
+    note: "single-strobe bumps (X = 1..4 on 4 strobes) step over the 4 outer strobes, left to right; 302 is left out"
+    where: {groups: ["STROBE LIN", "STROBE GRID"], matricks: {XGroup: [4, 5]}, has_x: true}
+    set: {XGroup: 6}
+    map_x: {1: 1, 2: 2, 3: 5, 4: 6}
+  - id: strobe-steps-width
+    role: STROBE
+    note: "same bumps written with XWidth 4 (SWEET DREAMS BLACKOUT CLAP); check what XWidth does before applying"
+    where: {groups: ["STROBE GRID"], matricks: {XWidth: 4}, has_x: true}
+    set: {XWidth: 6}
+    map_x: {1: 1, 2: 2, 3: 5, 4: 6}
+    check: true
+  - id: strobe-thirds
+    role: STROBE
+    note: "XGroup 3 without wings: add Wings 2, so X=1 outer pair, X=2 floor pair, X=3 centre"
+    where: {groups: ["STROBE XY"], matricks: {XGroup: 3, XWings: null}}
+    set: {XWings: 2}
+  - id: strobe-dans-pa-bordet
+    role: STROBE
+    note: "XGroup 6 on the old gapped XY (DANS PÅ BORDET INTRO); remap X once the gap check is done"
+    where: {groups: ["STROBE XY"], matricks: {XGroup: 6}, has_x: true}
+    check: true
 
 colour_by_role:
   - role: BLINDER

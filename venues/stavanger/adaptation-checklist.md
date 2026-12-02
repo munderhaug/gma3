@@ -21,7 +21,7 @@ Base show: `WOT_CLEANUP2.show` (grandMA3 2.5). Work in onPC on a copy. Save befo
 
 - **Why this split:** the Atomics match the old strobes in family and count, so strobe cues keep their density. Blinding is what the VDO Bold is built for.
 - **Blinder vs plate colour:** blinder cues play the VDO beams in **amber**, plate cues in the other colours. The VDO backlight isn't used: it isn't strong enough.
-- **VDOs as strobes in specific cues:** add a recipe line with a BLINDER group and SHUTTER FAST, or use a `STROBE ALL` group (301–305 + 401–412). The VDO Bold strobe matches the Atomic 3000's DMX layout, so the shutter presets carry over.
+- **VDOs as strobes in specific cues:** add a recipe line with a BLINDER group and SHUTTER FAST, or use a `STROBE ALL` group (all the Atomics: 301–305, dummy 306 and 401–412). The VDO Bold strobe matches the Atomic 3000's DMX layout, so the shutter presets carry over.
 - **FID numbering:** within a role, riser first, then floor, each left to right. The dummy (fixture type Dummy, no DMX) takes the next FID after the real units and sits in column 10, beside the centre unit in column 9.
 - **Spot dummy 206:** in position order (203, 201, 204, 206, 202, 205) the centre spot 204 pairs with the dummy, so the spot groups keep 6 entries and spot effects behave as before.
 - **Strobe dummy 306:** in position order (301, 304, 302, 306, 305, 303) the centre strobe 302 pairs with the dummy, so the strobe groups have an even 6 entries.
@@ -60,6 +60,8 @@ Base show: `WOT_CLEANUP2.show` (grandMA3 2.5). Work in onPC on a copy. Save befo
 **Addresses and positions**
 - [ ] Patch DMX addresses (stage map, last year's patch in FID order: washes from 1.106, spots from 2.001, strobes from 2.171, VDOs from 6.001; confirm with the venue), or take them and the 3D positions from the venue MVR through Show Creator → Partial Show Read. Save first: Partial Show Read can't be oopsed.
 - [ ] Leave the XLEDs (701–740) in the patch, but remove their DMX addresses if they would clash with the venue patch.
+- [ ] 701–704 are now arena lights (PL-1): out of scope, Martin handles them.
+- [ ] **3D positions:** `Plugin "WOT_Tools" "positions"` (dry run), then `"positions apply"`. The targets are `space3d` in `rules.yaml`, from the plot.
 
 ### 2.3 Groups
 Keep every group number and name. Order units by stage position, never by FID: LIN is one row in X order, and XY/SYM/GRID are X × Y grids with the rows LX / riser / floor (`rig.md`, `rules.yaml`).
@@ -71,7 +73,7 @@ Keep every group number and name. Order units by stage position, never by FID: L
 - [ ] **PLATE:** overwrite every PLATE group (LIN, GRID, XY, SYM, LEFT, RIGHT, LX, FLOOR) with 401–412 in the same grid.
 - [ ] **COLOR 1 / row1:** washes + 401–412, replacing the XLEDs.
 - [ ] **COLOR 2 / row2:** spots 201–206.
-- [ ] **New `STROBE ALL`** = 301–305 + 401–412.
+- [ ] **New `STROBE ALL`** = all the Atomics: 301–305, dummy 306 and 401–412.
 
 ### 2.4 Amber for blinder cues
 - [ ] Add a recipe line **BLINDER group + AMBER** to every cue part that has a BLINDER recipe line. There are 43 such lines, so use a plugin.
@@ -98,7 +100,7 @@ Start from the carried-over values, then correct them.
   - SIDEFILL, haz, front col, norge, red, inngang, goborot
   - the six WASH/SPOT STUNT PT sequences and SMOKE TIMER
   - the older SYNTH WAVE and GUILTY FINALE blocks, if still played
-- [ ] Rebuild the layouts ALL, WASH, SPOT, PLATE, STROBE and BLINDER from the 3D positions.
+- [ ] Update the layouts ALL, WASH, SPOT, PLATE, STROBE and BLINDER to the plot's front view: `layout-plan.md`.
 - [ ] Run each song block's timecode in onPC with 3D:
   - NORSK CABARET DEL1 [01]
   - NORSK CABARET DEL2 [01]
@@ -118,7 +120,7 @@ Start from the carried-over values, then correct them.
 | Washes 6 → 8 | Phaser XGroup variants are fixed values, so XGroup 3 splits 3/3/2 | Review the wash chases |
 | Washes 6 → 8 | The cycle time stays the same, so each unit's step is shorter | Speed master per look family if the time per unit matters |
 | Washes 6 → 8 | STUNT macros and WASH_PT_GROUPS/WINGS/BLOCKS buttons stop at 6 | Add 8 |
-| Strobes 4 → 5 + dummy | The dummy 306 keeps the count even (6), but the effects were tuned for 4 | Check STROBE SYM/XY looks |
+| Strobes 4 → 5 + dummy | The dummy 306 keeps the count even (6), but 39 of the 94 strobe lines step over 4 strobes | Rules `strobe-*` and the gap check: `strobes.md` |
 | Blinders 4 → 12 | XY/SYM/G4/LEFT/RIGHT chases now run on a 4 × 3 grid, and hits are much bigger | Check the splits; bring the level down with a master if needed |
 | Plate 40 XLED → 12 VDO beams | Coarser steps and much brighter output | Check levels on S-PLATE-DIM-FX, PLATE SWEEP, COL STR |
 | Blinder + plate share the beams | A blinder cue takes over beams a plate effect is using | Check the moments where both play |

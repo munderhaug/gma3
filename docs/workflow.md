@@ -17,6 +17,11 @@ repo/plugins/X.lua --copy--> ~/MALightingTechnology/gma3_library/datapools/plugi
     - **Dev loop:** set the component's file name to `X.lua` and **Installed = Yes**. The code then loads from `gma3_library/datapools/plugins/X.lua`, and `ReloadAllPlugins` picks up new versions without pasting.
 3. Tap the plugin to run it. Output appears in the System Monitor and in the report file.
 
+## Before copying a plugin
+- **Generated data:** blocks between `-- BEGIN GENERATED: <name>` and `-- END GENERATED: <name>` come from the venue rules. Regenerate them, don't edit them: `.venv/bin/python tools/rig.py lua venues/<venue>/rules.yaml --write plugins/WOT_Tools.lua`.
+- **Syntax check:** `.venv/bin/python -c "from luaparser import ast; ast.parse(open('plugins/X.lua').read())"`. It catches syntax errors only, not wrong API names.
+- **One plugin for new tools:** `WOT_Tools` picks its tool from the plugin argument (`Plugin "WOT_Tools" "positions apply"`). A new tool is a new argument, so it needs a file update and `ReloadAllPlugins`, not a new import into the plugin pool.
+
 ## Plugin conventions
 - **Header comment:** what the plugin reads, what it may change, and its version.
 - **Dry run:** `local DRY_RUN = true` at the top. Only an explicit edit, or a pop-up confirmation, switches it to apply.

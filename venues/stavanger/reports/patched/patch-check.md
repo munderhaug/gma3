@@ -37,30 +37,73 @@ Rules: `venues/stavanger/rules.yaml`. Inventory v0.2.1, counts {'groups': 66, 'l
 | 411 | VDO Atomic Bold | Basic | 6.271 | VDO Atomic Bold / Basic / 6.271 | ok |
 | 412 | VDO Atomic Bold | Basic | 6.298 | VDO Atomic Bold / Basic / 6.298 | ok |
 
-**Patched FIDs outside the rules:** 701 (PL-1, 1.070), 702 (PL-1, 1.079), 703 (PL-1, 1.088), 704 (PL-1, 1.097)
+**Out of scope (not checked):** 701 (arena light (Martin handles it)), 702 (arena light (Martin handles it)), 703 (arena light (Martin handles it)), 704 (arena light (Martin handles it))
 
 ## Groups (contents as sets; order and grid come from the group builder)
+- `SPOT LEFT`: missing –; extra 202, 204
+- `SPOT RIGHT`: missing 202; extra 206
 - `SPOT FLOOR`: missing 201, 206; extra –
 - `SPOT LX`: missing –; extra 202, 203, 204, 205
 - `STROBE LIN`: missing 302, 306; extra –
 - `STROBE GRID`: missing 302, 306; extra –
 - `STROBE SYM`: missing 302, 306; extra –
 - `STROBE XY`: missing 302, 306; extra –
+- `STROBE LEFT`: missing 304; extra 303
+- `STROBE RIGHT`: missing 303; extra 304
 - `STROBE FLOOR`: missing 301, 302, 303, 304, 305, 306; extra –
+- `BLINDER LEFT`: missing –; extra 403, 404, 407, 408, 411, 412
+- `BLINDER RIGHT`: missing 403, 404, 407, 408, 411, 412; extra –
 - `BLINDER LX`: missing 401, 402, 403, 404; extra –
 - `BLINDER FLOOR`: missing 405–412 (8); extra –
 - `PLATE LIN`: missing 401–412 (12); extra 701–740 (40)
-- `PLATE FLOOR`: missing 401–412 (12); extra –
+- `PLATE LEFT`: missing 401, 402, 405, 406, 409, 410; extra 701–740 (40)
+- `PLATE RIGHT`: missing 403, 404, 407, 408, 411, 412; extra –
+- `PLATE LX`: missing 401, 402, 403, 404; extra –
+- `PLATE FLOOR`: missing 405–412 (8); extra –
 - `PLATE GRID`: missing 401–412 (12); extra 701–740 (40)
-- `PLATE LEFT`: missing 401–412 (12); extra 701–740 (40)
-- `PLATE LX`: missing 401–412 (12); extra –
-- `PLATE RIGHT`: missing 401–412 (12); extra –
 - `PLATE SYM`: missing 401–412 (12); extra 701–740 (40)
 - `PLATE XY`: missing 401–412 (12); extra 701–740 (40)
 - `COLOR 1`: missing 401–412 (12); extra 701–740 (40)
 - `row1`: missing 401–412 (12); extra 701–740 (40)
 - `STROBE ALL` (new group): **missing**
 - 19 groups match.
+
+## 3D positions (targets from space3d in the rules)
+| FID | Now: X, Y, Z (m) / rot (°) | Target |
+| --- | --- | --- |
+| 101 | -5, 0, 6 / 0, 0, 180 | -3.15, 0, 5.8 / 0, 0, 180 |
+| 102 | -5, 0, 6 / 0, 0, 180 | -2.25, 0, 5.8 / 0, 0, 180 |
+| 103 | -3, 0, 6 / 0, 0, 180 | -1.35, 0, 5.8 / 0, 0, 180 |
+| 104 | -1, 0, 6 / 0, 0, 180 | -0.45, 0, 5.8 / 0, 0, 180 |
+| 105 | 1, 0, 6 / 0, 0, 180 | 0.45, 0, 5.8 / 0, 0, 180 |
+| 106 | 3, 0, 6 / 0, 0, 180 | 1.35, 0, 5.8 / 0, 0, 180 |
+| 107 | 5, 0, 6 / 0, 0, 180 | 2.25, 0, 5.8 / 0, 0, 180 |
+| 108 | 5, 0, 6 / 0, 0, 180 | 3.15, 0, 5.8 / 0, 0, 180 |
+| 201 | -6, 0, 6 / -0, 0, 180 | -1.8, 0, 1.8 / 180, 0, 180 |
+| 202 | -4, 0, 6 / 0, 0, 180 | 1.8, 0, 1.8 / 180, 0, 180 |
+| 203 | -2, 0, 6 / 0, 0, 180 | -3.6, 0, 0.8 / 180, 0, 180 |
+| 204 | 2, 0, 6 / 0, 0, 180 | 0, 0, 0.8 / 180, 0, 180 |
+| 205 | 4, 0, 6 / 0, 0, 180 | 3.6, 0, 0.8 / 180, 0, 180 |
+| 206 | 6, -0.4, 6 / -0, 0, 180 | 0.45, 0, 0.8 / 180, 0, 180 |
+| 301 | -3.5, 0, 6 / 90, 0, 180 | -3.6, 0, 1.8 / 90, 0, 180 |
+| 302 | 0, 0, 0 / 0, 0, 0 | 0, 0, 1.8 / 90, 0, 180 |
+| 303 | -1.5, 0, 6 / 90, 0, 180 | 3.6, 0, 1.8 / 90, 0, 180 |
+| 304 | 1.5, 0, 6 / 90, 0, 180 | -1.8, 0, 0.8 / 90, 0, 180 |
+| 305 | 3.5, 0, 6 / 90, 0, 180 | 1.8, 0, 0.8 / 90, 0, 180 |
+| 306 | 0, 0, 0 / 0, 0, 0 | 0.45, 0, 1.8 / 90, 0, 180 |
+| 401 | -4.5, 0, 6 / -90, 0, 0 | -2.7, 0, 6.2 / -90, 0, 0 |
+| 402 | -0.5, 0, 6 / -90, 0, 0 | -0.9, 0, 6.2 / -90, 0, 0 |
+| 403 | 0.5, 0, 6 / -90, 0, 0 | 0.9, 0, 6.2 / -90, 0, 0 |
+| 404 | 4.5, 0, 6 / -90, 0, 0 | 2.7, 0, 6.2 / -90, 0, 0 |
+| 405 | -4.5, 0, 6 / -90, 0, 0 | -2.7, 0, 2.75 / -90, 0, 0 |
+| 406 | -0.5, 0, 6 / -90, 0, 0 | -0.9, 0, 2.75 / -90, 0, 0 |
+| 407 | 0.5, 0, 6 / -90, 0, 0 | 0.9, 0, 2.75 / -90, 0, 0 |
+| 408 | 4.5, 0, 6 / -90, 0, 0 | 2.7, 0, 2.75 / -90, 0, 0 |
+| 409 | -4.5, 0, 6 / -90, 0, 0 | -2.7, 0, 1.5 / -90, 0, 0 |
+| 410 | -0.5, 0, 6 / -90, 0, 0 | -0.9, 0, 1.5 / -90, 0, 0 |
+| 411 | 0.5, 0, 6 / -90, 0, 0 | 0.9, 0, 1.5 / -90, 0, 0 |
+| 412 | 4.5, 0, 6 / -90, 0, 0 | 2.7, 0, 1.5 / -90, 0, 0 |
+- 0 of 32 fixtures at the target (WOT_Tools positions sets them).
 
 ## Presets with data per FID (baseline → now)
 - **WASH:** 101 67→65, 102 24→24, 103 24→24, 104 24→24, 105 24→24, 106 24→24, 107 0→24, 108 0→24

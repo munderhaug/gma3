@@ -1,2 +1,3 @@
 python-osc>=1.10
 pyyaml>=6
+luaparser>=4   # dev only: Lua syntax check of plugins/*.lua

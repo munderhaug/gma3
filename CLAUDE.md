@@ -14,7 +14,7 @@ It should work across the whole show file and at every future venue, not as one-
 - User: Martin, lighting designer and programmer touring the "WOT" show.
 - Software: grandMA3 **onPC 2.5.1.1** on macOS (Mac mini, Apple silicon).
 - Show file: the base show is `WOT CLEANUP2.show` (with a space). Plugin test runs use the copy `WOT CLEANUP2 TEST`.
-- The current venue is **Stavanger**: `venues/stavanger/`. Patched show: `WOT CLEANUP2 Stavanger` (patched by Martin 2026-12-03). New venues get their own folder under `venues/`.
+- The current venue is **Stavanger**: `venues/stavanger/`. Patched show: `WOT CLEANUP2 Stavanger` (patched by Martin 2026-12-03). New venues get their own folder under `venues/`. FIDs 701–704 are now arena lights (PL-1): out of scope, Martin handles them (`out_of_scope` in the rules).
 
 ## Hard rules
 - **Never write or patch `.show` files directly.** The binary format is only partly understood (`docs/showfile-format.md`). The tools in `tools/showfile/` are read-only.
@@ -65,6 +65,7 @@ Full dump: `venues/stavanger/reports/recipe-property-dump.md`. CSV: `venues/stav
   - Output: `ExportJson(file, table)`, `GetPath(type, create)`, `CreateDirectoryRecursive`.
   - Batching: `Timer(fn, delay, count)`, plus `StartProgress`/`SetProgress`.
   - Lookup: `GetPresetData(preset)`, `GetReferences`/`GetDependencies`, `ToAddr(h, true)`.
+  - `Set(h, prop, value)` takes no undo handle. Property changes go through `Cmd('Set … Property "<prop>" "<value>"', undo)`, so they land in the run's undo. `Confirm(title, message)` returns a boolean.
 - **Random generators:** 48 lines use `GENERATOR`/`VALUES` = `Random 3 'RND FAST'` (also RND MED/SLOW). A plain `Get` on them prints `Could not resolve object address`; `Get(h, prop, Enums.Roles.Display)` reads them cleanly.
 - **Display role caveat:** `Get(..., Enums.Roles.Display)` turns `PRESET` into just the preset name (`SATELITT SENTER `). For addresses, use `ToAddr` on the handle from a plain `Get`.
 - **Patch API (verified):** `GetSubfixtureCount`/`GetSubfixture(i)`, `GetUIChannels(i)` → UI indices, `GetAttributeByUIChannel(ui).name`. `GetPresetData(p, false, true)` is keyed by UI channel, plus the meta keys `by_fixtures` and `count`. Atomic parts (`[Beam Strb]`) have no FID: use the parent fixture's (`h:Parent()`).
@@ -86,7 +87,7 @@ Full dump: `venues/stavanger/reports/recipe-property-dump.md`. CSV: `venues/stav
 Start Claude Code with library access: `claude --add-dir ~/MALightingTechnology/gma3_library`.
 
 ## Dev loop (see `docs/workflow.md`)
-1. Write or edit the plugin in `plugins/`, then copy it into `gma3_library/datapools/plugins/`.
+1. Write or edit the plugin in `plugins/`. Regenerate its GENERATED blocks with `tools/rig.py`, check the syntax with luaparser (`docs/workflow.md`), then copy it into `gma3_library/datapools/plugins/`. New tools go into `WOT_Tools` as a new argument, so Martin imports a plugin only once.
 2. Run `ReloadAllPlugins` and the plugin: either the user does it in onPC, or Claude sends it with `python3 tools/ma3cmd.py 'ReloadAllPlugins' 'Plugin "<name>"' --wait <report glob>` (OSC, see `docs/workflow.md`; Receive Command must be on in onPC).
 3. The plugin writes JSON or CSV to `gma3_library/ma3-show-tools/`. Read it, compare it with the rules, and report.
 4. Iterate. Commit plugins, rules and reports to git.
@@ -99,6 +100,8 @@ Start Claude Code with library access: `claude --add-dir ~/MALightingTechnology/
 - **Dummy rule:** a role with a centre unit gets a dummy (fixture type Dummy, no DMX) beside the centre unit by position, so mirrored effects see an even count.
 - **FID numbering:** within a role, riser units first, then floor, each tier left to right; the dummy takes the next FID after the real units (SPOT 206 beside centre 204, STROBE 306 beside centre 302). Layout and patch: `venues/stavanger/rig.md`, `stage-map.png`.
 - **Group order:** by stage position, never by FID. LIN is one row in X order. XY, SYM and GRID are X × Y grids with the rows LX / riser / floor (`venues/stavanger/rig.md`, `plot.png`).
+- **3D positions:** made from the rules (`space3d`) by `tools/rig.py`. X = (column − 9) × 0.45 m, so X 0 is the centre. Z from the ground: stage floor 0.8 m, riser 1.8 m, LX truss 5.8 m. Y (depth) is 0: the plot has none. Rotations follow the base show: hanging heads 0/0/180, standing heads 180/0/180, Atomics 90/0/180, VDOs −90/0/0.
+- **Layout views:** the plot's front view, generated from the same rig model (`venues/stavanger/layout-plan.md`).
 - **Colour per role on shared fixtures:** when one fixture covers two roles, each role's cues set colour explicitly. Current case: VDO beams play amber as BLINDER and other colours as PLATE.
 
 ## The effect-width problem (key design problem)
@@ -115,6 +118,11 @@ Done (Dec 2026):
 - read-only show-file inspector written (`tools/showfile/gma3show.py`)
 - read-only report plugin written and run (`plugins/WOT_RecipeReport.lua`; output in `venues/stavanger/reports/`, property names above)
 - HelpLua output in `docs/lua-api/`
+- `WOT_Tools` v0.1 (`plugins/WOT_Tools.lua`), not yet imported or run: one plugin, the argument picks the tool: `positions` (dry run), `positions apply`, `layouts` and `stored` (read only)
+- `tools/rig.py` (rig model from the rules: units, sides, 3D targets, GENERATED plugin blocks). `tools/check_patch.py` also checks 3D positions and LEFT/RIGHT sides, and skips `out_of_scope`
+- Stavanger: strobe analysis (`strobes.md`: no clone, four MAtricks rules) and Layout view plan (`layout-plan.md`)
+
+Now (Stavanger): Martin imports `WOT_Tools` once. Then, over OSC: `Plugin "WOT_Tools" "hello"` (checks that the argument arrives), `"stored"`, `"layouts"`, `"positions"` (dry run), then `"positions apply"` (Confirm in onPC). Verify with an inventory rerun and `check_patch.py`. Gap check by hand (`strobes.md`).
 
 Next, in order:
 1. ~~User runs `WOT_RecipeReport`~~ Done 2026-12-02.
@@ -131,6 +139,8 @@ Next, in order:
 - Are the older song blocks SYNTH WAVE / GUILTY FINALE (without [07]/[08]) still used? They hold only stored values.
 - The 47 sequence lines with XGroup 3 + XWings 2 are the first candidates for the wash-width rule. Check which roles they belong to.
 - Does a fixture of type Dummy keep its slot in group grids and MAtricks? Check in onPC.
+- Do MAtricks count empty grid columns? This decides the strobe XY/GRID grids and DANS PÅ BORDET (`venues/stavanger/strobes.md`). Test by hand in onPC.
+- Does `Plugin "<name>" "<argument>"` pass the argument to `main(display, argument)`? `WOT_Tools` echoes it in its report.
 
 ## Working with the user
 - Be concise. Lead with the answer. The user often reads on a phone.

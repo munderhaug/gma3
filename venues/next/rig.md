@@ -27,6 +27,7 @@ The plot is a front elevation. X runs left to right, and the riser and floor tie
   - SPOT LIN: 203, 201, 204, 205, 202, 206
   - STROBE LIN: 301, 304, 302, 305, 303
   - WASH LIN: 101–108
+  - BLINDER LIN and PLATE LIN: 401, 405, 409, 402, 406, 410, 403, 407, 411, 404, 408, 412 (units in the same column go top to bottom: LX, riser, floor)
 - **XY, SYM, GRID:** X × Y grids with the rows LX, riser and floor, in the columns shown above.
 
 ## Role map
@@ -56,7 +57,7 @@ The plot is a front elevation. X runs left to right, and the riser and floor tie
 - [ ] Which Viper model?
 - [ ] DMX modes for VDO Atomic Bold and Mini-B.
 - [ ] Which wash effects are step-locked and which are bar-locked? Tag them in the rules file.
-- [ ] **BLINDER/PLATE LIN order:** three VDOs share each X column (LX, riser, floor). Which order within a column, e.g. top to bottom?
+- [x] **BLINDER/PLATE LIN order:** top to bottom within each column (LX, riser, floor). Decided 2026-12-02.
 - [ ] **Dummy 205 in the grids:** which cell? X5 on the floor row is taken by 204.
 - [ ] **Strobe centre:** 302 is a centre unit (riser X5) with 5 strobes. The dummy rule would add a strobe dummy, but none is planned. Keep 5 and check STROBE SYM/XY looks, or add a dummy?
 - [ ] **Wash X columns** on the LX relative to X1–X9 (only needed if a wash grid shares columns with other roles).

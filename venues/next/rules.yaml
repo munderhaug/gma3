@@ -68,7 +68,8 @@ roles:
       410: [FLOOR, 4]
       411: [FLOOR, 6]
       412: [FLOOR, 8]
-    lin_tiebreak: TBD               # 3 units share each X column; order within a column not decided
+    lin_tiebreak: top_to_bottom     # 3 units share each X column: LX, then riser, then floor
+    lin_order: [401, 405, 409, 402, 406, 410, 403, 407, 411, 404, 408, 412]
     colour: AMBER
   PLATE:
     design_count: 40
@@ -78,7 +79,7 @@ roles:
 
 # Group rules:
 # - Order by position, never by FID.
-# - layout: lin  = one row in X order (ties: see lin_tiebreak).
+# - layout: lin  = one row in X order (units in the same column: top to bottom, LX -> RISER -> FLOOR).
 # - layout: grid = X x Y with the rows LX / RISER / FLOOR and the columns above.
 # - The first matching entry wins (e.g. PLATE LIN before PLATE .*).
 groups:

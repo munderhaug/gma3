@@ -4,14 +4,14 @@ Analysis 2026-12-03, from the baseline and patched inventories. The rules are in
 
 ## Answer
 - **Don't clone.** Rebuild the strobe groups by position, then fix the bump lines with the four `strobe-*` rules.
-- **Clone values only where `WOT_Tools stored` finds hand-stored strobe values.** Then copy them to 302 in those cue parts only; no full clone.
+- **Hand-stored values: 3 cue parts need 302 added** (`WOT_Tools stored`, 2026-12-03). inngang cue 1 and cue 0 of NORSK CABARET DEL1 [01] and GUILTY FINALE [08] hold values for 301, 303, 304 and 305, but not for 302. Copy a neighbour's values to 302 in those three parts only, or turn them into recipe lines. No full clone.
 
 ## Why cloning isn't needed
 - **302 is the only new strobe.** It's the centre unit on the riser, with no data. 301 and 303–305 are the old four (renumbered), and they keep their data. 306 is the dummy.
 - **Every strobe cue is a recipe line on a STROBE group.** There are 94 lines, all in the Default pool and all standard recipes (no phasers). A fixture plays a line when it's in the line's group, so 302 plays everything once the groups contain it.
 - **Same fixture type.** 302 is an Atomic 3K LED like the others, so the global strobe presets already cover it.
 - **Cloning copies group membership** (verified in 2.5). 302 would land in the donor's slots, on the donor's side, and the group builder rewrites those groups anyway.
-- **What cloning would add: hand-stored values.** 26 cue parts in 16 sequences hold values stored outside recipes (patched show; 27 in the baseline, since `inngang` lost one). The largest are GUILTY FINALE (8 parts), SMOKE TIMER (3) and inngang (2); the others are haz, norge, red, goborot, Sequence 43, NORSK CABARET DEL1/DEL2 [01], SYNTH WAVE [07], GUILTY FINALE [08], HAZE, SMOKE, FAN and BLINDER DIM. Most look like haze/smoke/fan and blinder cues. `WOT_Tools stored` lists the fixtures in each part, which shows whether any hold strobe values.
+- **What cloning would add: hand-stored values.** 26 cue parts in 16 sequences hold values stored outside recipes (patched show; 27 in the baseline, since `inngang` lost one). The largest are GUILTY FINALE (8 parts), SMOKE TIMER (3) and inngang (2); the others are haz, norge, red, goborot, Sequence 43, NORSK CABARET DEL1/DEL2 [01], SYNTH WAVE [07], GUILTY FINALE [08], HAZE, SMOKE, FAN and BLINDER DIM. `WOT_Tools stored` (2026-12-03) found strobe values in three of them (see the Answer). The rest hold washes, spots, VDOs, the old XLEDs (701–740) and the haze, smoke and fan units (501–552).
 
 ## Groups (rules.yaml)
 - **Six slots, left to right:** 301, 304, 302, 306 (dummy), 305, 303.
@@ -48,7 +48,7 @@ This decides the XY/GRID grids and the DANS PÅ BORDET remap. The old STROBE XY 
 - **If gaps don't count:** the dense grids stand and the rules above stand.
 
 ## Order of work
-1. `Plugin "WOT_Tools" "stored"`: does any hand-stored part hold strobe values?
+1. ~~`WOT_Tools stored`~~ done 2026-12-03: three parts. Decide: copy a neighbour's values to 302 there, or convert those parts to recipe lines.
 2. Gap check, by hand.
 3. Group builder: dry run, then apply. Writes the strobe groups and STROBE ALL.
 4. Rules engine: dry run (a diff per line), then apply `strobe-steps` and `strobe-thirds`, and the two `check` rules once they're settled.

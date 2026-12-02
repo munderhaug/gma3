@@ -1,4 +1,4 @@
--- WOT_Tools.lua  (grandMA3 onPC 2.5.1.1)  v0.1
+-- WOT_Tools.lua  (grandMA3 onPC 2.5.1.1)  v0.1.2
 --
 -- One plugin for the WOT show tools. The plugin argument picks the tool, so a new tool
 -- only needs a file update and ReloadAllPlugins, not a new import into the plugin pool:
@@ -16,7 +16,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.1"
+local VERSION = "0.1.2"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -159,6 +159,11 @@ local function run(command, undo)
   if undo then ok, res = pcall(Cmd, safe, undo) else ok, res = pcall(Cmd, safe) end
   if not ok then return "Lua error: " .. tostring(res) end
   return tostring(res)
+end
+
+-- Cmd() returns "OK" in 2.5.1.1 (HelpLua says 'Ok'), so compare without case.
+local function isOk(res)
+  return type(res) == "string" and res:upper() == "OK"
 end
 
 -- The subfixture's own FID, or the FID of the nearest parent that has one.
@@ -307,7 +312,7 @@ local function toolPositions(apply)
     local nameAfter, yAfter = str(h.name), get(h, "POSY")
     report.syntaxCheck = { command = command, result = res, posYBefore = yBefore, posYAfter = yAfter,
                            nameBefore = nameBefore, nameAfter = nameAfter }
-    report.syntaxOk = (res == "Ok") and (nameAfter == nameBefore)
+    report.syntaxOk = isOk(res) and (nameAfter == nameBefore)
     note("syntax check: %s -> %s", command, res)
   end
 
@@ -337,7 +342,7 @@ local function toolPositions(apply)
           local res = run(command, undo)
           row.results[p.prop] = res
           sent = sent + 1
-          if res ~= "Ok" then failed = failed + 1 end
+          if not isOk(res) then failed = failed + 1 end
           breathe()
         end
       end
@@ -421,6 +426,16 @@ local function readSelectionFids()
   return fids
 end
 
+-- "Sequence 37.1000.0" (ToAddr without names) -> "SelFix Sequence 37 Cue 1 Part 0".
+-- The cue's No is stored x1000; the last number is the part.
+local function selFixCommand(a)
+  if not a then return nil end
+  local seq, cueRaw, part = a:match("^(.-)%.(%d+)%.(%d+)$")
+  local n = tonumber(cueRaw or "")
+  if not seq or not n then return nil end
+  return string.format("SelFix %s Cue %s Part %s", seq, string.format("%g", n / 1000), part)
+end
+
 local function toolStored()
   report.parts = {}
   local okD, pools = pcall(function() return children(ShowData().DataPools) end)
@@ -441,10 +456,11 @@ local function toolStored()
                 rec.recipeGroups[#rec.recipeGroups + 1] = okN and tostring(n) or str(g)
               end
             end
-            if rec.addr and failures < 3 then
+            rec.command = selFixCommand(rec.addr)
+            if rec.command and failures < 3 then
               run("ClearSelection")
-              rec.result = run("SelFix " .. rec.addr)
-              if rec.result == "Ok" then rec.fids = readSelectionFids() else failures = failures + 1 end
+              rec.result = run(rec.command)
+              if isOk(rec.result) then rec.fids = readSelectionFids() else failures = failures + 1 end
             end
             report.parts[#report.parts + 1] = rec
             breathe()
@@ -481,7 +497,7 @@ local function main(display, argument)
   for w in tostring(argument or ""):gmatch("%S+") do args[#args + 1] = w:lower() end
   local tool = args[1] or "help"
   local apply = (args[2] == "apply")
-  report.tool, report.dryRun = tool, not apply
+  report.dryRun = not apply
 
   if tool == "positions" then toolPositions(apply)
   elseif tool == "layouts" then toolLayouts()
@@ -489,8 +505,17 @@ local function main(display, argument)
   else
     tool = "help"
     report.tools = { "positions", "positions apply", "layouts", "stored" }
+    -- Discovery: where does onPC keep the loaded show's name? (no API for it in HelpLua)
+    local okS, status = pcall(GetShowFileStatus)
+    report.showProbe = { showFileStatus = okS and tostring(status) or nil,
+                         showData = allProps(ShowData()), rootChildren = {} }
+    for i, c in ipairs(children(Root())) do
+      if i > 40 then break end
+      report.showProbe.rootChildren[#report.showProbe.rootChildren + 1] = class(c) .. " " .. tostring(str(c.name))
+    end
     note("argument received: %s", tostring(argument))
   end
+  report.tool = tool
 
   local buf = {}
   encode(report, buf, 0)

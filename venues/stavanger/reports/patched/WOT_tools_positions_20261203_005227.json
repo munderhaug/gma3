@@ -1,0 +1,808 @@
+{
+  "argument": "positions",
+  "created": "2026-12-03 00:52:27",
+  "dryRun": true,
+  "fixtures": [
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": -5.0,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 101,
+      "name": "WASH 101#2",
+      "target": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 180,
+        "x": -3.15,
+        "y": 0,
+        "z": 5.8
+      }
+    },
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": -5.0,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 102,
+      "name": "WASH 101",
+      "target": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 180,
+        "x": -2.25,
+        "y": 0,
+        "z": 5.8
+      }
+    },
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": -3.0,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 103,
+      "name": "WASH 102",
+      "target": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 180,
+        "x": -1.35,
+        "y": 0,
+        "z": 5.8
+      }
+    },
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": -1.0,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 104,
+      "name": "WASH 103",
+      "target": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 180,
+        "x": -0.45,
+        "y": 0,
+        "z": 5.8
+      }
+    },
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": 1.0,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 105,
+      "name": "WASH 104",
+      "target": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 180,
+        "x": 0.45,
+        "y": 0,
+        "z": 5.8
+      }
+    },
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": 3.0,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 106,
+      "name": "WASH 105",
+      "target": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 180,
+        "x": 1.35,
+        "y": 0,
+        "z": 5.8
+      }
+    },
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": 5.0,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 107,
+      "name": "WASH 106",
+      "target": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 180,
+        "x": 2.25,
+        "y": 0,
+        "z": 5.8
+      }
+    },
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": 5.0,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 108,
+      "name": "WASH 106#2",
+      "target": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 180,
+        "x": 3.15,
+        "y": 0,
+        "z": 5.8
+      }
+    },
+    {
+      "before": {
+        "rx": -0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": -6.0,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ",
+        "RotX"
+      ],
+      "fid": 201,
+      "name": "SPOT LX 1",
+      "target": {
+        "rx": 180,
+        "ry": 0,
+        "rz": 180,
+        "x": -1.8,
+        "y": 0,
+        "z": 1.8
+      }
+    },
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": -4.0,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ",
+        "RotX"
+      ],
+      "fid": 202,
+      "name": "SPOT LX 2",
+      "target": {
+        "rx": 180,
+        "ry": 0,
+        "rz": 180,
+        "x": 1.8,
+        "y": 0,
+        "z": 1.8
+      }
+    },
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": -2.0,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ",
+        "RotX"
+      ],
+      "fid": 203,
+      "name": "SPOT LX 3",
+      "target": {
+        "rx": 180,
+        "ry": 0,
+        "rz": 180,
+        "x": -3.6,
+        "y": 0,
+        "z": 0.8
+      }
+    },
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": 2.0,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ",
+        "RotX"
+      ],
+      "fid": 204,
+      "name": "SPOT LX 4",
+      "target": {
+        "rx": 180,
+        "ry": 0,
+        "rz": 180,
+        "x": 0,
+        "y": 0,
+        "z": 0.8
+      }
+    },
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": 4.0,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ",
+        "RotX"
+      ],
+      "fid": 205,
+      "name": "SPOT LX 5",
+      "target": {
+        "rx": 180,
+        "ry": 0,
+        "rz": 180,
+        "x": 3.6,
+        "y": 0,
+        "z": 0.8
+      }
+    },
+    {
+      "before": {
+        "rx": -0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": 6.0,
+        "y": -0.4,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosY",
+        "PosZ",
+        "RotX"
+      ],
+      "dummy": true,
+      "fid": 206,
+      "name": "SPOT LX 6",
+      "target": {
+        "rx": 180,
+        "ry": 0,
+        "rz": 180,
+        "x": 0.45,
+        "y": 0,
+        "z": 0.8
+      }
+    },
+    {
+      "before": {
+        "rx": 90.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": -3.5,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 301,
+      "name": "STROBE 1",
+      "target": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 180,
+        "x": -3.6,
+        "y": 0,
+        "z": 1.8
+      }
+    },
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "change": [
+        "PosZ",
+        "RotX",
+        "RotZ"
+      ],
+      "fid": 302,
+      "name": "STROBE 2",
+      "target": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 180,
+        "x": 0,
+        "y": 0,
+        "z": 1.8
+      }
+    },
+    {
+      "before": {
+        "rx": 90.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": -1.5,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 303,
+      "name": "STROBE 3",
+      "target": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 180,
+        "x": 3.6,
+        "y": 0,
+        "z": 1.8
+      }
+    },
+    {
+      "before": {
+        "rx": 90.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": 1.5,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 304,
+      "name": "STROBE 4",
+      "target": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 180,
+        "x": -1.8,
+        "y": 0,
+        "z": 0.8
+      }
+    },
+    {
+      "before": {
+        "rx": 90.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": 3.5,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 305,
+      "name": "STROBE 5",
+      "target": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 180,
+        "x": 1.8,
+        "y": 0,
+        "z": 0.8
+      }
+    },
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "change": [
+        "PosX",
+        "PosZ",
+        "RotX",
+        "RotZ"
+      ],
+      "dummy": true,
+      "fid": 306,
+      "name": "Dummy",
+      "target": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 180,
+        "x": 0.45,
+        "y": 0,
+        "z": 1.8
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": -4.5,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 401,
+      "name": "BLINDER 1",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": -2.7,
+        "y": 0,
+        "z": 6.2
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": -0.5,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 402,
+      "name": "BLINDER 2",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": -0.9,
+        "y": 0,
+        "z": 6.2
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": 0.5,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 403,
+      "name": "BLINDER 3",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": 0.9,
+        "y": 0,
+        "z": 6.2
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": 4.5,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 404,
+      "name": "BLINDER 4",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": 2.7,
+        "y": 0,
+        "z": 6.2
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": -4.5,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 405,
+      "name": "BLINDER 1#2",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": -2.7,
+        "y": 0,
+        "z": 2.75
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": -0.5,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 406,
+      "name": "BLINDER 2#2",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": -0.9,
+        "y": 0,
+        "z": 2.75
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": 0.5,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 407,
+      "name": "BLINDER 3#2",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": 0.9,
+        "y": 0,
+        "z": 2.75
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": 4.5,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 408,
+      "name": "BLINDER 4#2",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": 2.7,
+        "y": 0,
+        "z": 2.75
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": -4.5,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 409,
+      "name": "BLINDER 1#3",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": -2.7,
+        "y": 0,
+        "z": 1.5
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": -0.5,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 410,
+      "name": "BLINDER 2#3",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": -0.9,
+        "y": 0,
+        "z": 1.5
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": 0.5,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 411,
+      "name": "BLINDER 3#3",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": 0.9,
+        "y": 0,
+        "z": 1.5
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": 4.5,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "change": [
+        "PosX",
+        "PosZ"
+      ],
+      "fid": 412,
+      "name": "BLINDER 4#3",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": 2.7,
+        "y": 0,
+        "z": 1.5
+      }
+    }
+  ],
+  "fixturesToChange": 32,
+  "log": [
+    "32 of 32 fixtures differ from the targets",
+    "syntax check: Set Fixture 206 Property \"PosY\" \"-0.400\" -> OK",
+    "dry run: nothing changed. 'positions apply' sets the targets."
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.1.2",
+  "software": "2.5.1.1",
+  "syntaxCheck": {
+    "command": "Set Fixture 206 Property \"PosY\" \"-0.400\"",
+    "nameAfter": "SPOT LX 6",
+    "nameBefore": "SPOT LX 6",
+    "posYAfter": "-0.400",
+    "posYBefore": "-0.400",
+    "result": "OK"
+  },
+  "syntaxOk": true,
+  "tool": "positions",
+  "venue": "stavanger",
+  "warnings": []
+}

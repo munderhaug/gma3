@@ -66,6 +66,9 @@ Full dump: `venues/stavanger/reports/recipe-property-dump.md`. CSV: `venues/stav
   - Batching: `Timer(fn, delay, count)`, plus `StartProgress`/`SetProgress`.
   - Lookup: `GetPresetData(preset)`, `GetReferences`/`GetDependencies`, `ToAddr(h, true)`.
   - `Set(h, prop, value)` takes no undo handle. Property changes go through `Cmd('Set … Property "<prop>" "<value>"', undo)`, so they land in the run's undo. `Confirm(title, message)` returns a boolean.
+  - `Cmd()` returns `"OK"` in 2.5.1.1, although HelpLua says 'Ok': compare without case. Verified 2026-12-03 with `WOT_Tools`: `Plugin "<name>" "<argument>"` passes the argument to `main(display, argument)`; `Set Fixture <fid> Property "PosY" "<value>"` is accepted; `SelFix Sequence <n> Cue <c> Part <p>` selects a part's fixtures. `ToAddr(part, false)` gives `Sequence 37.1000.0` (cue ×1000), so build the explicit address from it.
+  - **Layouts:** `DataPool().Layouts` → layout → `Element`. Properties: `OBJECT` (fixture or part), `ID` (the FID, or `304.1` for a part), `POSX`/`POSY`, `WIDTH`/`HEIGHT` (50 × 50 by default), `ASSIGNTYPE`.
+  - The loaded show's name isn't exposed (ShowData's `NAME` is `ShowData`). Confirm the show from its data instead (patched FIDs, fixture names).
 - **Random generators:** 48 lines use `GENERATOR`/`VALUES` = `Random 3 'RND FAST'` (also RND MED/SLOW). A plain `Get` on them prints `Could not resolve object address`; `Get(h, prop, Enums.Roles.Display)` reads them cleanly.
 - **Display role caveat:** `Get(..., Enums.Roles.Display)` turns `PRESET` into just the preset name (`SATELITT SENTER `). For addresses, use `ToAddr` on the handle from a plain `Get`.
 - **Patch API (verified):** `GetSubfixtureCount`/`GetSubfixture(i)`, `GetUIChannels(i)` → UI indices, `GetAttributeByUIChannel(ui).name`. `GetPresetData(p, false, true)` is keyed by UI channel, plus the meta keys `by_fixtures` and `count`. Atomic parts (`[Beam Strb]`) have no FID: use the parent fixture's (`h:Parent()`).
@@ -118,11 +121,11 @@ Done (Dec 2026):
 - read-only show-file inspector written (`tools/showfile/gma3show.py`)
 - read-only report plugin written and run (`plugins/WOT_RecipeReport.lua`; output in `venues/stavanger/reports/`, property names above)
 - HelpLua output in `docs/lua-api/`
-- `WOT_Tools` v0.1 (`plugins/WOT_Tools.lua`), not yet imported or run: one plugin, the argument picks the tool: `positions` (dry run), `positions apply`, `layouts` and `stored` (read only)
+- `WOT_Tools` v0.1.2 (`plugins/WOT_Tools.lua`, plugin slot 4): one plugin, the argument picks the tool: `positions` (dry run), `positions apply`, `layouts` and `stored` (read only). Ran 2026-12-03 over OSC: `hello`, `stored`, `layouts`, `positions` dry run (reports in `venues/stavanger/reports/patched/`)
 - `tools/rig.py` (rig model from the rules: units, sides, 3D targets, GENERATED plugin blocks). `tools/check_patch.py` also checks 3D positions and LEFT/RIGHT sides, and skips `out_of_scope`
 - Stavanger: strobe analysis (`strobes.md`: no clone, four MAtricks rules) and Layout view plan (`layout-plan.md`)
 
-Now (Stavanger): Martin imports `WOT_Tools` once. Then, over OSC: `Plugin "WOT_Tools" "hello"` (checks that the argument arrives), `"stored"`, `"layouts"`, `"positions"` (dry run), then `"positions apply"` (Confirm in onPC). Verify with an inventory rerun and `check_patch.py`. Gap check by hand (`strobes.md`).
+Now (Stavanger): `Plugin "WOT_Tools" "positions apply"` (Martin clicks Confirm in onPC), then verify with an inventory rerun and `check_patch.py`. Gap check by hand (`strobes.md`). Decide how 302 gets the hand-stored strobe values in 3 cue parts (`strobes.md`). Then the layout apply tool (`layout-plan.md`).
 
 Next, in order:
 1. ~~User runs `WOT_RecipeReport`~~ Done 2026-12-02.
@@ -140,7 +143,6 @@ Next, in order:
 - The 47 sequence lines with XGroup 3 + XWings 2 are the first candidates for the wash-width rule. Check which roles they belong to.
 - Does a fixture of type Dummy keep its slot in group grids and MAtricks? Check in onPC.
 - Do MAtricks count empty grid columns? This decides the strobe XY/GRID grids and DANS PÅ BORDET (`venues/stavanger/strobes.md`). Test by hand in onPC.
-- Does `Plugin "<name>" "<argument>"` pass the argument to `main(display, argument)`? `WOT_Tools` echoes it in its report.
 
 ## Working with the user
 - Be concise. Lead with the answer. The user often reads on a phone.

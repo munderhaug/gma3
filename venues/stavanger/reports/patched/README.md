@@ -5,6 +5,15 @@
   `.venv/bin/python tools/check_patch.py venues/stavanger/rules.yaml <inventory> --baseline <baseline> --out <report>`.
 - **v0.2 vs v0.2.1:** v0.2 kept its tables between runs in one onPC session (`ReloadAllPlugins` didn't clear them), so a second run doubled every count. v0.2.1 resets at the start of each run. A single v0.2 run, like the baseline, is unaffected.
 
+## WOT_Tools runs (v0.1.2, over OSC, 2026-12-03 00:50–00:52)
+- **`hello`:** the plugin argument arrives in `main(display, argument)`.
+- **`stored`** (`WOT_tools_stored_20261203_005116.json`): 26 cue parts with hand-stored values.
+  - Strobe values in 3 parts: inngang cue 1, and cue 0 of NORSK CABARET DEL1 [01] and GUILTY FINALE [08]. All three hold 301, 303, 304 and 305, not the new 302.
+  - The old XLEDs 701–740, which now include the arena lights 701–704, have values in 10 parts.
+- **`layouts`** (`WOT_tools_layouts_20261203_005145.json.gz`): see `../../layout-plan.md`.
+- **`positions` dry run** (`WOT_tools_positions_20261203_005227.json`): 32 of 32 fixtures differ from the targets. The syntax check `Set Fixture 206 Property "PosY" "-0.400"` returned `OK` and changed nothing.
+- **Plugin fix:** v0.1.1 compared `Cmd()` results with `Ok`, but onPC returns `OK`. v0.1.2 compares without case and builds the SelFix address explicitly.
+
 ## Findings
 - **Patch matches the rules:** all 32 role FIDs have the right type, mode and DMX address; the dummies 206 and 306 are unpatched.
 - **Dummies are the role's own type** (Viper / Atomic 3K LED, no DMX), not the Dummy fixture type from the stage map.

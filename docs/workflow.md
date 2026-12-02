@@ -28,3 +28,26 @@ repo/plugins/X.lua --copy--> ~/MALightingTechnology/gma3_library/datapools/plugi
 ## After a run
 - Copy reports you want to keep into `venues/<venue>/reports/`.
 - Commit the plugin and the rules together with the report that shows they worked.
+
+## Run commands from Claude: `tools/ma3cmd.py` (OSC)
+`tools/ma3cmd.py` sends command-line strings to onPC over OSC: address `/cmd`, one string argument (type `s`), UDP to `127.0.0.1:8000`. onPC runs each string as if it were typed on its command line.
+
+```bash
+python3 tools/ma3cmd.py 'ReloadAllPlugins'
+python3 tools/ma3cmd.py 'ReloadAllPlugins' 'Plugin "WOT_RecipeReport"' --wait WOT_recipe_report.csv
+python3 tools/ma3cmd.py 'Plugin "WOT_Inventory"' --wait 'ma3-show-tools/WOT_inventory_*.json' --timeout 300
+python3 tools/ma3cmd.py --dry-run 'ClearAll'
+```
+
+- `--wait GLOB` waits for a new file (relative to `gma3_library`) and prints its path, so Claude can read the report straight away.
+- **Dependency:** python-osc, installed in the repo's `.venv` (`python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt`). Homebrew Python refuses user installs (PEP 668). Plain `python3` works because the script re-runs itself with `.venv`.
+- **Host:** the host is fixed to loopback. The tool refuses any other address.
+- **Pop-ups:** plugins that ask something (e.g. `Confirm()` in `WOT_Inventory`) still wait for a click in onPC.
+- **No reply:** OSC over UDP gives no answer. Check the System Monitor (`OK:` / `Illegal Command`), or use `--wait` for a report file.
+
+### Safety
+- **Only on the onPC copy of the show, never on a live console session.**
+- In onPC, turn on OSC input with **Receive Command** for `127.0.0.1:8000` only while you use the tool (onPC: Menu → In & Out → OSC; check the exact column names in 2.5).
+- **Turn Receive Command off afterwards.** onPC listens on `*:8000`, all network interfaces (seen with `lsof -nP -iUDP:8000` on 2026-12-02), not only loopback. While it is on, any device on the network that can reach this Mac on UDP 8000 can run commands. Don't leave it on when the Mac is on a shared network.
+- **Check:** `lsof -nP -iUDP:8000` shows `app_gma3 … UDP *:8000` while input is on.
+- **Tested 2026-12-02** on `WOT CLEANUP2 TEST` (OSC line 2: 127.0.0.1, UDP 8000, no prefix, Receive and Receive Command on). `HelpLua` sent over OSC rewrote `grandMA3_lua_functions.txt`, which shows the commands run.

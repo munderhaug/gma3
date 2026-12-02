@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GMA3 DataVersion="2.0.0.0">
+	<Plugin Name="WOT_Inventory" Version="0.1.0">
+		<ComponentLua Name="WOT_Inventory" FileName="WOT_Inventory.lua" />
+	</Plugin>
+</GMA3>

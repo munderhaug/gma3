@@ -27,6 +27,7 @@ It should work across the whole show file and at every future venue, not as one-
 - **Check every Lua API call** against `docs/lua-api/grandMA3_lua_functions.txt`, the output of `HelpLua` on the user's onPC. If that file is missing, ask the user to run `HelpLua` in onPC and copy the file into the repo before writing plugin code. Don't invent API functions or property names: if unsure, write a discovery step (`:Dump()`, `pcall(h.Get, h, "Prop")`) first.
 - **Address show objects by name** (`Group "WASH XY"`, `Preset 4."AMBER"`), not pool number, wherever possible. Pool numbers moved between versions (in 2.5 the Shapes data pool index changed).
 - **Lua runs on the UI thread.** Avoid long blocking loops and synchronous `Cmd()` floods. Batch the work and yield where possible.
+- **OSC commands (`tools/ma3cmd.py`) only on the onPC copy, never on a live console.** onPC's OSC Receive Command is on only while the tool is used, and is turned off afterwards. The tool only sends to loopback. Say which commands you send before sending them.
 - **Inferred vs verified:** facts marked *inferred* in the docs came from decoding the show file. Confirm them in onPC (via the report plugin) before building on them.
 
 ## Verified object model (onPC 2.5.1.1, WOT_RecipeReport run 2026-12-02)
@@ -79,7 +80,7 @@ Start Claude Code with library access: `claude --add-dir ~/MALightingTechnology/
 
 ## Dev loop (see `docs/workflow.md`)
 1. Write or edit the plugin in `plugins/`, then copy it into `gma3_library/datapools/plugins/`.
-2. The user runs `ReloadAllPlugins` in onPC (or re-pastes the code) and runs the plugin.
+2. Run `ReloadAllPlugins` and the plugin: either the user does it in onPC, or Claude sends it with `python3 tools/ma3cmd.py 'ReloadAllPlugins' 'Plugin "<name>"' --wait <report glob>` (OSC, see `docs/workflow.md`; Receive Command must be on in onPC).
 3. The plugin writes JSON or CSV to `gma3_library/ma3-show-tools/`. Read it, compare it with the rules, and report.
 4. Iterate. Commit plugins, rules and reports to git.
 

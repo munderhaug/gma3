@@ -1,77 +1,92 @@
 # Draft rules for the next venue (format: rules/SCHEMA.md).
 # Recipe-line property names are verified (CLAUDE.md, "Verified object model"):
 # XGroup/XWings below map to XGROUP/XWINGS on the line; speed is SPEEDX.
-# Layout is from plot.png (front elevation), agreed 2026-12-02. See rig.md.
+# Layout is from stage-map.png (Martin's stage map, 2026-12-02), drawn from plot.png. See rig.md.
 show: "WOT CLEANUP2"
 venue: next
 
 layout:
-  source: plot.png
-  rows: [LX, RISER, FLOOR]          # top to bottom; Y order for XY/SYM/GRID
-  columns: 9                        # X1..X9, left to right; riser and floor share them
+  source: stage-map.png
+  rows: [LX, RISER, FLOOR]          # top to bottom; Y order for XY/SYM/GRID. The riser is 1 m high.
+  columns: 17                       # 1..17, left to right; all rows share them
+  centre_column: 9                  # every row shares centre column 9
 
-# positions: FID -> [row, x]. x = null means not fixed yet.
+# FID numbering (stage map): within a role, riser units first, then floor units,
+# each tier left to right; the dummy takes the next FID after the real units (206, 306).
+# positions: FID -> [row, column]. patch: FID -> "universe.address" (last year's patch,
+# assigned in FID order; confirm with the venue). Dummies: fixture type Dummy, no DMX.
 roles:
   WASH:
     design_count: 6
     type: "Clay Paky Mini-B"
+    mode: "6 Basic RGBW"
+    channels: 17
     fixtures: [101, 102, 103, 104, 105, 106, 107, 108]
-    positions:                      # spread across the LX, left to right; columns not fixed
-      101: [LX, null]
-      102: [LX, null]
-      103: [LX, null]
-      104: [LX, null]
-      105: [LX, null]
-      106: [LX, null]
-      107: [LX, null]
-      108: [LX, null]
+    positions:
+      101: [LX, 2]
+      102: [LX, 4]
+      103: [LX, 6]
+      104: [LX, 8]
+      105: [LX, 10]
+      106: [LX, 12]
+      107: [LX, 14]
+      108: [LX, 16]
+    patch: {101: "1.106", 102: "1.123", 103: "1.140", 104: "1.157", 105: "1.174", 106: "1.191", 107: "1.208", 108: "1.225"}
   SPOT:
     design_count: 6
-    type: "Martin Viper (model TBC)"
+    type: "Martin MAC Viper Profile"
+    mode: "2 Extended"
+    channels: 34
     fixtures: [201, 202, 203, 204, 205, 206]
-    dummies: [204]                  # unpatched, beside the centre unit
-    centre: 203
-    # FIDs run left to right, like the old LX spots 201-206, so each Viper
-    # inherits the old spot in the same LIN slot (selective presets keep their fans).
+    dummies: [206]                  # fixture type Dummy, no DMX; beside centre 204 (next FID after the real units)
+    centre: 204
     positions:
-      201: [FLOOR, 1]
-      202: [RISER, 3]
-      203: [FLOOR, 5]
-      204: [FLOOR, null]            # dummy beside 203; grid cell TBD (X5 is taken)
-      205: [RISER, 7]
-      206: [FLOOR, 9]
-    lin_order: [201, 202, 203, 204, 205, 206]
+      201: [RISER, 5]
+      202: [RISER, 13]
+      203: [FLOOR, 1]
+      204: [FLOOR, 9]
+      205: [FLOOR, 17]
+      206: [FLOOR, 10]              # dummy beside 204
+    patch: {201: "2.001", 202: "2.035", 203: "2.069", 204: "2.103", 205: "2.137"}
+    lin_order: [203, 201, 204, 206, 202, 205]
   STROBE:
     design_count: 4
-    type: "Martin Atomic 3000 (xenon or LED TBC)"
+    type: "Martin Atomic 3000 LED"
+    mode: "3 Extended"
+    channels: 14
     fixtures: [301, 302, 303, 304, 305, 306]
-    dummies: [306]                  # unpatched; beside centre 302 by position (FID 303 is taken)
+    dummies: [306]                  # fixture type Dummy, no DMX; beside centre 302 (next FID after the real units)
     centre: 302
     positions:
       301: [RISER, 1]
-      302: [RISER, 5]
-      303: [RISER, 9]
-      304: [FLOOR, 3]
-      305: [FLOOR, 7]
-      306: [RISER, null]            # dummy beside 302; grid cell TBD (X5 is taken)
+      302: [RISER, 9]
+      303: [RISER, 17]
+      304: [FLOOR, 5]
+      305: [FLOOR, 13]
+      306: [RISER, 10]              # dummy beside 302
+    patch: {301: "2.171", 302: "2.185", 303: "2.199", 304: "2.213", 305: "2.227"}
     lin_order: [301, 304, 302, 306, 305, 303]
   BLINDER:
     design_count: 4
     type: "Martin VDO Atomic Bold (beam part)"
+    mode: "5 Basic"
+    channels: 27
     fixtures: [401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412]
     positions:
-      401: [LX, 2]
-      402: [LX, 4]
-      403: [LX, 6]
-      404: [LX, 8]
-      405: [RISER, 2]
-      406: [RISER, 4]
-      407: [RISER, 6]
-      408: [RISER, 8]
-      409: [FLOOR, 2]
-      410: [FLOOR, 4]
-      411: [FLOOR, 6]
-      412: [FLOOR, 8]
+      401: [LX, 3]
+      402: [LX, 7]
+      403: [LX, 11]
+      404: [LX, 15]
+      405: [RISER, 3]
+      406: [RISER, 7]
+      407: [RISER, 11]
+      408: [RISER, 15]
+      409: [FLOOR, 3]
+      410: [FLOOR, 7]
+      411: [FLOOR, 11]
+      412: [FLOOR, 15]
+    patch: {401: "6.001", 402: "6.028", 403: "6.055", 404: "6.082", 405: "6.109", 406: "6.136",
+            407: "6.163", 408: "6.190", 409: "6.217", 410: "6.244", 411: "6.271", 412: "6.298"}
     lin_tiebreak: top_to_bottom     # 3 units share each X column: LX, then riser, then floor
     lin_order: [401, 405, 409, 402, 406, 410, 403, 407, 411, 404, 408, 412]
     colour: AMBER
@@ -83,8 +98,8 @@ roles:
 
 # Group rules:
 # - Order by position, never by FID.
-# - layout: lin  = one row in X order (units in the same column: top to bottom, LX -> RISER -> FLOOR).
-# - layout: grid = X x Y with the rows LX / RISER / FLOOR and the columns above.
+# - layout: lin  = one row in column order (units in the same column: top to bottom, LX -> RISER -> FLOOR).
+# - layout: grid = X x Y with the rows LX / RISER / FLOOR and the 17 columns above.
 # - The first matching entry wins (e.g. PLATE LIN before PLATE .*).
 groups:
   - {match: "WASH LIN",              fixtures: "role:WASH", layout: lin}

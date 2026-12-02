@@ -39,10 +39,10 @@ These are the rules the show is built on. Plugins and rules files must respect t
 - **Hard-coded values:** the "XGroup n" phaser presets (XGroup 1–16 variants of Sine, Linear, Ramp, Snap, Trapeze, Chase, Wipe, Circle, Eight, Flyout, Rainbow and the colour forms) and the STUNT macros (XBLOCK/XWINGS/XGROUP 0–6) have their values written in. Review them when counts change.
 
 ## Dummy rule
-- **When to use it:** a role whose layout has a centre unit gets an unpatched dummy (same fixture type, no DMX) beside the centre by position. It takes the next FID when free, otherwise the next free FID in the role range.
-- **Example (next venue):** spots 201–206 left to right, with the centre spot 203 at floor X5 and the dummy 204 beside it. The centre pairs with the dummy, so mirrored effects stay even.
-- **Which old unit each FID inherits:** a renumbered fixture keeps the old fixture's programmed data (selective presets, stored cue values). Assign FIDs so each new unit sits in the same relative slot as the old unit with that FID. The old spots ran 201–206 left to right, so the new spots do too.
-- **Example with a taken FID:** strobes 301–305 with the centre 302 at riser X5; 303 is taken, so the dummy is 306. LIN: 301, 304, 302, 306, 305, 303.
+- **When to use it:** a role whose layout has a centre unit gets a dummy (fixture type Dummy, no DMX) beside the centre by position.
+- **FID numbering:** within a role, number the real units riser first, then floor, each tier left to right. The dummy takes the next FID after the real units.
+- **Example (next venue):** spots 201/202 on the riser, 203/204/205 on the floor with the centre 204, dummy 206 beside it. LIN: 203, 201, 204, 206, 202, 205.
+- **Example:** strobes 301–303 on the riser with the centre 302, 304/305 on the floor, dummy 306 beside 302. LIN: 301, 304, 302, 306, 305, 303.
 
 ## Colour per role on shared fixtures
 - **Rule:** if one physical fixture serves two roles, each role's cues set their colour explicitly. Otherwise a dimmer-only cue inherits the other role's last colour.

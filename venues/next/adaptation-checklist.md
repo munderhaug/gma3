@@ -13,17 +13,18 @@ Base show: `WOT_CLEANUP2.show` (grandMA3 2.5). Work in onPC on a copy. Save befo
 | Role | Base rig | Venue rig | FIDs |
 | --- | --- | --- | --- |
 | WASH | 6 × Robin Spiider, LX (101–106) | 8 × Clay Paky Mini-B, LX | 101–108. The old six become 102–107; 101 and 108 are pasted from 102 and 107 |
-| SPOT | 6 × Robin MegaPointe, LX (201–206) | 5 × Martin Viper + 1 dummy | 201 floor X1, 202 riser X3, 203 floor X5 (centre), 204 dummy (no DMX), 205 riser X7, 206 floor X9. Layout: `rig.md` |
-| STROBE | 4 × Martin Atomic 3000 LED, beam part, LX (301–304) | 5 × Atomic 3000 (3 riser, 2 floor) + 1 dummy | 301/302/303 riser X1/X5/X9, 304/305 floor X3/X7, 306 dummy (no DMX) beside 302 |
-| BLINDER | 4 × 1-ch blinders, LX (401–404) | 12 × VDO Atomic Bold, beam part | 401–404 LX, 405–408 riser, 409–412 stage |
+| SPOT | 6 × Robin MegaPointe, LX (201–206) | 5 × MAC Viper Profile + 1 dummy | 201/202 riser cols 5/13, 203/204/205 floor cols 1/9/17 (204 = centre), 206 dummy in col 10. Layout: `rig.md` |
+| STROBE | 4 × Martin Atomic 3000 LED, beam part, LX (301–304) | 5 × Atomic 3000 LED (3 riser, 2 floor) + 1 dummy | 301/302/303 riser cols 1/9/17 (302 = centre), 304/305 floor cols 5/13, 306 dummy in col 10 |
+| BLINDER | 4 × 1-ch blinders, LX (401–404) | 12 × VDO Atomic Bold, beam part | 401–404 LX, 405–408 riser, 409–412 floor, each row in cols 3/7/11/15 |
 | PLATE | 40 × XLED (701–740) | The same 12 VDO beams | Patch unchanged: only the PLATE groups are overwritten with 401–412 |
 | BEAM | Empty | Empty | – |
 
 - **Why this split:** the Atomics match the old strobes in family and count, so strobe cues keep their density. Blinding is what the VDO Bold is built for.
 - **Blinder vs plate colour:** blinder cues play the VDO beams in **amber**, plate cues in the other colours. The VDO backlight isn't used: it isn't strong enough.
 - **VDOs as strobes in specific cues:** add a recipe line with a BLINDER group and SHUTTER FAST, or use a `STROBE ALL` group (301–305 + 401–412). The VDO Bold strobe matches the Atomic 3000's DMX layout, so the shutter presets carry over.
-- **Spot dummy at 204:** FIDs run left to right (201, 202, 203, 204, 205, 206), as the old spots did, so the centre spot 203 pairs with the dummy, the spot groups keep 6 entries, and each Viper inherits the old spot in the same slot.
-- **Strobe dummy at 306:** in position order (301, 304, 302, 306, 305, 303) the centre strobe 302 pairs with the dummy, so the strobe groups have an even 6 entries. FID 303 was taken, so the dummy uses the next free FID.
+- **FID numbering:** within a role, riser first, then floor, each left to right. The dummy (fixture type Dummy, no DMX) takes the next FID after the real units and sits in column 10, beside the centre unit in column 9.
+- **Spot dummy 206:** in position order (203, 201, 204, 206, 202, 205) the centre spot 204 pairs with the dummy, so the spot groups keep 6 entries and spot effects behave as before.
+- **Strobe dummy 306:** in position order (301, 304, 302, 306, 305, 303) the centre strobe 302 pairs with the dummy, so the strobe groups have an even 6 entries.
 
 ---
 
@@ -31,9 +32,8 @@ Base show: `WOT_CLEANUP2.show` (grandMA3 2.5). Work in onPC on a copy. Save befo
 
 ### 2.1 Prepare
 - [ ] Save as `WOT2026 - <venue> PRE`.
-- [ ] Import the Clay Paky Mini-B and the Viper model the venue has. The library only has MAC Viper XIP and Mac Viper Performance.
-- [ ] Check the modes for VDO Atomic Bold and Atomic 3000, which are already in the library.
-- [ ] VDO Bold mode: only the beam is used, so pick the smallest mode with full beam control (dimmer, colour, strobe).
+- [ ] Import the Clay Paky Mini-B (mode 6 Basic RGBW, 17 ch) and the Martin MAC Viper Profile (mode 2 Extended, 34 ch). The library only has MAC Viper XIP and Mac Viper Performance.
+- [ ] Modes for the types already in the library: VDO Atomic Bold 5 Basic (27 ch), Atomic 3000 LED 3 Extended (14 ch). Full patch table: `rig.md`.
 - [ ] **Test the type change on one wash first.** Change one Spiider to Mini-B, then check what happened to its values in a colour, position and focus preset and in one cue.
 
 ### 2.2 Patch: renumber, paste, change type
@@ -44,28 +44,28 @@ Base show: `WOT_CLEANUP2.show` (grandMA3 2.5). Work in onPC on a copy. Save befo
 - [ ] Change 101–108 to Mini-B.
 
 **Spots, 6 → 5 + dummy**
-- [ ] Change 201–206 to Viper.
-- [ ] Remove the DMX address from 204.
+- [ ] Change 201–205 to MAC Viper Profile, mode 2 Extended.
+- [ ] Change 206 to the Dummy fixture type (no DMX).
 
 **Strobes, 4 → 5 + dummy**
 - [ ] Renumber 304 → 305 and 303 → 304.
-- [ ] Paste 302 as 303, and again as 306 (the dummy). Leave the Patch.
-- [ ] Change 301–306 to Atomic 3000.
-- [ ] Remove the DMX address from 306.
+- [ ] Paste 302 as 303. Leave the Patch.
+- [ ] Change 301–305 to Atomic 3000 LED, mode 3 Extended.
+- [ ] Add 306 as a Dummy fixture (no DMX).
 
 **Blinders, 4 → 12**
 - [ ] Paste 401–404 as 405–408 (riser row), and again as 409–412 (stage row). Leave the Patch.
 - [ ] Change all 12 to VDO Atomic Bold. Only the dimmer carries over from the 1-channel blinders.
 
 **Addresses and positions**
-- [ ] Patch DMX addresses for the venue, or take them and the 3D positions from the venue MVR through Show Creator → Partial Show Read. Save first: Partial Show Read can't be oopsed.
+- [ ] Patch DMX addresses (stage map, last year's patch in FID order: washes from 1.106, spots from 2.001, strobes from 2.171, VDOs from 6.001; confirm with the venue), or take them and the 3D positions from the venue MVR through Show Creator → Partial Show Read. Save first: Partial Show Read can't be oopsed.
 - [ ] Leave the XLEDs (701–740) in the patch, but remove their DMX addresses if they would clash with the venue patch.
 
 ### 2.3 Groups
 Keep every group number and name. Order units by stage position, never by FID: LIN is one row in X order, and XY/SYM/GRID are X × Y grids with the rows LX / riser / floor (`rig.md`, `rules.yaml`).
 
 - [ ] **WASH:** add 101 and 108 at the ends of every WASH group. WASH FLOOR stays empty.
-- [ ] **SPOT:** all layouts = 201–206 by position (LIN: 201, 202, 203, 204, 205, 206). SPOT FLOOR = all, SPOT LX empty. This also fixes the stale SPOT LX/FLOOR groups.
+- [ ] **SPOT:** all layouts = 201–206 by position (LIN: 203, 201, 204, 206, 202, 205). SPOT FLOOR = all, SPOT LX empty. This also fixes the stale SPOT LX/FLOOR groups.
 - [ ] **STROBE:** all layouts and STROBE FLOOR = 301–306 by position (LIN: 301, 304, 302, 306, 305, 303). STROBE LX empty.
 - [ ] **BLINDER:** all layouts = 401–412 in a 4 × 3 grid. BLINDER LX = 401–404, BLINDER FLOOR = 405–412.
 - [ ] **PLATE:** overwrite every PLATE group (LIN, GRID, XY, SYM, LEFT, RIGHT, LX, FLOOR) with 401–412 in the same grid.
@@ -114,7 +114,7 @@ Start from the carried-over values, then correct them.
 
 | Area | What changes | Action |
 | --- | --- | --- |
-| Spots | Nothing: the dummy at 204 keeps 6 entries | None |
+| Spots | Nothing: the dummy 206 keeps 6 entries | None |
 | Washes 6 → 8 | Phaser XGroup variants are fixed values, so XGroup 3 splits 3/3/2 | Review the wash chases |
 | Washes 6 → 8 | The cycle time stays the same, so each unit's step is shorter | Speed master per look family if the time per unit matters |
 | Washes 6 → 8 | STUNT macros and WASH_PT_GROUPS/WINGS/BLOCKS buttons stop at 6 | Add 8 |
@@ -138,7 +138,7 @@ Start from the carried-over values, then correct them.
 3. **Make the role structure standard.**
    - Every role gets LIN/GRID/XY/SYM/LEFT/RIGHT/LX/FLOOR filled at every venue.
    - Fixed role FID ranges: WASH 1xx, SPOT 2xx, STROBE 3xx, BLINDER 4xx.
-4. **Dummy pattern.** Any role with a centre unit gets an unpatched dummy at the FID next to the centre, so mirrored effects always see an even count.
+4. **Dummy pattern.** Any role with a centre unit gets a Dummy fixture beside the centre by position, numbered after the role's real units, so mirrored effects always see an even count.
 5. **Colour by role on shared fixtures.** When one fixture type covers two roles, as the VDO beams do here for blinder and plate, give each role's cues an explicit colour line. Dimmer-only cues then never inherit the other role's colour.
 6. **Size-independent effects.**
    - Replace the STUNT 0–6 macros with values driven by a variable or by group size.

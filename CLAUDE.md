@@ -94,7 +94,8 @@ Start Claude Code with library access: `claude --add-dir ~/MALightingTechnology/
 - **Group families per role:** LIN, GRID, XY, SYM, LEFT, RIGHT, LX, FLOOR, plus COLOR 1/2 and row1–5. Keep group numbers and names stable: the recipes depend on them.
 - **Programming is recipe-based:** 687 recipe lines in sequences (verified), written as `[group/preset]`. Cues follow groups, so a rig change is mostly patch, groups, presets, then cook.
 - **Design width:** effects were tuned for the base counts: WASH 6, SPOT 6, STROBE 4, BLINDER 4, PLATE 40. When a count changes, the MAtricks values (Groups/Wings/Block) and the speed must be adapted per effect (see below).
-- **Dummy rule:** a role with a centre unit gets an unpatched dummy placed beside the centre unit by position, so mirrored effects see an even count. Use the next FID when it is free (SPOT 204 beside centre 203), otherwise the next free FID in the role range (STROBE 306 beside centre 302).
+- **Dummy rule:** a role with a centre unit gets a dummy (fixture type Dummy, no DMX) beside the centre unit by position, so mirrored effects see an even count.
+- **FID numbering:** within a role, riser units first, then floor, each tier left to right; the dummy takes the next FID after the real units (SPOT 206 beside centre 204, STROBE 306 beside centre 302). Layout and patch: `venues/next/rig.md`, `stage-map.png`.
 - **Group order:** by stage position, never by FID. LIN is one row in X order. XY, SYM and GRID are X × Y grids with the rows LX / riser / floor (`venues/next/rig.md`, `plot.png`).
 - **Colour per role on shared fixtures:** when one fixture covers two roles, each role's cues set colour explicitly. Current case: VDO beams play amber as BLINDER and other colours as PLATE.
 
@@ -129,7 +130,7 @@ Next, in order:
 - Does copy-paste in the Patch clone show data in 2.5? The 2.0 manual says yes; check for the cyan "Cloned" label.
 - Are the older song blocks SYNTH WAVE / GUILTY FINALE (without [07]/[08]) still used? They hold only stored values.
 - The 47 sequence lines with XGroup 3 + XWings 2 are the first candidates for the wash-width rule. Check which roles they belong to.
-- Venue: Atomic 3000 xenon or LED? Which Viper model? DMX modes for VDO Atomic Bold and Mini-B?
+- Does a fixture of type Dummy keep its slot in group grids and MAtricks? Check in onPC.
 
 ## Working with the user
 - Be concise. Lead with the answer. The user often reads on a phone.

@@ -8,36 +8,47 @@ Base show: WOT_CLEANUP2. These decisions were agreed with Martin on 2026-12-02.
 - **Stage floor, lower tier:** 3 × Martin Viper (including the centre spot), 2 × Atomic 3000, 4 × VDO Atomic Bold
 - **Haze and fog:** available; no changes needed.
 
-## Layout (from `plot.png`, agreed 2026-12-02)
-The plot is a front elevation. X runs left to right, and the riser and floor tiers share 9 columns, X1–X9. The VDOs on all three rows stand in the same 4 columns.
+## Layout (from `stage-map.png`, Martin's stage map, 2026-12-02)
+Drawn from `plot.png` (front elevation). All three rows share 17 columns, left to right, and **every row shares centre column 9**. The riser is 1 m high.
 
-| X | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **LX** | | VDO 401 | | VDO 402 | | VDO 403 | | VDO 404 | |
-| **Riser** | strobe 301 | VDO 405 | spot 202 | VDO 406 | strobe 302 + dummy 306 | VDO 407 | spot 205 | VDO 408 | strobe 303 |
-| **Floor** | spot 201 | VDO 409 | strobe 304 | VDO 410 | spot 203 + dummy 204 | VDO 411 | strobe 305 | VDO 412 | spot 206 |
+| Col | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **LX** | | W101 | V401 | W102 | | W103 | V402 | W104 | | W105 | V403 | W106 | | W107 | V404 | W108 | |
+| **Riser** | S301 | | V405 | | P201 | | V406 | | S302 | D306 | V407 | | P202 | | V408 | | S303 |
+| **Floor** | P203 | | V409 | | S304 | | V410 | | P204 | D206 | V411 | | S305 | | V412 | | P205 |
 
-- **LX washes:** 101–108, left to right, spread across the truss. Their exact X columns are not set.
-- **Dummy 204:** unpatched, beside the centre spot 203. Spot FIDs run left to right.
-- **Dummy 306:** unpatched, beside the centre strobe 302. FID 303 is taken, so the dummy takes the next free FID; groups go by position, so FID adjacency doesn't matter.
+W = wash, V = VDO, P = spot, S = strobe, D = dummy (fixture type Dummy, no DMX).
+
+- **FID numbering:** within a role, riser units first, then floor units, each tier left to right. The dummy takes the next FID after the real units: spot dummy 206, strobe dummy 306.
+- **Dummies:** in column 10, beside the centre unit in column 9 (spot 204 on the floor, strobe 302 on the riser).
+
+### Patch (stage map; DMX = last year's patch in FID order, confirm with the venue)
+| Role | Fixture type | Mode | Ch | FIDs | DMX start |
+| --- | --- | --- | --- | --- | --- |
+| Wash | Clay Paky Mini-B | 6 Basic RGBW | 17 | 101–108 | 1.106, then +17 (to 1.225) |
+| Spot | Martin MAC Viper Profile | 2 Extended | 34 | 201–205 | 2.001, then +34 (to 2.137) |
+| Strobe | Martin Atomic 3000 LED | 3 Extended | 14 | 301–305 | 2.171, then +14 (to 2.227) |
+| Blinder / Plate | Martin VDO Atomic Bold | 5 Basic | 27 | 401–412 | 6.001, then +27 (to 6.298) |
+| Dummy | Dummy | – | 0 | 206, 306 | none |
+
 - **Not used from the plot:** the other fixtures drawn on the LX truss (the real LX is only the 8 washes and 4 VDOs), the cyan side-tower lights, the small blue backdrop and floor units, and the truss, stairs, set and stands.
 
 ### Group rules
 - **Order by position, never by FID.**
-- **LIN:** one row in X order.
-  - SPOT LIN: 201, 202, 203, 204, 205, 206
+- **LIN:** one row in column order.
+  - SPOT LIN: 203, 201, 204, 206, 202, 205
   - STROBE LIN: 301, 304, 302, 306, 305, 303
   - WASH LIN: 101–108
   - BLINDER LIN and PLATE LIN: 401, 405, 409, 402, 406, 410, 403, 407, 411, 404, 408, 412 (units in the same column go top to bottom: LX, riser, floor)
-- **XY, SYM, GRID:** X × Y grids with the rows LX, riser and floor, in the columns shown above.
+- **XY, SYM, GRID:** X × Y grids with the rows LX, riser and floor, in the 17 columns shown above.
 
 ## Role map
 | Role | Base | Venue | FIDs |
 | --- | --- | --- | --- |
 | WASH | 6 × Spiider (101–106) | 8 × Mini-B, LX | 101–108. Old 101–106 → 102–107; 101/108 pasted from 102/107 |
-| SPOT | 6 × MegaPointe (201–206) | 5 × Viper + dummy | 201 floor X1, 202 riser X3, 203 floor X5 (centre), 204 dummy (no DMX) beside 203, 205 riser X7, 206 floor X9 |
-| STROBE | 4 × Atomic 3000 LED (301–304) | 5 × Atomic 3000 (3 riser, 2 floor) + dummy | 301/302/303 riser X1/X5/X9, 304/305 floor X3/X7, 306 dummy (no DMX) beside 302. Patch: 303/304 → 304/305; 302 pasted as 303 and as 306 |
-| BLINDER | 4 × 1-ch (401–404) | 12 × VDO Atomic Bold, beam part | 401–404 LX, 405–408 riser, 409–412 floor, each row at X2/4/6/8; 401–404 pasted twice |
+| SPOT | 6 × MegaPointe (201–206) | 5 × Viper + dummy | 201/202 riser cols 5/13, 203/204/205 floor cols 1/9/17 (204 = centre), 206 dummy in col 10 |
+| STROBE | 4 × Atomic 3000 LED (301–304) | 5 × Atomic 3000 (3 riser, 2 floor) + dummy | 301/302/303 riser cols 1/9/17 (302 = centre), 304/305 floor cols 5/13, 306 dummy in col 10. Patch: 303/304 → 304/305; 302 pasted as 303 |
+| BLINDER | 4 × 1-ch (401–404) | 12 × VDO Atomic Bold, beam part | 401–404 LX, 405–408 riser, 409–412 floor, each row in cols 3/7/11/15; 401–404 pasted twice |
 | PLATE | 40 × XLED (701–740) | The same 12 VDO beams | Patch unchanged. Only the PLATE groups are overwritten with 401–412. The backlight isn't used: it isn't strong enough. |
 | BEAM | Empty | Empty | – |
 
@@ -46,8 +57,8 @@ The plot is a front elevation. X runs left to right, and the riser and floor tie
 - **Strobes:** Atomics are the strobes. They match the old strobes in family and count.
 - **Blinders and plate:** the VDO beams are the blinders and the plate. Blinder cues are **amber** and plate cues use other colours. Each cue part with a BLINDER line gets a `BLINDER group + AMBER` line.
 - **VDOs as strobes per cue:** add a recipe line with a BLINDER group and SHUTTER FAST, or use a `STROBE ALL` group (301–305 + 401–412).
-- **Spot dummy:** the dummy at 204 sits beside the centre spot 203 and keeps the spot groups at 6 entries, so spot effects are unchanged. Spot FIDs run left to right, as the old LX spots 201–206 did (baseline SPOT LIN), so each Viper inherits the old spot in the same LIN slot and selective presets keep their fan shapes. Decided 2026-12-02 (briefly 205 beside 204 after the plot was read).
-- **Strobe dummy:** the dummy 306 sits beside the centre strobe 302, so the strobe groups have an even 6 entries and mirrored effects stay even. Decided 2026-12-02.
+- **Spot dummy:** 206, beside the centre spot 204, keeps the spot groups at 6 entries, so spot effects are unchanged. Numbered like the strobes: riser first, then floor, then the dummy. Decided 2026-12-02.
+- **Strobe dummy:** 306, beside the centre strobe 302, so the strobe groups have an even 6 entries and mirrored effects stay even. Decided 2026-12-02.
 - **Washes:** use Option A, a true 8-wide layout. Effects that were Groups 3 / Wings 2 become **Groups 4 / Wings 2**, which gives 4 even steps of 2 units. Effects locked to the step get **speed × 3/4**. Effects locked to the bar or cycle keep their speed.
 - **Blinder grid:** 4 × 3. Effects built for 4 blinders keep their timing, with the three rows moving together.
 
@@ -55,14 +66,15 @@ The plot is a front elevation. X runs left to right, and the riser and floor tie
 - [ ] Fixture type change on a patched fixture in 2.5: test on one wash.
 - [ ] Copy-paste cloning on 2.5: check for the cyan "Cloned" label.
 - [ ] Are the older SYNTH WAVE / GUILTY FINALE blocks still played?
-- [ ] Atomic 3000: xenon or LED?
-- [ ] Which Viper model?
-- [ ] DMX modes for VDO Atomic Bold and Mini-B.
+- [x] **Atomic 3000:** LED, mode 3 Extended (stage map).
+- [x] **Viper:** MAC Viper Profile, mode 2 Extended (stage map).
+- [x] **DMX modes:** VDO Atomic Bold 5 Basic, Mini-B 6 Basic RGBW (stage map). Addresses to confirm with the venue.
+- [ ] **Dummy fixture type in groups:** check in onPC that a fixture of type Dummy keeps its slot in group grids and MAtricks.
 - [ ] Which wash effects are step-locked and which are bar-locked? Tag them in the rules file.
 - [x] **BLINDER/PLATE LIN order:** top to bottom within each column (LX, riser, floor). Decided 2026-12-02.
-- [ ] **Dummies 204 and 306 in the grids:** which cells? X5 is taken by 203 (floor) and 302 (riser).
+- [x] **Dummy grid cells:** column 10, beside the centre units in column 9 (stage map).
 - [x] **Strobe centre:** add a dummy, 306, beside 302. Decided 2026-12-02.
-- [ ] **Wash X columns** on the LX relative to X1–X9 (only needed if a wash grid shares columns with other roles).
+- [x] **Wash columns:** 2, 4, 6, 8, 10, 12, 14, 16 (stage map).
 
 The full step-by-step checklist is in `adaptation-checklist.md`.
 

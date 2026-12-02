@@ -67,6 +67,8 @@ Full dump: `venues/next/reports/recipe-property-dump.md`. CSV: `venues/next/repo
   - Lookup: `GetPresetData(preset)`, `GetReferences`/`GetDependencies`, `ToAddr(h, true)`.
 - **Random generators:** 48 lines use `GENERATOR`/`VALUES` = `Random 3 'RND FAST'` (also RND MED/SLOW). A plain `Get` on them prints `Could not resolve object address`; `Get(h, prop, Enums.Roles.Display)` reads them cleanly.
 - **Display role caveat:** `Get(..., Enums.Roles.Display)` turns `PRESET` into just the preset name (`SATELITT SENTER `). For addresses, use `ToAddr` on the handle from a plain `Get`.
+- **Patch API (verified):** `GetSubfixtureCount`/`GetSubfixture(i)`, `GetUIChannels(i)` → UI indices, `GetAttributeByUIChannel(ui).name`. `GetPresetData(p, false, true)` is keyed by UI channel, plus the meta keys `by_fixtures` and `count`. Atomic parts (`[Beam Strb]`) have no FID: use the parent fixture's (`h:Parent()`).
+- **Global presets** store one fixture per fixture type. Unpatched FIXTURE BANK fixtures hold the values for other types.
 - **Data pools:** Default, STUNT-BUTTONS (357 sequences), STUNT (MAtricks), OFF PROTECT, IMPORT.
 - **Baseline:** `venues/next/reports/baseline/` holds the inventory of the unpatched show (gzipped JSON plus a summary).
 
@@ -113,7 +115,7 @@ Done (Dec 2026):
 
 Next, in order:
 1. ~~User runs `WOT_RecipeReport`~~ Done 2026-12-02.
-2. **Inventory plugin** (`plugins/WOT_Inventory.lua`). v0.1 has run: the baseline is in `venues/next/reports/baseline/`. v0.2 needs raw addresses for handle properties, parent FIDs for subfixtures, and preset coverage per fixture (see the baseline README). Scope: full JSON of groups (with fixture lists and grid positions), recipe lines (group, preset, MAtricks, timing), MAtricks pool, preset coverage per fixture type, and cues with stored values.
+2. **Inventory plugin** (`plugins/WOT_Inventory.lua`): v0.2 done. The baseline of the unpatched show is in `venues/next/reports/baseline/` (full addresses in `line.refs`, parent FIDs, preset coverage by fixture type). Rerun it on the unpatched copy after any plugin change. Scope: full JSON of groups (with fixture lists and grid positions), recipe lines (group, preset, MAtricks, timing), MAtricks pool, preset coverage per fixture type, and cues with stored values.
 3. **Rules engine plugin:** reads a rules file converted from `venues/next/rules.yaml` to Lua or JSON. Dry run gives a diff report; apply runs under one undo. First rules:
    - wash width: Groups 3 → 4, speed ×3/4 on step-locked effects
    - spot dummy

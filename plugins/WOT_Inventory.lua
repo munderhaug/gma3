@@ -1,7 +1,13 @@
--- WOT_Inventory.lua  (grandMA3 onPC 2.5.1.1)  v0.1
+-- WOT_Inventory.lua  (grandMA3 onPC 2.5.1.1)  v0.2
 --
 -- Reads:   every data pool: groups, sequences/cues/parts/recipe lines, presets
---          (incl. preset recipes), MAtricks pool; the patch via the selection.
+--          (incl. preset recipes), MAtricks pool; the whole patch (every
+--          subfixture, its FID or its parent fixture's FID, fixture type and
+--          UI channels with attribute names).
+--
+-- v0.2: handle properties (SELECTION, PRESET, MATRICKS, GENERATOR) are also
+--       stored as full addresses in line.refs; subfixtures carry the parent
+--       FID; preset coverage is per fixture and fixture type; raw "No" values.
 -- Changes: no show data. With GROUP_FIXTURES = true it selects each group in
 --          the current data pool to read its fixtures and grid positions, which
 --          CLEARS THE PROGRAMMER SELECTION (it asks first). Run it on a copy.
@@ -15,9 +21,13 @@
 local GROUP_FIXTURES = true   -- select each group to read fixtures + grid x/y/z
 local PRESET_DATA    = true   -- summarise GetPresetData() per preset (coverage)
 local PRESET_SAMPLES = 3      -- presets whose GetPresetData() is written in full
-local TRACE_PATTERN  = "RND"  -- print lines whose values match, to place the
-                              -- "Could not resolve object address for RND ..." warnings
+local TRACE_PATTERN  = nil    -- e.g. "RND": print lines whose values contain it
+local UI_SAMPLES     = 3      -- GetUIChannel() descriptors written in full (discovery)
 local YIELD_EVERY    = 50     -- objects between yields to keep the UI responsive
+-- Handle-valued recipe properties stored as full addresses. A plain Get on
+-- GENERATOR/VALUES of a Random generator line prints "Could not resolve object
+-- address" in the System Monitor; that is harmless.
+local REF_PROPS      = { "SELECTION", "PRESET", "MATRICKS", "GENERATOR" }
 local OUT_DIR_NAME   = "ma3-show-tools"
 
 ------------------------------------------------------------------------------
@@ -57,6 +67,31 @@ local function get(h, prop)
   local ok, v = pcall(function() return h:Get(prop) end)
   if ok then return str(v) end
   return nil
+end
+
+-- Plain Get (no role): numbers stay raw (cue No 1000), handles stay handles.
+local function getRaw(h, prop)
+  local ok, v = pcall(function() return h:Get(prop) end)
+  if ok then return v end
+  return nil
+end
+
+-- Full reference info for a handle-valued property, or nil.
+local function refInfo(h, prop)
+  local v = getRaw(h, prop)
+  if type(v) ~= "userdata" then return nil end
+  local r = {}
+  local ok1, a1 = pcall(ToAddr, v, true);  if ok1 then r.addr = a1 end
+  local ok2, a2 = pcall(ToAddr, v, false); if ok2 then r.addrNum = a2 end
+  local ok3, n  = pcall(function() return v.name end); if ok3 then r.name = n end
+  local ok4, c  = pcall(function() return v:GetClass() end); if ok4 then r.class = c end
+  return r
+end
+
+local function rawNo(h)
+  local v = getRaw(h, "No")
+  if v == nil then return nil end
+  return str(v)
 end
 
 local function children(h)
@@ -247,13 +282,90 @@ end
 -- sections
 ------------------------------------------------------------------------------
 local inv = { lines = {}, sequences = {}, groups = {}, presetPools = {},
-              matricks = {}, subfixtures = {}, presetDataSamples = {} }
+              matricks = {}, subfixtures = {}, presetDataSamples = {},
+              uiChannelSamples = {} }
+
+------------------------------------------------------------------------------
+-- patch: every subfixture, its fixture (FID), type and UI channels
+------------------------------------------------------------------------------
+local uiInfo, uiSamples = {}, 0          -- ui channel index -> { sf =, attr = }
+
+-- The subfixture's own FID, or the FID of the nearest parent that has one
+-- (Atomic 3000 parts like "[Beam Strb]" have no FID of their own).
+local function fixtureOf(sf)
+  local h, depth = sf, 0
+  while h and depth < 4 do
+    local fid = get(h, "FID")
+    if fid and fid ~= "" and fid ~= "None" then return h, fid end
+    local ok, parent = pcall(function() return h:Parent() end)
+    if not ok then break end
+    h, depth = parent, depth + 1
+  end
+  return nil, nil
+end
+
+-- FIXTURETYPE of the subfixture or its nearest parent (also for unpatched
+-- fixtures without FID, e.g. the FIXTURE BANK).
+local function typeOf(sf)
+  local h, depth = sf, 0
+  while h and depth < 4 do
+    local t = get(h, "FIXTURETYPE")
+    if t and t ~= "" and t ~= "None" then return t end
+    local ok, parent = pcall(function() return h:Parent() end)
+    if not ok then break end
+    h, depth = parent, depth + 1
+  end
+  return nil
+end
+
+local function recordSubfixture(idx)
+  local key = tostring(idx)
+  if inv.subfixtures[key] then return inv.subfixtures[key] end
+  local okS, sf = pcall(GetSubfixture, idx)
+  if not okS or not sf then return nil end
+  local fx, fid = fixtureOf(sf)
+  local rec = { index = idx, name = str(sf.name), address = addr(sf), class = class(sf),
+                fid = fid, fixtureAddress = fx and addr(fx) or nil,
+                fixtureType = (fx and get(fx, "FIXTURETYPE")) or typeOf(sf),
+                props = props(sf, "generic"), uiChannels = {} }
+  local okU, chans = pcall(GetUIChannels, idx)
+  if okU and type(chans) == "table" then
+    for _, ui in ipairs(chans) do
+      local attr = nil
+      local okA, a = pcall(GetAttributeByUIChannel, ui)
+      if okA and a then attr = str(a.name) end
+      uiInfo[ui] = { sf = idx, attr = attr }          -- later (child) subfixtures win
+      rec.uiChannels[#rec.uiChannels + 1] = { ui = ui, attr = attr }
+      if uiSamples < UI_SAMPLES then
+        local okD, desc = pcall(GetUIChannel, ui)
+        if okD and desc ~= nil then
+          uiSamples = uiSamples + 1
+          inv.uiChannelSamples[#inv.uiChannelSamples + 1] = { ui = ui, descriptor = sample(desc, 3, 60) }
+        end
+      end
+    end
+  elseif not okU then
+    warn("GetUIChannels(%s) failed: %s", key, tostring(chans))
+  end
+  inv.subfixtures[key] = rec
+  breathe()
+  return rec
+end
+
+local function scanPatch()
+  local okC, n = pcall(GetSubfixtureCount)
+  if not okC or type(n) ~= "number" then warn("GetSubfixtureCount failed"); return end
+  for i = 0, n do recordSubfixture(i) end          -- index base not documented
+end
 
 local function addLine(h, owner)
   local id = #inv.lines + 1
   local p = props(h, "line")
+  local refs = {}
+  for _, rp in ipairs(REF_PROPS) do refs[rp] = refInfo(h, rp) end
+  if next(refs) == nil then refs = nil end      -- encoder writes {} as []
   local line = { id = id, class = class(h), name = str(h.name), index = index(h),
-                 owner = owner, props = p }
+                 owner = owner, props = p, refs = refs }
   inv.lines[id] = line
   if TRACE_PATTERN then
     for k, v in pairs(p) do
@@ -271,10 +383,10 @@ local function isRecipe(h) return class(h):find("Recipe", 1, true) ~= nil end
 
 local function scanSequences(dp, dpName)
   for _, seq in ipairs(children(dp.Sequences)) do
-    local s = { dataPool = dpName, no = get(seq, "No"), name = str(seq.name),
+    local s = { dataPool = dpName, no = rawNo(seq), label = get(seq, "No"), name = str(seq.name),
                 props = props(seq, "generic"), cues = {} }
     for _, cue in ipairs(children(seq)) do
-      local c = { no = get(cue, "No"), name = str(cue.name), index = index(cue),
+      local c = { no = rawNo(cue), label = get(cue, "No"), name = str(cue.name), index = index(cue),
                   class = class(cue), props = props(cue, "generic"), parts = {} }
       for _, part in ipairs(children(cue)) do
         local pt = { index = index(part), name = str(part.name), class = class(part),
@@ -299,29 +411,56 @@ local function scanSequences(dp, dpName)
 end
 
 local presetDataCount = 0
+local function sortedKeys(set)
+  local out = {}
+  for k in pairs(set) do out[#out + 1] = k end
+  table.sort(out)
+  return out
+end
+
+-- Which fixtures and fixture types a preset has values for, from GetPresetData
+-- (entries keyed by UI channel) and the UI channel map built by scanPatch().
 local function presetCoverage(preset)
   local ok, data = pcall(GetPresetData, preset, false, true)
   if not ok then return { error = tostring(data) } end
   if type(data) ~= "table" then return { type = type(data) } end
-  local keys, n = {}, 0
-  for k in pairs(data) do
+  local n, unmapped, unmappedKeys = 0, 0, {}
+  local byFixture, typeFix, typeAttr = {}, {}, {}
+  for k, entry in pairs(data) do
     n = n + 1
-    if n <= 200 then keys[#keys + 1] = tostring(k) end
+    local ui = (type(entry) == "table" and tonumber(entry.ui_channel_index)) or tonumber(k)
+    local info = ui and uiInfo[ui]
+    if info then
+      local sfr = inv.subfixtures[tostring(info.sf)]
+      local fid = (sfr and sfr.fid) or ("sf" .. tostring(info.sf))
+      byFixture[fid] = (byFixture[fid] or 0) + 1
+      local t = (sfr and sfr.fixtureType) or "?"
+      typeFix[t] = typeFix[t] or {}; typeFix[t][fid] = true
+      typeAttr[t] = typeAttr[t] or {}
+      if info.attr then typeAttr[t][info.attr] = true end
+    else
+      unmapped = unmapped + 1
+      if #unmappedKeys < 5 then unmappedKeys[#unmappedKeys + 1] = tostring(k) end
+    end
   end
-  table.sort(keys)
   if n > 0 and presetDataCount < PRESET_SAMPLES then
     presetDataCount = presetDataCount + 1
     inv.presetDataSamples[#inv.presetDataSamples + 1] =
       { preset = addr(preset), data = sample(data, 5, 40) }
   end
-  return { topLevelCount = n, topLevelKeys = keys }
+  local byType = {}
+  for t, set in pairs(typeFix) do
+    byType[t] = { fixtures = sortedKeys(set), attributes = sortedKeys(typeAttr[t]) }
+  end
+  return { channelCount = n, unmapped = unmapped, unmappedKeys = unmappedKeys,
+           byFixture = byFixture, byType = byType }
 end
 
 local function scanPresets(dp, dpName)
   for _, pool in ipairs(children(dp.PresetPools)) do
     local pl = { dataPool = dpName, name = str(pool.name), index = index(pool), presets = {} }
     for _, preset in ipairs(children(pool)) do
-      local pr = { no = get(preset, "No"), name = str(preset.name), class = class(preset),
+      local pr = { no = rawNo(preset), name = str(preset.name), class = class(preset),
                    props = props(preset, "generic"), lines = {} }
       local owner = string.format("%s/Preset %s.%s '%s'", dpName, tostring(pl.name),
         tostring(pr.no), tostring(pr.name))
@@ -338,7 +477,7 @@ end
 
 local function scanMAtricks(dp, dpName)
   for _, m in ipairs(children(dp.MAtricks)) do
-    inv.matricks[#inv.matricks + 1] = { dataPool = dpName, no = get(m, "No"),
+    inv.matricks[#inv.matricks + 1] = { dataPool = dpName, no = rawNo(m),
       name = str(m.name), class = class(m), props = props(m, "line") }
     breathe()
   end
@@ -351,13 +490,7 @@ local function readSelection()
   local guard = 0
   while idx and guard < 5000 do
     list[#list + 1] = { subfixture = idx, x = x, y = y, z = z }
-    if not inv.subfixtures[tostring(idx)] then
-      local okS, sf = pcall(GetSubfixture, idx)
-      if okS and sf then
-        inv.subfixtures[tostring(idx)] = { name = str(sf.name), address = addr(sf),
-          class = class(sf), props = props(sf, "generic") }
-      end
-    end
+    recordSubfixture(idx)
     local okN, nidx, nx, ny, nz = pcall(SelectionNext, idx)
     if not okN then break end
     idx, x, y, z = nidx, nx, ny, nz
@@ -368,7 +501,7 @@ end
 
 local function scanGroups(dp, dpName, select)
   for _, g in ipairs(children(dp.Groups)) do
-    local gr = { dataPool = dpName, no = get(g, "No"), name = str(g.name),
+    local gr = { dataPool = dpName, no = rawNo(g), name = str(g.name),
                  class = class(g), props = props(g, "generic") }
     if select then
       Cmd("ClearSelection")
@@ -401,7 +534,7 @@ end
 local function main()
   local current = DataPool()
   local currentName = str(current.name)
-  Printf("WOT_Inventory v0.1: current data pool '%s'", tostring(currentName))
+  Printf("WOT_Inventory v0.2: current data pool '%s'", tostring(currentName))
 
   local select = GROUP_FIXTURES
   if select then
@@ -421,6 +554,8 @@ local function main()
   local okD, dps = pcall(function() return children(ShowData().DataPools) end)
   if okD and #dps > 0 then pools = dps else pools = { current } end
 
+  step("patch: subfixtures and UI channels"); scanPatch()
+
   for _, dp in ipairs(pools) do
     local name = str(dp.name)
     local isCurrent = (name == currentName)
@@ -436,15 +571,18 @@ local function main()
   local okV, ver = pcall(Version)
   local okT, now = pcall(os.date, "%Y-%m-%d %H:%M:%S")
   local report = {
-    plugin = "WOT_Inventory", pluginVersion = "0.1",
+    plugin = "WOT_Inventory", pluginVersion = "0.2",
     software = okV and ver or nil, created = okT and now or nil,
     currentDataPool = currentName, groupFixturesRead = select,
-    counts = { groups = #inv.groups, sequences = #inv.sequences, lines = #inv.lines,
+    counts = { subfixtures = (function() local c = 0; for _ in pairs(inv.subfixtures) do c = c + 1 end; return c end)(),
+               uiChannels = (function() local c = 0; for _ in pairs(uiInfo) do c = c + 1 end; return c end)(),
+               groups = #inv.groups, sequences = #inv.sequences, lines = #inv.lines,
                presetPools = #inv.presetPools, matricks = #inv.matricks },
     warnings = warnings, schema = schema,
     groups = inv.groups, subfixtures = inv.subfixtures, matricks = inv.matricks,
     sequences = inv.sequences, presetPools = inv.presetPools, lines = inv.lines,
     presetDataSamples = inv.presetDataSamples,
+    uiChannelSamples = inv.uiChannelSamples,
   }
 
   step("writing JSON")

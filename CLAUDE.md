@@ -66,7 +66,7 @@ Full dump: `venues/stavanger/reports/recipe-property-dump.md`. CSV: `venues/stav
   - Batching: `Timer(fn, delay, count)`, plus `StartProgress`/`SetProgress`.
   - Lookup: `GetPresetData(preset)`, `GetReferences`/`GetDependencies`, `ToAddr(h, true)`.
   - `Set(h, prop, value)` takes no undo handle. Property changes go through `Cmd('Set … Property "<prop>" "<value>"', undo)`, so they land in the run's undo. `Confirm(title, message)` returns a boolean.
-  - `Cmd()` returns `"OK"` in 2.5.1.1, although HelpLua says 'Ok': compare without case. Verified 2026-12-03 with `WOT_Tools`: `Plugin "<name>" "<argument>"` passes the argument to `main(display, argument)`; `Set Fixture <fid> Property "PosY" "<value>"` is accepted; `SelFix Sequence <n> Cue <c> Part <p>` selects a part's fixtures. `ToAddr(part, false)` gives `Sequence 37.1000.0` (cue ×1000), so build the explicit address from it.
+  - `Cmd()` returns `"OK"` in 2.5.1.1, although HelpLua says 'Ok': compare without case. Verified 2026-12-03 with `WOT_Tools`: `Plugin "<name>" "<argument>"` passes the argument to `main(display, argument)`; `Set Fixture <fid> Property "PosY" "<value>"` is accepted; `SelFix Sequence <n> Cue <c> Part <p>` selects a part's fixtures. `Set Fixture <fid> Property "PosX"/"PosY"/"PosZ"/"RotX"/"RotY"/"RotZ" "<value>"` changes the patch's 3D position from the command line, inside `Cmd(cmd, undo)`, without entering the Patch (read back). `ToAddr(part, false)` gives `Sequence 37.1000.0` (cue ×1000), so build the explicit address from it.
   - **Layouts:** `DataPool().Layouts` → layout → `Element`. Properties: `OBJECT` (fixture or part), `ID` (the FID, or `304.1` for a part), `POSX`/`POSY`, `WIDTH`/`HEIGHT` (50 × 50 by default), `ASSIGNTYPE`.
   - The loaded show's name isn't exposed (ShowData's `NAME` is `ShowData`). Confirm the show from its data instead (patched FIDs, fixture names).
 - **Random generators:** 48 lines use `GENERATOR`/`VALUES` = `Random 3 'RND FAST'` (also RND MED/SLOW). A plain `Get` on them prints `Could not resolve object address`; `Get(h, prop, Enums.Roles.Display)` reads them cleanly.
@@ -121,11 +121,11 @@ Done (Dec 2026):
 - read-only show-file inspector written (`tools/showfile/gma3show.py`)
 - read-only report plugin written and run (`plugins/WOT_RecipeReport.lua`; output in `venues/stavanger/reports/`, property names above)
 - HelpLua output in `docs/lua-api/`
-- `WOT_Tools` v0.1.2 (`plugins/WOT_Tools.lua`, plugin slot 4): one plugin, the argument picks the tool: `positions` (dry run), `positions apply`, `layouts` and `stored` (read only). Ran 2026-12-03 over OSC: `hello`, `stored`, `layouts`, `positions` dry run (reports in `venues/stavanger/reports/patched/`)
+- `WOT_Tools` v0.1.2 (`plugins/WOT_Tools.lua`, plugin slot 4): one plugin, the argument picks the tool: `positions` (dry run), `positions apply`, `layouts` and `stored` (read only). Ran 2026-12-03 over OSC: `hello`, `stored`, `layouts`, `positions` dry run, then `positions apply` (74 commands, 0 failed, all 32 fixtures read back at target; reports in `venues/stavanger/reports/patched/`)
 - `tools/rig.py` (rig model from the rules: units, sides, 3D targets, GENERATED plugin blocks). `tools/check_patch.py` also checks 3D positions and LEFT/RIGHT sides, and skips `out_of_scope`
 - Stavanger: strobe analysis (`strobes.md`: no clone, four MAtricks rules) and Layout view plan (`layout-plan.md`)
 
-Now (Stavanger): `Plugin "WOT_Tools" "positions apply"` (Martin clicks Confirm in onPC), then verify with an inventory rerun and `check_patch.py`. Gap check by hand (`strobes.md`). Decide how 302 gets the hand-stored strobe values in 3 cue parts (`strobes.md`). Then the layout apply tool (`layout-plan.md`).
+Now (Stavanger): 3D positions are set (2026-12-03); Martin saves the show and checks the 3D view (standing Vipers 180/0/180). Gap check by hand (`strobes.md`). Decide how 302 gets the hand-stored strobe values in 3 cue parts (`strobes.md`). Then the layout apply tool (`layout-plan.md`).
 
 Next, in order:
 1. ~~User runs `WOT_RecipeReport`~~ Done 2026-12-02.

@@ -42,15 +42,17 @@ roles:
   STROBE:
     design_count: 4
     type: "Martin Atomic 3000 (xenon or LED TBC)"
-    fixtures: [301, 302, 303, 304, 305]
-    centre: 302                     # no dummy planned (open question in rig.md)
+    fixtures: [301, 302, 303, 304, 305, 306]
+    dummies: [306]                  # unpatched; beside centre 302 by position (FID 303 is taken)
+    centre: 302
     positions:
       301: [RISER, 1]
       302: [RISER, 5]
       303: [RISER, 9]
       304: [FLOOR, 3]
       305: [FLOOR, 7]
-    lin_order: [301, 304, 302, 305, 303]
+      306: [RISER, null]            # dummy beside 302; grid cell TBD (X5 is taken)
+    lin_order: [301, 304, 302, 306, 305, 303]
   BLINDER:
     design_count: 4
     type: "Martin VDO Atomic Bold (beam part)"

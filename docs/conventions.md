@@ -39,8 +39,9 @@ These are the rules the show is built on. Plugins and rules files must respect t
 - **Hard-coded values:** the "XGroup n" phaser presets (XGroup 1–16 variants of Sine, Linear, Ramp, Snap, Trapeze, Chase, Wipe, Circle, Eight, Flyout, Rainbow and the colour forms) and the STUNT macros (XBLOCK/XWINGS/XGROUP 0–6) have their values written in. Review them when counts change.
 
 ## Dummy rule
-- **When to use it:** a role whose layout has a centre unit gets an unpatched dummy (same fixture type, no DMX) at the FID beside the centre.
+- **When to use it:** a role whose layout has a centre unit gets an unpatched dummy (same fixture type, no DMX) beside the centre by position. It takes the next FID when free, otherwise the next free FID in the role range.
 - **Example (next venue):** spots 201–206, with the centre spot 204 at floor X5 and the dummy 205 beside it. In position order (203, 201, 204, 205, 202, 206) the centre pairs with the dummy, so mirrored effects stay even.
+- **Example with a taken FID:** strobes 301–305 with the centre 302 at riser X5; 303 is taken, so the dummy is 306. LIN: 301, 304, 302, 306, 305, 303.
 
 ## Colour per role on shared fixtures
 - **Rule:** if one physical fixture serves two roles, each role's cues set their colour explicitly. Otherwise a dimmer-only cue inherits the other role's last colour.

@@ -14,7 +14,7 @@ Base show: `WOT_CLEANUP2.show` (grandMA3 2.5). Work in onPC on a copy. Save befo
 | --- | --- | --- | --- |
 | WASH | 6 × Robin Spiider, LX (101–106) | 8 × Clay Paky Mini-B, LX | 101–108. The old six become 102–107; 101 and 108 are pasted from 102 and 107 |
 | SPOT | 6 × Robin MegaPointe, LX (201–206) | 5 × Martin Viper + 1 dummy | 201 riser X3, 202 riser X7, 203 floor X1, 204 floor X5 (centre), 205 dummy (no DMX), 206 floor X9. Layout: `rig.md` |
-| STROBE | 4 × Martin Atomic 3000 LED, beam part, LX (301–304) | 5 × Atomic 3000 (3 riser, 2 stage) | 301–305 |
+| STROBE | 4 × Martin Atomic 3000 LED, beam part, LX (301–304) | 5 × Atomic 3000 (3 riser, 2 floor) + 1 dummy | 301/302/303 riser X1/X5/X9, 304/305 floor X3/X7, 306 dummy (no DMX) beside 302 |
 | BLINDER | 4 × 1-ch blinders, LX (401–404) | 12 × VDO Atomic Bold, beam part | 401–404 LX, 405–408 riser, 409–412 stage |
 | PLATE | 40 × XLED (701–740) | The same 12 VDO beams | Patch unchanged: only the PLATE groups are overwritten with 401–412 |
 | BEAM | Empty | Empty | – |
@@ -23,6 +23,7 @@ Base show: `WOT_CLEANUP2.show` (grandMA3 2.5). Work in onPC on a copy. Save befo
 - **Blinder vs plate colour:** blinder cues play the VDO beams in **amber**, plate cues in the other colours. The VDO backlight isn't used: it isn't strong enough.
 - **VDOs as strobes in specific cues:** add a recipe line with a BLINDER group and SHUTTER FAST, or use a `STROBE ALL` group (301–305 + 401–412). The VDO Bold strobe matches the Atomic 3000's DMX layout, so the shutter presets carry over.
 - **Spot dummy at 205:** in position order (203, 201, 204, 205, 202, 206) the centre spot 204 pairs with the dummy, so the spot groups keep 6 entries and spot effects behave as before.
+- **Strobe dummy at 306:** in position order (301, 304, 302, 306, 305, 303) the centre strobe 302 pairs with the dummy, so the strobe groups have an even 6 entries. FID 303 was taken, so the dummy uses the next free FID.
 
 ---
 
@@ -46,10 +47,11 @@ Base show: `WOT_CLEANUP2.show` (grandMA3 2.5). Work in onPC on a copy. Save befo
 - [ ] Change 201–206 to Viper.
 - [ ] Remove the DMX address from 205.
 
-**Strobes, 4 → 5**
+**Strobes, 4 → 5 + dummy**
 - [ ] Renumber 304 → 305 and 303 → 304.
-- [ ] Paste 302 as 303, then leave the Patch.
-- [ ] Change 301–305 to Atomic 3000.
+- [ ] Paste 302 as 303, and again as 306 (the dummy). Leave the Patch.
+- [ ] Change 301–306 to Atomic 3000.
+- [ ] Remove the DMX address from 306.
 
 **Blinders, 4 → 12**
 - [ ] Paste 401–404 as 405–408 (riser row), and again as 409–412 (stage row). Leave the Patch.
@@ -64,7 +66,7 @@ Keep every group number and name. Order units by stage position, never by FID: L
 
 - [ ] **WASH:** add 101 and 108 at the ends of every WASH group. WASH FLOOR stays empty.
 - [ ] **SPOT:** all layouts = 201–206 by position (LIN: 203, 201, 204, 205, 202, 206). SPOT FLOOR = all, SPOT LX empty. This also fixes the stale SPOT LX/FLOOR groups.
-- [ ] **STROBE:** all layouts and STROBE FLOOR = 301–305. STROBE LX empty.
+- [ ] **STROBE:** all layouts and STROBE FLOOR = 301–306 by position (LIN: 301, 304, 302, 306, 305, 303). STROBE LX empty.
 - [ ] **BLINDER:** all layouts = 401–412 in a 4 × 3 grid. BLINDER LX = 401–404, BLINDER FLOOR = 405–412.
 - [ ] **PLATE:** overwrite every PLATE group (LIN, GRID, XY, SYM, LEFT, RIGHT, LX, FLOOR) with 401–412 in the same grid.
 - [ ] **COLOR 1 / row1:** washes + 401–412, replacing the XLEDs.
@@ -116,7 +118,7 @@ Start from the carried-over values, then correct them.
 | Washes 6 → 8 | Phaser XGroup variants are fixed values, so XGroup 3 splits 3/3/2 | Review the wash chases |
 | Washes 6 → 8 | The cycle time stays the same, so each unit's step is shorter | Speed master per look family if the time per unit matters |
 | Washes 6 → 8 | STUNT macros and WASH_PT_GROUPS/WINGS/BLOCKS buttons stop at 6 | Add 8 |
-| Strobes 4 → 5 | An odd count leaves a centre unit in SYM and wing effects | Check STROBE SYM/XY looks |
+| Strobes 4 → 5 + dummy | The dummy 306 keeps the count even (6), but the effects were tuned for 4 | Check STROBE SYM/XY looks |
 | Blinders 4 → 12 | XY/SYM/G4/LEFT/RIGHT chases now run on a 4 × 3 grid, and hits are much bigger | Check the splits; bring the level down with a master if needed |
 | Plate 40 XLED → 12 VDO beams | Coarser steps and much brighter output | Check levels on S-PLATE-DIM-FX, PLATE SWEEP, COL STR |
 | Blinder + plate share the beams | A blinder cue takes over beams a plate effect is using | Check the moments where both play |

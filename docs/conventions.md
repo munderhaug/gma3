@@ -40,7 +40,8 @@ These are the rules the show is built on. Plugins and rules files must respect t
 
 ## Dummy rule
 - **When to use it:** a role whose layout has a centre unit gets an unpatched dummy (same fixture type, no DMX) beside the centre by position. It takes the next FID when free, otherwise the next free FID in the role range.
-- **Example (next venue):** spots 201–206, with the centre spot 204 at floor X5 and the dummy 205 beside it. In position order (203, 201, 204, 205, 202, 206) the centre pairs with the dummy, so mirrored effects stay even.
+- **Example (next venue):** spots 201–206 left to right, with the centre spot 203 at floor X5 and the dummy 204 beside it. The centre pairs with the dummy, so mirrored effects stay even.
+- **Which old unit each FID inherits:** a renumbered fixture keeps the old fixture's programmed data (selective presets, stored cue values). Assign FIDs so each new unit sits in the same relative slot as the old unit with that FID. The old spots ran 201–206 left to right, so the new spots do too.
 - **Example with a taken FID:** strobes 301–305 with the centre 302 at riser X5; 303 is taken, so the dummy is 306. LIN: 301, 304, 302, 306, 305, 303.
 
 ## Colour per role on shared fixtures

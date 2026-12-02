@@ -29,16 +29,18 @@ roles:
     design_count: 6
     type: "Martin Viper (model TBC)"
     fixtures: [201, 202, 203, 204, 205, 206]
-    dummies: [205]                  # unpatched, beside the centre unit
-    centre: 204
+    dummies: [204]                  # unpatched, beside the centre unit
+    centre: 203
+    # FIDs run left to right, like the old LX spots 201-206, so each Viper
+    # inherits the old spot in the same LIN slot (selective presets keep their fans).
     positions:
-      201: [RISER, 3]
-      202: [RISER, 7]
-      203: [FLOOR, 1]
-      204: [FLOOR, 5]
-      205: [FLOOR, null]            # dummy beside 204; grid cell TBD (X5 is taken)
+      201: [FLOOR, 1]
+      202: [RISER, 3]
+      203: [FLOOR, 5]
+      204: [FLOOR, null]            # dummy beside 203; grid cell TBD (X5 is taken)
+      205: [RISER, 7]
       206: [FLOOR, 9]
-    lin_order: [203, 201, 204, 205, 202, 206]
+    lin_order: [201, 202, 203, 204, 205, 206]
   STROBE:
     design_count: 4
     type: "Martin Atomic 3000 (xenon or LED TBC)"

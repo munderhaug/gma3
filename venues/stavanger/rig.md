@@ -1,4 +1,4 @@
-# Venue: next (rename the folder to the venue name)
+# Venue: Stavanger
 
 Base show: WOT_CLEANUP2. These decisions were agreed with Martin on 2026-12-02.
 
@@ -63,8 +63,8 @@ W = wash, V = VDO, P = spot, S = strobe, D = dummy (fixture type Dummy, no DMX).
 - **Blinder grid:** 4 × 3. Effects built for 4 blinders keep their timing, with the three rows moving together.
 
 ## Open
-- [ ] Fixture type change on a patched fixture in 2.5: test on one wash.
-- [ ] Copy-paste cloning on 2.5: check for the cyan "Cloned" label.
+- [x] **Fixture type change in 2.5:** keeps preset data; only attributes the new type lacks are lost (`reports/patched/`).
+- [x] **Copy-paste cloning in 2.5:** clones preset data and group membership (`reports/patched/`).
 - [ ] Are the older SYNTH WAVE / GUILTY FINALE blocks still played?
 - [x] **Atomic 3000:** LED, mode 3 Extended (stage map).
 - [x] **Viper:** MAC Viper Profile, mode 2 Extended (stage map).

@@ -3,7 +3,7 @@
 # XGroup/XWings below map to XGROUP/XWINGS on the line; speed is SPEEDX.
 # Layout is from stage-map.png (Martin's stage map, 2026-12-02), drawn from plot.png. See rig.md.
 show: "WOT CLEANUP2"
-venue: next
+venue: stavanger
 
 layout:
   source: stage-map.png
@@ -19,7 +19,9 @@ roles:
   WASH:
     design_count: 6
     type: "Clay Paky Mini-B"
-    mode: "6 Basic RGBW"
+    mode: "6 Basic RGBW"           # stage map; onPC lists it as mode 1 "Basic RGBW"
+    ma_type: "Mini-B"               # fixture type and mode names as onPC shows them
+    ma_mode: "Basic RGBW"
     channels: 17
     fixtures: [101, 102, 103, 104, 105, 106, 107, 108]
     positions:
@@ -36,6 +38,8 @@ roles:
     design_count: 6
     type: "Martin MAC Viper Profile"
     mode: "2 Extended"
+    ma_type: "MAC Viper Profile"
+    ma_mode: "Extended"
     channels: 34
     fixtures: [201, 202, 203, 204, 205, 206]
     dummies: [206]                  # fixture type Dummy, no DMX; beside centre 204 (next FID after the real units)
@@ -53,6 +57,8 @@ roles:
     design_count: 4
     type: "Martin Atomic 3000 LED"
     mode: "3 Extended"
+    ma_type: "Atomic 3K LED"        # the show's existing type, kept
+    ma_mode: "Extended DMX Mode"
     channels: 14
     fixtures: [301, 302, 303, 304, 305, 306]
     dummies: [306]                  # fixture type Dummy, no DMX; beside centre 302 (next FID after the real units)
@@ -70,6 +76,8 @@ roles:
     design_count: 4
     type: "Martin VDO Atomic Bold (beam part)"
     mode: "5 Basic"
+    ma_type: "VDO Atomic Bold"
+    ma_mode: "Basic"
     channels: 27
     fixtures: [401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412]
     positions:

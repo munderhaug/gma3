@@ -1,0 +1,16 @@
+# Patched show: WOT CLEANUP2 Stavanger
+
+- **Run:** `WOT_Inventory` **v0.2.1** on `WOT CLEANUP2 Stavanger`, after Martin's patch, before any group or preset changes. Started over OSC, 2026-12-03 00:12.
+- **File:** `WOT_inventory_20261203_001235.json.gz`. Check: `patch-check.md`, made with
+  `.venv/bin/python tools/check_patch.py venues/stavanger/rules.yaml <inventory> --baseline <baseline> --out <report>`.
+- **v0.2 vs v0.2.1:** v0.2 kept its tables between runs in one onPC session (`ReloadAllPlugins` didn't clear them), so a second run doubled every count. v0.2.1 resets at the start of each run. A single v0.2 run, like the baseline, is unaffected.
+
+## Findings
+- **Patch matches the rules:** all 32 role FIDs have the right type, mode and DMX address; the dummies 206 and 306 are unpatched.
+- **Dummies are the role's own type** (Viper / Atomic 3K LED, no DMX), not the Dummy fixture type from the stage map.
+- **Type change keeps preset data (2.5.1.1):** Mini-B 65, MAC Viper Profile 83, VDO Atomic Bold 13 presets now have values. Lost: only the two wash presets `Beam` / `eye candy blue` and `eye candy amber` (Spiider-only attributes).
+- **Copy-paste clones show data and group membership:** 107/108 got 24 presets each and are in the WASH groups; 405–412 are in the BLINDER groups.
+- **Strobes:** 302 and 306 are new fixtures (not pasted), so they have no data and are in no group. The old 302 is now 303, the old 303 is 304 and the old 304 is 305. Strobe presets are global (one fixture per type, now 304), so presets are fine; stored cue values of the old strobes follow their new FIDs.
+- **701–704 are now `PL-1`** (mode 8 bit, DMX 1.070–1.105), which is not in the rules. 705–740 are unchanged and unpatched.
+- **3D positions are not updated:** spots and strobes still sit in FID order on one line (302 and 306 at 0/0/0). The group builder takes positions from `rules.yaml`, so this only matters for the visualiser.
+- **Groups still to do (19):** SPOT FLOOR/LX, STROBE LIN/GRID/SYM/XY/FLOOR (302, 306 missing), BLINDER LX/FLOOR, all PLATE groups, COLOR 1/row1, new STROBE ALL. Group order and grid positions are not checked yet: that is the group builder's job.

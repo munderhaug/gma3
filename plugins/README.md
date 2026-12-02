@@ -26,8 +26,8 @@ Planned, in order (see CLAUDE.md):
 3. Open the component's code editor and paste in `WOT_RecipeReport.lua`, or use the dev loop in `docs/workflow.md`.
 4. Close the editors and tap the plugin.
 5. Check the System Monitor output, including the two property dumps.
-6. Copy these into `venues/next/reports/`:
+6. Copy these into `venues/stavanger/reports/`:
     - `~/MALightingTechnology/gma3_library/WOT_recipe_report.csv`
     - the System Monitor text (copy or screenshot) as `sysmon_dump.txt`
 
-If it errors, copy the error line into `venues/next/reports/errors.txt`.
+If it errors, copy the error line into `venues/stavanger/reports/errors.txt`.

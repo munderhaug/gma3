@@ -14,7 +14,7 @@ It should work across the whole show file and at every future venue, not as one-
 - User: Martin, lighting designer and programmer touring the "WOT" show.
 - Software: grandMA3 **onPC 2.5.1.1** on macOS (Mac mini, Apple silicon).
 - Show file: the base show is `WOT CLEANUP2.show` (with a space). Plugin test runs use the copy `WOT CLEANUP2 TEST`.
-- The current venue work is in `venues/next/` (rename it to the venue name).
+- The current venue is **Stavanger**: `venues/stavanger/`. Patched show: `WOT CLEANUP2 Stavanger` (patched by Martin 2026-12-03). New venues get their own folder under `venues/`.
 
 ## Hard rules
 - **Never write or patch `.show` files directly.** The binary format is only partly understood (`docs/showfile-format.md`). The tools in `tools/showfile/` are read-only.
@@ -31,7 +31,7 @@ It should work across the whole show file and at every future venue, not as one-
 - **Inferred vs verified:** facts marked *inferred* in the docs came from decoding the show file. Confirm them in onPC (via the report plugin) before building on them.
 
 ## Verified object model (onPC 2.5.1.1, WOT_RecipeReport run 2026-12-02)
-Full dump: `venues/next/reports/recipe-property-dump.md`. CSV: `venues/next/reports/WOT_recipe_report.csv`.
+Full dump: `venues/stavanger/reports/recipe-property-dump.md`. CSV: `venues/stavanger/reports/WOT_recipe_report.csv`.
 
 - **Tree:** `DataPool().Sequences` → sequence → cue → part → recipe line. Path example: `Sequences/40 'red'/1 '<cue>'/0 '<part>'/1 '<line>'`.
   - Cue `No` is stored ×1000: `Cue 1000` is cue 1.
@@ -70,7 +70,9 @@ Full dump: `venues/next/reports/recipe-property-dump.md`. CSV: `venues/next/repo
 - **Patch API (verified):** `GetSubfixtureCount`/`GetSubfixture(i)`, `GetUIChannels(i)` → UI indices, `GetAttributeByUIChannel(ui).name`. `GetPresetData(p, false, true)` is keyed by UI channel, plus the meta keys `by_fixtures` and `count`. Atomic parts (`[Beam Strb]`) have no FID: use the parent fixture's (`h:Parent()`).
 - **Global presets** store one fixture per fixture type. Unpatched FIXTURE BANK fixtures hold the values for other types.
 - **Data pools:** Default, STUNT-BUTTONS (357 sequences), STUNT (MAtricks), OFF PROTECT, IMPORT.
-- **Baseline:** `venues/next/reports/baseline/` holds the inventory of the unpatched show (gzipped JSON plus a summary).
+- **Baseline:** `venues/stavanger/reports/baseline/` holds the inventory of the unpatched show (gzipped JSON plus a summary).
+- **Patched (Stavanger):** `venues/stavanger/reports/patched/` (inventory, `patch-check.md`, findings). Verified in 2.5.1.1: a fixture type change keeps preset data (only attributes the new type lacks are lost), and copy-paste in the Patch clones preset data and group membership.
+- **Plugin state persists between runs** in one onPC session, even after `ReloadAllPlugins` (unless the file changed). Reset all module-level tables at the start of `main()`.
 
 ## Paths on the user's Mac
 | What | Path |
@@ -95,8 +97,8 @@ Start Claude Code with library access: `claude --add-dir ~/MALightingTechnology/
 - **Programming is recipe-based:** 687 recipe lines in sequences (verified), written as `[group/preset]`. Cues follow groups, so a rig change is mostly patch, groups, presets, then cook.
 - **Design width:** effects were tuned for the base counts: WASH 6, SPOT 6, STROBE 4, BLINDER 4, PLATE 40. When a count changes, the MAtricks values (Groups/Wings/Block) and the speed must be adapted per effect (see below).
 - **Dummy rule:** a role with a centre unit gets a dummy (fixture type Dummy, no DMX) beside the centre unit by position, so mirrored effects see an even count.
-- **FID numbering:** within a role, riser units first, then floor, each tier left to right; the dummy takes the next FID after the real units (SPOT 206 beside centre 204, STROBE 306 beside centre 302). Layout and patch: `venues/next/rig.md`, `stage-map.png`.
-- **Group order:** by stage position, never by FID. LIN is one row in X order. XY, SYM and GRID are X × Y grids with the rows LX / riser / floor (`venues/next/rig.md`, `plot.png`).
+- **FID numbering:** within a role, riser units first, then floor, each tier left to right; the dummy takes the next FID after the real units (SPOT 206 beside centre 204, STROBE 306 beside centre 302). Layout and patch: `venues/stavanger/rig.md`, `stage-map.png`.
+- **Group order:** by stage position, never by FID. LIN is one row in X order. XY, SYM and GRID are X × Y grids with the rows LX / riser / floor (`venues/stavanger/rig.md`, `plot.png`).
 - **Colour per role on shared fixtures:** when one fixture covers two roles, each role's cues set colour explicitly. Current case: VDO beams play amber as BLINDER and other colours as PLATE.
 
 ## The effect-width problem (key design problem)
@@ -109,15 +111,15 @@ Start Claude Code with library access: `claude --add-dir ~/MALightingTechnology/
 ## Status and backlog
 Done (Dec 2026):
 - show reviewed
-- venue decisions made (`venues/next/rig.md`)
+- venue decisions made (`venues/stavanger/rig.md`)
 - read-only show-file inspector written (`tools/showfile/gma3show.py`)
-- read-only report plugin written and run (`plugins/WOT_RecipeReport.lua`; output in `venues/next/reports/`, property names above)
+- read-only report plugin written and run (`plugins/WOT_RecipeReport.lua`; output in `venues/stavanger/reports/`, property names above)
 - HelpLua output in `docs/lua-api/`
 
 Next, in order:
 1. ~~User runs `WOT_RecipeReport`~~ Done 2026-12-02.
-2. **Inventory plugin** (`plugins/WOT_Inventory.lua`): v0.2 done. The baseline of the unpatched show is in `venues/next/reports/baseline/` (full addresses in `line.refs`, parent FIDs, preset coverage by fixture type). Rerun it on the unpatched copy after any plugin change. Scope: full JSON of groups (with fixture lists and grid positions), recipe lines (group, preset, MAtricks, timing), MAtricks pool, preset coverage per fixture type, and cues with stored values.
-3. **Rules engine plugin:** reads a rules file converted from `venues/next/rules.yaml` to Lua or JSON. Dry run gives a diff report; apply runs under one undo. First rules:
+2. **Inventory plugin** (`plugins/WOT_Inventory.lua`): v0.2.1 done (v0.2.1 = state reset per run). Patch check: `tools/check_patch.py` (rules vs inventory, plus a baseline diff). The baseline of the unpatched show is in `venues/stavanger/reports/baseline/` (full addresses in `line.refs`, parent FIDs, preset coverage by fixture type). Rerun it on the unpatched copy after any plugin change. Scope: full JSON of groups (with fixture lists and grid positions), recipe lines (group, preset, MAtricks, timing), MAtricks pool, preset coverage per fixture type, and cues with stored values.
+3. **Rules engine plugin:** reads a rules file converted from `venues/stavanger/rules.yaml` to Lua or JSON. Dry run gives a diff report; apply runs under one undo. First rules:
    - wash width: Groups 3 → 4, speed ×3/4 on step-locked effects
    - spot dummy
    - colour per role: an AMBER line added to blinder cues
@@ -126,8 +128,6 @@ Next, in order:
 6. **Preset coverage report:** presets with no values for a patched fixture type.
 
 ## Open questions
-- What does changing a fixture type on a patched fixture do to programmed values in 2.5? Test on one wash.
-- Does copy-paste in the Patch clone show data in 2.5? The 2.0 manual says yes; check for the cyan "Cloned" label.
 - Are the older song blocks SYNTH WAVE / GUILTY FINALE (without [07]/[08]) still used? They hold only stored values.
 - The 47 sequence lines with XGroup 3 + XWings 2 are the first candidates for the wash-width rule. Check which roles they belong to.
 - Does a fixture of type Dummy keep its slot in group grids and MAtricks? Check in onPC.

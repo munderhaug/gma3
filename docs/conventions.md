@@ -41,7 +41,7 @@ These are the rules the show is built on. Plugins and rules files must respect t
 ## Dummy rule
 - **When to use it:** a role whose layout has a centre unit gets a dummy (fixture type Dummy, no DMX) beside the centre by position.
 - **FID numbering:** within a role, number the real units riser first, then floor, each tier left to right. The dummy takes the next FID after the real units.
-- **Example (next venue):** spots 201/202 on the riser, 203/204/205 on the floor with the centre 204, dummy 206 beside it. LIN: 203, 201, 204, 206, 202, 205.
+- **Example (Stavanger):** spots 201/202 on the riser, 203/204/205 on the floor with the centre 204, dummy 206 beside it. LIN: 203, 201, 204, 206, 202, 205.
 - **Example:** strobes 301–303 on the riser with the centre 302, 304/305 on the floor, dummy 306 beside 302. LIN: 301, 304, 302, 306, 305, 303.
 
 ## Colour per role on shared fixtures

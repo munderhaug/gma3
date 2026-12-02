@@ -15,7 +15,7 @@ docs/
 plugins/                      Lua plugins (read-only reports first, then rule engines)
 rules/SCHEMA.md               draft format for venue rules files
 tools/showfile/gma3show.py    read-only .show inspector (decode, patch, groups, sequences, recipes)
-venues/next/                  current venue: rig, decisions, rules draft, checklist, reports
+venues/stavanger/             current venue (Stavanger): rig, decisions, rules draft, checklist, reports
 venues/_template/             copy this folder for a new venue
 shows/                        local show files (git-ignored)
 ```
@@ -28,7 +28,7 @@ claude --add-dir ~/MALightingTechnology/gma3_library
 
 Then in onPC:
 1. Type `HelpLua` and copy `~/MALightingTechnology/gma3_library/grandMA3_lua_functions.txt` into `docs/lua-api/`.
-2. Run the report plugin (see `plugins/README.md`) and copy the CSV into `venues/next/reports/`.
+2. Run the report plugin (see `plugins/README.md`) and copy the CSV into `venues/stavanger/reports/`.
 
 Inspect a show file offline (read-only):
 ```bash

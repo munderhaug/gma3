@@ -1,0 +1,69 @@
+# Patch check: `WOT_inventory_20261203_001235.json.gz`
+Rules: `venues/stavanger/rules.yaml`. Inventory v0.2.1, counts {'groups': 66, 'lines': 1072, 'matricks': 18, 'presetPools': 84, 'sequences': 579, 'subfixtures': 157, 'uiChannels': 1141}.
+
+## Patch per role
+| FID | Type | Mode | DMX | Expected | Status |
+| --- | --- | --- | --- | --- | --- |
+| 101 | Mini-B | Basic RGBW | 1.106 | Mini-B / Basic RGBW / 1.106 | ok |
+| 102 | Mini-B | Basic RGBW | 1.123 | Mini-B / Basic RGBW / 1.123 | ok |
+| 103 | Mini-B | Basic RGBW | 1.140 | Mini-B / Basic RGBW / 1.140 | ok |
+| 104 | Mini-B | Basic RGBW | 1.157 | Mini-B / Basic RGBW / 1.157 | ok |
+| 105 | Mini-B | Basic RGBW | 1.174 | Mini-B / Basic RGBW / 1.174 | ok |
+| 106 | Mini-B | Basic RGBW | 1.191 | Mini-B / Basic RGBW / 1.191 | ok |
+| 107 | Mini-B | Basic RGBW | 1.208 | Mini-B / Basic RGBW / 1.208 | ok |
+| 108 | Mini-B | Basic RGBW | 1.225 | Mini-B / Basic RGBW / 1.225 | ok |
+| 201 | MAC Viper Profile | Extended | 2.001 | MAC Viper Profile / Extended / 2.001 | ok |
+| 202 | MAC Viper Profile | Extended | 2.035 | MAC Viper Profile / Extended / 2.035 | ok |
+| 203 | MAC Viper Profile | Extended | 2.069 | MAC Viper Profile / Extended / 2.069 | ok |
+| 204 | MAC Viper Profile | Extended | 2.103 | MAC Viper Profile / Extended / 2.103 | ok |
+| 205 | MAC Viper Profile | Extended | 2.137 | MAC Viper Profile / Extended / 2.137 | ok |
+| 206 | MAC Viper Profile | Extended | – | MAC Viper Profile / Extended / no DMX | ok |
+| 301 | Atomic 3K LED | Extended DMX Mode | 2.171 | Atomic 3K LED / Extended DMX Mode / 2.171 | ok |
+| 302 | Atomic 3K LED | Extended DMX Mode | 2.185 | Atomic 3K LED / Extended DMX Mode / 2.185 | ok (new fixture, no cloned data) |
+| 303 | Atomic 3K LED | Extended DMX Mode | 2.199 | Atomic 3K LED / Extended DMX Mode / 2.199 | ok |
+| 304 | Atomic 3K LED | Extended DMX Mode | 2.213 | Atomic 3K LED / Extended DMX Mode / 2.213 | ok |
+| 305 | Atomic 3K LED | Extended DMX Mode | 2.227 | Atomic 3K LED / Extended DMX Mode / 2.227 | ok |
+| 306 | Atomic 3K LED | Extended DMX Mode | – | Atomic 3K LED / Extended DMX Mode / no DMX | ok (new fixture, no cloned data) |
+| 401 | VDO Atomic Bold | Basic | 6.001 | VDO Atomic Bold / Basic / 6.001 | ok |
+| 402 | VDO Atomic Bold | Basic | 6.028 | VDO Atomic Bold / Basic / 6.028 | ok |
+| 403 | VDO Atomic Bold | Basic | 6.055 | VDO Atomic Bold / Basic / 6.055 | ok |
+| 404 | VDO Atomic Bold | Basic | 6.082 | VDO Atomic Bold / Basic / 6.082 | ok |
+| 405 | VDO Atomic Bold | Basic | 6.109 | VDO Atomic Bold / Basic / 6.109 | ok |
+| 406 | VDO Atomic Bold | Basic | 6.136 | VDO Atomic Bold / Basic / 6.136 | ok |
+| 407 | VDO Atomic Bold | Basic | 6.163 | VDO Atomic Bold / Basic / 6.163 | ok |
+| 408 | VDO Atomic Bold | Basic | 6.190 | VDO Atomic Bold / Basic / 6.190 | ok |
+| 409 | VDO Atomic Bold | Basic | 6.217 | VDO Atomic Bold / Basic / 6.217 | ok |
+| 410 | VDO Atomic Bold | Basic | 6.244 | VDO Atomic Bold / Basic / 6.244 | ok |
+| 411 | VDO Atomic Bold | Basic | 6.271 | VDO Atomic Bold / Basic / 6.271 | ok |
+| 412 | VDO Atomic Bold | Basic | 6.298 | VDO Atomic Bold / Basic / 6.298 | ok |
+
+**Patched FIDs outside the rules:** 701 (PL-1, 1.070), 702 (PL-1, 1.079), 703 (PL-1, 1.088), 704 (PL-1, 1.097)
+
+## Groups (contents as sets; order and grid come from the group builder)
+- `SPOT FLOOR`: missing 201, 206; extra –
+- `SPOT LX`: missing –; extra 202, 203, 204, 205
+- `STROBE LIN`: missing 302, 306; extra –
+- `STROBE GRID`: missing 302, 306; extra –
+- `STROBE SYM`: missing 302, 306; extra –
+- `STROBE XY`: missing 302, 306; extra –
+- `STROBE FLOOR`: missing 301, 302, 303, 304, 305, 306; extra –
+- `BLINDER LX`: missing 401, 402, 403, 404; extra –
+- `BLINDER FLOOR`: missing 405–412 (8); extra –
+- `PLATE LIN`: missing 401–412 (12); extra 701–740 (40)
+- `PLATE FLOOR`: missing 401–412 (12); extra –
+- `PLATE GRID`: missing 401–412 (12); extra 701–740 (40)
+- `PLATE LEFT`: missing 401–412 (12); extra 701–740 (40)
+- `PLATE LX`: missing 401–412 (12); extra –
+- `PLATE RIGHT`: missing 401–412 (12); extra –
+- `PLATE SYM`: missing 401–412 (12); extra 701–740 (40)
+- `PLATE XY`: missing 401–412 (12); extra 701–740 (40)
+- `COLOR 1`: missing 401–412 (12); extra 701–740 (40)
+- `row1`: missing 401–412 (12); extra 701–740 (40)
+- `STROBE ALL` (new group): **missing**
+- 19 groups match.
+
+## Presets with data per FID (baseline → now)
+- **WASH:** 101 67→65, 102 24→24, 103 24→24, 104 24→24, 105 24→24, 106 24→24, 107 0→24, 108 0→24
+- **SPOT:** 201 24→24, 202 24→24, 203 28→83, 204 25→25, 205 25→25, 206 24→24
+- **STROBE:** 301 1→1, 302 0→0, 303 17→0, 304 0→17, 305 0→0, 306 0→0
+- **BLINDER:** 401 0→0, 402 0→0, 403 0→0, 404 13→13, 405 0→0, 406 0→0, 407 0→0, 408 0→0, 409 0→0, 410 0→0, 411 0→0, 412 0→0

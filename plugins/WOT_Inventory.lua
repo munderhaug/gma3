@@ -1,4 +1,4 @@
--- WOT_Inventory.lua  (grandMA3 onPC 2.5.1.1)  v0.2
+-- WOT_Inventory.lua  (grandMA3 onPC 2.5.1.1)  v0.2.1
 --
 -- Reads:   every data pool: groups, sequences/cues/parts/recipe lines, presets
 --          (incl. preset recipes), MAtricks pool; the whole patch (every
@@ -8,6 +8,9 @@
 -- v0.2: handle properties (SELECTION, PRESET, MATRICKS, GENERATOR) are also
 --       stored as full addresses in line.refs; subfixtures carry the parent
 --       FID; preset coverage is per fixture and fixture type; raw "No" values.
+-- v0.2.1: all state is reset at the start of every run. onPC keeps the plugin's
+--       Lua state between runs (ReloadAllPlugins doesn't clear it), so v0.2
+--       piled a second run on top of the first. Output is otherwise unchanged.
 -- Changes: no show data. With GROUP_FIXTURES = true it selects each group in
 --          the current data pool to read its fixtures and grid positions, which
 --          CLEARS THE PROGRAMMER SELECTION (it asks first). Run it on a copy.
@@ -123,7 +126,7 @@ local NOISE = {
 }
 
 -- Defaults of a StandardRecipe line, from the verified dump
--- (venues/next/reports/recipe-property-dump.md). Lines only store what differs.
+-- (venues/stavanger/reports/recipe-property-dump.md). Lines only store what differs.
 local LINE_DEFAULT = {
   HIDDEN = "No", NOTE = "", TAGS = "", ACTIVE = "No", HASANYMATRICKSDATA = "No",
   SHUFFLEMODE = "Auto", INVERTSTYLE = "Pan", PHASERTRANSFORM = "None",
@@ -531,10 +534,22 @@ local function outPath()
   return dir .. "/WOT_inventory_" .. ((okT and stamp) or "run") .. ".json"
 end
 
+-- onPC keeps module state between runs, so start every run empty.
+local function reset()
+  warnings, counter = {}, 0
+  schema = {}
+  inv = { lines = {}, sequences = {}, groups = {}, presetPools = {},
+          matricks = {}, subfixtures = {}, presetDataSamples = {},
+          uiChannelSamples = {} }
+  uiInfo, uiSamples = {}, 0
+  presetDataCount = 0
+end
+
 local function main()
+  reset()
   local current = DataPool()
   local currentName = str(current.name)
-  Printf("WOT_Inventory v0.2: current data pool '%s'", tostring(currentName))
+  Printf("WOT_Inventory v0.2.1: current data pool '%s'", tostring(currentName))
 
   local select = GROUP_FIXTURES
   if select then
@@ -571,7 +586,7 @@ local function main()
   local okV, ver = pcall(Version)
   local okT, now = pcall(os.date, "%Y-%m-%d %H:%M:%S")
   local report = {
-    plugin = "WOT_Inventory", pluginVersion = "0.2",
+    plugin = "WOT_Inventory", pluginVersion = "0.2.1",
     software = okV and ver or nil, created = okT and now or nil,
     currentDataPool = currentName, groupFixturesRead = select,
     counts = { subfixtures = (function() local c = 0; for _ in pairs(inv.subfixtures) do c = c + 1 end; return c end)(),

@@ -40,7 +40,7 @@ These are the rules the show is built on. Plugins and rules files must respect t
 
 ## Dummy rule
 - **When to use it:** a role whose layout has a centre unit gets an unpatched dummy (same fixture type, no DMX) at the FID beside the centre.
-- **Example:** spots at 201–206 with the centre spot at 203 and the dummy at 204. In FID order the centre pairs with the dummy, so mirrored effects stay even.
+- **Example (next venue):** spots 201–206, with the centre spot 204 at floor X5 and the dummy 205 beside it. In position order (203, 201, 204, 205, 202, 206) the centre pairs with the dummy, so mirrored effects stay even.
 
 ## Colour per role on shared fixtures
 - **Rule:** if one physical fixture serves two roles, each role's cues set their colour explicitly. Otherwise a dimmer-only cue inherits the other role's last colour.

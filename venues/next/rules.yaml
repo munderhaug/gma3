@@ -1,54 +1,110 @@
 # Draft rules for the next venue (format: rules/SCHEMA.md).
-# Property names (XGroup, XWings, ...) must be confirmed by plugins/WOT_RecipeReport.lua first.
-show: WOT_CLEANUP2
+# Recipe-line property names are verified (CLAUDE.md, "Verified object model"):
+# XGroup/XWings below map to XGROUP/XWINGS on the line; speed is SPEEDX.
+# Layout is from plot.png (front elevation), agreed 2026-12-02. See rig.md.
+show: "WOT CLEANUP2"
 venue: next
 
+layout:
+  source: plot.png
+  rows: [LX, RISER, FLOOR]          # top to bottom; Y order for XY/SYM/GRID
+  columns: 9                        # X1..X9, left to right; riser and floor share them
+
+# positions: FID -> [row, x]. x = null means not fixed yet.
 roles:
   WASH:
     design_count: 6
     type: "Clay Paky Mini-B"
-    fixtures: [101, 102, 103, 104, 105, 106, 107, 108]   # left to right
-    rows: {LX: [101, 102, 103, 104, 105, 106, 107, 108]}
+    fixtures: [101, 102, 103, 104, 105, 106, 107, 108]
+    positions:                      # spread across the LX, left to right; columns not fixed
+      101: [LX, null]
+      102: [LX, null]
+      103: [LX, null]
+      104: [LX, null]
+      105: [LX, null]
+      106: [LX, null]
+      107: [LX, null]
+      108: [LX, null]
   SPOT:
     design_count: 6
     type: "Martin Viper (model TBC)"
     fixtures: [201, 202, 203, 204, 205, 206]
-    dummies: [204]
-    centre: 203
-    rows: {FLOOR: [201, 202, 203, 204, 205, 206]}
+    dummies: [205]                  # unpatched, beside the centre unit
+    centre: 204
+    positions:
+      201: [RISER, 3]
+      202: [RISER, 7]
+      203: [FLOOR, 1]
+      204: [FLOOR, 5]
+      205: [FLOOR, null]            # dummy beside 204; grid cell TBD (X5 is taken)
+      206: [FLOOR, 9]
+    lin_order: [203, 201, 204, 205, 202, 206]
   STROBE:
     design_count: 4
     type: "Martin Atomic 3000 (xenon or LED TBC)"
     fixtures: [301, 302, 303, 304, 305]
-    rows: {FLOOR: [301, 302, 303, 304, 305]}
+    centre: 302                     # no dummy planned (open question in rig.md)
+    positions:
+      301: [RISER, 1]
+      302: [RISER, 5]
+      303: [RISER, 9]
+      304: [FLOOR, 3]
+      305: [FLOOR, 7]
+    lin_order: [301, 304, 302, 305, 303]
   BLINDER:
     design_count: 4
     type: "Martin VDO Atomic Bold (beam part)"
     fixtures: [401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412]
-    grid: {columns: 4, rows: {LX: [401, 402, 403, 404], RISER: [405, 406, 407, 408], STAGE: [409, 410, 411, 412]}}
+    positions:
+      401: [LX, 2]
+      402: [LX, 4]
+      403: [LX, 6]
+      404: [LX, 8]
+      405: [RISER, 2]
+      406: [RISER, 4]
+      407: [RISER, 6]
+      408: [RISER, 8]
+      409: [FLOOR, 2]
+      410: [FLOOR, 4]
+      411: [FLOOR, 6]
+      412: [FLOOR, 8]
+    lin_tiebreak: TBD               # 3 units share each X column; order within a column not decided
     colour: AMBER
   PLATE:
     design_count: 40
-    fixtures: role:BLINDER          # same 12 VDO beams
-    grid: role:BLINDER
+    fixtures: "role:BLINDER"          # same 12 VDO beams
+    positions: "role:BLINDER"
     colour: other                   # plate cues keep their own colour lines
 
+# Group rules:
+# - Order by position, never by FID.
+# - layout: lin  = one row in X order (ties: see lin_tiebreak).
+# - layout: grid = X x Y with the rows LX / RISER / FLOOR and the columns above.
+# - The first matching entry wins (e.g. PLATE LIN before PLATE .*).
 groups:
-  - {match: "WASH (LIN|GRID|XY|SYM|LX)", fixtures: role:WASH, order: left_to_right}
-  - {match: "WASH LEFT",  fixtures: [101, 102, 103, 104]}
-  - {match: "WASH RIGHT", fixtures: [105, 106, 107, 108]}
+  - {match: "WASH LIN",              fixtures: "role:WASH", layout: lin}
+  - {match: "WASH (GRID|XY|SYM)",    fixtures: "role:WASH", layout: grid}
+  - {match: "WASH LX",               fixtures: "role:WASH", layout: lin}
+  - {match: "WASH LEFT",  fixtures: [101, 102, 103, 104], layout: lin}
+  - {match: "WASH RIGHT", fixtures: [105, 106, 107, 108], layout: lin}
   - {match: "WASH FLOOR", fixtures: []}
-  - {match: "SPOT (LIN|GRID|XY|SYM|FLOOR)", fixtures: role:SPOT, order: fid}
+  - {match: "SPOT LIN",              fixtures: "role:SPOT", layout: lin}
+  - {match: "SPOT (GRID|XY|SYM)",    fixtures: "role:SPOT", layout: grid}
+  - {match: "SPOT FLOOR",            fixtures: "role:SPOT", layout: lin}
   - {match: "SPOT LX", fixtures: []}
-  - {match: "STROBE (LIN|GRID|XY|SYM|FLOOR)", fixtures: role:STROBE}
+  - {match: "STROBE LIN",            fixtures: "role:STROBE", layout: lin}
+  - {match: "STROBE (GRID|XY|SYM)",  fixtures: "role:STROBE", layout: grid}
+  - {match: "STROBE FLOOR",          fixtures: "role:STROBE", layout: lin}
   - {match: "STROBE LX", fixtures: []}
-  - {match: "BLINDER (LIN|GRID|XY|SYM)", fixtures: role:BLINDER, grid: role:BLINDER}
-  - {match: "BLINDER LX", fixtures: [401, 402, 403, 404]}
-  - {match: "BLINDER FLOOR", fixtures: [405, 406, 407, 408, 409, 410, 411, 412]}
-  - {match: "PLATE .*", fixtures: role:PLATE, grid: role:BLINDER}
-  - {match: "COLOR 1|row1", fixtures: [role:WASH, role:PLATE]}
-  - {match: "COLOR 2|row2", fixtures: role:SPOT}
-  - {new: "STROBE ALL", fixtures: [role:STROBE, role:BLINDER]}
+  - {match: "BLINDER LIN",           fixtures: "role:BLINDER", layout: lin}
+  - {match: "BLINDER (GRID|XY|SYM)", fixtures: "role:BLINDER", layout: grid}
+  - {match: "BLINDER LX",    fixtures: [401, 402, 403, 404], layout: lin}
+  - {match: "BLINDER FLOOR", fixtures: [405, 406, 407, 408, 409, 410, 411, 412], layout: grid}
+  - {match: "PLATE LIN",             fixtures: "role:PLATE", layout: lin}
+  - {match: "PLATE .*",              fixtures: "role:PLATE", layout: grid}
+  - {match: "COLOR 1|row1", fixtures: ["role:WASH", "role:PLATE"]}
+  - {match: "COLOR 2|row2", fixtures: "role:SPOT"}
+  - {new: "STROBE ALL", fixtures: ["role:STROBE", "role:BLINDER"]}
 
 effects:
   - id: wash-width

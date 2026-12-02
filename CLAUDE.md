@@ -57,7 +57,7 @@ Full dump: `venues/next/reports/recipe-property-dump.md`. CSV: `venues/next/repo
   - Most common in sequences: XGroup 3 + XWings 2 (47 lines), XGroup 6 (34), XGroup 4 (24), XGroup 4 + XWings 2 (15).
 - **MAtricks pool:** 16 objects. Non-default X values: `STUNT BUMP` (XGroup 4, XWings 2), `SYM CIRCLE`, `MIDT TO OUT` and `OUT TO MID` (XWings 2), `X=0-360` (PHASEFROMX 0°, PHASETOX 360°).
   - Lines also reference `WASH STUNT PT` and `SPOT STUNT PT`, which are not in the Default pool (*inferred:* they are in data pool `STUNT`).
-- **Group names with non-breaking spaces** (U+00A0), as stored in `SELECTION`, written here with `⍽` for the NBSP: `BLINDER⍽LIN`, `STROBE⍽LEFT`, `STROBE⍽RIGHT`, `BEAM⍽XY`, `BEAM⍽LIN`, `BEAM⍽SYM`, `BEAM⍽GRID`. Other groups, e.g. `BLINDER XY`, use a normal space. Match names byte-exact. In Lua the NBSP is `"\u{00A0}"` (UTF-8 `\xC2\xA0`).
+- **Group names with non-breaking spaces** (U+00A0), as stored in `SELECTION`, written here with `⍽` for the NBSP: `BLINDER⍽LIN`, `STROBE⍽LEFT`, `STROBE⍽RIGHT`, `BEAM⍽XY`, `BEAM⍽LIN`, `BEAM⍽SYM`, `BEAM⍽GRID`. Other groups, e.g. `BLINDER XY`, use a normal space. Normalise the NBSP when comparing names (`docs/workflow.md`), but write names back exactly as stored. In Lua the NBSP is `"\u{00A0}"` (UTF-8 `\xC2\xA0`).
 - **Lua API notes (HelpLua 2.5.1.1):**
   - `Get(h, prop[, Enums.Roles.x])` always returns a string when a role is given.
   - `PropertyCount`/`PropertyName`/`PropertyType`/`PropertyInfo` let a plugin dump every property generically.
@@ -88,7 +88,8 @@ Start Claude Code with library access: `claude --add-dir ~/MALightingTechnology/
 - **Group families per role:** LIN, GRID, XY, SYM, LEFT, RIGHT, LX, FLOOR, plus COLOR 1/2 and row1–5. Keep group numbers and names stable: the recipes depend on them.
 - **Programming is recipe-based:** 687 recipe lines in sequences (verified), written as `[group/preset]`. Cues follow groups, so a rig change is mostly patch, groups, presets, then cook.
 - **Design width:** effects were tuned for the base counts: WASH 6, SPOT 6, STROBE 4, BLINDER 4, PLATE 40. When a count changes, the MAtricks values (Groups/Wings/Block) and the speed must be adapted per effect (see below).
-- **Dummy rule:** a role with a centre unit gets an unpatched dummy at the FID beside the centre, e.g. SPOT 204, so mirrored effects see an even count.
+- **Dummy rule:** a role with a centre unit gets an unpatched dummy at the FID beside the centre, e.g. SPOT 205 beside the centre spot 204, so mirrored effects see an even count.
+- **Group order:** by stage position, never by FID. LIN is one row in X order. XY, SYM and GRID are X × Y grids with the rows LX / riser / floor (`venues/next/rig.md`, `plot.png`).
 - **Colour per role on shared fixtures:** when one fixture covers two roles, each role's cues set colour explicitly. Current case: VDO beams play amber as BLINDER and other colours as PLATE.
 
 ## The effect-width problem (key design problem)

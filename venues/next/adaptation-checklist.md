@@ -13,7 +13,7 @@ Base show: `WOT_CLEANUP2.show` (grandMA3 2.5). Work in onPC on a copy. Save befo
 | Role | Base rig | Venue rig | FIDs |
 | --- | --- | --- | --- |
 | WASH | 6 × Robin Spiider, LX (101–106) | 8 × Clay Paky Mini-B, LX | 101–108. The old six become 102–107; 101 and 108 are pasted from 102 and 107 |
-| SPOT | 6 × Robin MegaPointe, LX (201–206) | 5 × Martin Viper + 1 dummy | 201 riser L, 202 stage L, 203 centre, 204 dummy (no DMX), 205 stage R, 206 riser R |
+| SPOT | 6 × Robin MegaPointe, LX (201–206) | 5 × Martin Viper + 1 dummy | 201 riser X3, 202 riser X7, 203 floor X1, 204 floor X5 (centre), 205 dummy (no DMX), 206 floor X9. Layout: `rig.md` |
 | STROBE | 4 × Martin Atomic 3000 LED, beam part, LX (301–304) | 5 × Atomic 3000 (3 riser, 2 stage) | 301–305 |
 | BLINDER | 4 × 1-ch blinders, LX (401–404) | 12 × VDO Atomic Bold, beam part | 401–404 LX, 405–408 riser, 409–412 stage |
 | PLATE | 40 × XLED (701–740) | The same 12 VDO beams | Patch unchanged: only the PLATE groups are overwritten with 401–412 |
@@ -22,7 +22,7 @@ Base show: `WOT_CLEANUP2.show` (grandMA3 2.5). Work in onPC on a copy. Save befo
 - **Why this split:** the Atomics match the old strobes in family and count, so strobe cues keep their density. Blinding is what the VDO Bold is built for.
 - **Blinder vs plate colour:** blinder cues play the VDO beams in **amber**, plate cues in the other colours. The VDO backlight isn't used: it isn't strong enough.
 - **VDOs as strobes in specific cues:** add a recipe line with a BLINDER group and SHUTTER FAST, or use a `STROBE ALL` group (301–305 + 401–412). The VDO Bold strobe matches the Atomic 3000's DMX layout, so the shutter presets carry over.
-- **Spot dummy at 204:** in FID order the centre spot (203) pairs with the dummy, so the spot groups keep 6 entries and spot effects behave as before.
+- **Spot dummy at 205:** in position order (203, 201, 204, 205, 202, 206) the centre spot 204 pairs with the dummy, so the spot groups keep 6 entries and spot effects behave as before.
 
 ---
 
@@ -44,7 +44,7 @@ Base show: `WOT_CLEANUP2.show` (grandMA3 2.5). Work in onPC on a copy. Save befo
 
 **Spots, 6 → 5 + dummy**
 - [ ] Change 201–206 to Viper.
-- [ ] Remove the DMX address from 204.
+- [ ] Remove the DMX address from 205.
 
 **Strobes, 4 → 5**
 - [ ] Renumber 304 → 305 and 303 → 304.
@@ -60,10 +60,10 @@ Base show: `WOT_CLEANUP2.show` (grandMA3 2.5). Work in onPC on a copy. Save befo
 - [ ] Leave the XLEDs (701–740) in the patch, but remove their DMX addresses if they would clash with the venue patch.
 
 ### 2.3 Groups
-Keep every group number and name. Order units left to right, with grids.
+Keep every group number and name. Order units by stage position, never by FID: LIN is one row in X order, and XY/SYM/GRID are X × Y grids with the rows LX / riser / floor (`rig.md`, `rules.yaml`).
 
 - [ ] **WASH:** add 101 and 108 at the ends of every WASH group. WASH FLOOR stays empty.
-- [ ] **SPOT:** all layouts = 201–206 in FID order. SPOT FLOOR = all, SPOT LX empty. This also fixes the stale SPOT LX/FLOOR groups.
+- [ ] **SPOT:** all layouts = 201–206 by position (LIN: 203, 201, 204, 205, 202, 206). SPOT FLOOR = all, SPOT LX empty. This also fixes the stale SPOT LX/FLOOR groups.
 - [ ] **STROBE:** all layouts and STROBE FLOOR = 301–305. STROBE LX empty.
 - [ ] **BLINDER:** all layouts = 401–412 in a 4 × 3 grid. BLINDER LX = 401–404, BLINDER FLOOR = 405–412.
 - [ ] **PLATE:** overwrite every PLATE group (LIN, GRID, XY, SYM, LEFT, RIGHT, LX, FLOOR) with 401–412 in the same grid.
@@ -112,7 +112,7 @@ Start from the carried-over values, then correct them.
 
 | Area | What changes | Action |
 | --- | --- | --- |
-| Spots | Nothing: the dummy at 204 keeps 6 entries | None |
+| Spots | Nothing: the dummy at 205 keeps 6 entries | None |
 | Washes 6 → 8 | Phaser XGroup variants are fixed values, so XGroup 3 splits 3/3/2 | Review the wash chases |
 | Washes 6 → 8 | The cycle time stays the same, so each unit's step is shorter | Speed master per look family if the time per unit matters |
 | Washes 6 → 8 | STUNT macros and WASH_PT_GROUPS/WINGS/BLOCKS buttons stop at 6 | Add 8 |

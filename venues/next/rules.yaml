@@ -1,0 +1,68 @@
+# Draft rules for the next venue (format: rules/SCHEMA.md).
+# Property names (XGroup, XWings, ...) must be confirmed by plugins/WOT_RecipeReport.lua first.
+show: WOT_CLEANUP2
+venue: next
+
+roles:
+  WASH:
+    design_count: 6
+    type: "Clay Paky Mini-B"
+    fixtures: [101, 102, 103, 104, 105, 106, 107, 108]   # left to right
+    rows: {LX: [101, 102, 103, 104, 105, 106, 107, 108]}
+  SPOT:
+    design_count: 6
+    type: "Martin Viper (model TBC)"
+    fixtures: [201, 202, 203, 204, 205, 206]
+    dummies: [204]
+    centre: 203
+    rows: {FLOOR: [201, 202, 203, 204, 205, 206]}
+  STROBE:
+    design_count: 4
+    type: "Martin Atomic 3000 (xenon or LED TBC)"
+    fixtures: [301, 302, 303, 304, 305]
+    rows: {FLOOR: [301, 302, 303, 304, 305]}
+  BLINDER:
+    design_count: 4
+    type: "Martin VDO Atomic Bold (beam part)"
+    fixtures: [401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412]
+    grid: {columns: 4, rows: {LX: [401, 402, 403, 404], RISER: [405, 406, 407, 408], STAGE: [409, 410, 411, 412]}}
+    colour: AMBER
+  PLATE:
+    design_count: 40
+    fixtures: role:BLINDER          # same 12 VDO beams
+    grid: role:BLINDER
+    colour: other                   # plate cues keep their own colour lines
+
+groups:
+  - {match: "WASH (LIN|GRID|XY|SYM|LX)", fixtures: role:WASH, order: left_to_right}
+  - {match: "WASH LEFT",  fixtures: [101, 102, 103, 104]}
+  - {match: "WASH RIGHT", fixtures: [105, 106, 107, 108]}
+  - {match: "WASH FLOOR", fixtures: []}
+  - {match: "SPOT (LIN|GRID|XY|SYM|FLOOR)", fixtures: role:SPOT, order: fid}
+  - {match: "SPOT LX", fixtures: []}
+  - {match: "STROBE (LIN|GRID|XY|SYM|FLOOR)", fixtures: role:STROBE}
+  - {match: "STROBE LX", fixtures: []}
+  - {match: "BLINDER (LIN|GRID|XY|SYM)", fixtures: role:BLINDER, grid: role:BLINDER}
+  - {match: "BLINDER LX", fixtures: [401, 402, 403, 404]}
+  - {match: "BLINDER FLOOR", fixtures: [405, 406, 407, 408, 409, 410, 411, 412]}
+  - {match: "PLATE .*", fixtures: role:PLATE, grid: role:BLINDER}
+  - {match: "COLOR 1|row1", fixtures: [role:WASH, role:PLATE]}
+  - {match: "COLOR 2|row2", fixtures: role:SPOT}
+  - {new: "STROBE ALL", fixtures: [role:STROBE, role:BLINDER]}
+
+effects:
+  - id: wash-width
+    role: WASH
+    where: {groups: ["WASH XY", "WASH SYM", "WASH LIN", "WASH GRID"], matricks: {XGroup: 3, XWings: 2}}
+    set: {XGroup: 4}
+    speed_scale: 0.75
+    apply_speed_to: step_locked     # list the step-locked effects here after review
+    step_locked: []
+  - id: stunt-matricks-range
+    note: "STUNT macros/buttons set XBLOCK/XWINGS/XGROUP 0-6; add 8 for washes"
+    manual: true
+
+colour_by_role:
+  - role: BLINDER
+    groups: "BLINDER .*"
+    add_line: {preset: 'Preset 4."AMBER"'}

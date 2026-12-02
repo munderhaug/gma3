@@ -1,0 +1,8 @@
+# show files and decoded data stay local
+*.show
+*.bin
+shows/*
+!shows/README.md
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,163 @@
+# WOT show – adapting WOT_CLEANUP2 to the venue rig
+
+Base show: `WOT_CLEANUP2.show` (grandMA3 2.5). Work in onPC on a copy. Save before every big step.
+
+> Findings come from decoding the .show file directly. Fixture types and group contents were inferred from the file's internal structure. Confirm them in onPC before relying on them.
+
+**Method:** no donor fixtures and no Clone commands. Copy-paste in the Patch clones a fixture's show data when you leave the Patch, and marks the pasted units *Cloned <FID>* in cyan ([manual, 2.0](https://help.malighting.com/grandMA3/2.0/HTML/operate_clone_patch.html)). The old fixtures stay in the show. Renumber them, paste where the count grows, then change the fixture type.
+
+---
+
+## 1. Decisions
+
+| Role | Base rig | Venue rig | FIDs |
+| --- | --- | --- | --- |
+| WASH | 6 × Robin Spiider, LX (101–106) | 8 × Clay Paky Mini-B, LX | 101–108. The old six become 102–107; 101 and 108 are pasted from 102 and 107 |
+| SPOT | 6 × Robin MegaPointe, LX (201–206) | 5 × Martin Viper + 1 dummy | 201 riser L, 202 stage L, 203 centre, 204 dummy (no DMX), 205 stage R, 206 riser R |
+| STROBE | 4 × Martin Atomic 3000 LED, beam part, LX (301–304) | 5 × Atomic 3000 (3 riser, 2 stage) | 301–305 |
+| BLINDER | 4 × 1-ch blinders, LX (401–404) | 12 × VDO Atomic Bold, beam part | 401–404 LX, 405–408 riser, 409–412 stage |
+| PLATE | 40 × XLED (701–740) | The same 12 VDO beams | Patch unchanged: only the PLATE groups are overwritten with 401–412 |
+| BEAM | Empty | Empty | – |
+
+- **Why this split:** the Atomics match the old strobes in family and count, so strobe cues keep their density. Blinding is what the VDO Bold is built for.
+- **Blinder vs plate colour:** blinder cues play the VDO beams in **amber**, plate cues in the other colours. The VDO backlight isn't used: it isn't strong enough.
+- **VDOs as strobes in specific cues:** add a recipe line with a BLINDER group and SHUTTER FAST, or use a `STROBE ALL` group (301–305 + 401–412). The VDO Bold strobe matches the Atomic 3000's DMX layout, so the shutter presets carry over.
+- **Spot dummy at 204:** in FID order the centre spot (203) pairs with the dummy, so the spot groups keep 6 entries and spot effects behave as before.
+
+---
+
+## 2. Adapt the show
+
+### 2.1 Prepare
+- [ ] Save as `WOT2026 - <venue> PRE`.
+- [ ] Import the Clay Paky Mini-B and the Viper model the venue has. The library only has MAC Viper XIP and Mac Viper Performance.
+- [ ] Check the modes for VDO Atomic Bold and Atomic 3000, which are already in the library.
+- [ ] VDO Bold mode: only the beam is used, so pick the smallest mode with full beam control (dimmer, colour, strobe).
+- [ ] **Test the type change on one wash first.** Change one Spiider to Mini-B, then check what happened to its values in a colour, position and focus preset and in one cue.
+
+### 2.2 Patch: renumber, paste, change type
+**Washes, 6 → 8**
+- [ ] Renumber from the top down so FIDs never collide: 106 → 107, 105 → 106, 104 → 105, 103 → 104, 102 → 103, 101 → 102.
+- [ ] Copy 102 and paste it as 101. Copy 107 and paste it as 108.
+- [ ] Leave the Patch with Save and Exit. Check for the cyan *Cloned* labels.
+- [ ] Change 101–108 to Mini-B.
+
+**Spots, 6 → 5 + dummy**
+- [ ] Change 201–206 to Viper.
+- [ ] Remove the DMX address from 204.
+
+**Strobes, 4 → 5**
+- [ ] Renumber 304 → 305 and 303 → 304.
+- [ ] Paste 302 as 303, then leave the Patch.
+- [ ] Change 301–305 to Atomic 3000.
+
+**Blinders, 4 → 12**
+- [ ] Paste 401–404 as 405–408 (riser row), and again as 409–412 (stage row). Leave the Patch.
+- [ ] Change all 12 to VDO Atomic Bold. Only the dimmer carries over from the 1-channel blinders.
+
+**Addresses and positions**
+- [ ] Patch DMX addresses for the venue, or take them and the 3D positions from the venue MVR through Show Creator → Partial Show Read. Save first: Partial Show Read can't be oopsed.
+- [ ] Leave the XLEDs (701–740) in the patch, but remove their DMX addresses if they would clash with the venue patch.
+
+### 2.3 Groups
+Keep every group number and name. Order units left to right, with grids.
+
+- [ ] **WASH:** add 101 and 108 at the ends of every WASH group. WASH FLOOR stays empty.
+- [ ] **SPOT:** all layouts = 201–206 in FID order. SPOT FLOOR = all, SPOT LX empty. This also fixes the stale SPOT LX/FLOOR groups.
+- [ ] **STROBE:** all layouts and STROBE FLOOR = 301–305. STROBE LX empty.
+- [ ] **BLINDER:** all layouts = 401–412 in a 4 × 3 grid. BLINDER LX = 401–404, BLINDER FLOOR = 405–412.
+- [ ] **PLATE:** overwrite every PLATE group (LIN, GRID, XY, SYM, LEFT, RIGHT, LX, FLOOR) with 401–412 in the same grid.
+- [ ] **COLOR 1 / row1:** washes + 401–412, replacing the XLEDs.
+- [ ] **COLOR 2 / row2:** spots 201–206.
+- [ ] **New `STROBE ALL`** = 301–305 + 401–412.
+
+### 2.4 Amber for blinder cues
+- [ ] Add a recipe line **BLINDER group + AMBER** to every cue part that has a BLINDER recipe line. There are 43 such lines, so use a plugin.
+- [ ] Plate cues keep their own colours.
+- [ ] Check cues that have both a BLINDER and a PLATE line. Both set the dimmer on the same 12 beams, and only one value wins.
+
+### 2.5 Presets for the new types
+Start from the carried-over values, then correct them.
+
+- [ ] **Dimmer** 0–100: check that the new types have values.
+- [ ] **Colour** (17 colours, FX_LOW, FX_HIGH): Mini-B (RGBW), Viper (CMY), VDO beam. AMBER on the VDO is the blinder colour. Then run the FX_LOW/FX_HIGH colour macros again.
+- [ ] **Position, Mini-B:** touch up, since they stay on the same truss.
+- [ ] **Position, Viper:** store everything again for the floor. That covers II, FAN OUT/IN, <>, ><, X1/X2, X SPREAD, FAN OUT SPREAD, <STAGE/STAGE>, CENTER, EDGE and SATELITT SENTER, in both the STAGE and BLIND families.
+- [ ] **Gobo** OPEN, <1>–<6>, SLOW/MED/FAST ROT: Viper gobos.
+- [ ] **Beam:** PRISME and eye candy on the Viper. SHUTTER SLOW/MED/FAST/OPEN for the Atomic 3000 and the VDO beam.
+- [ ] **Focus:** OPEN/GOBO NARROW/NORMAL/WIDE. Mini-B zoom is 4–55°; set the Viper zoom and focus.
+- [ ] **STUNT presets** in pools 21/22 (STUNT_WASH_PT_FX, STUNT_SPOT_PT_FX, STUNT DIM/COLOR/ZOOM FX).
+
+### 2.6 Cook and verify
+- [ ] Cook every sequence again (`Cook`, Merge).
+- [ ] Find red pots: recipe lines that didn't cook. Fix the missing preset values or group contents.
+- [ ] Check the stored-value content after the type change:
+  - about 24 cues in the four current song blocks
+  - SIDEFILL, haz, front col, norge, red, inngang, goborot
+  - the six WASH/SPOT STUNT PT sequences and SMOKE TIMER
+  - the older SYNTH WAVE and GUILTY FINALE blocks, if still played
+- [ ] Rebuild the layouts ALL, WASH, SPOT, PLATE, STROBE and BLINDER from the 3D positions.
+- [ ] Run each song block's timecode in onPC with 3D:
+  - NORSK CABARET DEL1 [01]
+  - NORSK CABARET DEL2 [01]
+  - SYNTH WAVE [07]
+  - GUILTY FINALE [08]
+  - the older SYNTH WAVE and GUILTY FINALE, if still played
+- [ ] Check the busking stacks: DIM-FX per role, POSITION, SPOT-GOBO, SWEEP, G2/G4, RND, COLORSTACKROW1–6 and STUNT-BUTTONS.
+- [ ] Save as `WOT2026 - <venue>`.
+
+---
+
+## 3. Effects to check
+
+| Area | What changes | Action |
+| --- | --- | --- |
+| Spots | Nothing: the dummy at 204 keeps 6 entries | None |
+| Washes 6 → 8 | Phaser XGroup variants are fixed values, so XGroup 3 splits 3/3/2 | Review the wash chases |
+| Washes 6 → 8 | The cycle time stays the same, so each unit's step is shorter | Speed master per look family if the time per unit matters |
+| Washes 6 → 8 | STUNT macros and WASH_PT_GROUPS/WINGS/BLOCKS buttons stop at 6 | Add 8 |
+| Strobes 4 → 5 | An odd count leaves a centre unit in SYM and wing effects | Check STROBE SYM/XY looks |
+| Blinders 4 → 12 | XY/SYM/G4/LEFT/RIGHT chases now run on a 4 × 3 grid, and hits are much bigger | Check the splits; bring the level down with a master if needed |
+| Plate 40 XLED → 12 VDO beams | Coarser steps and much brighter output | Check levels on S-PLATE-DIM-FX, PLATE SWEEP, COL STR |
+| Blinder + plate share the beams | A blinder cue takes over beams a plate effect is using | Check the moments where both play |
+| Colour phasers | Need colour values on the new types | Covered by 2.5 |
+
+---
+
+## 4. Improve the show for future venues
+
+1. **Convert stored values to recipes.** Rebuild these with recipe lines:
+   - the ~24 song cues that hold stored values
+   - SIDEFILL, haz, front col, norge, red, inngang, goborot
+   - the six STUNT PT sequences and SMOKE TIMER
+
+   After that, any venue is just patch, groups, presets and cook.
+2. **Retire or convert the older song blocks.** SYNTH WAVE and GUILTY FINALE without [07]/[08] have no recipe lines at all.
+3. **Make the role structure standard.**
+   - Every role gets LIN/GRID/XY/SYM/LEFT/RIGHT/LX/FLOOR filled at every venue.
+   - Fixed role FID ranges: WASH 1xx, SPOT 2xx, STROBE 3xx, BLINDER 4xx.
+4. **Dummy pattern.** Any role with a centre unit gets an unpatched dummy at the FID next to the centre, so mirrored effects always see an even count.
+5. **Colour by role on shared fixtures.** When one fixture type covers two roles, as the VDO beams do here for blinder and plate, give each role's cues an explicit colour line. Dimmer-only cues then never inherit the other role's colour.
+6. **Size-independent effects.**
+   - Replace the STUNT 0–6 macros with values driven by a variable or by group size.
+   - Decide per look whether the cycle or the step length should stay fixed, and use speed masters accordingly.
+7. **Clean up.**
+   - Remove the ~40 unused fixture types from earlier tours.
+   - Remove the 9999-MISC templates and the empty FRONT folders.
+   - Decide whether the BEAM role stays: 12 recipe lines point at empty BEAM groups.
+8. **Positions that survive trim changes.** Test storing key positions with XYZ and MArker fixtures, so a new trim or a move to the floor means moving a marker rather than storing every preset again.
+9. **Automate the venue swap with Lua plugins:**
+   - an **amber line plugin** for blinder cues
+   - a **group and grid builder** that works from 3D positions
+   - a **preset coverage report:** presets with no values for a patched type
+   - **cook and report:** cook everything and list the red pots
+
+---
+
+## 5. Open questions
+
+- [ ] What does a fixture type change do to programmed values in 2.5? Test on one wash first.
+- [ ] Are the older SYNTH WAVE / GUILTY FINALE blocks still played?
+- [ ] Is the venue's Atomic 3000 the xenon model or the LED model?
+- [ ] Which Viper is it: Profile, Performance, Wash or AirFX?
+- [ ] Which DMX modes for the VDO Bold and the Mini-B?

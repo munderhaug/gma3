@@ -12,8 +12,8 @@ Tools for adapting a touring grandMA3 show to a different rig at each venue. The
 It should work across the whole show file and at every future venue, not as one-off fixes.
 
 - User: Martin, lighting designer and programmer touring the "WOT" show.
-- Software: grandMA3 **onPC 2.5.1** on macOS (Mac mini, Apple silicon).
-- Show file: the base show is `WOT_CLEANUP2.show`.
+- Software: grandMA3 **onPC 2.5.1.1** on macOS (Mac mini, Apple silicon).
+- Show file: the base show is `WOT CLEANUP2.show` (with a space). Plugin test runs use the copy `WOT CLEANUP2 TEST`.
 - The current venue work is in `venues/next/` (rename it to the venue name).
 
 ## Hard rules
@@ -23,11 +23,48 @@ It should work across the whole show file and at every future venue, not as one-
   - defaults to `DRY_RUN = true`, and in that mode only reports
   - wraps its changes in one undo (`CreateUndo` + `Cmd(cmd, undo)`), so the user can oops it
   - writes a JSON report of what it did
-- **grandMA3 2.5 syntax only, never grandMA2.** There is no `Var`/`SetVar`: use `SetUserVariable`/`SetGlobalVariable`. Boolean property values are `"Yes"`/`"No"`.
+- **grandMA3 2.5 syntax only, never grandMA2.** Variables in Lua: `SetVar(UserVars(), name, value)` / `GetVar(...)`, or `GlobalVars()` / `PluginVars()`. There is no `SetUserVariable` function in the 2.5.1.1 API (checked in HelpLua). Boolean property values are `"Yes"`/`"No"`.
 - **Check every Lua API call** against `docs/lua-api/grandMA3_lua_functions.txt`, the output of `HelpLua` on the user's onPC. If that file is missing, ask the user to run `HelpLua` in onPC and copy the file into the repo before writing plugin code. Don't invent API functions or property names: if unsure, write a discovery step (`:Dump()`, `pcall(h.Get, h, "Prop")`) first.
 - **Address show objects by name** (`Group "WASH XY"`, `Preset 4."AMBER"`), not pool number, wherever possible. Pool numbers moved between versions (in 2.5 the Shapes data pool index changed).
 - **Lua runs on the UI thread.** Avoid long blocking loops and synchronous `Cmd()` floods. Batch the work and yield where possible.
 - **Inferred vs verified:** facts marked *inferred* in the docs came from decoding the show file. Confirm them in onPC (via the report plugin) before building on them.
+
+## Verified object model (onPC 2.5.1.1, WOT_RecipeReport run 2026-12-02)
+Full dump: `venues/next/reports/recipe-property-dump.md`. CSV: `venues/next/reports/WOT_recipe_report.csv`.
+
+- **Tree:** `DataPool().Sequences` → sequence → cue → part → recipe line. Path example: `Sequences/40 'red'/1 '<cue>'/0 '<part>'/1 '<line>'`.
+  - Cue `No` is stored ×1000: `Cue 1000` is cue 1.
+  - Part `No` reads empty. Use `Index()` for parts.
+  - Preset recipes: `dp.PresetPools` → pool → preset → recipe line.
+- **Classes:** `StandardRecipe` and `PhaserRecipe`. `MAtrick` for MAtricks pool objects.
+- **Counts:** 214 sequences and 1060 recipe lines. 687 lines are in sequences (635 standard, 52 phaser); 373 are in presets (362 phaser, 11 standard).
+- **Recipe line name:** `[<group no> '<group>'/<preset no> '<preset>']`. It has no `NO` property.
+- **Content properties:** `SELECTION` (group, e.g. `1 'WASH LIN'`), `SELECTIONMODE`, `PRESET` (e.g. `2 'Position'.24 'SATELITT SENTER'`), `MATRICKS` (pool object reference), `FILTER`, `GENERATOR`, `VALUES`, `ENABLED`, `SELECTIONFROMVALUE`.
+  - Read only: `EMPTYLASTCOOKING`, `FAILEDCOOKEDPART`. Use these for the cook report.
+- **Timing on the line, per axis:**
+  - `SPEEDX/Y/Z`, e.g. `"60.00 BPM"`
+  - `PHASEX/Y/Z`, e.g. `" 0.00°"` (leading space)
+  - `FADEX/Y/Z`, e.g. `"0.00"`
+  - `DELAYX/Y/Z`, e.g. `"0.00"`
+  - Plain `Speed`/`Phase`/`Fade`/`Delay` do not exist, so those CSV columns are empty.
+- **Inline MAtricks on every recipe line** (the same set as a pool `MAtrick`):
+  - `XBLOCK`, `XGROUP`, `XWINGS`, `XWIDTH`, `XSHUFFLE`, `XSHIFT` (and Y/Z). An unset value reads as the string `"None"`.
+  - Inversion and alignment: `XINV`/`XINVB`/`XINVG`/`XINVW`, `INVERTSTYLE`, `INVERTX`, `ALIGNRANGEX`
+  - Layer ranges: `FADEFROMX`/`FADETOX`, `DELAYFROMX`/`DELAYTOX`, `SPEEDFROMX`/`SPEEDTOX`, `PHASEFROMX`/`PHASETOX` (and Y/Z)
+  - Relative flags: `RELATIVEFADE`/`RELATIVEDELAY`/`RELATIVEPHASE`/`RELATIVESPEED`, `RELATIVE`
+  - Other: `PHASERTRANSFORM`, `SPEEDMASTEROVERRIDE`, `DOSHUFFLE`, `HASANYMATRICKSDATA` (read only)
+- **Width in practice:** most effect width sits inline on the line, not in pool MAtricks. 148 sequence lines set XGroup/XWings inline. Only 6 sequence lines (and 30 preset lines) reference a pool MAtricks.
+  - Most common in sequences: XGroup 3 + XWings 2 (47 lines), XGroup 6 (34), XGroup 4 (24), XGroup 4 + XWings 2 (15).
+- **MAtricks pool:** 16 objects. Non-default X values: `STUNT BUMP` (XGroup 4, XWings 2), `SYM CIRCLE`, `MIDT TO OUT` and `OUT TO MID` (XWings 2), `X=0-360` (PHASEFROMX 0°, PHASETOX 360°).
+  - Lines also reference `WASH STUNT PT` and `SPOT STUNT PT`, which are not in the Default pool (*inferred:* they are in data pool `STUNT`).
+- **Group names with non-breaking spaces** (U+00A0), as stored in `SELECTION`, written here with `⍽` for the NBSP: `BLINDER⍽LIN`, `STROBE⍽LEFT`, `STROBE⍽RIGHT`, `BEAM⍽XY`, `BEAM⍽LIN`, `BEAM⍽SYM`, `BEAM⍽GRID`. Other groups, e.g. `BLINDER XY`, use a normal space. Match names byte-exact. In Lua the NBSP is `"\u{00A0}"` (UTF-8 `\xC2\xA0`).
+- **Lua API notes (HelpLua 2.5.1.1):**
+  - `Get(h, prop[, Enums.Roles.x])` always returns a string when a role is given.
+  - `PropertyCount`/`PropertyName`/`PropertyType`/`PropertyInfo` let a plugin dump every property generically.
+  - Output: `ExportJson(file, table)`, `GetPath(type, create)`, `CreateDirectoryRecursive`.
+  - Batching: `Timer(fn, delay, count)`, plus `StartProgress`/`SetProgress`.
+  - Lookup: `GetPresetData(preset)`, `GetReferences`/`GetDependencies`, `ToAddr(h, true)`.
+- **Unexplained warnings:** reading lines printed about 70 lines of `Could not resolve object address for RND FAST|MED|SLOW`. There are no such objects in the pools (see open questions).
 
 ## Paths on the user's Mac
 | What | Path |
@@ -49,7 +86,7 @@ Start Claude Code with library access: `claude --add-dir ~/MALightingTechnology/
 ## Show conventions (details in `docs/conventions.md`)
 - **Roles and FID ranges:** WASH 1xx, SPOT 2xx, STROBE 3xx, BLINDER 4xx, FX 5xx, BEAM 6xx, LEDPAR/PLATE 7xx.
 - **Group families per role:** LIN, GRID, XY, SYM, LEFT, RIGHT, LX, FLOOR, plus COLOR 1/2 and row1–5. Keep group numbers and names stable: the recipes depend on them.
-- **Programming is recipe-based:** 683 recipe lines, written as `[group/preset]`. Cues follow groups, so a rig change is mostly patch, groups, presets, then cook.
+- **Programming is recipe-based:** 687 recipe lines in sequences (verified), written as `[group/preset]`. Cues follow groups, so a rig change is mostly patch, groups, presets, then cook.
 - **Design width:** effects were tuned for the base counts: WASH 6, SPOT 6, STROBE 4, BLINDER 4, PLATE 40. When a count changes, the MAtricks values (Groups/Wings/Block) and the speed must be adapted per effect (see below).
 - **Dummy rule:** a role with a centre unit gets an unpatched dummy at the FID beside the centre, e.g. SPOT 204, so mirrored effects see an even count.
 - **Colour per role on shared fixtures:** when one fixture covers two roles, each role's cues set colour explicitly. Current case: VDO beams play amber as BLINDER and other colours as PLATE.
@@ -66,11 +103,12 @@ Done (Dec 2026):
 - show reviewed
 - venue decisions made (`venues/next/rig.md`)
 - read-only show-file inspector written (`tools/showfile/gma3show.py`)
-- read-only report plugin written (`plugins/WOT_RecipeReport.lua`, never yet run)
+- read-only report plugin written and run (`plugins/WOT_RecipeReport.lua`; output in `venues/next/reports/`, property names above)
+- HelpLua output in `docs/lua-api/`
 
 Next, in order:
-1. **User runs `WOT_RecipeReport`** in onPC and commits the CSV and the System Monitor property dump to `venues/next/reports/`. That gives the real property names of recipe lines and MAtricks. Then update this file.
-2. **Inventory plugin:** full JSON of groups (with fixture lists and grid positions), recipe lines (group, preset, MAtricks, timing), MAtricks pool, preset coverage per fixture type, and cues with stored values.
+1. ~~User runs `WOT_RecipeReport`~~ Done 2026-12-02.
+2. **Inventory plugin** (`plugins/WOT_Inventory.lua`, in progress): full JSON of groups (with fixture lists and grid positions), recipe lines (group, preset, MAtricks, timing), MAtricks pool, preset coverage per fixture type, and cues with stored values.
 3. **Rules engine plugin:** reads a rules file converted from `venues/next/rules.yaml` to Lua or JSON. Dry run gives a diff report; apply runs under one undo. First rules:
    - wash width: Groups 3 → 4, speed ×3/4 on step-locked effects
    - spot dummy
@@ -83,6 +121,8 @@ Next, in order:
 - What does changing a fixture type on a patched fixture do to programmed values in 2.5? Test on one wash.
 - Does copy-paste in the Patch clone show data in 2.5? The 2.0 manual says yes; check for the cyan "Cloned" label.
 - Are the older song blocks SYNTH WAVE / GUILTY FINALE (without [07]/[08]) still used? They hold only stored values.
+- Where do the `Could not resolve object address for RND FAST|MED|SLOW` warnings come from? Possibly lines that point at deleted objects. The inventory plugin logs raw property strings per line to find out.
+- The 47 sequence lines with XGroup 3 + XWings 2 are the first candidates for the wash-width rule. Check which roles they belong to.
 - Venue: Atomic 3000 xenon or LED? Which Viper model? DMX modes for VDO Atomic Bold and Mini-B?
 
 ## Working with the user

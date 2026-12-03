@@ -1,0 +1,139 @@
+{
+  "applied": {
+    "failed": 0,
+    "failedCook": [
+      "BLIND G4#2 cue 2 [30 'BLINDER SYM'/11 '100']: Matricks",
+      "BLIND G4#2 cue 4 [30 'BLINDER SYM'/11 '100']: Matricks"
+    ],
+    "log": [
+      "Set Sequence 5119 Cue 1 Part 0.1 Property \"XBlock\" \"3\" -> OK",
+      "Set Sequence 5119 Cue 2 Part 0.1 Property \"XBlock\" \"3\" -> OK",
+      "Set Sequence 5119 Cue 3 Part 0.1 Property \"XBlock\" \"3\" -> OK",
+      "Set Sequence 5119 Cue 4 Part 0.1 Property \"XBlock\" \"3\" -> OK"
+    ],
+    "mismatches": 0,
+    "sets": 4
+  },
+  "argument": "recipes apply",
+  "byRule": {
+    "blind-g4-2-block": {
+      "change": 4,
+      "differs": 0,
+      "missing": 0,
+      "same": 0
+    }
+  },
+  "confirm": {
+    "ok": true,
+    "seconds": 2,
+    "timeEnd": 1796304366.03719,
+    "timeStart": 1796304364.0503869,
+    "value": "true",
+    "valueType": "boolean"
+  },
+  "counts": {
+    "change": 4,
+    "differs": 0,
+    "missing": 0,
+    "same": 0,
+    "sets": 4
+  },
+  "created": "2026-12-03 14:26:03",
+  "dryRun": false,
+  "log": [
+    "4 lines: 4 to change (4 property sets), 0 same, 0 differ, 0 missing",
+    "applied: 4 property sets, 0 failed, 0 read-back mismatches, 2 failed cooks"
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.9.4",
+  "recipes": [
+    {
+      "address": "Sequence 5119 Cue 1 Part 0.1",
+      "cue": 1,
+      "line": "[30 'BLINDER SYM'/11 '100']",
+      "rule": "blind-g4-2-block",
+      "sequence": "BLIND G4#2",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "XBlock",
+          "readBack": "3",
+          "status": "change",
+          "to": 3
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 5119 Cue 2 Part 0.1",
+      "cue": 2,
+      "line": "[30 'BLINDER SYM'/11 '100']",
+      "rule": "blind-g4-2-block",
+      "sequence": "BLIND G4#2",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "XBlock",
+          "readBack": "3",
+          "status": "change",
+          "to": 3
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 5119 Cue 3 Part 0.1",
+      "cue": 3,
+      "line": "[30 'BLINDER SYM'/11 '100']",
+      "rule": "blind-g4-2-block",
+      "sequence": "BLIND G4#2",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "XBlock",
+          "readBack": "3",
+          "status": "change",
+          "to": 3
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 5119 Cue 4 Part 0.1",
+      "cue": 4,
+      "line": "[30 'BLINDER SYM'/11 '100']",
+      "rule": "blind-g4-2-block",
+      "sequence": "BLIND G4#2",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "XBlock",
+          "readBack": "3",
+          "status": "change",
+          "to": 3
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    }
+  ],
+  "software": "2.5.1.1",
+  "syntaxChecks": [
+    {
+      "command": "Set Sequence 5119 Cue 1 Part 0.1 Property \"XBlock\" \"None\"",
+      "prop": "XBlock",
+      "readBack": "None",
+      "result": "OK",
+      "unchanged": true
+    }
+  ],
+  "tool": "recipes",
+  "warnings": []
+}

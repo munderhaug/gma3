@@ -22,6 +22,17 @@ Unit counts (design → now): WASH 6 → 8, SPOT 6 → 6, STROBE 4 → 6, BLINDE
 - WASH 2 BUMP: X 1/2 = left/right half. Base: Group 2 + Wings 6 on the gapped 12-column XY gave halves; on the dense 8 it lights 5 vs 2 (cuelit). Halves = Block 4 (units / 2) + Group 2, one wing
 - Change: set {'XBlock': 4, 'XWings': 1}
 
+## blind-g4-2-block: 4 lines
+- BLIND G4#2 (pressed by hand): base = outer pair, dark, inner pair, dark on 4 blinders. Block 3 (12 / 4) makes each design blinder 3 VDOs: outer 6, dark, inner 6, dark (Martin, 2026-12-03)
+- Change: set {'XBlock': 3}
+
+| Sequence | Cue | Part | Line | Group | Class | Preset / values | Speed | MAtricks now | Change |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| BLIND G4#2 | 1 | 1 | 1 | BLINDER SYM | std | 100 | 60.00 BPM | XGroup 4, XWings 2, X 1 | XBlock → 3 |
+| BLIND G4#2 | 2 | 1 | 1 | BLINDER SYM | std | 100 | 60.00 BPM | XGroup 4, XWings 2, X 3 | XBlock → 3 |
+| BLIND G4#2 | 3 | 1 | 1 | BLINDER SYM | std | 100 | 60.00 BPM | XGroup 4, XWings 2, X 2 | XBlock → 3 |
+| BLIND G4#2 | 4 | 1 | 1 | BLINDER SYM | std | 100 | 60.00 BPM | XGroup 4, XWings 2, X 4 | XBlock → 3 |
+
 ## strobe-thirds: 0 lines
 - XGroup 3 without wings: add Wings 2, so X=1 outer pair, X=2 floor pair, X=3 centre
 - Change: set {'XWings': 2}
@@ -206,10 +217,9 @@ Roles: WASH (6 → 8), STROBE (4 → 6), BLINDER (4 → 12), PLATE (40 → 12). 
 | STROBE SYM | XGroup <6>, XWings <2> | 1 | – | S-BEAM-DIM-FX |
 | STROBE XY | XGroup 4, XWings 2 | 1 | – | S-BEAM-DIM-FX |
 
-### BLINDER: 9 lines
+### BLINDER: 5 lines
 | Group | MAtricks (without X) | Lines | X steps | Sequences |
 | --- | --- | --- | --- | --- |
-| BLINDER SYM | XGroup 4, XWings 2 | 4 | 1, 2, 3, 4 | BLIND G4#2 |
 | BLINDER XY | XGroup 4 | 4 | 1, 2, 3, 4 | CLAP 1 [07] |
 | BLINDER XY | XGroup 4, XWings 2 | 1 | – | B-DIM-FX |
 
@@ -218,5 +228,5 @@ Roles: WASH (6 → 8), STROBE (4 → 6), BLINDER (4 → 12), PLATE (40 → 12). 
 | --- | --- | --- | --- | --- |
 | PLATE SYM | XGroup <6>, XWings <2> | 1 | – | S-PLATE-DIM-FX |
 
-## Plan: 0 line changes from rules that aren't check-only
-- none
+## Plan: 4 line changes from rules that aren't check-only
+- blind-g4-2-block: 4

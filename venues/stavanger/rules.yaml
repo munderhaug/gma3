@@ -288,6 +288,11 @@ effects:
     note: "WASH 2 BUMP: X 1/2 = left/right half. Base: Group 2 + Wings 6 on the gapped 12-column XY gave halves; on the dense 8 it lights 5 vs 2 (cuelit). Halves = Block 4 (units / 2) + Group 2, one wing"
     where: {groups: ["WASH XY"], matricks: {XGroup: 2, XWings: 6}, has_x: true}
     set: {XBlock: 4, XWings: 1}
+  - id: blind-g4-2-block
+    role: BLINDER
+    note: "BLIND G4#2 (pressed by hand): base = outer pair, dark, inner pair, dark on 4 blinders. Block 3 (12 / 4) makes each design blinder 3 VDOs: outer 6, dark, inner 6, dark (Martin, 2026-12-03)"
+    where: {sequences: ["BLIND G4#2"], groups: ["BLINDER SYM"], matricks: {XGroup: 4, XWings: 2}, has_x: true}
+    set: {XBlock: 3}
   - id: strobe-thirds
     role: STROBE
     note: "XGroup 3 without wings: add Wings 2, so X=1 outer pair, X=2 floor pair, X=3 centre"

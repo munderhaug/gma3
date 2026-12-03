@@ -69,6 +69,8 @@ def matches(rule: dict, line: dict, group: str) -> bool:
     w = rule.get("where") or {}
     if w.get("groups") and group not in [norm(g) for g in w["groups"]]:
         return False
+    if w.get("sequences") and norm(line.get("_seq", "")) not in [norm(q) for q in w["sequences"]]:
+        return False
     for key, want in (w.get("matricks") or {}).items():
         have = mval(line["props"], key)
         if want is None:

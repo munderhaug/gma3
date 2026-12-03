@@ -1,6 +1,75 @@
 {
  "inventory": "WOT_inventory_20261203_132610.json.gz",
- "changes": [],
+ "changes": [
+  {
+   "rule": "blind-g4-2-block",
+   "owner": "Default/Seq 5119 'BLIND G4#2'/Cue 1000/Part 1",
+   "index": 1,
+   "line": "[30 'BLINDER SYM'/11 '100']",
+   "sequence": "BLIND G4#2",
+   "sequenceNo": 5119,
+   "cue": 1.0,
+   "part": 1,
+   "group": "BLINDER SYM",
+   "set": {
+    "XBlock": 3
+   },
+   "from": {
+    "XBlock": "None"
+   }
+  },
+  {
+   "rule": "blind-g4-2-block",
+   "owner": "Default/Seq 5119 'BLIND G4#2'/Cue 2000/Part 1",
+   "index": 1,
+   "line": "[30 'BLINDER SYM'/11 '100']",
+   "sequence": "BLIND G4#2",
+   "sequenceNo": 5119,
+   "cue": 2.0,
+   "part": 1,
+   "group": "BLINDER SYM",
+   "set": {
+    "XBlock": 3
+   },
+   "from": {
+    "XBlock": "None"
+   }
+  },
+  {
+   "rule": "blind-g4-2-block",
+   "owner": "Default/Seq 5119 'BLIND G4#2'/Cue 3000/Part 1",
+   "index": 1,
+   "line": "[30 'BLINDER SYM'/11 '100']",
+   "sequence": "BLIND G4#2",
+   "sequenceNo": 5119,
+   "cue": 3.0,
+   "part": 1,
+   "group": "BLINDER SYM",
+   "set": {
+    "XBlock": 3
+   },
+   "from": {
+    "XBlock": "None"
+   }
+  },
+  {
+   "rule": "blind-g4-2-block",
+   "owner": "Default/Seq 5119 'BLIND G4#2'/Cue 4000/Part 1",
+   "index": 1,
+   "line": "[30 'BLINDER SYM'/11 '100']",
+   "sequence": "BLIND G4#2",
+   "sequenceNo": 5119,
+   "cue": 4.0,
+   "part": 1,
+   "group": "BLINDER SYM",
+   "set": {
+    "XBlock": 3
+   },
+   "from": {
+    "XBlock": "None"
+   }
+  }
+ ],
  "bumps": [
   {
    "sequence": "BUMP1 KEYS SANG 3 [07]",

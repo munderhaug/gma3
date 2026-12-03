@@ -37,7 +37,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.9.3"
+local VERSION = "0.9.4"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -2457,22 +2457,22 @@ end
 -- Forms verified by `bumps probe` (2026-12-03): Set Sequence <n> Cue <c> Part <p>.<line> Property,
 -- Copy Sequence <n> Cue <c> At Sequence <n> Cue <new> /NoConfirmation.
 ------------------------------------------------------------------------------
--- BEGIN GENERATED: bumps (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_115613.json.gz --write)
+-- BEGIN GENERATED: bumps (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_132610.json.gz --write)
 -- Per sequence: cue count now and planned, the cue new cues copy, and per cue the Group/X per line group.
 local BUMP_TARGETS = {
-  { sequence = "BUMP1 KEYS SANG 3 [07]", no = 589, cuesNow = 3, cues = 4, copyFrom = 1, plan = {
+  { sequence = "BUMP1 KEYS SANG 3 [07]", no = 589, cuesNow = 4, cues = 4, copyFrom = 1, plan = {
     { cue = 1, lines = { { group = "WASH SYM", xgroup = 4, x = 1 } } },
     { cue = 2, lines = { { group = "WASH SYM", xgroup = 4, x = 2 } } },
     { cue = 3, lines = { { group = "WASH SYM", xgroup = 4, x = 3 } } },
     { cue = 4, lines = { { group = "WASH SYM", xgroup = 4, x = 4 } } },
   } },
-  { sequence = "WASH 4 BUMP", no = 5031, cuesNow = 3, cues = 4, copyFrom = 1, plan = {
+  { sequence = "WASH 4 BUMP", no = 5031, cuesNow = 4, cues = 4, copyFrom = 1, plan = {
     { cue = 1, lines = { { group = "WASH XY", xgroup = 4, x = 1 } } },
     { cue = 2, lines = { { group = "WASH XY", xgroup = 4, x = 2 } } },
     { cue = 3, lines = { { group = "WASH XY", xgroup = 4, x = 3 } } },
     { cue = 4, lines = { { group = "WASH XY", xgroup = 4, x = 4 } } },
   } },
-  { sequence = "BUMP2 SHE BANGS [08]", no = 720, cuesNow = 3, cues = 12, copyFrom = 1, plan = {
+  { sequence = "BUMP2 SHE BANGS [08]", no = 720, cuesNow = 12, cues = 12, copyFrom = 1, plan = {
     { cue = 1, lines = { { group = "SPOT GRID", xgroup = 3, x = 1 }, { group = "WASH GRID", xgroup = 4, x = 1 } } },
     { cue = 2, lines = { { group = "SPOT GRID", xgroup = 3, x = 3 }, { group = "WASH GRID", xgroup = 4, x = 4 } } },
     { cue = 3, lines = { { group = "SPOT GRID", xgroup = 3, x = 2 }, { group = "WASH GRID", xgroup = 4, x = 2 } } },
@@ -2486,7 +2486,7 @@ local BUMP_TARGETS = {
     { cue = 11, lines = { { group = "SPOT GRID", xgroup = 3, x = 3 }, { group = "WASH GRID", xgroup = 4, x = 2 } } },
     { cue = 12, lines = { { group = "SPOT GRID", xgroup = 3, x = 2 }, { group = "WASH GRID", xgroup = 4, x = 3 } } },
   } },
-  { sequence = "INTRO BUMP LETS GET [08]", no = 723, cuesNow = 3, cues = 12, copyFrom = 1, plan = {
+  { sequence = "INTRO BUMP LETS GET [08]", no = 723, cuesNow = 12, cues = 12, copyFrom = 1, plan = {
     { cue = 1, lines = { { group = "SPOT GRID", xgroup = 3, x = 1 }, { group = "WASH GRID", xgroup = 4, x = 1 } } },
     { cue = 2, lines = { { group = "SPOT GRID", xgroup = 3, x = 3 }, { group = "WASH GRID", xgroup = 4, x = 4 } } },
     { cue = 3, lines = { { group = "SPOT GRID", xgroup = 3, x = 2 }, { group = "WASH GRID", xgroup = 4, x = 2 } } },
@@ -2500,7 +2500,7 @@ local BUMP_TARGETS = {
     { cue = 11, lines = { { group = "SPOT GRID", xgroup = 3, x = 3 }, { group = "WASH GRID", xgroup = 4, x = 2 } } },
     { cue = 12, lines = { { group = "SPOT GRID", xgroup = 3, x = 2 }, { group = "WASH GRID", xgroup = 4, x = 3 } } },
   } },
-  { sequence = "INTRO BUMPS SANG 4 [07]", no = 598, cuesNow = 6, cues = 8, copyFrom = 1, plan = {
+  { sequence = "INTRO BUMPS SANG 4 [07]", no = 598, cuesNow = 8, cues = 8, copyFrom = 1, plan = {
     { cue = 1, lines = { { group = "WASH GRID", xgroup = 8, x = 1 } } },
     { cue = 2, lines = { { group = "WASH GRID", xgroup = 8, x = 8 } } },
     { cue = 3, lines = { { group = "WASH GRID", xgroup = 8, x = 2 } } },
@@ -2510,7 +2510,7 @@ local BUMP_TARGETS = {
     { cue = 7, lines = { { group = "WASH GRID", xgroup = 8, x = 4 } } },
     { cue = 8, lines = { { group = "WASH GRID", xgroup = 8, x = 5 } } },
   } },
-  { sequence = "PRE INTRO BUMPS [01]", no = 199, cuesNow = 6, cues = 8, copyFrom = 1, plan = {
+  { sequence = "PRE INTRO BUMPS [01]", no = 199, cuesNow = 8, cues = 8, copyFrom = 1, plan = {
     { cue = 1, lines = { { group = "WASH GRID", xgroup = 8, x = 1 } } },
     { cue = 2, lines = { { group = "WASH GRID", xgroup = 8, x = 4 } } },
     { cue = 3, lines = { { group = "WASH GRID", xgroup = 8, x = 2 } } },
@@ -2523,81 +2523,14 @@ local BUMP_TARGETS = {
 }
 -- END GENERATED: bumps
 
--- BEGIN GENERATED: recipes (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_115613.json.gz --write)
+-- BEGIN GENERATED: recipes (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_132610.json.gz --write)
 -- Per recipe line: sequence, cue, part (Index), line (Index), line name, and per property the
 -- value the inventory read (from) and the target (to). The plugin changes a line only while it holds from.
 local RECIPE_TARGETS = {
-  { rule = "wash-width", sequence = "CIRCLE1 LETS GET [08]", no = 715, cue = 1, part = 1, line = 1, name = "[20 'WASH SYM'/14 'Circle']", sets = { { prop = "XGroup", from = "3", to = 4 } } },
-  { rule = "wash-width", sequence = "DIM1 LETS GET [08]", no = 716, cue = 1, part = 1, line = 1, name = "[20 'WASH SYM'/5 'Snap']", sets = { { prop = "XGroup", from = "3", to = 4 } } },
-  { rule = "wash-width", sequence = "DIM2 FREESTYLA [08]", no = 703, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/5 'Snap']", sets = { { prop = "XGroup", from = "3", to = 4 } } },
-  { rule = "wash-width", sequence = "FREAD VERSE 1 KNIPS [01]", no = 251, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/4 'Ramp Down']", sets = { { prop = "XGroup", from = "3", to = 4 } } },
-  { rule = "wash-width", sequence = "KEYS BUMPS 2 [07]", no = 626, cue = 1, part = 1, line = 1, name = "[1 'WASH LIN'/11 '100']", sets = { { prop = "XGroup", from = "3", to = 4 } } },
-  { rule = "wash-width", sequence = "KEYS BUMPS 2 [07]", no = 626, cue = 2, part = 1, line = 1, name = "[1 'WASH LIN'/11 '100']", sets = { { prop = "XGroup", from = "3", to = 4 } } },
-  { rule = "wash-width", sequence = "KEYS BUMPS 2 [07]", no = 626, cue = 3, part = 1, line = 1, name = "[1 'WASH LIN'/11 '100']", sets = { { prop = "XGroup", from = "3", to = 4 } } },
-  { rule = "wash-width", sequence = "STROBE1 SHE BANGS [08]", no = 721, cue = 1, part = 1, line = 2, name = "[2 'WASH GRID']", sets = { { prop = "XGroup", from = "3", to = 4 } } },
-  { rule = "wash-width", sequence = "STROBE1 SHE BANGS [08]", no = 721, cue = 1, part = 1, line = 3, name = "[2 'WASH GRID'/3 'OPEN WIDE']", sets = { { prop = "XGroup", from = "3", to = 4 } } },
-  { rule = "strobe-steps", sequence = "BUMP VERSE1 FREDAG [01]", no = 256, cue = 1, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 } } },
-  { rule = "strobe-steps", sequence = "BUMP VERSE1 FREDAG [01]", no = 256, cue = 2, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 } } },
-  { rule = "strobe-steps", sequence = "BUMP VERSE1 FREDAG [01]", no = 256, cue = 3, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "3", to = 5 } } },
-  { rule = "strobe-steps", sequence = "BUMP VERSE1 FREDAG [01]", no = 256, cue = 3, part = 1, line = 2, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "4", to = 6 } } },
-  { rule = "strobe-steps", sequence = "BUMP1 FREESTYLA [01]", no = 701, cue = 1, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 } } },
-  { rule = "strobe-steps", sequence = "BUMP1 FREESTYLA [01]", no = 701, cue = 2, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "3", to = 5 } } },
-  { rule = "strobe-steps", sequence = "BUMP1 FREESTYLA [01]", no = 701, cue = 3, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 } } },
-  { rule = "strobe-steps", sequence = "BUMP1 FREESTYLA [01]", no = 701, cue = 4, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "4", to = 6 } } },
-  { rule = "strobe-steps", sequence = "KEYS BUMP 2 GUILTY GO", no = 660, cue = 1, part = 1, line = 1, name = "[9 'STROBE LIN'/11 '100']", sets = { { prop = "XGroup", from = "5", to = 6 } } },
-  { rule = "strobe-steps", sequence = "KEYS BUMP 2 GUILTY GO", no = 660, cue = 2, part = 1, line = 1, name = "[9 'STROBE LIN'/11 '100']", sets = { { prop = "XGroup", from = "5", to = 6 } } },
-  { rule = "strobe-steps", sequence = "KEYS BUMP 2 GUILTY GO", no = 660, cue = 3, part = 1, line = 1, name = "[9 'STROBE LIN'/11 '100']", sets = { { prop = "XGroup", from = "5", to = 6 }, { prop = "X", from = "3", to = 5 } } },
-  { rule = "strobe-steps", sequence = "KEYS BUMP 2 GUILTY GO", no = 660, cue = 4, part = 1, line = 1, name = "[9 'STROBE LIN'/11 '100']", sets = { { prop = "XGroup", from = "5", to = 6 }, { prop = "X", from = "4", to = 6 } } },
-  { rule = "strobe-steps", sequence = "KEYS BUMP 2 GUILTY GO", no = 660, cue = 5, part = 1, line = 1, name = "[9 'STROBE LIN'/11 '100']", sets = { { prop = "XGroup", from = "5", to = 6 } } },
-  { rule = "strobe-steps", sequence = "MYSTISK INTRO BUMP [07]", no = 570, cue = 1, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 } } },
-  { rule = "strobe-steps", sequence = "MYSTISK INTRO BUMP [07]", no = 570, cue = 2, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "4", to = 6 } } },
-  { rule = "strobe-steps", sequence = "MYSTISK INTRO BUMP [07]", no = 570, cue = 3, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 } } },
-  { rule = "strobe-steps", sequence = "MYSTISK INTRO BUMP [07]", no = 570, cue = 4, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "3", to = 5 } } },
-  { rule = "strobe-steps", sequence = "STROBE G4", no = 5103, cue = 1, part = 1, line = 1, name = "[9 'STROBE LIN'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 } } },
-  { rule = "strobe-steps", sequence = "STROBE G4", no = 5103, cue = 2, part = 1, line = 1, name = "[9 'STROBE LIN'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "3", to = 5 } } },
-  { rule = "strobe-steps", sequence = "STROBE G4", no = 5103, cue = 3, part = 1, line = 1, name = "[9 'STROBE LIN'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 } } },
-  { rule = "strobe-steps", sequence = "STROBE G4", no = 5103, cue = 4, part = 1, line = 1, name = "[9 'STROBE LIN'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "4", to = 6 } } },
-  { rule = "strobe-steps", sequence = "SYNTH BUMP SWEET [07]", no = 576, cue = 1, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 } } },
-  { rule = "strobe-steps", sequence = "SYNTH BUMP SWEET [07]", no = 576, cue = 2, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "4", to = 6 } } },
-  { rule = "strobe-steps", sequence = "SYNTH BUMP SWEET [07]", no = 576, cue = 3, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 } } },
-  { rule = "strobe-steps", sequence = "SYNTH BUMP SWEET [07]", no = 576, cue = 4, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "3", to = 5 } } },
-  { rule = "strobe-steps-width", sequence = "SWEET DREAMS BLACKOUT CLAP [07]", no = 577, cue = 1, part = 1, line = 2, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XWidth", from = "4", to = 6 } } },
-  { rule = "strobe-steps-width", sequence = "SWEET DREAMS BLACKOUT CLAP [07]", no = 577, cue = 2, part = 1, line = 2, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XWidth", from = "4", to = 6 }, { prop = "X", from = "3", to = 5 } } },
-  { rule = "strobe-steps-width", sequence = "SWEET DREAMS BLACKOUT CLAP [07]", no = 577, cue = 3, part = 1, line = 2, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XWidth", from = "4", to = 6 } } },
-  { rule = "strobe-steps-width", sequence = "SWEET DREAMS BLACKOUT CLAP [07]", no = 577, cue = 4, part = 1, line = 2, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XWidth", from = "4", to = 6 }, { prop = "X", from = "4", to = 6 } } },
-  { rule = "wash-2-bump-halves", sequence = "WASH 2 BUMP", no = 5032, cue = 1, part = 2, line = 1, name = "[19 'WASH XY'/11 '100']", sets = { { prop = "XBlock", from = "None", to = 4 }, { prop = "XWings", from = "6", to = 1 } } },
-  { rule = "wash-2-bump-halves", sequence = "WASH 2 BUMP", no = 5032, cue = 2, part = 2, line = 1, name = "[19 'WASH XY'/11 '100']", sets = { { prop = "XBlock", from = "None", to = 4 }, { prop = "XWings", from = "6", to = 1 } } },
-  { rule = "strobe-thirds", sequence = "KEYS 3 SYNTH WAVE GO", no = 634, cue = 1, part = 1, line = 1, name = "1", sets = { { prop = "XWings", from = "None", to = 2 } } },
-  { rule = "strobe-thirds", sequence = "KEYS 3 SYNTH WAVE GO", no = 634, cue = 2, part = 1, line = 1, name = "[27 'STROBE XY'/11 '100']", sets = { { prop = "XWings", from = "None", to = 2 } } },
-  { rule = "strobe-thirds", sequence = "KEYS 3 SYNTH WAVE GO", no = 634, cue = 3, part = 1, line = 1, name = "[27 'STROBE XY'/11 '100']", sets = { { prop = "XWings", from = "None", to = 2 } } },
-  { rule = "strobe-thirds", sequence = "PERC1 [07]", no = 627, cue = 1, part = 1, line = 1, name = "[27 'STROBE XY'/11 '100']", sets = { { prop = "XWings", from = "None", to = 2 } } },
-  { rule = "strobe-thirds", sequence = "PERC1 [07]", no = 627, cue = 2, part = 1, line = 1, name = "[27 'STROBE XY'/11 '100']", sets = { { prop = "XWings", from = "None", to = 2 } } },
-  { rule = "strobe-thirds", sequence = "PERC1 [07]", no = 627, cue = 3, part = 1, line = 1, name = "[27 'STROBE XY'/11 '100']", sets = { { prop = "XWings", from = "None", to = 2 } } },
-  { rule = "wash-xy-width", sequence = "BUILD CHASE 2", no = 246, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/1 'Sine']", sets = { { prop = "XWidth", from = "12", to = 8 } } },
-  { rule = "wash-xy-width", sequence = "CHORUS CRAZY [08]", no = 710, cue = 1, part = 1, line = 4, name = "[19 'WASH XY'/1 'Sine']", sets = { { prop = "XWidth", from = "12", to = 8 } } },
-  { rule = "wash-xy-width", sequence = "DANS PÅ BORDET BUILD", no = 202, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/4 'Ramp Down']", sets = { { prop = "XWidth", from = "12", to = 8 } } },
-  { rule = "wash-xy-width", sequence = "DIM2 FAST SHE BANGS [08]", no = 718, cue = 1, part = 1, line = 2, name = "[19 'WASH XY'/5 'Snap']", sets = { { prop = "XWidth", from = "12", to = 8 } } },
-  { rule = "wash-xy-width", sequence = "FREADG CHORUS#2", no = 247, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/19 'Flyout']", sets = { { prop = "XWidth", from = "12", to = 8 } } },
-  { rule = "wash-xy-width", sequence = "FREESTYLA DIM1 [08]", no = 698, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/1 'Sine']", sets = { { prop = "XWidth", from = "12", to = 8 } } },
-  { rule = "phaser-scaling", sequence = "CHORUS CRAZY [08]", no = 710, cue = 1, part = 1, line = 2, name = "[19 'WASH XY'/18 'Relative Sine']", sets = { { prop = "XGroup", from = "6", to = 8 } } },
-  { rule = "phaser-scaling", sequence = "CHORUS DANS [01]", no = 204, cue = 1, part = 1, line = 1, name = "[1 'WASH LIN'/3 'Ramp Up']", sets = { { prop = "XGroup", from = "6", to = 8 }, { prop = "Measure", from = "2.00", to = 2.6667 } } },
-  { rule = "phaser-scaling", sequence = "CRAZY TILT1 [08]", no = 708, cue = 1, part = 1, line = 2, name = "[19 'WASH XY'/18 'Relative Sine']", sets = { { prop = "XGroup", from = "6", to = 8 } } },
-  { rule = "phaser-scaling", sequence = "DANS PÅ BORDET BUILD", no = 202, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/4 'Ramp Down']", sets = { { prop = "SpeedX", from = "120.00 BPM", to = 90 } } },
-  { rule = "phaser-scaling", sequence = "DIM1 LETS GET [08]", no = 716, cue = 1, part = 1, line = 1, name = "[20 'WASH SYM'/5 'Snap']", sets = { { prop = "Measure", from = "2.00", to = 2.6667 } } },
-  { rule = "phaser-scaling", sequence = "DIM2 FAST SHE BANGS [08]", no = 718, cue = 1, part = 1, line = 2, name = "[19 'WASH XY'/5 'Snap']", sets = { { prop = "Measure", from = "2.00", to = 2.6667 } } },
-  { rule = "phaser-scaling", sequence = "DIM2 FREESTYLA [08]", no = 703, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/5 'Snap']", sets = { { prop = "Measure", from = "2.00", to = 2.6667 } } },
-  { rule = "phaser-scaling", sequence = "FEM FINE SLOW SIN [01] DEL2", no = 250, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/1 'Sine']", sets = { { prop = "XGroup", from = "6", to = 8 } } },
-  { rule = "phaser-scaling", sequence = "FREAD VERSE 1 KNIPS [01]", no = 251, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/4 'Ramp Down']", sets = { { prop = "Measure", from = "3.00", to = 4 } } },
-  { rule = "phaser-scaling", sequence = "FREADG CHORUS#2", no = 247, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/19 'Flyout']", sets = { { prop = "Measure", from = "3.00", to = 4 } } },
-  { rule = "phaser-scaling", sequence = "FREESTYLA DIM1 [08]", no = 698, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/1 'Sine']", sets = { { prop = "XGroup", from = "6", to = 8 } } },
-  { rule = "phaser-scaling", sequence = "INTRO DIM 2 SANG 2 [07]", no = 583, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/6 'Trapeze']", sets = { { prop = "XGroup", from = "6", to = 8 }, { prop = "Measure", from = "2.50", to = 3.3333 } } },
-  { rule = "phaser-scaling", sequence = "KLAPP CHASE FREDAG", no = 255, cue = 1, part = 1, line = 2, name = "[19 'WASH XY'/4 'Ramp Down']", sets = { { prop = "XGroup", from = "3", to = 4 }, { prop = "Measure", from = "3.00", to = 4 } } },
-  { rule = "phaser-scaling", sequence = "SANG 2 CHORUS [07]", no = 581, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/19 'Flyout']", sets = { { prop = "XGroup", from = "6", to = 8 }, { prop = "Measure", from = "8.00", to = 10.6667 } } },
-  { rule = "phaser-scaling", sequence = "SLOW INTRO PT [07]", no = 571, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/14 'Circle']", sets = { { prop = "XGroup", from = "6", to = 8 } } },
-  { rule = "phaser-scaling", sequence = "SWEET DREAMS CHASE FASTER [07]", no = 573, cue = 1, part = 1, line = 1, name = "DIM", sets = { { prop = "XGroup", from = "6", to = 8 }, { prop = "Measure", from = "2.00", to = 2.6667 } } },
-  { rule = "phaser-scaling", sequence = "SWEET DREAMS CHASE FASTER [07]", no = 573, cue = 1, part = 1, line = 3, name = "[19 'WASH XY'/18 'Relative Sine']", sets = { { prop = "XGroup", from = "6", to = 8 } } },
-  { rule = "phaser-scaling", sequence = "SWEET DREAMS CHASE [07]", no = 572, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/5 'Snap']", sets = { { prop = "XGroup", from = "6", to = 8 }, { prop = "Measure", from = "3.00", to = 4 } } },
-  { rule = "phaser-scaling", sequence = "SWEET DREAMS CHASE [07]", no = 572, cue = 1, part = 1, line = 3, name = "[19 'WASH XY'/18 'Relative Sine']", sets = { { prop = "XGroup", from = "6", to = 8 } } },
+  { rule = "blind-g4-2-block", sequence = "BLIND G4#2", no = 5119, cue = 1, part = 1, line = 1, name = "[30 'BLINDER SYM'/11 '100']", sets = { { prop = "XBlock", from = "None", to = 3 } } },
+  { rule = "blind-g4-2-block", sequence = "BLIND G4#2", no = 5119, cue = 2, part = 1, line = 1, name = "[30 'BLINDER SYM'/11 '100']", sets = { { prop = "XBlock", from = "None", to = 3 } } },
+  { rule = "blind-g4-2-block", sequence = "BLIND G4#2", no = 5119, cue = 3, part = 1, line = 1, name = "[30 'BLINDER SYM'/11 '100']", sets = { { prop = "XBlock", from = "None", to = 3 } } },
+  { rule = "blind-g4-2-block", sequence = "BLIND G4#2", no = 5119, cue = 4, part = 1, line = 1, name = "[30 'BLINDER SYM'/11 '100']", sets = { { prop = "XBlock", from = "None", to = 3 } } },
 }
 -- END GENERATED: recipes
 

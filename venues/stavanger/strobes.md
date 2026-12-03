@@ -16,7 +16,7 @@ Analysis 2026-12-03, from the baseline and patched inventories. The rules are in
 ## Groups (rules.yaml)
 - **Six slots, left to right:** 301, 304, 302, 306 (dummy), 305, 303.
   - Used by STROBE LIN, GRID, XY and SYM. SYM was in LIN order in the base show, so it stays that way.
-  - GRID and XY: X is the column rank (no empty columns) and Y is the row (riser / floor), until the gap check below is done.
+  - GRID and XY: X is the column rank (no empty columns) and Y is the row (riser / floor), until the XY spacing is decided (the gap check below found that gaps count).
 - **LEFT:** 301 and 304. **RIGHT:** 305 and 303. The centre strobe and the dummy are in neither, so L/R bumps stay symmetric and 302 stays dark in them.
 - **STROBE ALL (new):** all the Atomics, i.e. 301–305, dummy 306 and the 12 VDOs 401–412. The dummy keeps the grid symmetric: 5 columns on each side of the centre.
 
@@ -38,10 +38,19 @@ Total: 94 lines. 39 need a rule (25 + 4 + 6 + 4); the rest work as they are.
 ### Why "outer four" for the single steps
 The bumps are tied to four musical hits, so they keep four steps. Group 6 makes each slot its own group. X 1, 2, 5, 6 lights 301, 304, 305, 303: the same left-to-right walk as the old four strobes, and 302 is left out. A five-step version with 302 would need an extra cue in each bump sequence.
 
-## Open: do MAtricks count empty grid columns? (gap check)
-This decides the XY/GRID grids and the DANS PÅ BORDET remap. The old STROBE XY had its strobes at grid X 7, 9, 10 and 12, and the base show points both ways:
-- **CHORUS** (Group 3 + Wings 2, X=1 and X=3) only lights two different pairs if gaps count.
-- **KEYS 3 SYNTH WAVE GO** (Group 3, X = 1…3) would have a dark X=2 step if gaps count.
+## Gap check: MAtricks count empty grid columns (verified 2026-12-03)
+**Result: gaps count.** Martin ran the test below in onPC 2.5.1.1 (selection at X 0, 2, 3, 5; X Group 3; Highlight on), stepping with Next:
+1. all four (no step yet)
+2. 301 + 302 (X 1: columns 0 and 3)
+3. none (X 2: the empty columns 1 and 4)
+4. 304 + 305 (X 3: columns 2 and 5)
+5. 301 + 302 again (Next wraps from the last step to X 1)
+
+With X Group set, the selection grid folds the cells into group positions (301/302 in one cell, 304/305 in another, the empty position between them).
+
+So the base show's gapped grids behaved by stage position: CHORUS lit two different pairs, and KEYS 3 SYNTH WAVE GO really had a dark X=2 step. In the base show only the **XY** groups had gaps (WASH XY at X −2, 0, 2, 5, 7, 9; STROBE XY at 7, 9, 10, 12; BLINDER XY at 0, 2, 4, 6). GRID, LIN and SYM were dense. The groups built on 2026-12-03 are all dense, XY included: deciding whether XY goes back to stage spacing is the next step.
+
+An earlier try that set X (the step) instead of X Group gave single strobes per step; ignore it.
 
 **Test (2 minutes, by hand, programmer only).** STROBE XY has no gaps since the group build (2026-12-03 07:32), so build a selection with gaps on the command line:
 1. `ClearSelection`
@@ -51,12 +60,12 @@ This decides the XY/GRID grids and the DANS PÅ BORDET remap. The old STROBE XY 
 5. `Grid 5/0`, then `Fixture 305.1`
 
 That puts strobes at X 0, 2, 3 and 5, with gaps at 1 and 4. Then set MAtricks X Group 3, step through X with Next, and note which strobes light:
-- **Gaps count:** step 1 lights 301 + 302, step 2 is dark, step 3 lights 304 + 305. The grids keep the true stage columns (1, 5, 9, 10, 13, 17), the rules are reworked for those, and `groups` runs again.
+- **Gaps count:** step 1 lights 301 + 302, step 2 is dark, step 3 lights 304 + 305. (This is what happened.)
 - **Gaps don't count:** step 1 lights 301 + 305, step 2 lights 304, step 3 lights 302. The dense grids stand, and so do the rules above.
 
 ## Order of work
 1. ~~`WOT_Tools stored`~~ done 2026-12-03: three parts. Decide: copy a neighbour's values to 302 there, or convert those parts to recipe lines.
-2. Gap check, by hand.
+2. ~~Gap check, by hand~~ done 2026-12-03: gaps count (above). Open: XY by stage spacing or dense.
 3. ~~Group builder~~ done 2026-12-03 07:32 (`groups apply`, `reports/patched/WOT_tools_groups_20261203_073210.json`): every strobe group holds 301, 304, 302, 306, 305, 303 (the [Beam Strb] parts) in its target cells, and STROBE ALL is group 67. The grids are dense until the gap check (step 2) says otherwise.
 4. Rules engine: dry run (a diff per line), then apply `strobe-steps` and `strobe-thirds`, and the two `check` rules once they're settled.
 5. Cook, then play the sequences named above and look at them.

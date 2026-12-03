@@ -183,7 +183,7 @@ roles:
 # - layout: lin  = one row in column order (units in the same column: top to bottom, LX -> RISER -> FLOOR).
 # - layout: grid = X = column rank within the group (no empty columns), Y = row (LX / RISER / FLOOR).
 #   XY uses grid too for now. MAtricks do count empty grid columns (verified 2026-12-03, strobes.md);
-#   whether XY gets stage spacing back is open.
+#   XY stays dense (Martin, 2026-12-03): every step lights something, and the rules count units.
 # - layout: sym  = centre-out mirror, as WASH SYM and SPOT SYM in the base show: the left half
 #   from the centre outwards, then the right half from the outside in.
 # - side: left / right = units left / right of centre column 9. The centre column and dummies are in neither.

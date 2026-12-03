@@ -16,7 +16,7 @@ Analysis 2026-12-03, from the baseline and patched inventories. The rules are in
 ## Groups (rules.yaml)
 - **Six slots, left to right:** 301, 304, 302, 306 (dummy), 305, 303.
   - Used by STROBE LIN, GRID, XY and SYM. SYM was in LIN order in the base show, so it stays that way.
-  - GRID and XY: X is the column rank (no empty columns) and Y is the row (riser / floor), until the XY spacing is decided (the gap check below found that gaps count).
+  - GRID and XY: X is the column rank (no empty columns) and Y is the row (riser / floor), XY stays dense too (decided 2026-12-03, see the gap check below).
 - **LEFT:** 301 and 304. **RIGHT:** 305 and 303. The centre strobe and the dummy are in neither, so L/R bumps stay symmetric and 302 stays dark in them.
 - **STROBE ALL (new):** all the Atomics, i.e. 301–305, dummy 306 and the 12 VDOs 401–412. The dummy keeps the grid symmetric: 5 columns on each side of the centre.
 
@@ -50,6 +50,13 @@ With X Group set, the selection grid folds the cells into group positions (301/3
 
 So the base show's gapped grids behaved by stage position: CHORUS lit two different pairs, and KEYS 3 SYNTH WAVE GO really had a dark X=2 step. In the base show only the **XY** groups had gaps (WASH XY at X −2, 0, 2, 5, 7, 9; STROBE XY at 7, 9, 10, 12; BLINDER XY at 0, 2, 4, 6). GRID, LIN and SYM were dense. The groups built on 2026-12-03 are all dense, XY included: deciding whether XY goes back to stage spacing is the next step.
 
+**Decision (Martin, 2026-12-03): XY stays dense.** The base show's gaps helped some lines and broke others:
+- **Broken by the gaps:** CLAP 1 [07] (BLINDER XY at 0, 2, 4, 6, Group 4, X 1/3/2/4): X 2 and X 4 fall on empty columns, so 2 of 4 claps were dark. PERC1 [07] (STROBE XY, Group 3): only two of three positions hold strobes, so one hit is dark. Both work dense.
+- **Needed the gaps:** CHORUS BUMPS DANS (Group 3 + Wings 2, X 1 and X 3) with 4 strobes. With the 6 dense slots it lights the outer pair, then the centre, so it works anyway.
+- **Position-based waves:** the WASH XY phasers with Width 12 matched its 12-column span (one wave across the stage). On 8 dense washes, Width 12 covers 8/12 of a wave, so a rule sets Width to the unit count. The 4 SPOT XY lines with Width 12 were half a wave in the base show too (dense grid): decide them separately.
+- Dense grids plus rules behave the same at every venue; stage spacing would tie each effect to the venue's columns.
+- Not tested: whether MAtricks count from the leftmost fixture or from grid X 0 (the test started at 0). The findings above hold either way.
+
 An earlier try that set X (the step) instead of X Group gave single strobes per step; ignore it.
 
 **Test (2 minutes, by hand, programmer only).** STROBE XY has no gaps since the group build (2026-12-03 07:32), so build a selection with gaps on the command line:
@@ -65,7 +72,7 @@ That puts strobes at X 0, 2, 3 and 5, with gaps at 1 and 4. Then set MAtricks X 
 
 ## Order of work
 1. ~~`WOT_Tools stored`~~ done 2026-12-03: three parts. Decide: copy a neighbour's values to 302 there, or convert those parts to recipe lines.
-2. ~~Gap check, by hand~~ done 2026-12-03: gaps count (above). Open: XY by stage spacing or dense.
+2. ~~Gap check, by hand~~ done 2026-12-03: gaps count (above). XY stays dense (decided).
 3. ~~Group builder~~ done 2026-12-03 07:32 (`groups apply`, `reports/patched/WOT_tools_groups_20261203_073210.json`): every strobe group holds 301, 304, 302, 306, 305, 303 (the [Beam Strb] parts) in its target cells, and STROBE ALL is group 67. The grids are dense until the gap check (step 2) says otherwise.
 4. Rules engine: dry run (a diff per line), then apply `strobe-steps` and `strobe-thirds`, and the two `check` rules once they're settled.
 5. Cook, then play the sequences named above and look at them.

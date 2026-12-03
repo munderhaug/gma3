@@ -137,7 +137,7 @@ Done (Dec 2026):
 - `tools/rig.py` (rig model from the rules: units, sides, 3D targets, GENERATED plugin blocks). `tools/check_patch.py` also checks 3D positions and LEFT/RIGHT sides, and skips `out_of_scope`
 - Stavanger: strobe analysis (`strobes.md`: no clone, four MAtricks rules) and Layout view plan (`layout-plan.md`)
 
-Now (Stavanger): Martin's 3D review (2026-12-03): spread the rig over the 10 m stage; floor units sat below and behind the deck. `space3d` now models the 10 × 6 m stage, applied 2026-12-03 01:16 (v0.2.1). Martin saves the show and checks the 3D view; for a visible riser, copy `Box 1` in the Patch and name it `RISER` (the next `positions` run sizes it). Layout views before groups (Martin, 2026-12-03), so the groups and the gap check can be checked in the layouts: the layout views are applied (2026-12-03 01:28). Martin checked them in onPC (band order right). Open: the dummy 206 and `QUANTUIM`, left in ALL and SPOT. Groups applied (2026-12-03 07:32, v0.4.4): all 45 targets at the rules' grids; recipes not re-cooked yet. Gap check done (2026-12-03): MAtricks count empty grid columns, so steps over gaps go dark. Decide whether the XY groups get stage spacing back (then `groups` runs again). Decide how 302 gets the hand-stored strobe values in 3 cue parts (`strobes.md`).
+Now (Stavanger): Martin's 3D review (2026-12-03): spread the rig over the 10 m stage; floor units sat below and behind the deck. `space3d` now models the 10 × 6 m stage, applied 2026-12-03 01:16 (v0.2.1). Martin saves the show and checks the 3D view; for a visible riser, copy `Box 1` in the Patch and name it `RISER` (the next `positions` run sizes it). Layout views before groups (Martin, 2026-12-03), so the groups and the gap check can be checked in the layouts: the layout views are applied (2026-12-03 01:28). Martin checked them in onPC (band order right). Open: the dummy 206 and `QUANTUIM`, left in ALL and SPOT. Groups applied (2026-12-03 07:32, v0.4.4): all 45 targets at the rules' grids; recipes not re-cooked yet. Gap check done (2026-12-03): MAtricks count empty grid columns, so steps over gaps go dark. XY stays dense (Martin, 2026-12-03; reasons in `strobes.md`), so the groups stand. Decide how 302 gets the hand-stored strobe values in 3 cue parts (`strobes.md`).
 
 Next, in order:
 1. ~~User runs `WOT_RecipeReport`~~ Done 2026-12-02.
@@ -146,15 +146,20 @@ Next, in order:
    - wash width: Groups 3 → 4, speed ×3/4 on step-locked effects
    - spot dummy
    - colour per role: an AMBER line added to blinder cues
+   - XY wave width: the WASH XY phasers with Width 12 get Width = unit count (decide the 4 SPOT XY Width 12 lines)
 4. ~~**Group and grid builder**~~ done 2026-12-03 07:32: `WOT_Tools groups` (v0.4.4) rebuilds the role groups from the rules' stage-map positions (`groups`, `group_select`; targets by `tools/rig.py groups --inventory <inventory>`), keeping numbers and names. Recipes are not re-cooked by it.
 5. **Cook and report:** cooks every sequence and lists the recipe lines that failed (red pots).
 6. **Preset coverage report:** presets with no values for a patched fixture type.
+
+Later, once the venue setup is done as a whole (Martin, 2026-12-03; not before):
+- **Role remapping review:** look for lines that would play better on another role's group. First case: the STROBE XY Group 3 lines (PERC1 [07] and the like) moved to PLATE GRID with Group 3, i.e. 3 steps of 4 VDOs top to bottom, in white.
+- **Bump groups instead of inline MAtricks:** give each bump step its own group (e.g. a group per hit of a four-hit strobe bump) and point the cue's recipe line at it with no X MAtricks. A new venue then changes group contents, which the rules-driven group builder already does, instead of MAtricks inside cue lists. Fits discrete bumps; phasers and chases keep MAtricks, which scale with the count. Costs: many more groups in the pool, and a one-time conversion of the existing bump lines.
 
 ## Open questions
 - Are the older song blocks SYNTH WAVE / GUILTY FINALE (without [07]/[08]) still used? They hold only stored values.
 - The 47 sequence lines with XGroup 3 + XWings 2 are the first candidates for the wash-width rule. Check which roles they belong to.
 - Does a fixture of type Dummy keep its slot in group grids and MAtricks? Check in onPC.
-- ~~Do MAtricks count empty grid columns?~~ Yes (verified 2026-12-03, `venues/stavanger/strobes.md`). Open instead: should the XY groups go back to stage spacing, as in the base show (only XY had gaps there), or stay dense?
+- ~~Do MAtricks count empty grid columns?~~ Yes (verified 2026-12-03, `venues/stavanger/strobes.md`). XY stays dense (decided 2026-12-03).
 
 ## Working with the user
 - Be concise. Lead with the answer. The user often reads on a phone.

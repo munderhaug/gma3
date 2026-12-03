@@ -37,7 +37,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.9.2"
+local VERSION = "0.9.3"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -2290,8 +2290,9 @@ end
 -- and list the units that get a value, with their values. Shows what an X step lights on today's rig
 -- (MAtricks semantics such as Width are not documented). Then the timecode events of these sequences.
 ------------------------------------------------------------------------------
-local LIT_SEQUENCES = { "PRE INTRO BUMPS [01]", "INTRO BUMPS SANG 4 [07]", "SWEET DREAMS BLACKOUT CLAP [07]", "WASH 2 BUMP" }
-local LIT_SELECT = "Fixture 101 Thru 108 + 301 Thru 306"
+local LIT_SEQUENCES = { "CHORUS BUMPS DANS [01]", "BLIND G4#2", "CLAP 1 [07]",
+                        "BUMP VERSE1 FREDAG [01]", "STROBE G4", "KEYS 3 SYNTH WAVE GO", "PERC1 [07]" }
+local LIT_SELECT = "Fixture 101 Thru 108 + 301 Thru 306 + 401 Thru 412"
 
 local function toolCueLit()
   report.cueLit = {}

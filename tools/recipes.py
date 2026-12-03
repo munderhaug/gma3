@@ -125,10 +125,16 @@ def main() -> int:
     ap.add_argument("--out")
     ap.add_argument("--plan")
     ap.add_argument("--write", help="plugin file: regenerate its GENERATED bumps block")
+    ap.add_argument("--baseline", help="inventory of the unpatched base show: design values for the phaser "
+                    "rule and for coverage, so the plan stays the same after an apply")
     a = ap.parse_args()
     rules = yaml.safe_load(Path(a.rules).read_text(encoding="utf-8"))
     inv = load(a.inventory)
     roles = rules["roles"]
+    base = {}
+    if a.baseline:
+        for bl in load(a.baseline)["lines"]:
+            base[(bl["owner"], bl["index"])] = bl
 
     lines, other_pools = [], collections.Counter()
     for l in inv["lines"]:
@@ -141,6 +147,8 @@ def main() -> int:
         l["_seq"], l["_no"] = m["seq"], int(m["no"])
         l["_cue"], l["_part"] = int(m["cue"]) / 1000, int(m["part"])
         l["_group"] = group_of(l)
+        bl = base.get((l["owner"], l["index"]))
+        l["_design"] = bl["props"] if bl and norm(bl["name"]) == norm(l["name"]) else None
         lines.append(l)
 
     out: list[str] = []
@@ -166,6 +174,9 @@ def main() -> int:
             continue
         hits = [l for l in lines if matches(rule, l, l["_group"])
                 and not (rule.get("skip_bumps") and norm(l["_seq"]) in bump_seqs)]
+        for l in lines:                    # applied already: the base show's values still match
+            if l["_design"] and matches(rule, {**l, "props": l["_design"]}, l["_group"]):
+                covered.add(id(l))
         check = bool(rule.get("check"))
         say("")
         say(f"## {rule['id']}{' (check only)' if check else ''}: {len(hits)} lines")
@@ -196,7 +207,7 @@ def main() -> int:
                              "group": l["_group"], "set": ch,
                              "from": {k: (p.get(k.upper()) or "").strip() for k in ch}})
 
-    plan += plan_phasers(rules, lines, plan, say, roles)
+    plan += plan_phasers(rules, lines, plan, say, roles, covered, bool(base))
     bump_plan = plan_bumps(rules, inv, lines, say, covered)
 
     # Colour per role: parts with a line on the role's groups that lack the colour line.
@@ -384,7 +395,8 @@ def clean(x: float):
     return int(x) if x == int(x) else x
 
 
-def plan_phasers(rules: dict, lines: list[dict], plan: list[dict], say, roles: dict) -> list[dict]:
+def plan_phasers(rules: dict, lines: list[dict], plan: list[dict], say, roles: dict, covered: set,
+                 base: bool = False) -> list[dict]:
     """Width and timing of phasers on roles whose count changed (rules: phaser_scaling)."""
     ps = rules.get("phaser_scaling")
     if not ps:
@@ -392,9 +404,6 @@ def plan_phasers(rules: dict, lines: list[dict], plan: list[dict], say, roles: d
     locked = {norm(x).lower() for x in ps.get("step_locked_shapes") or []}
     smooth = {norm(x).lower() for x in ps.get("smooth_shapes") or []}
     bump_seqs = {norm(b["sequence"]) for b in rules.get("bumps") or []}
-    planned = collections.defaultdict(dict)          # (owner, index) -> sets from earlier rules
-    for c in plan:
-        planned[(c["owner"], c["index"])].update(c["set"])
     out, rows = [], []
     for l in sorted(lines, key=lambda l: (l["_seq"], l["_cue"], l["_part"], l["index"])):
         r = role_of(l["_group"], roles)
@@ -403,20 +412,22 @@ def plan_phasers(rules: dict, lines: list[dict], plan: list[dict], say, roles: d
         if ps.get("skip_bumps") and norm(l["_seq"]) in bump_seqs:
             continue
         n, new_n = roles[r].get("design_count"), unit_count(r, roles)
-        p, before = l["props"], planned[(l["owner"], l["index"])]
+        cur = l["props"]
+        if base and not l["_design"]:
+            rows.append((l, norm(cur.get("SHAPE")), "?", None, None, 1, n, new_n, None, None, "", {},
+                         ["no base-show line to take design values from: by hand"]))
+            continue
+        p = l["_design"] or cur                          # design values: the plan stays the same after an apply
         g_old = mval(p, "XGroup")
-        g_now = before.get("XGroup", g_old)              # after the rules applied earlier
         wings = mval(p, "XWings") or 1
         shape = norm(p.get("SHAPE") or p.get("VALUES") or p.get("PRESET"))
         sets, notes = {}, []
-        g_new = g_now
+        g_new = g_old
         if g_old is None:
             pass                                         # per unit: scales by itself
-        elif g_now != g_old:
-            notes.append(f"Group {g_old} -> {g_now} by an earlier rule")
         elif n % g_old == 0 and (g_old * new_n) % n == 0:
             g_new = g_old * new_n // n
-            if g_new != g_old:
+            if g_new != mval(cur, "XGroup"):
                 sets["XGroup"] = g_new
         else:
             notes.append(f"Group {g_old} doesn't split {n} units evenly: width left as is")
@@ -426,21 +437,27 @@ def plan_phasers(rules: dict, lines: list[dict], plan: list[dict], say, roles: d
         measure, speed, master = num(p.get("MEASURE")), num(p.get("SPEEDX")), norm(p.get("SPEEDMASTEROVERRIDE"))
         master = "" if master in ("", "None") else master
         kind = "step" if shape.lower() in locked else "smooth" if shape.lower() in smooth else "?"
+        def differs(key, target):
+            now = num(cur.get(key.upper()))
+            return now is None or abs(now - target) > 0.006
         if kind == "step" and ratio != 1:
             if measure:
-                sets["Measure"] = clean(measure * ratio)
+                if differs("Measure", measure * ratio):
+                    sets["Measure"] = clean(measure * ratio)
             elif not master:
-                sets["SpeedX"] = clean(speed / ratio)
+                if differs("SpeedX", speed / ratio):
+                    sets["SpeedX"] = clean(speed / ratio)
             else:
                 notes.append("no Measure on the line and a speed master: timing by hand")
         elif kind == "?":
             notes.append(f"shape {shape!r} not classified: timing by hand")
+        covered.add(id(l))
         rows.append((l, shape, kind, g_old, g_new, wings, steps_old, steps_new, measure, speed, master, sets, notes))
         if sets:
             out.append({"rule": "phaser-scaling", "owner": l["owner"], "index": l["index"], "line": l["name"],
                         "sequence": l["_seq"], "sequenceNo": l["_no"], "cue": l["_cue"], "part": l["_part"],
                         "group": l["_group"], "set": sets,
-                        "from": {k: (p.get(k.upper()) or "").strip() for k in sets}})
+                        "from": {k: (cur.get(k.upper()) or "").strip() for k in sets}})
     say("")
     say(f"## phaser-scaling: {len(rows)} phasers on {', '.join(ps.get('roles') or [])}, {len(out)} to change")
     say("- Width keeps the design's units per step; step-locked shapes keep the design's step length "

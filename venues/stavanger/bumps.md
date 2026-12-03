@@ -35,3 +35,9 @@ Not yet known: the command form to set a recipe line's X in a copied cue (discov
 ## Dry run, 12:32 (v0.7.1, `reports/patched/WOT_tools_bumps_20261203_123236.json`)
 - 4 sequences, 37 copies and sets, no warnings, syntax check OK.
 - BUMP1 KEYS SANG 3 [07] 3 → 4 (6 sets + cue 4); WASH 4 BUMP 3 → 4 (3 + cue 4); BUMP2 SHE BANGS [08] 3 → 12 (4 + cues 4–12); INTRO BUMP LETS GET [08] 3 → 12 (4 + cues 4–12, hold cue 2.1 kept).
+
+## Applied, 12:36 (v0.7.1, `reports/patched/WOT_tools_bumps_20261203_123627.json`)
+- Confirmed by Martin in onPC (dialog open 73 s). One undo: `WOT bumps Stavanger`.
+- 20 cue copies (cue 1 → new cues), 67 line sets (XGroup/X), 0 failed.
+- Read-back: BUMP1 KEYS SANG 3 [07] 4 cues, WASH 4 BUMP 4, BUMP2 SHE BANGS [08] 12, INTRO BUMP LETS GET [08] 12 + hold cue 2.1; 0 sets left, 0 failed cooks, nothing else changed.
+- To do: Martin plays the timecode passages (SYNTH WAVE [07], SHE BANGS, GUILTY FINALE [08]) and checks the rotation by eye, then saves the show.

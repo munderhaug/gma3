@@ -67,6 +67,10 @@
 - **`groups apply`** (`WOT_tools_groups_20261203_101759.json`, Martin confirmed in onPC): 2 stores under one undo (`WOT groups stavanger`), 0 failed, 0 unexpected changes, no store-made property changes. Both groups read back at their targets.
 - **Check** (`WOT_tools_groups_20261203_101807.json`): a fresh dry run reads all 45 targets as the same.
 
+## WOT_Tools groups: SYM clockwise by rule (2026-12-03 10:47)
+- **Why:** the grid conventions (`docs/conventions.md`) make every SYM group clockwise as seen from FOH, derived by `tools/rig.py` instead of a fixed list. The rule reproduces the VDO loop applied at 10:17.
+- **`groups` dry run** (`WOT_tools_groups_20261203_104745.json`, over OSC): 43 same, 2 to change: 20 WASH SYM (105, 106, 107, 108, 101, 102, 103, 104) and 22 SPOT SYM (206, 202, 205, 203, 201, 204). Both selections built as their targets. Nothing stored.
+
 ## Findings
 - **Patch matches the rules:** all 32 role FIDs have the right type, mode and DMX address; the dummies 206 and 306 are unpatched.
 - **Dummies are the role's own type** (Viper / Atomic 3K LED, no DMX), not the Dummy fixture type from the stage map.

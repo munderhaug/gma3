@@ -22,8 +22,8 @@ Planned, in order (see CLAUDE.md):
 | `Plugin "WOT_Tools"` (or an unknown argument) | No | Help: writes a report that echoes the argument it received |
 | `Plugin "WOT_Tools" "stored"` | No (changes the programmer selection, then clears it) | Runs SelFix on each cue part with hand-stored values and lists its fixtures |
 | `Plugin "WOT_Tools" "layouts"` | No | Dumps the Layout pool (every element and its properties) and the Plugin pool |
-| `Plugin "WOT_Tools" "positions"` | One no-op command, under its own undo | Dry run: current vs target 3D position per fixture. Sets one dummy's PosY to the value it already has, to check the command syntax |
-| `Plugin "WOT_Tools" "positions apply"` | Yes: asks first, one undo (`Oops` reverts it) | Sets PosX/Y/Z and RotX/Y/Z of the rig fixtures to the targets (`space3d` in the rules), then reads them back |
+| `Plugin "WOT_Tools" "positions"` | No-op commands, each under its own undo | Dry run: current vs target 3D position per fixture and per scene object (stage deck, truss). Sets one dummy's PosY, and one scene object's property, to the value it already has, to check the command syntax and find the object address form |
+| `Plugin "WOT_Tools" "positions apply"` | Yes: asks first, one undo (`Oops` reverts it) | Sets PosX/Y/Z and RotX/Y/Z of the rig fixtures, and position and scale of the scene objects, to the targets (`space3d` in the rules), then reads them back |
 
 The targets are a GENERATED block in `WOT_Tools.lua`, made by `tools/rig.py` from `venues/<venue>/rules.yaml`.
 

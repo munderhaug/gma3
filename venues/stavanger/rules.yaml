@@ -11,25 +11,42 @@ layout:
   columns: 17                       # 1..17, left to right; all rows share them
   centre_column: 9                  # every row shares centre column 9
 
-# 3D positions (Patch PosX/PosY/PosZ in metres, RotX/RotY/RotZ in degrees), made by tools/rig.py.
-# Scale from plot.png: the riser (1 m) and the LX height (5 m) give 55 px/m, so one stage-map
-# column is 0.45 m and neighbouring units stand 0.90 m apart. X = (column - 9) * 0.45; X 0 is the centre.
-# Z is measured from the ground (Martin, 2026-12-03): stage floor 0.8 m, riser 1.8 m (1 m above the
-# stage floor), LX truss 5.8 m (5 m above the stage floor). Stand heights for the VDOs are read off the plot.
-# Y (depth) isn't on the plot: 0 for every unit for now. The audience is at -Y.
+# 3D positions (Patch PosX/PosY/PosZ in metres, RotX/RotY/RotZ in degrees) and the 3D scene objects,
+# made by tools/rig.py and set by WOT_Tools positions. 3D models are centred on their position.
+# Stage (Martin, 2026-12-03): 10 m wide, 6 m deep, deck 0.8 m above the ground. The 17 stage-map
+# columns spread evenly across the 10 m: X = (column - 9) * 10/17 (0.59 m). X 0 is the centre and
+# the outer units sit 0.3 m in from the edges.
+# Z from the ground: stage floor 0.8 m, riser top 1.8 m (1 m riser), LX truss centre 5.8 m (5 m above
+# the stage floor; the FD34 truss is 0.29 m tall). Units stand on these surfaces; the small extra
+# heights are the fixture bases (estimates: check in the 3D view). VDO stand heights are off the plot.
+# Y (depth; the audience is at -Y): the stage runs from Y 0 (back) to -6 (front). The riser runs
+# along the back, 2 m deep (a guess); floor units stand 1 m in front of it. The LX truss stays
+# above the back edge (Y 0), as in the base show.
 # Rotation follows the base show: 0/0/0 points the beam down (hanging). Moving heads on the truss
-# 0/0/180; Atomics 90/0/180 and VDOs -90/0/0 point at the audience; standing moving heads 180/0/180
-# (upside down from hanging; check in the 3D view).
+# 0/0/180; Atomics 90/0/180 and VDOs -90/0/0 point at the audience; standing moving heads 180/0/180.
 space3d:
-  column_pitch_m: 0.45
-  y_m: 0.0
+  stage: {width_m: 10.0, depth_m: 6.0, height_m: 0.8, back_y_m: 0.0}
+  riser: {height_m: 1.0, depth_m: 2.0}
+  truss_z_m: 5.8
+  rows: {LX: 0.0, RISER: -1.0, FLOOR: -3.0}          # Y (m) per stage-map row
   mounts:                           # Z (m) and [RotX, RotY, RotZ] per role and row
-    WASH:    {LX: {z: 5.8, rot: [0, 0, 180]}}                 # hanging under the truss
-    SPOT:    {RISER: {z: 1.8, rot: [180, 0, 180]}, FLOOR: {z: 0.8, rot: [180, 0, 180]}}   # standing
-    STROBE:  {RISER: {z: 1.8, rot: [90, 0, 180]}, FLOOR: {z: 0.8, rot: [90, 0, 180]}}
-    BLINDER: {LX: {z: 6.2, rot: [-90, 0, 0]},                # on top of the truss
-              RISER: {z: 2.75, rot: [-90, 0, 0]},            # on stands, about 0.95 m above the riser
-              FLOOR: {z: 1.5, rot: [-90, 0, 0]}}             # on stands, about 0.7 m above the stage floor
+    WASH:    {LX: {z: 5.6, rot: [0, 0, 180]}}                    # hanging just under the truss (bottom 5.65)
+    SPOT:    {RISER: {z: 1.85, rot: [180, 0, 180]}, FLOOR: {z: 0.85, rot: [180, 0, 180]}}   # standing
+    STROBE:  {RISER: {z: 1.9, rot: [90, 0, 180]}, FLOOR: {z: 0.9, rot: [90, 0, 180]}}
+    BLINDER: {LX: {z: 6.1, rot: [-90, 0, 0]},                   # on top of the truss (top 5.95)
+              RISER: {z: 2.75, rot: [-90, 0, 0]},               # on stands, about 0.95 m above the riser
+              FLOOR: {z: 1.5, rot: [-90, 0, 0]}}                # on stands, about 0.7 m above the stage floor
+  # Scene objects in the patch (no FID), matched by name. shape: stage / riser are sized from the
+  # numbers above (fixture type Box is a 1 m cube scaled by ScaleX/Y/Z); z: truss sets only the
+  # height. optional: skipped when the patch has no object of that name.
+  objects:
+    - {name: "Box 1", shape: stage}                     # the stage deck (base show: 12 x 4 x 1 m at Z 0.8, top 1.3 m)
+    - {name: "RISER", shape: riser, optional: true}     # to see the riser: copy Box 1 in the Patch, name it RISER
+    - {name: "eurotruss_FD34-300 1",   z: truss}
+    - {name: "eurotruss_FD34-300 2",   z: truss}
+    - {name: "eurotruss_FD34-300 2#2", z: truss}
+    - {name: "eurotruss_FD34-300 3",   z: truss}
+    - {name: "eurotruss_FD34-300 4",   z: truss}
 
 # Patched fixtures this project leaves alone.
 out_of_scope:

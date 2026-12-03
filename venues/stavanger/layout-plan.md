@@ -20,12 +20,12 @@ Goal: in every layout view, each fixture sits where it is on `plot.png`, and the
 
 | Band | Height (3D Z) | Units |
 | --- | --- | --- |
-| LX, on the truss | 6.2 m | VDO 401–404 (cols 3, 7, 11, 15) |
-| LX, under the truss | 5.8 m | Wash 101–108 (cols 2–16, even) |
+| LX, on the truss | 6.1 m | VDO 401–404 (cols 3, 7, 11, 15) |
+| LX, under the truss | 5.6 m | Wash 101–108 (cols 2–16, even) |
 | Riser stands | 2.75 m | VDO 405–408 |
-| Riser | 1.8 m | Spot 201, 202; strobe 301, 302, 303 |
+| Riser | 1.85–1.9 m | Spot 201, 202; strobe 301, 302, 303 |
 | Floor stands | 1.5 m | VDO 409–412 |
-| Floor | 0.8 m | Spot 203, 204, 205; strobe 304, 305 |
+| Floor | 0.85–0.9 m | Spot 203, 204, 205; strobe 304, 305 |
 
 **Per layout:**
 - **ALL:** the 30 real units.
@@ -54,7 +54,7 @@ If you'd rather have your stage map's 3 rows × 17 columns (VDOs in the same row
 5. **Verify.** Rerun the dry run (nothing left to move), then look at each layout view next to `plot.png`.
 
 ## Why not arrange from 3D in onPC
-The 3D positions have depth Y = 0 for every unit (the plot has no depth). Arranging from a top view would put every unit on one line. The plot is a front view, so the targets come from the rules.
+The 3D model has only three depth rows (LX 0, riser −1, floor −3 m), so a top view shows three lines, not the plot. The plot is a front view, so the targets come from the rules.
 
 ## Order
 The 3D positions go first (`positions`, then `positions apply`). The layouts use the same rig model, so they follow once discovery has shown the element properties.

@@ -61,6 +61,10 @@
 - **Undo:** the stores are two oops steps named `WOT groups stavanger` (07:25, 5 groups; 07:32, 38 groups). Each run's check, the check run at 07:32:41, and any selections made by hand in between are oops steps of their own (selection only). Reverting everything takes Oops back through all of them.
 - **Not done by the tool:** recipes are not re-cooked, and MAtricks are unchanged. The PLATE XY effects were built for 40 units; the rules engine adapts them.
 
+## WOT_Tools groups: BLINDER/PLATE SYM order (2026-12-03 10:16)
+- **Why:** BLINDER SYM and PLATE SYM were built as 4 × 3 grids. Martin's order goes in as BLINDER `sym_order` in `rules.yaml`: 407, 403, 404, 408, 412, 411, 410, 409, 405, 401, 402, 406, a loop from the centre riser in which every pair (1st/12th, 2nd/11th, …) is a mirror image. `tools/rig.py` now warns about any SYM order that isn't a mirror.
+- **`groups` dry run** (`WOT_tools_groups_20261203_101648.json`, over OSC): 45 targets, 43 same, 2 to change (30 BLINDER SYM, 26 PLATE SYM). Both selections built as their targets. Nothing stored.
+
 ## Findings
 - **Patch matches the rules:** all 32 role FIDs have the right type, mode and DMX address; the dummies 206 and 306 are unpatched.
 - **Dummies are the role's own type** (Viper / Atomic 3K LED, no DMX), not the Dummy fixture type from the stage map.

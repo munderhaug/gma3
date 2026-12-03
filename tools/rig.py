@@ -119,6 +119,8 @@ def layout_targets(rules: dict) -> list[dict]:
 
     X = (column - centre) * col_units; Y = the unit's band, evenly spaced and centred on 0
     (top band highest when y_up). Positions are element centres, rounded to whole units.
+    A dummy is half as wide (dummy_w, default element w / 2) and sits right beside its role's
+    centre unit, on the dummy's side, so the views show it where the groups have it.
     """
     lv = rules["layout_view"]
     centre = rules["layout"]["centre_column"]
@@ -138,23 +140,31 @@ def layout_targets(rules: dict) -> list[dict]:
     def r(v: float) -> int:
         return int(math.floor(v + 0.5))
 
+    col_of = {u["fid"]: u["col"] for u in units(rules)}
     out = []
     for no, view in sorted(lv["layouts"].items(), key=lambda kv: int(kv[0])):
         for role in view["roles"]:
             for u in sorted(by_role.get(role, []), key=lambda u: (u["col"], u["fid"])):
-                if u["dummy"]:
-                    continue
                 key = (u["role"], u["row"])
                 if key not in band_y:
                     raise SystemExit(f"layout_view.bands has no band for {role} {u['row']} (FID {u['fid']})")
+                w = ew
                 x, y = (u["col"] - centre) * cu, band_y[key]
-                base = {"layout": int(no), "name": view["name"], "role": role, "row": u["row"], "col": u["col"]}
-                out.append({**base, "id": str(u["fid"]), "x": r(x), "y": r(y), "w": r(ew), "h": r(eh), "part": 0})
+                if u["dummy"]:
+                    c = rules["roles"][role].get("centre")
+                    if c is None or int(c) not in col_of:
+                        raise SystemExit(f"dummy {u['fid']}: role {role} has no centre unit to sit beside")
+                    w = float(lv.get("dummy_w", ew / 2))
+                    side = 1 if u["col"] > col_of[int(c)] else -1
+                    x = (col_of[int(c)] - centre) * cu + side * (ew + w) / 2
+                base = {"layout": int(no), "name": view["name"], "role": role, "row": u["row"], "col": u["col"],
+                        "dummy": u["dummy"]}
+                out.append({**base, "id": str(u["fid"]), "x": r(x), "y": r(y), "w": r(w), "h": r(eh), "part": 0})
                 n = int((lv.get("parts") or {}).get(role, 0))
                 for k in range(1, n + 1):
-                    pw = ew / n
+                    pw = w / n
                     out.append({**base, "id": f"{u['fid']}.{k}", "part": k,
-                                "x": r(x - ew / 2 + pw * (k - 0.5)), "y": r(y - sign * (eh + ph) / 2),
+                                "x": r(x - w / 2 + pw * (k - 0.5)), "y": r(y - sign * (eh + ph) / 2),
                                 "w": r(pw), "h": r(ph)})
     return out
 
@@ -375,9 +385,11 @@ def lua_layouts(rules: dict, rules_path: str) -> str:
     lines = [f"-- BEGIN GENERATED: layouts (tools/rig.py lua {rules_path})", "local LAYOUT_VIEWS = {"]
     for no, view in sorted(lv["layouts"].items(), key=lambda kv: int(kv[0])):
         lines.append(f"  {{ no = {int(no)}, name = {lua_str(view['name'])} }},")
-    lines += ["}", "local LAYOUT_TARGETS = {"]
+    lines += ["}", "-- Elements to delete from every view above, by object name (no FID, not part of the rig).",
+              "local LAYOUT_REMOVE = { " + ", ".join(lua_str(n) for n in (lv.get("remove") or [])) + " }",
+              "local LAYOUT_TARGETS = {"]
     for t in layout_targets(rules):
-        what = f"part {t['part']}" if t["part"] else f"{t['role']} {t['row']} col {t['col']}"
+        what = f"part {t['part']}" if t["part"] else f"{t['role']} {t['row']} col {t['col']}" + (" dummy" if t.get("dummy") else "")
         lines.append(f"  {{ layout = {t['layout']}, id = {lua_str(t['id'])}, x = {t['x']}, y = {t['y']}, "
                      f"w = {t['w']}, h = {t['h']}{', part = true' if t['part'] else ''} }},  -- {t['name']}: {what}")
     lines += ["}", "-- END GENERATED: layouts"]

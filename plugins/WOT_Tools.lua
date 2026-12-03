@@ -1,4 +1,4 @@
--- WOT_Tools.lua  (grandMA3 onPC 2.5.1.1)  v0.3.1
+-- WOT_Tools.lua  (grandMA3 onPC 2.5.1.1)  v0.5.0
 --
 -- One plugin for the WOT show tools. The plugin argument picks the tool, so a new tool
 -- only needs a file update and ReloadAllPlugins, not a new import into the plugin pool:
@@ -10,7 +10,8 @@
 --   Plugin "WOT_Tools" "layouts"            dry run: current vs target per layout element (the plot's
 --                                           front view), and a compact list of every element
 --   Plugin "WOT_Tools" "layouts apply"      adds missing fixtures (Assign Fixture <id> At Layout <no>),
---                                           then moves and sizes the elements, under one undo (asks first)
+--                                           moves and sizes the elements, then deletes the elements
+--                                           listed in LAYOUT_REMOVE, under one undo (asks first)
 --   Plugin "WOT_Tools" "layouts dump"       read only: every layout element with all its properties,
 --                                           and the Plugin pool
 --   Plugin "WOT_Tools" "groups"             dry run: each group's content and grid vs the rules; builds
@@ -29,12 +30,14 @@
 -- value only that object has, set to itself) until a form passes. A form that hits another
 -- object is set back at once. The apply compares every fixture and object before and after,
 -- and warns about anything that changed without being a target. "layouts" does the same with
--- one layout element; layout elements without a target (dummies, QUANTUIM) are left alone.
+-- one layout element; layout elements without a target are left alone, except those named in
+-- LAYOUT_REMOVE (QUANTUIM), which the apply deletes (Delete Layout <no>.<index> /NoConfirmation,
+-- highest index first; not checked in the dry run, read back after).
 -- "stored" runs SelFix on each cue part with stored values. That changes the programmer
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.4.4"
+local VERSION = "0.5.0"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -97,6 +100,8 @@ local LAYOUT_VIEWS = {
   { no = 10, name = "STROBE" },
   { no = 12, name = "BLINDER" },
 }
+-- Elements to delete from every view above, by object name (no FID, not part of the rig).
+local LAYOUT_REMOVE = { "QUANTUIM" }
 local LAYOUT_TARGETS = {
   { layout = 1, id = "101", x = -175, y = 150, w = 50, h = 50 },  -- ALL: WASH LX col 2
   { layout = 1, id = "102", x = -125, y = 150, w = 50, h = 50 },  -- ALL: WASH LX col 4
@@ -109,6 +114,7 @@ local LAYOUT_TARGETS = {
   { layout = 1, id = "203", x = -200, y = -250, w = 50, h = 50 },  -- ALL: SPOT FLOOR col 1
   { layout = 1, id = "201", x = -100, y = -50, w = 50, h = 50 },  -- ALL: SPOT RISER col 5
   { layout = 1, id = "204", x = 0, y = -250, w = 50, h = 50 },  -- ALL: SPOT FLOOR col 9
+  { layout = 1, id = "206", x = 38, y = -250, w = 25, h = 50 },  -- ALL: SPOT FLOOR col 10 dummy
   { layout = 1, id = "202", x = 100, y = -50, w = 50, h = 50 },  -- ALL: SPOT RISER col 13
   { layout = 1, id = "205", x = 200, y = -250, w = 50, h = 50 },  -- ALL: SPOT FLOOR col 17
   { layout = 1, id = "301", x = -200, y = -50, w = 50, h = 50 },  -- ALL: STROBE RISER col 1
@@ -120,6 +126,9 @@ local LAYOUT_TARGETS = {
   { layout = 1, id = "302", x = 0, y = -50, w = 50, h = 50 },  -- ALL: STROBE RISER col 9
   { layout = 1, id = "302.1", x = -12, y = -87, w = 25, h = 25, part = true },  -- ALL: part 1
   { layout = 1, id = "302.2", x = 13, y = -87, w = 25, h = 25, part = true },  -- ALL: part 2
+  { layout = 1, id = "306", x = 38, y = -50, w = 25, h = 50 },  -- ALL: STROBE RISER col 10 dummy
+  { layout = 1, id = "306.1", x = 31, y = -87, w = 13, h = 25, part = true },  -- ALL: part 1
+  { layout = 1, id = "306.2", x = 44, y = -87, w = 13, h = 25, part = true },  -- ALL: part 2
   { layout = 1, id = "305", x = 100, y = -250, w = 50, h = 50 },  -- ALL: STROBE FLOOR col 13
   { layout = 1, id = "305.1", x = 88, y = -287, w = 25, h = 25, part = true },  -- ALL: part 1
   { layout = 1, id = "305.2", x = 113, y = -287, w = 25, h = 25, part = true },  -- ALL: part 2
@@ -173,6 +182,7 @@ local LAYOUT_TARGETS = {
   { layout = 4, id = "203", x = -200, y = -250, w = 50, h = 50 },  -- SPOT: SPOT FLOOR col 1
   { layout = 4, id = "201", x = -100, y = -50, w = 50, h = 50 },  -- SPOT: SPOT RISER col 5
   { layout = 4, id = "204", x = 0, y = -250, w = 50, h = 50 },  -- SPOT: SPOT FLOOR col 9
+  { layout = 4, id = "206", x = 38, y = -250, w = 25, h = 50 },  -- SPOT: SPOT FLOOR col 10 dummy
   { layout = 4, id = "202", x = 100, y = -50, w = 50, h = 50 },  -- SPOT: SPOT RISER col 13
   { layout = 4, id = "205", x = 200, y = -250, w = 50, h = 50 },  -- SPOT: SPOT FLOOR col 17
   { layout = 8, id = "401", x = -150, y = 250, w = 50, h = 50 },  -- PLATE: BLINDER LX col 3
@@ -220,6 +230,9 @@ local LAYOUT_TARGETS = {
   { layout = 10, id = "302", x = 0, y = -50, w = 50, h = 50 },  -- STROBE: STROBE RISER col 9
   { layout = 10, id = "302.1", x = -12, y = -87, w = 25, h = 25, part = true },  -- STROBE: part 1
   { layout = 10, id = "302.2", x = 13, y = -87, w = 25, h = 25, part = true },  -- STROBE: part 2
+  { layout = 10, id = "306", x = 38, y = -50, w = 25, h = 50 },  -- STROBE: STROBE RISER col 10 dummy
+  { layout = 10, id = "306.1", x = 31, y = -87, w = 13, h = 25, part = true },  -- STROBE: part 1
+  { layout = 10, id = "306.2", x = 44, y = -87, w = 13, h = 25, part = true },  -- STROBE: part 2
   { layout = 10, id = "305", x = 100, y = -250, w = 50, h = 50 },  -- STROBE: STROBE FLOOR col 13
   { layout = 10, id = "305.1", x = 88, y = -287, w = 25, h = 25, part = true },  -- STROBE: part 1
   { layout = 10, id = "305.2", x = 113, y = -287, w = 25, h = 25, part = true },  -- STROBE: part 2
@@ -1083,6 +1096,7 @@ local function toolLayouts(apply)
   report.views, report.elements, report.others = {}, {}, {}
   local rows, H = {}, {}            -- target rows; per row the element handle (kept out of the JSON)
   local moves, adds = 0, 0
+  local removes = {}                -- elements named in LAYOUT_REMOVE: { layout, h, info }
 
   -- Every element of every layout, compact: the discovery for the next venue.
   for _, n in ipairs(nos) do
@@ -1096,7 +1110,7 @@ local function toolLayouts(apply)
 
   for _, v in ipairs(LAYOUT_VIEWS) do
     local lay = lays[v.no]
-    local V = { no = v.no, name = v.name, targets = 0, move = 0, add = 0, inPlace = 0, others = 0 }
+    local V = { no = v.no, name = v.name, targets = 0, move = 0, add = 0, inPlace = 0, others = 0, remove = 0 }
     report.views[#report.views + 1] = V
     if not lay then
       V.error = "not in the Layout pool"
@@ -1138,15 +1152,24 @@ local function toolLayouts(apply)
           for _, t in ipairs(LAYOUT_TARGETS) do
             if t.layout == v.no and overlap(o, t) then o.overlaps[#o.overlaps + 1] = t.id end
           end
+          for _, name in ipairs(LAYOUT_REMOVE) do
+            if tostring(o.object) == name then o.remove = true end
+          end
+          if o.remove then
+            o.cmdlineIndex = cmdlineIndex(el)
+            removes[#removes + 1] = { layout = v.no, h = el, info = o }
+            V.remove = V.remove + 1
+          else
+            V.others = V.others + 1
+          end
           report.others[#report.others + 1] = o
-          V.others = V.others + 1
         end
       end
-      note("Layout %d %s: %d targets: %d to move, %d to add, %d in place; %d other elements left alone",
-        v.no, v.name, V.targets, V.move, V.add, V.inPlace, V.others)
+      note("Layout %d %s: %d targets: %d to move, %d to add, %d in place; %d to delete; %d other elements left alone",
+        v.no, v.name, V.targets, V.move, V.add, V.inPlace, V.remove, V.others)
     end
   end
-  report.rows, report.toMove, report.toAdd = rows, moves, adds
+  report.rows, report.toMove, report.toAdd, report.toDelete = rows, moves, adds, #removes
 
   -- Syntax check on an element with a value no other element has.
   local snap0 = layoutSnapshot()
@@ -1181,16 +1204,19 @@ local function toolLayouts(apply)
   if adds > 0 then
     note("adds use 'Assign Fixture <id> At Layout <no>': not checked in the dry run; the apply stops adding at the first refusal")
   end
+  if #removes > 0 then
+    note("deletes use 'Delete Layout <no>.<index> /NoConfirmation': not checked in the dry run; the apply reads back that only those elements are gone")
+  end
 
   if not apply then
     note("dry run: nothing changed. 'layouts apply' adds and moves the elements.")
     return
   end
   if not form then warn("not applying: no element address form passed the syntax check"); return end
-  if moves + adds == 0 then note("nothing to apply"); return end
+  if moves + adds + #removes == 0 then note("nothing to apply"); return end
   if not askConfirm("WOT_Tools: layouts",
-    string.format("Move or resize %d layout elements and add %d (venue %s)?\nOne undo: oops reverts all of it.",
-      moves, adds, tostring(VENUE))) then return end
+    string.format("Move or resize %d layout elements, add %d and delete %d (venue %s)?\nOne undo: oops reverts all of it.",
+      moves, adds, #removes, tostring(VENUE))) then return end
 
   local before = layoutSnapshot()
   local undo = CreateUndo("WOT layouts " .. tostring(VENUE))
@@ -1255,10 +1281,33 @@ local function toolLayouts(apply)
       end
     end
   end
+  -- 3. Deletes: per layout, highest command-line index first, so the other indices stay valid.
+  table.sort(removes, function(a, b)
+    if a.layout ~= b.layout then return a.layout < b.layout end
+    return (a.info.cmdlineIndex or 0) > (b.info.cmdlineIndex or 0)
+  end)
+  report.deleteCommands = {}
+  local removedOk, removeTargets = 0, {}
+  for _, r in ipairs(removes) do
+    removeTargets[r.h] = true
+    local ci = cmdlineIndex(r.h)
+    if not ci then
+      failed = failed + 1
+      warn("Layout %d: no command-line index for %s, not deleted", r.layout, tostring(r.info.object))
+    else
+      local command = string.format("Delete Layout %d.%d /NoConfirmation", r.layout, ci)
+      local res = run(command, undo)
+      sent = sent + 1
+      report.deleteCommands[#report.deleteCommands + 1] = { command = command, result = res, object = r.info.object }
+      if not isOk(res) then failed = failed + 1; warn("delete refused: %s -> %s", command, tostring(res)) end
+    end
+    breathe()
+  end
   pcall(CloseUndo, undo)
 
-  -- 3. Read back, and anything that changed, appeared or vanished without being a target.
+  -- 4. Read back, and anything that changed, appeared or vanished without being a target.
   local mismatches, missing, targeted = 0, 0, {}
+  for h in pairs(removeTargets) do targeted[h] = true end
   for _, row in ipairs(rows) do
     if H[row] then
       targeted[H[row]] = true
@@ -1277,9 +1326,17 @@ local function toolLayouts(apply)
     end
   end
   local after, unexpected = layoutSnapshot(), {}
+  for _, r in ipairs(removes) do
+    if after[r.h] then
+      warn("Layout %d: %s is still there after the delete", r.layout, tostring(r.info.object))
+    else
+      removedOk = removedOk + 1
+    end
+  end
   for h, b in pairs(before) do
     local a = after[h]
-    if not a then unexpected[#unexpected + 1] = { name = b.name, removed = true }
+    if not a and not removeTargets[h] then unexpected[#unexpected + 1] = { name = b.name, removed = true }
+    elseif not a then -- deleted as planned
     elseif a.values ~= b.values and not targeted[h] then
       unexpected[#unexpected + 1] = { name = b.name, before = b.values, after = a.values }
     end
@@ -1291,9 +1348,10 @@ local function toolLayouts(apply)
   if #unexpected > 0 then
     warn("%d layout elements changed, appeared or vanished without being a target: check them, and Oops if needed", #unexpected)
   end
-  report.applied = { commands = sent, failed = failed, mismatches = mismatches, notAdded = missing, unexpected = #unexpected }
-  note("applied: %d commands, %d failed, %d values still differ, %d elements not added, %d unexpected changes",
-    sent, failed, mismatches, missing, #unexpected)
+  report.applied = { commands = sent, failed = failed, mismatches = mismatches, notAdded = missing,
+                     deleted = removedOk, notDeleted = #removes - removedOk, unexpected = #unexpected }
+  note("applied: %d commands, %d failed, %d values still differ, %d elements not added, %d of %d deleted, %d unexpected changes",
+    sent, failed, mismatches, missing, removedOk, #removes, #unexpected)
 end
 
 ------------------------------------------------------------------------------

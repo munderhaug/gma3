@@ -69,6 +69,9 @@ layout_view:
     - [SPOT RISER, STROBE RISER]
     - [BLINDER FLOOR]                     # VDOs on floor stands
     - [SPOT FLOOR, STROBE FLOOR]
+  dummy_w: 25                             # dummies: half width, right beside the centre unit (206, 306)
+  remove: [QUANTUIM]                      # deleted from these views: MAC Quantum template in 9999-MISC, no FID
+                                          # (the fixture itself stays: templates can hold preset values)
   layouts:                                # pool number: name (checked) and the roles shown
     1:  {name: ALL,     roles: [WASH, SPOT, STROBE, BLINDER]}
     2:  {name: WASH,    roles: [WASH]}

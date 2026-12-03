@@ -271,7 +271,7 @@ local GROUP_TARGETS = {
   { no = 1, name = "WASH LIN", layout = "lin", cells = { { "101", 0, 0 }, { "102", 1, 0 }, { "103", 2, 0 }, { "104", 3, 0 }, { "105", 4, 0 }, { "106", 5, 0 }, { "107", 6, 0 }, { "108", 7, 0 } } },  -- rule WASH LIN
   { no = 2, name = "WASH GRID", layout = "grid", cells = { { "101", 0, 0 }, { "102", 1, 0 }, { "103", 2, 0 }, { "104", 3, 0 }, { "105", 4, 0 }, { "106", 5, 0 }, { "107", 6, 0 }, { "108", 7, 0 } } },  -- rule WASH (GRID|XY)
   { no = 19, name = "WASH XY", layout = "grid", cells = { { "101", 0, 0 }, { "102", 1, 0 }, { "103", 2, 0 }, { "104", 3, 0 }, { "105", 4, 0 }, { "106", 5, 0 }, { "107", 6, 0 }, { "108", 7, 0 } } },  -- rule WASH (GRID|XY)
-  { no = 20, name = "WASH SYM", layout = "sym", cells = { { "104", 0, 0 }, { "103", 1, 0 }, { "102", 2, 0 }, { "101", 3, 0 }, { "108", 4, 0 }, { "107", 5, 0 }, { "106", 6, 0 }, { "105", 7, 0 } } },  -- rule WASH SYM
+  { no = 20, name = "WASH SYM", layout = "sym", cells = { { "105", 0, 0 }, { "106", 1, 0 }, { "107", 2, 0 }, { "108", 3, 0 }, { "101", 4, 0 }, { "102", 5, 0 }, { "103", 6, 0 }, { "104", 7, 0 } } },  -- rule WASH SYM
   { no = 55, name = "WASH LX", layout = "lin", cells = { { "101", 0, 0 }, { "102", 1, 0 }, { "103", 2, 0 }, { "104", 3, 0 }, { "105", 4, 0 }, { "106", 5, 0 }, { "107", 6, 0 }, { "108", 7, 0 } } },  -- rule WASH LX
   { no = 37, name = "WASH LEFT", layout = "lin", cells = { { "101", 0, 0 }, { "102", 1, 0 }, { "103", 2, 0 }, { "104", 3, 0 } } },  -- rule WASH LEFT
   { no = 38, name = "WASH RIGHT", layout = "lin", cells = { { "105", 0, 0 }, { "106", 1, 0 }, { "107", 2, 0 }, { "108", 3, 0 } } },  -- rule WASH RIGHT
@@ -279,7 +279,7 @@ local GROUP_TARGETS = {
   { no = 3, name = "SPOT LIN", layout = "lin", cells = { { "203", 0, 0 }, { "201", 1, 0 }, { "204", 2, 0 }, { "206", 3, 0 }, { "202", 4, 0 }, { "205", 5, 0 } } },  -- rule SPOT LIN
   { no = 4, name = "SPOT GRID", layout = "grid", cells = { { "203", 0, 1 }, { "201", 1, 0 }, { "204", 2, 1 }, { "206", 3, 1 }, { "202", 4, 0 }, { "205", 5, 1 } } },  -- rule SPOT (GRID|XY)
   { no = 21, name = "SPOT XY", layout = "grid", cells = { { "203", 0, 1 }, { "201", 1, 0 }, { "204", 2, 1 }, { "206", 3, 1 }, { "202", 4, 0 }, { "205", 5, 1 } } },  -- rule SPOT (GRID|XY)
-  { no = 22, name = "SPOT SYM", layout = "sym", cells = { { "204", 0, 0 }, { "201", 1, 0 }, { "203", 2, 0 }, { "205", 3, 0 }, { "202", 4, 0 }, { "206", 5, 0 } } },  -- rule SPOT SYM
+  { no = 22, name = "SPOT SYM", layout = "sym", cells = { { "206", 0, 0 }, { "202", 1, 0 }, { "205", 2, 0 }, { "203", 3, 0 }, { "201", 4, 0 }, { "204", 5, 0 } } },  -- rule SPOT SYM
   { no = 39, name = "SPOT LEFT", layout = "lin", cells = { { "203", 0, 0 }, { "201", 1, 0 } } },  -- rule SPOT LEFT
   { no = 40, name = "SPOT RIGHT", layout = "lin", cells = { { "202", 0, 0 }, { "205", 1, 0 } } },  -- rule SPOT RIGHT
   { no = 58, name = "SPOT FLOOR", layout = "lin", cells = { { "203", 0, 0 }, { "201", 1, 0 }, { "204", 2, 0 }, { "206", 3, 0 }, { "202", 4, 0 }, { "205", 5, 0 } } },  -- rule SPOT FLOOR

@@ -25,6 +25,23 @@ These are the rules the show is built on. Plugins and rules files must respect t
   - LIN carries static looks and dimmer levels.
   - GRID carries 2D bumps.
 
+## Selection grids and group order
+Decided with Martin, 2026-12-03. `tools/rig.py` builds every group from these rules and checks them; the `groups` tool stores them. Groups are rebuilt from the rules at each venue, never ordered by hand.
+
+- **Direction:** everything is seen from FOH. Column 1 of the stage map is on the left from FOH, and X runs left → right.
+  - 3D (`space3d`): X left → right, Y negative downstage (LX 0, riser −1, floor −3), Z up.
+  - Selection grid: X 0 is the leftmost column of the group. Y follows the row list in the rules, top to bottom: Y 0 = the top row (LX), then riser, then floor.
+- **Order comes from positions, not FIDs.** The rules give each unit a row and a stage-map column. FID numbering (riser first, then floor) doesn't decide any order.
+- **One grid per fixture type.** A role's grid counts only its own columns (washes X 0–7, VDOs 4 columns × 3 rows). Only mixed groups (STROBE ALL, COLOR 1 / row1) share columns across types, by their combined stage positions.
+- **No gaps.** X is the column rank within the group. MAtricks count empty grid columns (verified 2026-12-03), so a gap makes steps go dark. XY is dense too (`venues/stavanger/strobes.md`). Physical spacing (positions divided by the role's pitch) is a later option, together with bump groups.
+- **LIN:** one row in column order. Units in the same column go top to bottom (LX, riser, floor), so a chase sweeps all tiers together.
+- **SYM: clockwise as seen from FOH.** Every pair (1st/last, 2nd/second last, …) is a mirror image about the centre column, so Wings 2 pairs mirror units, running from the centre out. Without Wings, a chase walks a closed clockwise loop.
+  - One row: the right half from the centre out, then the left half from the outside in. WASH SYM: 105, 106, 107, 108, 101, 102, 103, 104.
+  - Several rows: a clockwise loop around the right half, starting next to the centre, then the mirror of it back. VDOs: 407, 403, 404, 408, 412, 411, 410, 409, 405, 401, 402, 406.
+  - The base show went left first (WASH SYM 103, 102, 101, 106, 105, 104). With Wings the pairs and steps are the same; lines without Wings now run the other way.
+- **XY and GRID:** X = column rank, Y = row rank. Next and X MAtricks step through columns, so a column with units on several rows lights together; Y MAtricks step the rows. Both are identical for now.
+- **Dummies keep their own cell,** beside the centre unit. MAtricks work on grid positions, so a dummy sharing the centre unit's cell would count as one position and the count would be odd again (inferred from the gap check, not tested directly).
+
 ## Recipes
 - **Scale:** 683 recipe lines in the Default data pool. Names follow `[<group no> '<group>'/<preset no> '<preset>']`.
 - **Rig change workflow:** cues follow groups and presets, so a rig change is patch → group contents → preset values → cook.

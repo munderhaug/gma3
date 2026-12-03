@@ -185,13 +185,45 @@ def resolve_fixtures(spec, roles: dict) -> list[int]:
     return out
 
 
-def sym_order_for(rules: dict, fids: list[int]) -> list[int] | None:
-    """A role's explicit sym_order, if it holds exactly these FIDs (e.g. the 12 VDOs on three rows)."""
-    for r in rules["roles"].values():
-        so = r.get("sym_order")
-        if isinstance(so, list) and sorted(int(f) for f in so) == sorted(fids):
-            return [int(f) for f in so]
-    return None
+def sym_clockwise(rules: dict, members: list[dict]) -> list[dict]:
+    """SYM order, clockwise as seen from FOH (column 1 on the left, rows top to bottom as listed).
+
+    The right half (columns right of the centre, plus dummies) is walked clockwise around its own
+    centre point, starting at the unit nearest the stage centre (ties: the one due west of that point,
+    i.e. towards the stage centre). The left half is the mirror of that path, walked back, so the
+    order is a closed clockwise loop and every pair (1st/last, 2nd/second last, ...) is a mirror image.
+    One row: right half from the centre out, then left half from the outside in. A dummy mirrors its
+    role's centre unit."""
+    centre = rules["layout"]["centre_column"]
+    rows = rules["layout"]["rows"]
+    centre_of = {int(d): int(r["centre"]) for r in rules["roles"].values()
+                 for d in (r.get("dummies") or []) if r.get("centre") is not None}
+    by_fid = {u["fid"]: u for u in members}
+    by_pos = {(u["row"], u["col"]): u for u in members if not u["dummy"]}
+
+    def y(u):
+        return len(rows) - 1 - rows.index(u["row"])
+
+    def mirror(u):
+        if u["dummy"]:
+            return by_fid.get(centre_of.get(u["fid"]))
+        return by_pos.get((u["row"], 2 * centre - u["col"]))
+
+    right = [u for u in members if u["dummy"] or u["col"] > centre]
+    if not right or 2 * len(right) != len(members):
+        raise SystemExit(f"group: sym needs mirrored halves, got {sorted(by_fid)}")
+    cx = sum(u["col"] for u in right) / len(right)
+    cy = sum(y(u) for u in right) / len(right)
+
+    def cw(u):                       # degrees clockwise from west, 0 <= cw < 360
+        return round((180 - math.degrees(math.atan2(y(u) - cy, u["col"] - cx))) % 360, 6)
+
+    start = min(right, key=lambda u: (abs(u["col"] - centre), cw(u)))
+    path = sorted(right, key=lambda u: ((cw(u) - cw(start)) % 360, abs(u["col"] - centre)))
+    left = [mirror(u) for u in path]
+    if any(m is None for m in left) or len({m["fid"] for m in left}) != len(left):
+        raise SystemExit(f"group: sym: no mirror unit for {[u['fid'] for u, m in zip(path, left) if m is None]}")
+    return path + left[::-1]
 
 
 def sym_check(rules: dict) -> list[str]:
@@ -225,8 +257,8 @@ def group_cells(rules: dict, fids: list[int], layout: str | None) -> list[dict]:
     """Grid cells for a group: per unit its x/y, then one cell entry per selected part (group_select).
 
     lin:  one row in column order; units in the same column top to bottom (LX, RISER, FLOOR).
-    sym:  the role's sym_order if it holds exactly these units; otherwise lin order, left half
-          reversed, then right half reversed (centre out, then outside in). sym_check() checks the mirror.
+    sym:  clockwise from FOH (sym_clockwise): one row = right half from the centre out, then the left
+          half from the outside in; several rows = a clockwise loop. sym_check() checks the mirror.
     grid: X = column rank in the group, Y = row rank in the group (no empty columns or rows).
     """
     by_fid = {u["fid"]: u for u in units(rules)}
@@ -240,13 +272,8 @@ def group_cells(rules: dict, fids: list[int], layout: str | None) -> list[dict]:
     layout = layout or "lin"
     if layout == "lin":
         placed = [(u, i, 0) for i, u in enumerate(order)]
-    elif layout == "sym" and sym_order_for(rules, fids):
-        placed = [(by_fid[f], i, 0) for i, f in enumerate(sym_order_for(rules, fids))]
     elif layout == "sym":
-        if len(order) % 2:
-            raise SystemExit(f"group: sym needs an even count, got {len(order)} ({[u['fid'] for u in order]})")
-        half = len(order) // 2
-        placed = [(u, i, 0) for i, u in enumerate(order[:half][::-1] + order[half:][::-1])]
+        placed = [(u, i, 0) for i, u in enumerate(sym_clockwise(rules, members))]
     elif layout == "grid":
         cols = sorted({u["col"] for u in members})
         rws = sorted({rows.index(u["row"]) for u in members})

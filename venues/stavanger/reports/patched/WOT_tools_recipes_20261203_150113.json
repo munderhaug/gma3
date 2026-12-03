@@ -1,0 +1,667 @@
+{
+  "applied": {
+    "failed": 0,
+    "failedCook": [],
+    "log": [
+      "Set Sequence 201 Cue 4 Part 0.1 Property \"X\" \"6\" -> OK",
+      "Set Sequence 5085 Cue 1 Part 0.1 Property \"YGroup\" \"3\" -> OK",
+      "Set Sequence 5085 Cue 1 Part 0.1 Property \"XGroup\" \"None\" -> OK",
+      "Set Sequence 5085 Cue 1 Part 0.1 Property \"XWings\" \"None\" -> OK",
+      "Set Sequence 5085 Cue 1 Part 0.1 Property \"Y\" \"1\" -> OK",
+      "Set Sequence 5085 Cue 1 Part 0.1 Property \"X\" \"None\" -> OK",
+      "Set Sequence 5085 Cue 2 Part 0.1 Property \"YGroup\" \"3\" -> OK",
+      "Set Sequence 5085 Cue 2 Part 0.1 Property \"XGroup\" \"None\" -> OK",
+      "Set Sequence 5085 Cue 2 Part 0.1 Property \"XWings\" \"None\" -> OK",
+      "Set Sequence 5085 Cue 2 Part 0.1 Property \"Y\" \"2\" -> OK",
+      "Set Sequence 5085 Cue 2 Part 0.1 Property \"X\" \"None\" -> OK",
+      "Set Sequence 5085 Cue 3 Part 0.1 Property \"YGroup\" \"3\" -> OK",
+      "Set Sequence 5085 Cue 3 Part 0.1 Property \"XGroup\" \"None\" -> OK",
+      "Set Sequence 5085 Cue 3 Part 0.1 Property \"XWings\" \"None\" -> OK",
+      "Set Sequence 5085 Cue 3 Part 0.1 Property \"Y\" \"3\" -> OK",
+      "Set Sequence 5085 Cue 3 Part 0.1 Property \"X\" \"None\" -> OK",
+      "Set Sequence 5085 Cue 4 Part 0.1 Property \"YGroup\" \"3\" -> OK",
+      "Set Sequence 5085 Cue 4 Part 0.1 Property \"XGroup\" \"None\" -> OK",
+      "Set Sequence 5085 Cue 4 Part 0.1 Property \"XWings\" \"None\" -> OK",
+      "Set Sequence 5085 Cue 4 Part 0.1 Property \"Y\" \"2\" -> OK",
+      "Set Sequence 5085 Cue 4 Part 0.1 Property \"X\" \"None\" -> OK",
+      "Set Sequence 625 Cue 1 Part 0.1 Property \"YGroup\" \"3\" -> OK",
+      "Set Sequence 625 Cue 1 Part 0.1 Property \"XGroup\" \"None\" -> OK",
+      "Set Sequence 625 Cue 1 Part 0.1 Property \"XShuffle\" \"None\" -> OK",
+      "Set Sequence 625 Cue 1 Part 0.1 Property \"Y\" \"1\" -> OK",
+      "Set Sequence 625 Cue 1 Part 0.1 Property \"X\" \"None\" -> OK",
+      "Set Sequence 625 Cue 2 Part 0.1 Property \"YGroup\" \"3\" -> OK",
+      "Set Sequence 625 Cue 2 Part 0.1 Property \"XGroup\" \"None\" -> OK",
+      "Set Sequence 625 Cue 2 Part 0.1 Property \"XShuffle\" \"None\" -> OK",
+      "Set Sequence 625 Cue 2 Part 0.1 Property \"Y\" \"2\" -> OK",
+      "Set Sequence 625 Cue 2 Part 0.1 Property \"X\" \"None\" -> OK",
+      "Set Sequence 625 Cue 3 Part 0.1 Property \"YGroup\" \"3\" -> OK",
+      "Set Sequence 625 Cue 3 Part 0.1 Property \"XGroup\" \"None\" -> OK",
+      "Set Sequence 625 Cue 3 Part 0.1 Property \"XShuffle\" \"None\" -> OK",
+      "Set Sequence 625 Cue 3 Part 0.1 Property \"Y\" \"1\" -> OK",
+      "Set Sequence 625 Cue 3 Part 0.1 Property \"X\" \"None\" -> OK",
+      "Set Sequence 625 Cue 4 Part 0.1 Property \"YGroup\" \"3\" -> OK",
+      "Set Sequence 625 Cue 4 Part 0.1 Property \"XGroup\" \"None\" -> OK",
+      "Set Sequence 625 Cue 4 Part 0.1 Property \"XShuffle\" \"None\" -> OK",
+      "Set Sequence 625 Cue 4 Part 0.1 Property \"Y\" \"2\" -> OK",
+      "Set Sequence 625 Cue 4 Part 0.1 Property \"X\" \"None\" -> OK",
+      "Set Sequence 625 Cue 5 Part 0.1 Property \"YGroup\" \"3\" -> OK",
+      "Set Sequence 625 Cue 5 Part 0.1 Property \"XGroup\" \"None\" -> OK",
+      "Set Sequence 625 Cue 5 Part 0.1 Property \"XShuffle\" \"None\" -> OK",
+      "Set Sequence 625 Cue 5 Part 0.1 Property \"Y\" \"3\" -> OK",
+      "Set Sequence 625 Cue 5 Part 0.1 Property \"X\" \"None\" -> OK",
+      "Set Sequence 5086 Cue 1 Part 1.1 Property \"XWings\" \"None\" -> OK",
+      "Set Sequence 5086 Cue 2 Part 1.1 Property \"XWings\" \"None\" -> OK"
+    ],
+    "mismatches": 0,
+    "sets": 48
+  },
+  "argument": "recipes apply",
+  "byRule": {
+    "plate-g4b-cols": {
+      "change": 2,
+      "differs": 0,
+      "missing": 0,
+      "same": 0
+    },
+    "plate-xy-rows": {
+      "change": 9,
+      "differs": 0,
+      "missing": 0,
+      "same": 0
+    },
+    "strobe-dans-pa-bordet": {
+      "change": 1,
+      "differs": 0,
+      "missing": 0,
+      "same": 0
+    }
+  },
+  "confirm": {
+    "ok": true,
+    "seconds": 17,
+    "timeEnd": 1796306473.4516239,
+    "timeStart": 1796306456.290458,
+    "value": "true",
+    "valueType": "boolean"
+  },
+  "counts": {
+    "change": 12,
+    "differs": 0,
+    "missing": 0,
+    "same": 0,
+    "sets": 48
+  },
+  "created": "2026-12-03 15:00:55",
+  "dryRun": false,
+  "log": [
+    "12 lines: 12 to change (48 property sets), 0 same, 0 differ, 0 missing",
+    "applied: 48 property sets, 0 failed, 0 read-back mismatches, 0 failed cooks"
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.10.0",
+  "recipes": [
+    {
+      "address": "Sequence 201 Cue 4 Part 0.1",
+      "cue": 4,
+      "line": "[27 'STROBE XY'/11 '100']",
+      "rule": "strobe-dans-pa-bordet",
+      "sequence": "DANS PÅ BORDET INTRO",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "X",
+          "readBack": "6",
+          "status": "change",
+          "to": 6
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 5085 Cue 1 Part 0.1",
+      "cue": 1,
+      "line": "[25 'PLATE XY'/11 '100']",
+      "rule": "plate-xy-rows",
+      "sequence": "COL STR G4",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "YGroup",
+          "readBack": "3",
+          "status": "change",
+          "to": 3
+        },
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "2",
+          "now": "2",
+          "prop": "XWings",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "Y",
+          "readBack": "1",
+          "status": "change",
+          "to": 1
+        },
+        {
+          "from": "1",
+          "now": "1",
+          "prop": "X",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 5085 Cue 2 Part 0.1",
+      "cue": 2,
+      "line": "[25 'PLATE XY'/11 '100']",
+      "rule": "plate-xy-rows",
+      "sequence": "COL STR G4",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "YGroup",
+          "readBack": "3",
+          "status": "change",
+          "to": 3
+        },
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "2",
+          "now": "2",
+          "prop": "XWings",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "Y",
+          "readBack": "2",
+          "status": "change",
+          "to": 2
+        },
+        {
+          "from": "2",
+          "now": "2",
+          "prop": "X",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 5085 Cue 3 Part 0.1",
+      "cue": 3,
+      "line": "[25 'PLATE XY'/11 '100']",
+      "rule": "plate-xy-rows",
+      "sequence": "COL STR G4",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "YGroup",
+          "readBack": "3",
+          "status": "change",
+          "to": 3
+        },
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "2",
+          "now": "2",
+          "prop": "XWings",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "Y",
+          "readBack": "3",
+          "status": "change",
+          "to": 3
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "X",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 5085 Cue 4 Part 0.1",
+      "cue": 4,
+      "line": "[25 'PLATE XY'/11 '100']",
+      "rule": "plate-xy-rows",
+      "sequence": "COL STR G4",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "YGroup",
+          "readBack": "3",
+          "status": "change",
+          "to": 3
+        },
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "2",
+          "now": "2",
+          "prop": "XWings",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "Y",
+          "readBack": "2",
+          "status": "change",
+          "to": 2
+        },
+        {
+          "from": "2",
+          "now": "2",
+          "prop": "X",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 625 Cue 1 Part 0.1",
+      "cue": 1,
+      "line": "[25 'PLATE XY'/11 '100']",
+      "rule": "plate-xy-rows",
+      "sequence": "KEY BUMPS [07]",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "YGroup",
+          "readBack": "3",
+          "status": "change",
+          "to": 3
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "XGroup",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "354",
+          "now": "354",
+          "prop": "XShuffle",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "Y",
+          "readBack": "1",
+          "status": "change",
+          "to": 1
+        },
+        {
+          "from": "1",
+          "now": "1",
+          "prop": "X",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 625 Cue 2 Part 0.1",
+      "cue": 2,
+      "line": "[25 'PLATE XY'/11 '100']",
+      "rule": "plate-xy-rows",
+      "sequence": "KEY BUMPS [07]",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "YGroup",
+          "readBack": "3",
+          "status": "change",
+          "to": 3
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "XGroup",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "354",
+          "now": "354",
+          "prop": "XShuffle",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "Y",
+          "readBack": "2",
+          "status": "change",
+          "to": 2
+        },
+        {
+          "from": "2",
+          "now": "2",
+          "prop": "X",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 625 Cue 3 Part 0.1",
+      "cue": 3,
+      "line": "[25 'PLATE XY'/11 '100']",
+      "rule": "plate-xy-rows",
+      "sequence": "KEY BUMPS [07]",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "YGroup",
+          "readBack": "3",
+          "status": "change",
+          "to": 3
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "XGroup",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "354",
+          "now": "354",
+          "prop": "XShuffle",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "Y",
+          "readBack": "1",
+          "status": "change",
+          "to": 1
+        },
+        {
+          "from": "1",
+          "now": "1",
+          "prop": "X",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 625 Cue 4 Part 0.1",
+      "cue": 4,
+      "line": "[25 'PLATE XY'/11 '100']",
+      "rule": "plate-xy-rows",
+      "sequence": "KEY BUMPS [07]",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "YGroup",
+          "readBack": "3",
+          "status": "change",
+          "to": 3
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "XGroup",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "354",
+          "now": "354",
+          "prop": "XShuffle",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "Y",
+          "readBack": "2",
+          "status": "change",
+          "to": 2
+        },
+        {
+          "from": "2",
+          "now": "2",
+          "prop": "X",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 625 Cue 5 Part 0.1",
+      "cue": 5,
+      "line": "[25 'PLATE XY'/11 '100']",
+      "rule": "plate-xy-rows",
+      "sequence": "KEY BUMPS [07]",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "YGroup",
+          "readBack": "3",
+          "status": "change",
+          "to": 3
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "XGroup",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "354",
+          "now": "354",
+          "prop": "XShuffle",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "Y",
+          "readBack": "3",
+          "status": "change",
+          "to": 3
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "X",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 5086 Cue 1 Part 1.1",
+      "cue": 1,
+      "line": "[25 'PLATE XY'/11 '100']",
+      "rule": "plate-g4b-cols",
+      "sequence": "PLATE G4B#2",
+      "sets": [
+        {
+          "from": "2",
+          "now": "2",
+          "prop": "XWings",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 5086 Cue 2 Part 1.1",
+      "cue": 2,
+      "line": "[25 'PLATE XY'/11 '100']",
+      "rule": "plate-g4b-cols",
+      "sequence": "PLATE G4B#2",
+      "sets": [
+        {
+          "from": "2",
+          "now": "2",
+          "prop": "XWings",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    }
+  ],
+  "software": "2.5.1.1",
+  "syntaxChecks": [
+    {
+      "command": "Set Sequence 201 Cue 4 Part 0.1 Property \"X\" \"4\"",
+      "prop": "X",
+      "readBack": "4",
+      "result": "OK",
+      "unchanged": true
+    },
+    {
+      "command": "Set Sequence 5085 Cue 1 Part 0.1 Property \"YGroup\" \"None\"",
+      "prop": "YGroup",
+      "readBack": "None",
+      "result": "OK",
+      "unchanged": true
+    },
+    {
+      "command": "Set Sequence 5085 Cue 1 Part 0.1 Property \"XGroup\" \"4\"",
+      "prop": "XGroup",
+      "readBack": "4",
+      "result": "OK",
+      "unchanged": true
+    },
+    {
+      "command": "Set Sequence 5085 Cue 1 Part 0.1 Property \"XWings\" \"2\"",
+      "prop": "XWings",
+      "readBack": "2",
+      "result": "OK",
+      "unchanged": true
+    },
+    {
+      "command": "Set Sequence 5085 Cue 1 Part 0.1 Property \"Y\" \"None\"",
+      "prop": "Y",
+      "readBack": "None",
+      "result": "OK",
+      "unchanged": true
+    },
+    {
+      "command": "Set Sequence 625 Cue 1 Part 0.1 Property \"XShuffle\" \"354\"",
+      "prop": "XShuffle",
+      "readBack": "354",
+      "result": "OK",
+      "unchanged": true
+    }
+  ],
+  "tool": "recipes",
+  "warnings": []
+}

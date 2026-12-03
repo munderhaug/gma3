@@ -42,3 +42,11 @@ Dry run 14:51 (`…_recipes_20261203_145116.json`): 12 lines, 48 property sets, 
 - 4 SPOT XY Width 12 lines: keep. The spots kept their count; the base show played them the same way.
 - INTRO SIN SANG 4 [07] (SPOT SYM, no Wings): keep. Dummy 206 holds the sixth spot's phase, so the five spots keep the design's spacing.
 - The wash phaser inside a preset: none found in the fresh inventory (no preset line on a WASH group with X MAtricks).
+
+## Applied 2026-12-03 15:01–15:02 (Martin: "send all three"; each confirmed in onPC, each one undo)
+- `recipes apply` 15:01 (`…_recipes_20261203_150113.json`): 12 lines, 48 sets, 0 failed, all read back, 0 failed cooks. Undo `WOT recipes stavanger`.
+- `vdocolour apply` 15:01 (`…_vdocolour_20261203_150131.json`): 19 Color presets got VDO values (`/Global /Merge`), Preset 4.20 WARMWHITE created (Global). 0 failed; VDO values at target and every other type's channel count unchanged. Undo `WOT vdocolour stavanger`.
+- `colourlines apply` 15:02 (`…_colourlines_20261203_150217.json`): 34 lines appended (group and WARMWHITE read back on each), 0 failed. Undo `WOT colourlines stavanger`. (A first try at 15:01 stopped before changing anything: the plugin wasn't reloaded after the probe forms were set.)
+- `cuelit` 15:02 (`…_cuelit_20261203_150245.json`): COL STR G4 lights rows LX / riser / floor / riser; KEY BUMPS [07] rows 1, 2, 1, 2, 3; PLATE G4B#2 left column (401 405 409), right column (404 408 412); DANS PÅ BORDET INTRO 301, 302, 303, 301; BLIND G4#2 gives WARMWHITE to all 24 VDO parts; COLORSTACKROW1 now colours all VDO parts (plus the washes) in every colour.
+- Fresh inventory 15:03 (`WOT_inventory_20261203_150355.json.gz`): Preset cook failures back to the base show's 8; Matricks 414 → 412 (the dark plate steps). Coverage: the VDO gap is closed; only SHUTTER FAST (VDO) and SEA GREEN (Mini-B) remain.
+- GroupPartlyCooked reads 63 (28 before): the 34 new WARMWHITE lines and the COLOR 1 / row1 colour lines. cuelit shows every VDO part getting the colour, so the "partly" is most likely the VDO parent fixtures in these groups (the BLINDER/COLOR groups hold the parent and both parts in one cell, and the parent has no colour channels). Not a missing colour.

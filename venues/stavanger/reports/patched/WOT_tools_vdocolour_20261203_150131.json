@@ -1,0 +1,789 @@
+{
+  "applied": {
+    "failed": 0,
+    "log": [
+      "WHITE: Store Preset 4.1 /Global /Merge -> OK",
+      "RED: Store Preset 4.2 /Global /Merge -> OK",
+      "ORANGE: Store Preset 4.3 /Global /Merge -> OK",
+      "YELLOW: Store Preset 4.4 /Global /Merge -> OK",
+      "FERN GREEN: Store Preset 4.5 /Global /Merge -> OK",
+      "GREEN: Store Preset 4.6 /Global /Merge -> OK",
+      "SEA GREEN: Store Preset 4.7 /Global /Merge -> OK",
+      "CYAN: Store Preset 4.8 /Global /Merge -> OK",
+      "LAVENDER: Store Preset 4.9 /Global /Merge -> OK",
+      "BLUE: Store Preset 4.10 /Global /Merge -> OK",
+      "VIOLET: Store Preset 4.11 /Global /Merge -> OK",
+      "MAGENTA: Store Preset 4.12 /Global /Merge -> OK",
+      "PINK: Store Preset 4.13 /Global /Merge -> OK",
+      "CTO (1/2): Store Preset 4.14 /Global /Merge -> OK",
+      "CTO FULL: Store Preset 4.15 /Global /Merge -> OK",
+      "CTB FULL: Store Preset 4.16 /Global /Merge -> OK",
+      "AMBER: Store Preset 4.17 /Global /Merge -> OK",
+      "FX_LOW: Store Preset 4.18 /Global /Merge -> OK",
+      "FX_HIGH: Store Preset 4.19 /Global /Merge -> OK",
+      "WARMWHITE: Store Preset 4.20 /Global -> OK",
+      "WARMWHITE: Label Preset 4.20 \"WARMWHITE\" -> OK"
+    ],
+    "mismatches": [],
+    "stores": 20
+  },
+  "argument": "vdocolour apply",
+  "confirm": {
+    "ok": true,
+    "seconds": 2,
+    "timeEnd": 1796306486.7074039,
+    "timeStart": 1796306484.1556439,
+    "value": "true",
+    "valueType": "boolean"
+  },
+  "counts": {
+    "add": 20,
+    "differs": 0,
+    "same": 0
+  },
+  "created": "2026-12-03 15:01:19",
+  "dryRun": false,
+  "log": [
+    "20 presets: 20 to add VDO values, 0 same, 0 differ (left alone)",
+    "applied: 20 presets stored, 0 failed, 0 read-back mismatches"
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.10.0",
+  "rawFirst": {
+    "attribute": "ColorRGB_R",
+    "keys": [
+      "1:table=table: 0x7ab4683f00",
+      "gridpos:number=0",
+      "gridposmatr:number=0",
+      "mask_active_phaser:number=64",
+      "mask_active_value:number=2",
+      "mask_cooked:number=0",
+      "mask_individual:number=64",
+      "preset_store_mode:number=0",
+      "selective:boolean=false",
+      "ui_channel_index:number=650"
+    ],
+    "subfixture": "401.1"
+  },
+  "rawSample": {
+    "attribute": "ColorRGB_R",
+    "keys": [
+      "1:table=table: 0x7ab4683f00",
+      "gridpos:number=0",
+      "gridposmatr:number=0",
+      "mask_active_phaser:number=64",
+      "mask_active_value:number=2",
+      "mask_cooked:number=0",
+      "mask_individual:number=64",
+      "preset_store_mode:number=0",
+      "selective:boolean=false",
+      "ui_channel_index:number=650"
+    ],
+    "subfixture": "401.1"
+  },
+  "software": "2.5.1.1",
+  "tool": "vdocolour",
+  "trial": [
+    {
+      "load": {
+        "401.1": "OK",
+        "401.2": "OK"
+      },
+      "mismatches": [],
+      "preset": "WHITE"
+    },
+    {
+      "load": {
+        "401.1": "OK",
+        "401.2": "OK"
+      },
+      "mismatches": [],
+      "preset": "RED"
+    },
+    {
+      "load": {
+        "401.1": "OK",
+        "401.2": "OK"
+      },
+      "mismatches": [],
+      "preset": "ORANGE"
+    },
+    {
+      "load": {
+        "401.1": "OK",
+        "401.2": "OK"
+      },
+      "mismatches": [],
+      "preset": "YELLOW"
+    },
+    {
+      "load": {
+        "401.1": "OK",
+        "401.2": "OK"
+      },
+      "mismatches": [],
+      "preset": "FERN GREEN"
+    },
+    {
+      "load": {
+        "401.1": "OK",
+        "401.2": "OK"
+      },
+      "mismatches": [],
+      "preset": "GREEN"
+    },
+    {
+      "load": {
+        "401.1": "OK",
+        "401.2": "OK"
+      },
+      "mismatches": [],
+      "preset": "SEA GREEN"
+    },
+    {
+      "load": {
+        "401.1": "OK",
+        "401.2": "OK"
+      },
+      "mismatches": [],
+      "preset": "CYAN"
+    },
+    {
+      "load": {
+        "401.1": "OK",
+        "401.2": "OK"
+      },
+      "mismatches": [],
+      "preset": "LAVENDER"
+    },
+    {
+      "load": {
+        "401.1": "OK",
+        "401.2": "OK"
+      },
+      "mismatches": [],
+      "preset": "BLUE"
+    },
+    {
+      "load": {
+        "401.1": "OK",
+        "401.2": "OK"
+      },
+      "mismatches": [],
+      "preset": "VIOLET"
+    },
+    {
+      "load": {
+        "401.1": "OK",
+        "401.2": "OK"
+      },
+      "mismatches": [],
+      "preset": "MAGENTA"
+    },
+    {
+      "load": {
+        "401.1": "OK",
+        "401.2": "OK"
+      },
+      "mismatches": [],
+      "preset": "PINK"
+    },
+    {
+      "load": {
+        "401.1": "OK",
+        "401.2": "OK"
+      },
+      "mismatches": [],
+      "preset": "CTO (1/2)"
+    },
+    {
+      "load": {
+        "401.1": "OK",
+        "401.2": "OK"
+      },
+      "mismatches": [],
+      "preset": "CTO FULL"
+    },
+    {
+      "load": {
+        "401.1": "OK",
+        "401.2": "OK"
+      },
+      "mismatches": [],
+      "preset": "CTB FULL"
+    },
+    {
+      "load": {
+        "401.1": "OK",
+        "401.2": "OK"
+      },
+      "mismatches": [],
+      "preset": "AMBER"
+    },
+    {
+      "load": {
+        "401.1": "OK",
+        "401.2": "OK"
+      },
+      "mismatches": [],
+      "preset": "FX_LOW"
+    },
+    {
+      "load": {
+        "401.1": "OK",
+        "401.2": "OK"
+      },
+      "mismatches": [],
+      "preset": "FX_HIGH"
+    },
+    {
+      "load": {
+        "401.1": "OK",
+        "401.2": "OK"
+      },
+      "mismatches": [],
+      "preset": "WARMWHITE"
+    }
+  ],
+  "vdoColour": [
+    {
+      "name": "WHITE",
+      "no": 1,
+      "status": "add",
+      "typeChannels": {
+        "66 12P Hex": 6,
+        "70 SlimPAR Pro Tri": 3,
+        "72 SnowBAT Pro Quad 9": 4,
+        "74 Mini-B": 4,
+        "75 MAC Viper Profile": 3,
+        "77 PL-1": 4,
+        "?": 23
+      },
+      "values": {
+        "ColorRGB_B": "100.00 (cf 0)",
+        "ColorRGB_G": "99.94 (cf 0)",
+        "ColorRGB_R": "99.95 (cf 0)"
+      }
+    },
+    {
+      "name": "RED",
+      "no": 2,
+      "status": "add",
+      "typeChannels": {
+        "66 12P Hex": 6,
+        "70 SlimPAR Pro Tri": 3,
+        "72 SnowBAT Pro Quad 9": 4,
+        "74 Mini-B": 4,
+        "75 MAC Viper Profile": 3,
+        "77 PL-1": 4,
+        "?": 23
+      },
+      "values": {
+        "ColorRGB_B": "0.00 (cf 0)",
+        "ColorRGB_G": "0.00 (cf 0)",
+        "ColorRGB_R": "99.97 (cf 0)"
+      }
+    },
+    {
+      "name": "ORANGE",
+      "no": 3,
+      "status": "add",
+      "typeChannels": {
+        "66 12P Hex": 6,
+        "70 SlimPAR Pro Tri": 3,
+        "72 SnowBAT Pro Quad 9": 4,
+        "74 Mini-B": 4,
+        "75 MAC Viper Profile": 3,
+        "77 PL-1": 4,
+        "?": 23
+      },
+      "values": {
+        "ColorRGB_B": "0.00 (cf 0)",
+        "ColorRGB_G": "16.00 (cf 0)",
+        "ColorRGB_R": "99.97 (cf 0)"
+      }
+    },
+    {
+      "name": "YELLOW",
+      "no": 4,
+      "status": "add",
+      "typeChannels": {
+        "66 12P Hex": 6,
+        "70 SlimPAR Pro Tri": 3,
+        "72 SnowBAT Pro Quad 9": 4,
+        "74 Mini-B": 4,
+        "75 MAC Viper Profile": 3,
+        "77 PL-1": 4,
+        "?": 23
+      },
+      "values": {
+        "ColorRGB_B": "0.00 (cf 0)",
+        "ColorRGB_G": "100.00 (cf 0)",
+        "ColorRGB_R": "100.00 (cf 0)"
+      }
+    },
+    {
+      "name": "FERN GREEN",
+      "no": 5,
+      "status": "add",
+      "typeChannels": {
+        "66 12P Hex": 6,
+        "70 SlimPAR Pro Tri": 3,
+        "72 SnowBAT Pro Quad 9": 4,
+        "74 Mini-B": 4,
+        "75 MAC Viper Profile": 3,
+        "77 PL-1": 4,
+        "?": 23
+      },
+      "values": {
+        "ColorRGB_B": "0.00 (cf 0)",
+        "ColorRGB_G": "100.00 (cf 0)",
+        "ColorRGB_R": "0.00 (cf 0)"
+      }
+    },
+    {
+      "name": "GREEN",
+      "no": 6,
+      "status": "add",
+      "typeChannels": {
+        "66 12P Hex": 6,
+        "70 SlimPAR Pro Tri": 3,
+        "72 SnowBAT Pro Quad 9": 4,
+        "74 Mini-B": 4,
+        "75 MAC Viper Profile": 3,
+        "77 PL-1": 4,
+        "?": 23
+      },
+      "values": {
+        "ColorRGB_B": "0.00 (cf 0)",
+        "ColorRGB_G": "100.00 (cf 0)",
+        "ColorRGB_R": "0.00 (cf 0)"
+      }
+    },
+    {
+      "name": "SEA GREEN",
+      "no": 7,
+      "status": "add",
+      "typeChannels": {
+        "66 12P Hex": 6,
+        "70 SlimPAR Pro Tri": 3,
+        "72 SnowBAT Pro Quad 9": 4,
+        "75 MAC Viper Profile": 4,
+        "77 PL-1": 4,
+        "?": 8
+      },
+      "values": {
+        "ColorRGB_B": "50.00 (cf 0)",
+        "ColorRGB_G": "100.00 (cf 0)",
+        "ColorRGB_R": "0.00 (cf 0)"
+      }
+    },
+    {
+      "name": "CYAN",
+      "no": 8,
+      "status": "add",
+      "typeChannels": {
+        "66 12P Hex": 6,
+        "70 SlimPAR Pro Tri": 3,
+        "72 SnowBAT Pro Quad 9": 4,
+        "74 Mini-B": 4,
+        "75 MAC Viper Profile": 3,
+        "77 PL-1": 4,
+        "?": 23
+      },
+      "values": {
+        "ColorRGB_B": "100.00 (cf 0)",
+        "ColorRGB_G": "24.00 (cf 0)",
+        "ColorRGB_R": "0.00 (cf 0)"
+      }
+    },
+    {
+      "name": "LAVENDER",
+      "no": 9,
+      "status": "add",
+      "typeChannels": {
+        "66 12P Hex": 6,
+        "70 SlimPAR Pro Tri": 3,
+        "72 SnowBAT Pro Quad 9": 4,
+        "74 Mini-B": 4,
+        "75 MAC Viper Profile": 3,
+        "77 PL-1": 4,
+        "?": 23
+      },
+      "values": {
+        "ColorRGB_B": "100.00 (cf 0)",
+        "ColorRGB_G": "100.00 (cf 0)",
+        "ColorRGB_R": "0.00 (cf 0)"
+      }
+    },
+    {
+      "name": "BLUE",
+      "no": 10,
+      "status": "add",
+      "typeChannels": {
+        "66 12P Hex": 6,
+        "70 SlimPAR Pro Tri": 3,
+        "72 SnowBAT Pro Quad 9": 4,
+        "74 Mini-B": 4,
+        "75 MAC Viper Profile": 3,
+        "77 PL-1": 4,
+        "?": 23
+      },
+      "values": {
+        "ColorRGB_B": "100.00 (cf 0)",
+        "ColorRGB_G": "0.00 (cf 0)",
+        "ColorRGB_R": "0.00 (cf 0)"
+      }
+    },
+    {
+      "name": "VIOLET",
+      "no": 11,
+      "status": "add",
+      "typeChannels": {
+        "66 12P Hex": 6,
+        "70 SlimPAR Pro Tri": 3,
+        "72 SnowBAT Pro Quad 9": 4,
+        "74 Mini-B": 4,
+        "75 MAC Viper Profile": 3,
+        "77 PL-1": 4,
+        "?": 23
+      },
+      "values": {
+        "ColorRGB_B": "78.04 (cf 0)",
+        "ColorRGB_G": "7.84 (cf 0)",
+        "ColorRGB_R": "39.61 (cf 0)"
+      }
+    },
+    {
+      "name": "MAGENTA",
+      "no": 12,
+      "status": "add",
+      "typeChannels": {
+        "66 12P Hex": 6,
+        "70 SlimPAR Pro Tri": 3,
+        "72 SnowBAT Pro Quad 9": 4,
+        "74 Mini-B": 4,
+        "75 MAC Viper Profile": 3,
+        "77 PL-1": 4,
+        "?": 23
+      },
+      "values": {
+        "ColorRGB_B": "100.00 (cf 0)",
+        "ColorRGB_G": "0.00 (cf 0)",
+        "ColorRGB_R": "100.00 (cf 0)"
+      }
+    },
+    {
+      "name": "PINK",
+      "no": 13,
+      "status": "add",
+      "typeChannels": {
+        "66 12P Hex": 6,
+        "70 SlimPAR Pro Tri": 3,
+        "72 SnowBAT Pro Quad 9": 4,
+        "74 Mini-B": 4,
+        "75 MAC Viper Profile": 3,
+        "77 PL-1": 4,
+        "?": 23
+      },
+      "values": {
+        "ColorRGB_B": "100.00 (cf 0)",
+        "ColorRGB_G": "0.00 (cf 0)",
+        "ColorRGB_R": "100.00 (cf 0)"
+      }
+    },
+    {
+      "name": "CTO (1/2)",
+      "no": 14,
+      "status": "add",
+      "typeChannels": {
+        "66 12P Hex": 6,
+        "70 SlimPAR Pro Tri": 3,
+        "72 SnowBAT Pro Quad 9": 4,
+        "74 Mini-B": 4,
+        "75 MAC Viper Profile": 3,
+        "77 PL-1": 4,
+        "?": 23
+      },
+      "values": {
+        "ColorRGB_B": "64.31 (cf 0)",
+        "ColorRGB_G": "100.00 (cf 0)",
+        "ColorRGB_R": "99.22 (cf 0)"
+      }
+    },
+    {
+      "name": "CTO FULL",
+      "no": 15,
+      "status": "add",
+      "typeChannels": {
+        "66 12P Hex": 6,
+        "70 SlimPAR Pro Tri": 3,
+        "72 SnowBAT Pro Quad 9": 4,
+        "74 Mini-B": 4,
+        "75 MAC Viper Profile": 3,
+        "77 PL-1": 4,
+        "?": 23
+      },
+      "values": {
+        "ColorRGB_B": "1.18 (cf 0)",
+        "ColorRGB_G": "52.16 (cf 0)",
+        "ColorRGB_R": "100.00 (cf 0)"
+      }
+    },
+    {
+      "name": "CTB FULL",
+      "no": 16,
+      "status": "add",
+      "typeChannels": {
+        "66 12P Hex": 6,
+        "70 SlimPAR Pro Tri": 3,
+        "72 SnowBAT Pro Quad 9": 4,
+        "74 Mini-B": 4,
+        "75 MAC Viper Profile": 3,
+        "77 PL-1": 4,
+        "?": 23
+      },
+      "values": {
+        "ColorRGB_B": "100.00 (cf 0)",
+        "ColorRGB_G": "93.33 (cf 0)",
+        "ColorRGB_R": "80.78 (cf 0)"
+      }
+    },
+    {
+      "name": "AMBER",
+      "no": 17,
+      "status": "add",
+      "typeChannels": {
+        "66 12P Hex": 6,
+        "70 SlimPAR Pro Tri": 3,
+        "72 SnowBAT Pro Quad 9": 4,
+        "74 Mini-B": 4,
+        "75 MAC Viper Profile": 3,
+        "77 PL-1": 4,
+        "?": 23
+      },
+      "values": {
+        "ColorRGB_B": "0.59 (cf 0)",
+        "ColorRGB_G": "25.44 (cf 0)",
+        "ColorRGB_R": "100.00 (cf 0)"
+      }
+    },
+    {
+      "name": "FX_LOW",
+      "no": 18,
+      "status": "add",
+      "typeChannels": {
+        "66 12P Hex": 6,
+        "70 SlimPAR Pro Tri": 3,
+        "72 SnowBAT Pro Quad 9": 4,
+        "74 Mini-B": 4,
+        "75 MAC Viper Profile": 3,
+        "77 PL-1": 4,
+        "?": 23
+      },
+      "values": {
+        "ColorRGB_B": "100.00 (cf 0)",
+        "ColorRGB_G": "0.00 (cf 0)",
+        "ColorRGB_R": "100.00 (cf 0)"
+      }
+    },
+    {
+      "name": "FX_HIGH",
+      "no": 19,
+      "status": "add",
+      "typeChannels": {
+        "66 12P Hex": 6,
+        "70 SlimPAR Pro Tri": 3,
+        "72 SnowBAT Pro Quad 9": 4,
+        "74 Mini-B": 4,
+        "75 MAC Viper Profile": 3,
+        "77 PL-1": 4,
+        "?": 23
+      },
+      "values": {
+        "ColorRGB_B": "100.00 (cf 0)",
+        "ColorRGB_G": "0.00 (cf 0)",
+        "ColorRGB_R": "100.00 (cf 0)"
+      }
+    },
+    {
+      "name": "WARMWHITE",
+      "new": true,
+      "no": 20,
+      "status": "add",
+      "typeChannels": [],
+      "values": {
+        "ColorRGB_B": "20.00 (cf 0)",
+        "ColorRGB_G": "60.00 (cf 0)",
+        "ColorRGB_R": "100.00 (cf 0)"
+      }
+    },
+    {
+      "readBack": {
+        "label": "WHITE",
+        "mode": "Global",
+        "name": "WHITE"
+      }
+    },
+    {
+      "readBack": {
+        "label": "RED",
+        "mode": "Global",
+        "name": "RED"
+      }
+    },
+    {
+      "readBack": {
+        "label": "ORANGE",
+        "mode": "Global",
+        "name": "ORANGE"
+      }
+    },
+    {
+      "readBack": {
+        "label": "YELLOW",
+        "mode": "Global",
+        "name": "YELLOW"
+      }
+    },
+    {
+      "readBack": {
+        "label": "FERN GREEN",
+        "mode": "Global",
+        "name": "FERN GREEN"
+      }
+    },
+    {
+      "readBack": {
+        "label": "GREEN",
+        "mode": "Global",
+        "name": "GREEN"
+      }
+    },
+    {
+      "readBack": {
+        "label": "SEA GREEN",
+        "mode": "Global",
+        "name": "SEA GREEN"
+      }
+    },
+    {
+      "readBack": {
+        "label": "CYAN",
+        "mode": "Global",
+        "name": "CYAN"
+      }
+    },
+    {
+      "readBack": {
+        "label": "LAVENDER",
+        "mode": "Global",
+        "name": "LAVENDER"
+      }
+    },
+    {
+      "readBack": {
+        "label": "BLUE",
+        "mode": "Global",
+        "name": "BLUE"
+      }
+    },
+    {
+      "readBack": {
+        "label": "VIOLET",
+        "mode": "Global",
+        "name": "VIOLET"
+      }
+    },
+    {
+      "readBack": {
+        "label": "MAGENTA",
+        "mode": "Global",
+        "name": "MAGENTA"
+      }
+    },
+    {
+      "readBack": {
+        "label": "PINK",
+        "mode": "Global",
+        "name": "PINK"
+      }
+    },
+    {
+      "readBack": {
+        "label": "CTO (1/2)",
+        "mode": "Global",
+        "name": "CTO (1/2)"
+      }
+    },
+    {
+      "readBack": {
+        "label": "CTO FULL",
+        "mode": "Global",
+        "name": "CTO FULL"
+      }
+    },
+    {
+      "readBack": {
+        "label": "CTB FULL",
+        "mode": "Global",
+        "name": "CTB FULL"
+      }
+    },
+    {
+      "readBack": {
+        "label": "AMBER",
+        "mode": "Global",
+        "name": "AMBER"
+      }
+    },
+    {
+      "readBack": {
+        "label": "FX_LOW",
+        "mode": "Global",
+        "name": "FX_LOW"
+      }
+    },
+    {
+      "readBack": {
+        "label": "FX_HIGH",
+        "mode": "Global",
+        "name": "FX_HIGH"
+      }
+    },
+    {
+      "readBack": {
+        "label": "WARMWHITE",
+        "mode": "Global",
+        "name": "WARMWHITE"
+      }
+    }
+  ],
+  "vdoUis": {
+    "401.1": {
+      "CTC": 656,
+      "Color1": 657,
+      "ColorRGB_B": 652,
+      "ColorRGB_G": 651,
+      "ColorRGB_R": 650,
+      "Dimmer": 649,
+      "P3": 658,
+      "StrobeDuration": 653,
+      "StrobeEffects": 655,
+      "StrobeFrequency": 654
+    },
+    "401.2": {
+      "CTC": 664,
+      "Color2": 665,
+      "ColorRGB_B": 662,
+      "ColorRGB_G": 661,
+      "ColorRGB_R": 660,
+      "Dimmer": 659,
+      "P3": 666,
+      "Shutter1": 663
+    }
+  },
+  "warnings": [
+    "Preset 4.60 Preset 60: no 70 SlimPAR Pro Tri RGB to copy; skipped"
+  ]
+}

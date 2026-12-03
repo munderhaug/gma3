@@ -2290,7 +2290,7 @@ end
 -- and list the units that get a value, with their values. Shows what an X step lights on today's rig
 -- (MAtricks semantics such as Width are not documented). Then the timecode events of these sequences.
 ------------------------------------------------------------------------------
-local LIT_SEQUENCES = { "COL STR G4", "KEY BUMPS [07]", "PLATE G4B#2", "DANS PÅ BORDET INTRO" }
+local LIT_SEQUENCES = { "COL STR G4", "KEY BUMPS [07]", "PLATE G4B#2", "DANS PÅ BORDET INTRO", "BLIND G4#2", "COLORSTACKROW1" }
 local LIT_SELECT = "Fixture 101 Thru 108 + 301 Thru 306 + 401 Thru 412"
 
 local function toolCueLit()

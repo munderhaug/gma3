@@ -273,6 +273,20 @@ def step_order(order: str, n: int) -> list[int]:
         return list(range(1, n + 1))
     if order == "outer_centre":
         return [1] + ([n] if n > 1 else []) + list(range(2, n))
+    if order == "outside_in":                 # 1, N, 2, N-1, ...: on 6 the base show's 1, 6, 2, 5, 3, 4
+        out, lo, hi = [], 1, n
+        while lo <= hi:
+            out += [lo] if lo == hi else [lo, hi]
+            lo, hi = lo + 1, hi - 1
+        return out
+    if order == "halves_first_last":          # per half: first, last, then the middle ones: on 6 1, 3, 2, 4, 6, 5
+        if n % 2:
+            raise SystemExit(f"bumps: halves_first_last needs an even step count, got {n}")
+        h, out = n // 2, []
+        for start in (1, h + 1):
+            end = start + h - 1
+            out += [start] + ([end] if end != start else []) + list(range(start + 1, end))
+        return out
     raise SystemExit(f"bumps: unknown order {order!r}")
 
 

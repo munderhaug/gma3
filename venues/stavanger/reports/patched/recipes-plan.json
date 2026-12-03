@@ -604,6 +604,116 @@
    }
   },
   {
+   "rule": "strobe-steps-width",
+   "owner": "Default/Seq 577 'SWEET DREAMS BLACKOUT CLAP [07]'/Cue 1000/Part 1",
+   "index": 2,
+   "line": "[10 'STROBE GRID'/11 '100']",
+   "sequence": "SWEET DREAMS BLACKOUT CLAP [07]",
+   "sequenceNo": 577,
+   "cue": 1.0,
+   "part": 1,
+   "group": "STROBE GRID",
+   "set": {
+    "XWidth": 6
+   },
+   "from": {
+    "XWidth": "4"
+   }
+  },
+  {
+   "rule": "strobe-steps-width",
+   "owner": "Default/Seq 577 'SWEET DREAMS BLACKOUT CLAP [07]'/Cue 2000/Part 1",
+   "index": 2,
+   "line": "[10 'STROBE GRID'/11 '100']",
+   "sequence": "SWEET DREAMS BLACKOUT CLAP [07]",
+   "sequenceNo": 577,
+   "cue": 2.0,
+   "part": 1,
+   "group": "STROBE GRID",
+   "set": {
+    "XWidth": 6,
+    "X": 5
+   },
+   "from": {
+    "XWidth": "4",
+    "X": "3"
+   }
+  },
+  {
+   "rule": "strobe-steps-width",
+   "owner": "Default/Seq 577 'SWEET DREAMS BLACKOUT CLAP [07]'/Cue 3000/Part 1",
+   "index": 2,
+   "line": "[10 'STROBE GRID'/11 '100']",
+   "sequence": "SWEET DREAMS BLACKOUT CLAP [07]",
+   "sequenceNo": 577,
+   "cue": 3.0,
+   "part": 1,
+   "group": "STROBE GRID",
+   "set": {
+    "XWidth": 6
+   },
+   "from": {
+    "XWidth": "4"
+   }
+  },
+  {
+   "rule": "strobe-steps-width",
+   "owner": "Default/Seq 577 'SWEET DREAMS BLACKOUT CLAP [07]'/Cue 4000/Part 1",
+   "index": 2,
+   "line": "[10 'STROBE GRID'/11 '100']",
+   "sequence": "SWEET DREAMS BLACKOUT CLAP [07]",
+   "sequenceNo": 577,
+   "cue": 4.0,
+   "part": 1,
+   "group": "STROBE GRID",
+   "set": {
+    "XWidth": 6,
+    "X": 6
+   },
+   "from": {
+    "XWidth": "4",
+    "X": "4"
+   }
+  },
+  {
+   "rule": "wash-2-bump-halves",
+   "owner": "Default/Seq 5032 'WASH 2 BUMP'/Cue 1000/Part 2",
+   "index": 1,
+   "line": "[19 'WASH XY'/11 '100']",
+   "sequence": "WASH 2 BUMP",
+   "sequenceNo": 5032,
+   "cue": 1.0,
+   "part": 2,
+   "group": "WASH XY",
+   "set": {
+    "XBlock": 4,
+    "XWings": 1
+   },
+   "from": {
+    "XBlock": "None",
+    "XWings": "6"
+   }
+  },
+  {
+   "rule": "wash-2-bump-halves",
+   "owner": "Default/Seq 5032 'WASH 2 BUMP'/Cue 2000/Part 2",
+   "index": 1,
+   "line": "[19 'WASH XY'/11 '100']",
+   "sequence": "WASH 2 BUMP",
+   "sequenceNo": 5032,
+   "cue": 2.0,
+   "part": 2,
+   "group": "WASH XY",
+   "set": {
+    "XBlock": 4,
+    "XWings": 1
+   },
+   "from": {
+    "XBlock": "None",
+    "XWings": "6"
+   }
+  },
+  {
    "rule": "strobe-thirds",
    "owner": "Default/Seq 634 'KEYS 3 SYNTH WAVE GO'/Cue 1000/Part 1",
    "index": 1,
@@ -1677,6 +1787,214 @@
        "group": "WASH GRID",
        "XGroup": 4,
        "X": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sequence": "INTRO BUMPS SANG 4 [07]",
+   "sequenceNo": 598,
+   "cuesNow": 6,
+   "cues": 8,
+   "copyFrom": 1,
+   "parts": [
+    1
+   ],
+   "steps": {
+    "WASH GRID": 8
+   },
+   "order": "outside_in",
+   "plan": [
+    {
+     "cue": 1,
+     "new": false,
+     "lines": [
+      {
+       "group": "WASH GRID",
+       "XGroup": 8,
+       "X": 1
+      }
+     ]
+    },
+    {
+     "cue": 2,
+     "new": false,
+     "lines": [
+      {
+       "group": "WASH GRID",
+       "XGroup": 8,
+       "X": 8
+      }
+     ]
+    },
+    {
+     "cue": 3,
+     "new": false,
+     "lines": [
+      {
+       "group": "WASH GRID",
+       "XGroup": 8,
+       "X": 2
+      }
+     ]
+    },
+    {
+     "cue": 4,
+     "new": false,
+     "lines": [
+      {
+       "group": "WASH GRID",
+       "XGroup": 8,
+       "X": 7
+      }
+     ]
+    },
+    {
+     "cue": 5,
+     "new": false,
+     "lines": [
+      {
+       "group": "WASH GRID",
+       "XGroup": 8,
+       "X": 3
+      }
+     ]
+    },
+    {
+     "cue": 6,
+     "new": false,
+     "lines": [
+      {
+       "group": "WASH GRID",
+       "XGroup": 8,
+       "X": 6
+      }
+     ]
+    },
+    {
+     "cue": 7,
+     "new": true,
+     "lines": [
+      {
+       "group": "WASH GRID",
+       "XGroup": 8,
+       "X": 4
+      }
+     ]
+    },
+    {
+     "cue": 8,
+     "new": true,
+     "lines": [
+      {
+       "group": "WASH GRID",
+       "XGroup": 8,
+       "X": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "sequence": "PRE INTRO BUMPS [01]",
+   "sequenceNo": 199,
+   "cuesNow": 6,
+   "cues": 8,
+   "copyFrom": 1,
+   "parts": [
+    1
+   ],
+   "steps": {
+    "WASH GRID": 8
+   },
+   "order": "halves_first_last",
+   "plan": [
+    {
+     "cue": 1,
+     "new": false,
+     "lines": [
+      {
+       "group": "WASH GRID",
+       "XGroup": 8,
+       "X": 1
+      }
+     ]
+    },
+    {
+     "cue": 2,
+     "new": false,
+     "lines": [
+      {
+       "group": "WASH GRID",
+       "XGroup": 8,
+       "X": 4
+      }
+     ]
+    },
+    {
+     "cue": 3,
+     "new": false,
+     "lines": [
+      {
+       "group": "WASH GRID",
+       "XGroup": 8,
+       "X": 2
+      }
+     ]
+    },
+    {
+     "cue": 4,
+     "new": false,
+     "lines": [
+      {
+       "group": "WASH GRID",
+       "XGroup": 8,
+       "X": 3
+      }
+     ]
+    },
+    {
+     "cue": 5,
+     "new": false,
+     "lines": [
+      {
+       "group": "WASH GRID",
+       "XGroup": 8,
+       "X": 5
+      }
+     ]
+    },
+    {
+     "cue": 6,
+     "new": false,
+     "lines": [
+      {
+       "group": "WASH GRID",
+       "XGroup": 8,
+       "X": 8
+      }
+     ]
+    },
+    {
+     "cue": 7,
+     "new": true,
+     "lines": [
+      {
+       "group": "WASH GRID",
+       "XGroup": 8,
+       "X": 6
+      }
+     ]
+    },
+    {
+     "cue": 8,
+     "new": true,
+     "lines": [
+      {
+       "group": "WASH GRID",
+       "XGroup": 8,
+       "X": 7
       }
      ]
     }

@@ -41,3 +41,17 @@ Not yet known: the command form to set a recipe line's X in a copied cue (discov
 - 20 cue copies (cue 1 → new cues), 67 line sets (XGroup/X), 0 failed.
 - Read-back: BUMP1 KEYS SANG 3 [07] 4 cues, WASH 4 BUMP 4, BUMP2 SHE BANGS [08] 12, INTRO BUMP LETS GET [08] 12 + hold cue 2.1; 0 sets left, 0 failed cooks, nothing else changed.
 - To do: Martin plays the timecode passages (SYNTH WAVE [07], SHE BANGS, GUILTY FINALE [08]) and checks the rotation by eye, then saves the show.
+
+## Wash chases and bumps with an X step (2026-12-03)
+Read with `WOT_Tools cuelit` (v0.9.1, read only: select, `At Sequence n Cue c Part p`, read the programmer, ClearAll; report `reports/patched/WOT_tools_cuelit_20261203_131026.json`). Every hit fires as Go+/On then Off 0.1 s later, so each hit is the cue alone (no build-up).
+
+| Sequence | Design (6 washes) | Read on 8 washes | Plan |
+| --- | --- | --- | --- |
+| INTRO BUMPS SANG 4 [07] (SYNTH WAVE [07], 109 hits) | Group 6, one wash per hit outside-in: 1, 6, 2, 5, 3, 4 | X 1 = 101+107, X 2 = 102+108 (Group 6 is column modulo) | 8 cues, Group 8, `outside_in`: 1, 8, 2, 7, 3, 6, 4, 5 |
+| PRE INTRO BUMPS [01] (NORSK CABARET DEL1 [01], 10 hits) | Group 6, per half first, last, middle: 1, 3, 2 / 4, 6, 5 | same pairs | 8 cues, Group 8, `halves_first_last`: 1, 4, 2, 3 / 5, 8, 6, 7 |
+| SWEET DREAMS BLACKOUT CLAP [07] (5 hits) | washes Width 4: (1+5), 3, (2+6), 4; strobes single 1, 3, 2, 4 | washes now even pairs (1+5), (3+7), (2+6), (4+8): kept. Strobe X 4 lights only dummy 306 | strobe line: `strobe-steps-width` (Width 6, X map 1, 2, 5, 6, as strobe-steps) |
+| WASH 2 BUMP (no timecode) | Group 2 + Wings 6 on the gapped 12-column XY = left / right half | X 1 = 101, 103, 104, 105, 108; X 2 = 102, 107 | `wash-2-bump-halves`: Block 4 + Group 2, Wings 1 (Block semantics to be checked with cuelit after the apply) |
+
+Width steps like Group (column modulo), the open question in `strobes.md`. Unchanged: KEYS BUMPS 2 [07] (A-B-A figure) and STROBE1 SHE BANGS [08] (one cue).
+
+Dry runs 13:12 (v0.9.2): `bumps` (report 131206) 6 sequences, 23 copies and sets (4 new cues, 19 line sets), the four earlier bump sequences read as done; `recipes` (report 131208) 6 lines, 10 sets, 65 same, syntax checks for XWidth, X, XBlock ("None") and XWings all OK.

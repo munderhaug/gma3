@@ -37,7 +37,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.9.0"
+local VERSION = "0.9.2"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -2285,6 +2285,53 @@ local function toolTempo()
 end
 
 ------------------------------------------------------------------------------
+-- tool: cuelit (read only; uses the programmer and the selection, then ClearAll). For each cue part
+-- with recipe lines in LIT_SEQUENCES: select the washes and strobes, At the part into the programmer
+-- and list the units that get a value, with their values. Shows what an X step lights on today's rig
+-- (MAtricks semantics such as Width are not documented). Then the timecode events of these sequences.
+------------------------------------------------------------------------------
+local LIT_SEQUENCES = { "PRE INTRO BUMPS [01]", "INTRO BUMPS SANG 4 [07]", "SWEET DREAMS BLACKOUT CLAP [07]", "WASH 2 BUMP" }
+local LIT_SELECT = "Fixture 101 Thru 108 + 301 Thru 306"
+
+local function toolCueLit()
+  report.cueLit = {}
+  for _, name in ipairs(LIT_SEQUENCES) do
+    local no, seq = sequenceNo(name)
+    if not seq then warn("%s: no such sequence; skipped", name) else
+      for _, c in ipairs(children(seq)) do
+        local n = number(get(c, "No"))
+        if class(c) == "Cue" and n and n >= 1 then
+          for _, pt in ipairs(children(c)) do
+            if #children(pt) > 0 then
+              local partNo = (addr(pt, false) or ""):match("%.(%d+)$") or "0"
+              run("ClearAll")
+              local rec = { sequence = name, cue = n, part = partNo, select = run(LIT_SELECT), lit = {} }
+              rec.command = string.format("At Sequence %d Cue %s Part %s", no, string.format("%g", n), partNo)
+              rec.result = run(rec.command)
+              pcall(coroutine.yield, 0.2)
+              local vals, active = progValues()
+              rec.activeChannels = active
+              for id, r in pairs(vals) do
+                local attrs = {}
+                for attr, ch in pairs(r.channels or {}) do attrs[attr] = chanValue(ch) end
+                if next(attrs) then rec.lit[id] = attrs end
+              end
+              report.cueLit[#report.cueLit + 1] = rec
+              breathe()
+            end
+          end
+        end
+      end
+    end
+  end
+  run("ClearAll")
+  note("%d cue parts read", #report.cueLit)
+  local keep = report.cueLit
+  toolTimecode(LIT_SEQUENCES, 1000)
+  report.cueLit = keep
+end
+
+------------------------------------------------------------------------------
 -- tool: bumps probe. Discovery for the 4/12-cue bumps (venues/stavanger/bumps.md), on WASH 4 BUMP
 -- (no timecode events). Under one undo, after Confirm: set one recipe line's X to another value
 -- and back, trying address forms until one reads back; copy cue 1 to a spare cue and delete it.
@@ -2452,6 +2499,26 @@ local BUMP_TARGETS = {
     { cue = 11, lines = { { group = "SPOT GRID", xgroup = 3, x = 3 }, { group = "WASH GRID", xgroup = 4, x = 2 } } },
     { cue = 12, lines = { { group = "SPOT GRID", xgroup = 3, x = 2 }, { group = "WASH GRID", xgroup = 4, x = 3 } } },
   } },
+  { sequence = "INTRO BUMPS SANG 4 [07]", no = 598, cuesNow = 6, cues = 8, copyFrom = 1, plan = {
+    { cue = 1, lines = { { group = "WASH GRID", xgroup = 8, x = 1 } } },
+    { cue = 2, lines = { { group = "WASH GRID", xgroup = 8, x = 8 } } },
+    { cue = 3, lines = { { group = "WASH GRID", xgroup = 8, x = 2 } } },
+    { cue = 4, lines = { { group = "WASH GRID", xgroup = 8, x = 7 } } },
+    { cue = 5, lines = { { group = "WASH GRID", xgroup = 8, x = 3 } } },
+    { cue = 6, lines = { { group = "WASH GRID", xgroup = 8, x = 6 } } },
+    { cue = 7, lines = { { group = "WASH GRID", xgroup = 8, x = 4 } } },
+    { cue = 8, lines = { { group = "WASH GRID", xgroup = 8, x = 5 } } },
+  } },
+  { sequence = "PRE INTRO BUMPS [01]", no = 199, cuesNow = 6, cues = 8, copyFrom = 1, plan = {
+    { cue = 1, lines = { { group = "WASH GRID", xgroup = 8, x = 1 } } },
+    { cue = 2, lines = { { group = "WASH GRID", xgroup = 8, x = 4 } } },
+    { cue = 3, lines = { { group = "WASH GRID", xgroup = 8, x = 2 } } },
+    { cue = 4, lines = { { group = "WASH GRID", xgroup = 8, x = 3 } } },
+    { cue = 5, lines = { { group = "WASH GRID", xgroup = 8, x = 5 } } },
+    { cue = 6, lines = { { group = "WASH GRID", xgroup = 8, x = 8 } } },
+    { cue = 7, lines = { { group = "WASH GRID", xgroup = 8, x = 6 } } },
+    { cue = 8, lines = { { group = "WASH GRID", xgroup = 8, x = 7 } } },
+  } },
 }
 -- END GENERATED: bumps
 
@@ -2493,6 +2560,12 @@ local RECIPE_TARGETS = {
   { rule = "strobe-steps", sequence = "SYNTH BUMP SWEET [07]", no = 576, cue = 2, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "4", to = 6 } } },
   { rule = "strobe-steps", sequence = "SYNTH BUMP SWEET [07]", no = 576, cue = 3, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 } } },
   { rule = "strobe-steps", sequence = "SYNTH BUMP SWEET [07]", no = 576, cue = 4, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "3", to = 5 } } },
+  { rule = "strobe-steps-width", sequence = "SWEET DREAMS BLACKOUT CLAP [07]", no = 577, cue = 1, part = 1, line = 2, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XWidth", from = "4", to = 6 } } },
+  { rule = "strobe-steps-width", sequence = "SWEET DREAMS BLACKOUT CLAP [07]", no = 577, cue = 2, part = 1, line = 2, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XWidth", from = "4", to = 6 }, { prop = "X", from = "3", to = 5 } } },
+  { rule = "strobe-steps-width", sequence = "SWEET DREAMS BLACKOUT CLAP [07]", no = 577, cue = 3, part = 1, line = 2, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XWidth", from = "4", to = 6 } } },
+  { rule = "strobe-steps-width", sequence = "SWEET DREAMS BLACKOUT CLAP [07]", no = 577, cue = 4, part = 1, line = 2, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XWidth", from = "4", to = 6 }, { prop = "X", from = "4", to = 6 } } },
+  { rule = "wash-2-bump-halves", sequence = "WASH 2 BUMP", no = 5032, cue = 1, part = 2, line = 1, name = "[19 'WASH XY'/11 '100']", sets = { { prop = "XBlock", from = "None", to = 4 }, { prop = "XWings", from = "6", to = 1 } } },
+  { rule = "wash-2-bump-halves", sequence = "WASH 2 BUMP", no = 5032, cue = 2, part = 2, line = 1, name = "[19 'WASH XY'/11 '100']", sets = { { prop = "XBlock", from = "None", to = 4 }, { prop = "XWings", from = "6", to = 1 } } },
   { rule = "strobe-thirds", sequence = "KEYS 3 SYNTH WAVE GO", no = 634, cue = 1, part = 1, line = 1, name = "1", sets = { { prop = "XWings", from = "None", to = 2 } } },
   { rule = "strobe-thirds", sequence = "KEYS 3 SYNTH WAVE GO", no = 634, cue = 2, part = 1, line = 1, name = "[27 'STROBE XY'/11 '100']", sets = { { prop = "XWings", from = "None", to = 2 } } },
   { rule = "strobe-thirds", sequence = "KEYS 3 SYNTH WAVE GO", no = 634, cue = 3, part = 1, line = 1, name = "[27 'STROBE XY'/11 '100']", sets = { { prop = "XWings", from = "None", to = 2 } } },
@@ -2809,10 +2882,11 @@ local function toolRecipes(apply)
     if r.status == "change" then
       for _, s1 in ipairs(r.sets) do
         local n = number(s1.now)
-        if s1.status == "change" and not checked[s1.prop] and n then
+        local own = n and string.format("%g", n) or tostring(s1.now or ""):match("^%s*(.-)%s*$")
+        if s1.status == "change" and not checked[s1.prop] and own ~= "" then
           checked[s1.prop] = true
           local u = CreateUndo("WOT recipes syntax check")
-          local sc = { prop = s1.prop, command = string.format('Set %s Property "%s" "%s"', r.address, s1.prop, string.format("%g", n)) }
+          local sc = { prop = s1.prop, command = string.format('Set %s Property "%s" "%s"', r.address, s1.prop, own) }
           sc.result = run(sc.command, u)
           pcall(CloseUndo, u)
           sc.readBack = get(r.h, s1.prop:upper())
@@ -2915,7 +2989,7 @@ local function main(display, argument)
     SELECTION_UNDO = CreateUndo("WOT " .. name .. " (selection only)")
     fn()
   end
-  local known = { positions = true, layouts = true, stored = true, groups = true, gridprobe = true, strobes = true, timecode = true, bumps = true, recipes = true, tempo = true }
+  local known = { positions = true, layouts = true, stored = true, groups = true, gridprobe = true, strobes = true, timecode = true, bumps = true, recipes = true, tempo = true, cuelit = true }
   if known[tool] then
     local okRun, err = pcall(function()
       if tool == "positions" then toolPositions(apply)
@@ -2929,6 +3003,7 @@ local function main(display, argument)
         if args[2] == "probe" then probeBumps() else toolBumps(apply) end
       elseif tool == "recipes" then toolRecipes(apply)
       elseif tool == "tempo" then toolTempo()
+      elseif tool == "cuelit" then selectionOnly("cuelit", toolCueLit)
       elseif tool == "strobes" then
         if args[2] == "probe" then selectionOnly("strobes", probeStrobeColour)
         else selectionOnly("strobes", function() toolStrobes(apply) end) end
@@ -2945,7 +3020,7 @@ local function main(display, argument)
     end
   else
     tool = "help"
-    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply", "strobes probe", "timecode", "bumps", "bumps apply", "bumps probe", "recipes", "recipes apply", "tempo" }
+    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply", "strobes probe", "timecode", "bumps", "bumps apply", "bumps probe", "recipes", "recipes apply", "tempo", "cuelit" }
     -- Discovery: where does onPC keep the loaded show's name? (no API for it in HelpLua)
     local okS, status = pcall(GetShowFileStatus)
     report.showProbe = { showFileStatus = okS and tostring(status) or nil,

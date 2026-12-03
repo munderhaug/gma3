@@ -67,16 +67,16 @@ Base show: `WOT_CLEANUP2.show` (grandMA3 2.5). Work in onPC on a copy. Save befo
 ### 2.3 Groups
 Keep every group number and name. Order units by stage position, never by FID: LIN is one row in X order, and XY/SYM/GRID are X × Y grids with the rows LX / riser / floor (`rig.md`, `rules.yaml`).
 
-`WOT_Tools groups` builds all of these from the rules (dry run 2026-12-03 01:50: every target selection read back as planned). `groups apply` ticks the lines below.
+`WOT_Tools groups` builds all of these from the rules. Done 2026-12-03 07:32 with `groups apply`: every group read back at its target, and a fresh dry run reads all 45 as the same (`reports/patched/README.md`). A store sets the group's Preserve GridPositions to Yes. Recipes are not re-cooked by it.
 
-- [ ] **WASH:** add 101 and 108 at the ends of every WASH group. WASH FLOOR stays empty.
-- [ ] **SPOT:** all layouts = 201–206 by position (LIN: 203, 201, 204, 206, 202, 205). SPOT FLOOR = all, SPOT LX empty. This also fixes the stale SPOT LX/FLOOR groups.
-- [ ] **STROBE:** all layouts and STROBE FLOOR = 301–306 by position (LIN: 301, 304, 302, 306, 305, 303). STROBE LX empty.
-- [ ] **BLINDER:** all layouts = 401–412 in a 4 × 3 grid. BLINDER LX = 401–404, BLINDER FLOOR = 405–412.
-- [ ] **PLATE:** overwrite every PLATE group (LIN, GRID, XY, SYM, LEFT, RIGHT, LX, FLOOR) with 401–412 in the same grid.
-- [ ] **COLOR 1 / row1:** washes + 401–412, replacing the XLEDs.
-- [ ] **COLOR 2 / row2:** spots 201–206.
-- [ ] **New `STROBE ALL`** = all the Atomics: 301–305, dummy 306 and 401–412.
+- [x] **WASH:** add 101 and 108 at the ends of every WASH group. WASH FLOOR stays empty.
+- [x] **SPOT:** all layouts = 201–206 by position (LIN: 203, 201, 204, 206, 202, 205). SPOT FLOOR = all, SPOT LX empty. This also fixes the stale SPOT LX/FLOOR groups.
+- [x] **STROBE:** all layouts and STROBE FLOOR = 301–306 by position (LIN: 301, 304, 302, 306, 305, 303). STROBE LX empty.
+- [x] **BLINDER:** all layouts = 401–412 in a 4 × 3 grid (LIN: one row, by column). BLINDER LX = 401–404, BLINDER FLOOR = 405–412.
+- [x] **PLATE:** overwrite every PLATE group (LIN, GRID, XY, SYM, LEFT, RIGHT, LX, FLOOR) with 401–412 in the same grid.
+- [x] **COLOR 1 / row1:** washes + 401–412, replacing the XLEDs.
+- [x] **COLOR 2 / row2:** spots 201–206.
+- [x] **New `STROBE ALL`** (group 67) = all the Atomics: 301–305, dummy 306 and 401–412.
 
 ### 2.4 Amber for blinder cues
 - [ ] Add a recipe line **BLINDER group + AMBER** to every cue part that has a BLINDER recipe line. There are 43 such lines, so use a plugin.

@@ -45,6 +45,22 @@
   - v0.4.2 puts the check's selections in one oops entry (`WOT groups check (selection only)`).
   - The apply runs its selections, stores, read-backs and final clear under one undo (`WOT groups stavanger`), so one Oops reverts it.
 
+## WOT_Tools groups apply (v0.4.2–v0.4.4, 2026-12-03 07:22–07:32, Martin confirmed in onPC)
+- **v0.4.2** (`WOT_tools_groups_20261203_072218.json`): the check passed (42 of 42 selections as planned), but the dialog came back as not OK about a second after it opened. Nothing was stored. The old code didn't record what `Confirm` returned. v0.4.3 records it (`confirm`: value, seconds open) and waits half a second before asking. `Time()` returns seconds with fractions.
+- **v0.4.3** (`WOT_tools_groups_20261203_072529.json`): OK after 3 s. Five stores, groups empty before first: STROBE FLOOR, BLINDER RIGHT, BLINDER LX, BLINDER FLOOR, PLATE RIGHT. All read back at their targets. Then it stopped, as designed: the store of PLATE RIGHT also set two group properties.
+  - **Preserve GridPositions No → Yes.** onPC switches it on by itself when the selection uses a cell other than 0/0/0. Off removes gaps and offsets to the origin (manual 2.5, `operate_selection.html`). Every grid the tool builds uses `Grid x/y`, so every group it stores gets Yes. The targets have no gaps or offsets, so the groups come back the same either way.
+  - **Memory Type Uncompressed → Compressed.** Not documented; onPC sets it both ways (SPOT LEFT went Compressed → Uncompressed in the next run). Content read back exactly.
+  - v0.4.4 records these two per group (`storeMade`) and goes on. Every other check stays: content, name, all other properties, and the groups outside the targets.
+- **v0.4.4** (`WOT_tools_groups_20261203_073210.json`): OK after 9 s. 38 stores, 0 failed, 0 unexpected changes:
+  - 36 groups rewritten
+  - STROBE ALL new at 67 (42 cells)
+  - SPOT LX emptied with `/Remove`
+  - Every group read back exactly at its target, with its name.
+  - Store-made changes: Preserve GridPositions No → Yes on 17 groups (LIN, SYM, LX/FLOOR, PLATE, COLOR/row), Memory Type on 3.
+- **Check** (`WOT_tools_groups_20261203_073241.json`): a fresh dry run reads all 45 targets as the same. Preserve GridPositions is Yes on every target group except the two empty ones (WASH FLOOR, SPOT LX). The 22 groups with no rule are untouched.
+- **Undo:** the stores are two oops steps named `WOT groups stavanger` (07:25, 5 groups; 07:32, 38 groups). Each run's check, the check run at 07:32:41, and any selections made by hand in between are oops steps of their own (selection only). Reverting everything takes Oops back through all of them.
+- **Not done by the tool:** recipes are not re-cooked, and MAtricks are unchanged. The PLATE XY effects were built for 40 units; the rules engine adapts them.
+
 ## Findings
 - **Patch matches the rules:** all 32 role FIDs have the right type, mode and DMX address; the dummies 206 and 306 are unpatched.
 - **Dummies are the role's own type** (Viper / Atomic 3K LED, no DMX), not the Dummy fixture type from the stage map.
@@ -53,4 +69,4 @@
 - **Strobes:** 302 and 306 are new fixtures (not pasted), so they have no data and are in no group. The old 302 is now 303, the old 303 is 304 and the old 304 is 305. Strobe presets are global (one fixture per type, now 304), so presets are fine; stored cue values of the old strobes follow their new FIDs.
 - **701–704 are now `PL-1` arena lights** (mode 8 bit, DMX 1.070–1.105): out of scope, Martin handles them (`out_of_scope` in the rules, 2026-12-03). 705–740 are unchanged and unpatched.
 - **3D positions (before the apply):** spots and strobes sat in FID order on one line (302 and 306 at 0/0/0), so all 32 role FIDs were off their targets. Set from `space3d` in the rules by `WOT_Tools positions apply`, 2026-12-03 00:54. The group builder takes positions from `rules.yaml`, so they only matter for the visualiser and the layouts.
-- **Groups still to do (25 + STROBE ALL)** with the group rules of 2026-12-03, which also check LEFT/RIGHT by side (`patch-check.md`, regenerated 2026-12-03). STROBE LEFT/RIGHT now hold a strobe from the wrong side: renumbering moved the old 302 to 303, on the right. The group builder (`WOT_Tools groups`, dry run above) also sets the order and the grid.
+- **Groups:** before the group builder, 25 groups plus STROBE ALL broke the group rules of 2026-12-03, which also check LEFT/RIGHT by side (`patch-check.md`). For example, STROBE LEFT/RIGHT held a strobe from the wrong side, because renumbering moved the old 302 to 303, on the right. `WOT_Tools groups apply` rebuilt all 43 groups from the rules, order and grid included (done 2026-12-03 07:32, above). `patch-check.md` predates it; the next inventory run will show it.

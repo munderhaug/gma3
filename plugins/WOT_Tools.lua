@@ -34,7 +34,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.4.2"
+local VERSION = "0.4.4"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -369,6 +369,23 @@ end
 local function breathe()
   counter = counter + 1
   if counter % YIELD_EVERY == 0 then pcall(coroutine.yield, 0) end
+end
+
+-- Ask in onPC before an apply. Lets onPC settle first, and records what Confirm returned and
+-- how long the dialog was open (2026-12-03 07:22 a groups apply came back cancelled about a
+-- second after the dialog opened, and the old code didn't record why).
+local function askConfirm(title, message)
+  local function clock() local ok, t = pcall(Time); return ok and t or nil end
+  pcall(coroutine.yield, 0.5)
+  local t0, c0 = os.time(), clock()
+  local okC, yes = pcall(Confirm, title, message)
+  report.confirm = { ok = okC, value = tostring(yes), valueType = type(yes),
+                     seconds = os.time() - t0, timeStart = c0, timeEnd = clock() }
+  if okC and yes == true then return true end
+  report.cancelled = true
+  note("cancelled: Confirm returned %s (%s) after about %d s", tostring(yes),
+    okC and "no error" or "error", report.confirm.seconds)
+  return false
 end
 
 local function str(v)
@@ -895,10 +912,9 @@ local function toolPositions(apply)
   end
   local nObj = objForm and objChanges or 0
   if fixChanges + nObj == 0 then note("nothing to apply"); return end
-  local okC, yes = pcall(Confirm, "WOT_Tools: positions",
+  if not askConfirm("WOT_Tools: positions",
     string.format("Set 3D positions for %d fixtures and %d scene objects (venue %s)?\nOne undo: oops reverts all of it.",
-      fixChanges, nObj, tostring(VENUE)))
-  if not (okC and yes == true) then report.cancelled = true; note("cancelled"); return end
+      fixChanges, nObj, tostring(VENUE))) then return end
 
   local before = snapshot()
   local undo = CreateUndo("WOT positions " .. tostring(VENUE))
@@ -1172,10 +1188,9 @@ local function toolLayouts(apply)
   end
   if not form then warn("not applying: no element address form passed the syntax check"); return end
   if moves + adds == 0 then note("nothing to apply"); return end
-  local okC, yes = pcall(Confirm, "WOT_Tools: layouts",
+  if not askConfirm("WOT_Tools: layouts",
     string.format("Move or resize %d layout elements and add %d (venue %s)?\nOne undo: oops reverts all of it.",
-      moves, adds, tostring(VENUE)))
-  if not (okC and yes == true) then report.cancelled = true; note("cancelled"); return end
+      moves, adds, tostring(VENUE))) then return end
 
   local before = layoutSnapshot()
   local undo = CreateUndo("WOT layouts " .. tostring(VENUE))
@@ -1385,6 +1400,12 @@ local function groupCells(no, undo)
 end
 
 local GROUP_VOLATILE = { MEMORYFOOTPRINT = true }
+-- Set by onPC on a store, not by the rules: onPC switches Preserve GridPositions on as soon as the
+-- selection uses a cell other than 0/0/0 (manual 2.5, operate_selection), and Memory Type
+-- (undocumented) is how the group keeps its data. 2026-12-03 07:25 the store of PLATE RIGHT set
+-- them No -> Yes and Uncompressed -> Compressed, and its content read back exactly. The apply
+-- records these changes and goes on; the read-back of the grid is the check.
+local GROUP_STORE_MADE = { PRESERVEGRIDPOSITIONS = true, MEMORYTYPE = true }
 local function groupProps(g)
   local p = allProps(g)
   for k in pairs(GROUP_VOLATILE) do p[k] = nil end
@@ -1424,6 +1445,7 @@ local function toolGroups(apply)
       if no ~= t.no then row.movedFrom, row.no = t.no, no end
       targeted[row.no] = true
       H[row] = g
+      row.preserveGridPositions, row.memoryType = get(g, "PRESERVEGRIDPOSITIONS"), get(g, "MEMORYTYPE")
       row.before = groupCells(row.no)
       row.missing, row.extra = minus(row.target, row.before), minus(row.before, row.target)
       if #row.missing == 0 and #row.extra == 0 then row.status = "same"
@@ -1457,9 +1479,14 @@ local function toolGroups(apply)
       (row.status == "change" or row.status == "new") and string.format(" (%d cells; %d to add, %d to drop; selection %s)",
         #t.cells, #row.missing, #row.extra, row.selectionCheck.ok and "OK" or "DIFFERS")
       or (row.status == "empty" and string.format(" (drop all %d)", #row.before) or ""))
+    if row.status == "change" and row.preserveGridPositions == "No" then
+      counts.gridPositionsNo = (counts.gridPositionsNo or 0) + 1
+    end
     breathe()
   end
   report.rows = rows
+  note("%d groups to change have Preserve GridPositions No now; a store sets it Yes when the grid uses more than cell 0/0/0",
+    counts.gridPositionsNo or 0)
 
   report.leftAlone = {}
   for no, g in pairs(byNo) do
@@ -1485,16 +1512,15 @@ local function toolGroups(apply)
   end
   local todo = counts.change + counts.new + counts.empty
   if todo == 0 then note("nothing to apply"); return end
-  local okC, yes = pcall(Confirm, "WOT_Tools: groups",
+  if not askConfirm("WOT_Tools: groups",
     string.format("Store %d groups (%d new, %d emptied) from the rules (venue %s)?\nOne undo: one Oops reverts all of it.",
-      todo, counts.new, counts.empty, tostring(VENUE)))
-  if not (okC and yes == true) then report.cancelled = true; note("cancelled"); return end
+      todo, counts.new, counts.empty, tostring(VENUE))) then return end
 
   local propsBefore = {}
   for no, g in pairs(byNo) do propsBefore[no] = groupProps(g) end
   OPEN_UNDO = CreateUndo("WOT groups " .. tostring(VENUE))
   local undo = OPEN_UNDO
-  local stored, failed, stop = 0, 0, false
+  local stored, failed, stop, storeMade = 0, 0, false, 0
   -- Order: groups that are empty now first (no cue plays them, so a store surprise costs nothing),
   -- then the rest in rules order, then the new group, then the groups to empty.
   local function rank(row)
@@ -1543,7 +1569,12 @@ local function toolGroups(apply)
         row.after = groupCells(row.no or t.no, undo)
         row.afterMissing, row.afterExtra = minus(row.target, row.after), minus(row.after, row.target)
         if g then
-          row.propChanges = propChanges(propsBefore[row.no or t.no] or {}, groupProps(g))
+          row.propChanges, row.storeMade = {}, {}
+          for _, c in ipairs(propChanges(propsBefore[row.no or t.no] or {}, groupProps(g))) do
+            local list = GROUP_STORE_MADE[c:match("^([%w_]+):") or ""] and row.storeMade or row.propChanges
+            list[#list + 1] = c
+          end
+          if #row.storeMade > 0 and row.status ~= "new" then storeMade = storeMade + 1 end
           row.nameAfter = normName(str(g.name))
         end
         local okRow = isOk(row.result) and g ~= nil and #row.afterMissing == 0 and #row.afterExtra == 0
@@ -1580,8 +1611,9 @@ local function toolGroups(apply)
   end
   report.unexpectedChanges = unexpected
   if #unexpected > 0 then warn("%d groups outside the targets changed, appeared or vanished: check them", #unexpected) end
-  report.applied = { stores = stored, failed = failed, stopped = stop, unexpected = #unexpected }
-  note("applied: %d stores, %d failed%s, %d unexpected changes", stored, failed, stop and " (stopped)" or "", #unexpected)
+  report.applied = { stores = stored, failed = failed, stopped = stop, unexpected = #unexpected, storeMade = storeMade }
+  note("applied: %d stores, %d failed%s, %d unexpected changes; onPC changed Preserve GridPositions or Memory Type on %d stored groups (see storeMade per row)",
+    stored, failed, stop and " (stopped)" or "", #unexpected, storeMade)
 end
 
 ------------------------------------------------------------------------------

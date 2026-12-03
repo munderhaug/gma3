@@ -50,6 +50,6 @@ This decides the XY/GRID grids and the DANS PÅ BORDET remap. The old STROBE XY 
 ## Order of work
 1. ~~`WOT_Tools stored`~~ done 2026-12-03: three parts. Decide: copy a neighbour's values to 302 there, or convert those parts to recipe lines.
 2. Gap check, by hand.
-3. Group builder: dry run, then apply. Writes the strobe groups and STROBE ALL. Dry run done 2026-12-03 01:50 (`reports/patched/WOT_tools_groups_20261203_015029.json`): every strobe group gets 301, 304, 302, 306, 305, 303 (the [Beam Strb] parts) in the target cells.
+3. ~~Group builder~~ done 2026-12-03 07:32 (`groups apply`, `reports/patched/WOT_tools_groups_20261203_073210.json`): every strobe group holds 301, 304, 302, 306, 305, 303 (the [Beam Strb] parts) in its target cells, and STROBE ALL is group 67. The grids are dense until the gap check (step 2) says otherwise.
 4. Rules engine: dry run (a diff per line), then apply `strobe-steps` and `strobe-thirds`, and the two `check` rules once they're settled.
 5. Cook, then play the sequences named above and look at them.

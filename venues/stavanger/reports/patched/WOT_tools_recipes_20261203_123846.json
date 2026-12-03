@@ -1,0 +1,965 @@
+{
+  "argument": "recipes",
+  "byRule": {
+    "strobe-steps": {
+      "change": 25,
+      "differs": 0,
+      "missing": 0,
+      "same": 0
+    },
+    "strobe-thirds": {
+      "change": 6,
+      "differs": 0,
+      "missing": 0,
+      "same": 0
+    },
+    "wash-width": {
+      "change": 9,
+      "differs": 0,
+      "missing": 0,
+      "same": 0
+    },
+    "wash-xy-width": {
+      "change": 6,
+      "differs": 0,
+      "missing": 0,
+      "same": 0
+    }
+  },
+  "counts": {
+    "change": 46,
+    "differs": 0,
+    "missing": 0,
+    "same": 0,
+    "sets": 58
+  },
+  "created": "2026-12-03 12:38:46",
+  "dryRun": true,
+  "log": [
+    "46 lines: 46 to change (58 property sets), 0 same, 0 differ, 0 missing"
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.8.0",
+  "recipes": [
+    {
+      "address": "Sequence 715 Cue 1 Part 0.1",
+      "cue": 1,
+      "line": "[20 'WASH SYM'/14 'Circle']",
+      "rule": "wash-width",
+      "sequence": "CIRCLE1 LETS GET [08]",
+      "sets": [
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 4
+        }
+      ],
+      "speed": "17.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 716 Cue 1 Part 0.1",
+      "cue": 1,
+      "line": "[20 'WASH SYM'/5 'Snap']",
+      "rule": "wash-width",
+      "sequence": "DIM1 LETS GET [08]",
+      "sets": [
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 4
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 703 Cue 1 Part 0.1",
+      "cue": 1,
+      "line": "[19 'WASH XY'/5 'Snap']",
+      "rule": "wash-width",
+      "sequence": "DIM2 FREESTYLA [08]",
+      "sets": [
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 4
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 251 Cue 1 Part 0.1",
+      "cue": 1,
+      "line": "[19 'WASH XY'/4 'Ramp Down']",
+      "rule": "wash-width",
+      "sequence": "FREAD VERSE 1 KNIPS [01]",
+      "sets": [
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 4
+        }
+      ],
+      "speed": "110.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 626 Cue 1 Part 0.1",
+      "cue": 1,
+      "line": "[1 'WASH LIN'/11 '100']",
+      "rule": "wash-width",
+      "sequence": "KEYS BUMPS 2 [07]",
+      "sets": [
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 4
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 626 Cue 2 Part 0.1",
+      "cue": 2,
+      "line": "[1 'WASH LIN'/11 '100']",
+      "rule": "wash-width",
+      "sequence": "KEYS BUMPS 2 [07]",
+      "sets": [
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 4
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 626 Cue 3 Part 0.1",
+      "cue": 3,
+      "line": "[1 'WASH LIN'/11 '100']",
+      "rule": "wash-width",
+      "sequence": "KEYS BUMPS 2 [07]",
+      "sets": [
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 4
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 721 Cue 1 Part 0.2",
+      "cue": 1,
+      "line": "[2 'WASH GRID']",
+      "rule": "wash-width",
+      "sequence": "STROBE1 SHE BANGS [08]",
+      "sets": [
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 4
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 721 Cue 1 Part 0.3",
+      "cue": 1,
+      "line": "[2 'WASH GRID'/3 'OPEN WIDE']",
+      "rule": "wash-width",
+      "sequence": "STROBE1 SHE BANGS [08]",
+      "sets": [
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 4
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 256 Cue 1 Part 0.1",
+      "cue": 1,
+      "line": "[10 'STROBE GRID'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "BUMP VERSE1 FREDAG [01]",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 256 Cue 2 Part 0.1",
+      "cue": 2,
+      "line": "[10 'STROBE GRID'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "BUMP VERSE1 FREDAG [01]",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 256 Cue 3 Part 0.1",
+      "cue": 3,
+      "line": "[10 'STROBE GRID'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "BUMP VERSE1 FREDAG [01]",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "X",
+          "status": "change",
+          "to": 5
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 256 Cue 3 Part 0.2",
+      "cue": 3,
+      "line": "[10 'STROBE GRID'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "BUMP VERSE1 FREDAG [01]",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        },
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "X",
+          "status": "change",
+          "to": 6
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 701 Cue 1 Part 0.1",
+      "cue": 1,
+      "line": "[10 'STROBE GRID'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "BUMP1 FREESTYLA [01]",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 701 Cue 2 Part 0.1",
+      "cue": 2,
+      "line": "[10 'STROBE GRID'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "BUMP1 FREESTYLA [01]",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "X",
+          "status": "change",
+          "to": 5
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 701 Cue 3 Part 0.1",
+      "cue": 3,
+      "line": "[10 'STROBE GRID'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "BUMP1 FREESTYLA [01]",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 701 Cue 4 Part 0.1",
+      "cue": 4,
+      "line": "[10 'STROBE GRID'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "BUMP1 FREESTYLA [01]",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        },
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "X",
+          "status": "change",
+          "to": 6
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 660 Cue 1 Part 0.1",
+      "cue": 1,
+      "line": "[9 'STROBE LIN'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "KEYS BUMP 2 GUILTY GO",
+      "sets": [
+        {
+          "from": "5",
+          "now": "5",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 660 Cue 2 Part 0.1",
+      "cue": 2,
+      "line": "[9 'STROBE LIN'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "KEYS BUMP 2 GUILTY GO",
+      "sets": [
+        {
+          "from": "5",
+          "now": "5",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 660 Cue 3 Part 0.1",
+      "cue": 3,
+      "line": "[9 'STROBE LIN'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "KEYS BUMP 2 GUILTY GO",
+      "sets": [
+        {
+          "from": "5",
+          "now": "5",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "X",
+          "status": "change",
+          "to": 5
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 660 Cue 4 Part 0.1",
+      "cue": 4,
+      "line": "[9 'STROBE LIN'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "KEYS BUMP 2 GUILTY GO",
+      "sets": [
+        {
+          "from": "5",
+          "now": "5",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        },
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "X",
+          "status": "change",
+          "to": 6
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 660 Cue 5 Part 0.1",
+      "cue": 5,
+      "line": "[9 'STROBE LIN'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "KEYS BUMP 2 GUILTY GO",
+      "sets": [
+        {
+          "from": "5",
+          "now": "5",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 570 Cue 1 Part 0.1",
+      "cue": 1,
+      "line": "[10 'STROBE GRID'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "MYSTISK INTRO BUMP [07]",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 570 Cue 2 Part 0.1",
+      "cue": 2,
+      "line": "[10 'STROBE GRID'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "MYSTISK INTRO BUMP [07]",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        },
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "X",
+          "status": "change",
+          "to": 6
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 570 Cue 3 Part 0.1",
+      "cue": 3,
+      "line": "[10 'STROBE GRID'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "MYSTISK INTRO BUMP [07]",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 570 Cue 4 Part 0.1",
+      "cue": 4,
+      "line": "[10 'STROBE GRID'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "MYSTISK INTRO BUMP [07]",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "X",
+          "status": "change",
+          "to": 5
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 5103 Cue 1 Part 0.1",
+      "cue": 1,
+      "line": "[9 'STROBE LIN'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "STROBE G4",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 5103 Cue 2 Part 0.1",
+      "cue": 2,
+      "line": "[9 'STROBE LIN'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "STROBE G4",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "X",
+          "status": "change",
+          "to": 5
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 5103 Cue 3 Part 0.1",
+      "cue": 3,
+      "line": "[9 'STROBE LIN'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "STROBE G4",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 5103 Cue 4 Part 0.1",
+      "cue": 4,
+      "line": "[9 'STROBE LIN'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "STROBE G4",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        },
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "X",
+          "status": "change",
+          "to": 6
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 576 Cue 1 Part 0.1",
+      "cue": 1,
+      "line": "[10 'STROBE GRID'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "SYNTH BUMP SWEET [07]",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 576 Cue 2 Part 0.1",
+      "cue": 2,
+      "line": "[10 'STROBE GRID'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "SYNTH BUMP SWEET [07]",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        },
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "X",
+          "status": "change",
+          "to": 6
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 576 Cue 3 Part 0.1",
+      "cue": 3,
+      "line": "[10 'STROBE GRID'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "SYNTH BUMP SWEET [07]",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 576 Cue 4 Part 0.1",
+      "cue": 4,
+      "line": "[10 'STROBE GRID'/11 '100']",
+      "rule": "strobe-steps",
+      "sequence": "SYNTH BUMP SWEET [07]",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "status": "change",
+          "to": 6
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "X",
+          "status": "change",
+          "to": 5
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 634 Cue 1 Part 0.1",
+      "cue": 1,
+      "line": "1",
+      "rule": "strobe-thirds",
+      "sequence": "KEYS 3 SYNTH WAVE GO",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "XWings",
+          "status": "change",
+          "to": 2
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 634 Cue 2 Part 0.1",
+      "cue": 2,
+      "line": "[27 'STROBE XY'/11 '100']",
+      "rule": "strobe-thirds",
+      "sequence": "KEYS 3 SYNTH WAVE GO",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "XWings",
+          "status": "change",
+          "to": 2
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 634 Cue 3 Part 0.1",
+      "cue": 3,
+      "line": "[27 'STROBE XY'/11 '100']",
+      "rule": "strobe-thirds",
+      "sequence": "KEYS 3 SYNTH WAVE GO",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "XWings",
+          "status": "change",
+          "to": 2
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 627 Cue 1 Part 0.1",
+      "cue": 1,
+      "line": "[27 'STROBE XY'/11 '100']",
+      "rule": "strobe-thirds",
+      "sequence": "PERC1 [07]",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "XWings",
+          "status": "change",
+          "to": 2
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 627 Cue 2 Part 0.1",
+      "cue": 2,
+      "line": "[27 'STROBE XY'/11 '100']",
+      "rule": "strobe-thirds",
+      "sequence": "PERC1 [07]",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "XWings",
+          "status": "change",
+          "to": 2
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 627 Cue 3 Part 0.1",
+      "cue": 3,
+      "line": "[27 'STROBE XY'/11 '100']",
+      "rule": "strobe-thirds",
+      "sequence": "PERC1 [07]",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "XWings",
+          "status": "change",
+          "to": 2
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 246 Cue 1 Part 0.1",
+      "cue": 1,
+      "line": "[19 'WASH XY'/1 'Sine']",
+      "rule": "wash-xy-width",
+      "sequence": "BUILD CHASE 2",
+      "sets": [
+        {
+          "from": "12",
+          "now": "12",
+          "prop": "XWidth",
+          "status": "change",
+          "to": 8
+        }
+      ],
+      "speed": "120.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 710 Cue 1 Part 0.4",
+      "cue": 1,
+      "line": "[19 'WASH XY'/1 'Sine']",
+      "rule": "wash-xy-width",
+      "sequence": "CHORUS CRAZY [08]",
+      "sets": [
+        {
+          "from": "12",
+          "now": "12",
+          "prop": "XWidth",
+          "status": "change",
+          "to": 8
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 202 Cue 1 Part 0.1",
+      "cue": 1,
+      "line": "[19 'WASH XY'/4 'Ramp Down']",
+      "rule": "wash-xy-width",
+      "sequence": "DANS PÅ BORDET BUILD",
+      "sets": [
+        {
+          "from": "12",
+          "now": "12",
+          "prop": "XWidth",
+          "status": "change",
+          "to": 8
+        }
+      ],
+      "speed": "120.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 718 Cue 1 Part 0.2",
+      "cue": 1,
+      "line": "[19 'WASH XY'/5 'Snap']",
+      "rule": "wash-xy-width",
+      "sequence": "DIM2 FAST SHE BANGS [08]",
+      "sets": [
+        {
+          "from": "12",
+          "now": "12",
+          "prop": "XWidth",
+          "status": "change",
+          "to": 8
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 247 Cue 1 Part 0.1",
+      "cue": 1,
+      "line": "[19 'WASH XY'/19 'Flyout']",
+      "rule": "wash-xy-width",
+      "sequence": "FREADG CHORUS#2",
+      "sets": [
+        {
+          "from": "12",
+          "now": "12",
+          "prop": "XWidth",
+          "status": "change",
+          "to": 8
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 698 Cue 1 Part 0.1",
+      "cue": 1,
+      "line": "[19 'WASH XY'/1 'Sine']",
+      "rule": "wash-xy-width",
+      "sequence": "FREESTYLA DIM1 [08]",
+      "sets": [
+        {
+          "from": "12",
+          "now": "12",
+          "prop": "XWidth",
+          "status": "change",
+          "to": 8
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    }
+  ],
+  "software": "2.5.1.1",
+  "syntaxCheck": {
+    "command": "Set Sequence 715 Cue 1 Part 0.1 Property \"XGroup\" \"3\"",
+    "readBack": "3",
+    "result": "OK"
+  },
+  "tool": "recipes",
+  "warnings": []
+}

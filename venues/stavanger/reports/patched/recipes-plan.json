@@ -13,6 +13,9 @@
    "group": "WASH SYM",
    "set": {
     "XGroup": 4
+   },
+   "from": {
+    "XGroup": "3"
    }
   },
   {
@@ -27,6 +30,9 @@
    "group": "WASH SYM",
    "set": {
     "XGroup": 4
+   },
+   "from": {
+    "XGroup": "3"
    }
   },
   {
@@ -41,6 +47,9 @@
    "group": "WASH XY",
    "set": {
     "XGroup": 4
+   },
+   "from": {
+    "XGroup": "3"
    }
   },
   {
@@ -55,6 +64,9 @@
    "group": "WASH XY",
    "set": {
     "XGroup": 4
+   },
+   "from": {
+    "XGroup": "3"
    }
   },
   {
@@ -69,6 +81,9 @@
    "group": "WASH LIN",
    "set": {
     "XGroup": 4
+   },
+   "from": {
+    "XGroup": "3"
    }
   },
   {
@@ -83,6 +98,9 @@
    "group": "WASH LIN",
    "set": {
     "XGroup": 4
+   },
+   "from": {
+    "XGroup": "3"
    }
   },
   {
@@ -97,6 +115,9 @@
    "group": "WASH LIN",
    "set": {
     "XGroup": 4
+   },
+   "from": {
+    "XGroup": "3"
    }
   },
   {
@@ -111,6 +132,9 @@
    "group": "WASH GRID",
    "set": {
     "XGroup": 4
+   },
+   "from": {
+    "XGroup": "3"
    }
   },
   {
@@ -125,6 +149,9 @@
    "group": "WASH GRID",
    "set": {
     "XGroup": 4
+   },
+   "from": {
+    "XGroup": "3"
    }
   },
   {
@@ -139,6 +166,9 @@
    "group": "STROBE GRID",
    "set": {
     "XGroup": 6
+   },
+   "from": {
+    "XGroup": "4"
    }
   },
   {
@@ -153,6 +183,9 @@
    "group": "STROBE GRID",
    "set": {
     "XGroup": 6
+   },
+   "from": {
+    "XGroup": "4"
    }
   },
   {
@@ -168,6 +201,10 @@
    "set": {
     "XGroup": 6,
     "X": 5
+   },
+   "from": {
+    "XGroup": "4",
+    "X": "3"
    }
   },
   {
@@ -183,6 +220,10 @@
    "set": {
     "XGroup": 6,
     "X": 6
+   },
+   "from": {
+    "XGroup": "4",
+    "X": "4"
    }
   },
   {
@@ -197,6 +238,9 @@
    "group": "STROBE GRID",
    "set": {
     "XGroup": 6
+   },
+   "from": {
+    "XGroup": "4"
    }
   },
   {
@@ -212,6 +256,10 @@
    "set": {
     "XGroup": 6,
     "X": 5
+   },
+   "from": {
+    "XGroup": "4",
+    "X": "3"
    }
   },
   {
@@ -226,6 +274,9 @@
    "group": "STROBE GRID",
    "set": {
     "XGroup": 6
+   },
+   "from": {
+    "XGroup": "4"
    }
   },
   {
@@ -241,6 +292,10 @@
    "set": {
     "XGroup": 6,
     "X": 6
+   },
+   "from": {
+    "XGroup": "4",
+    "X": "4"
    }
   },
   {
@@ -255,6 +310,9 @@
    "group": "STROBE LIN",
    "set": {
     "XGroup": 6
+   },
+   "from": {
+    "XGroup": "5"
    }
   },
   {
@@ -269,6 +327,9 @@
    "group": "STROBE LIN",
    "set": {
     "XGroup": 6
+   },
+   "from": {
+    "XGroup": "5"
    }
   },
   {
@@ -284,6 +345,10 @@
    "set": {
     "XGroup": 6,
     "X": 5
+   },
+   "from": {
+    "XGroup": "5",
+    "X": "3"
    }
   },
   {
@@ -299,6 +364,10 @@
    "set": {
     "XGroup": 6,
     "X": 6
+   },
+   "from": {
+    "XGroup": "5",
+    "X": "4"
    }
   },
   {
@@ -313,6 +382,9 @@
    "group": "STROBE LIN",
    "set": {
     "XGroup": 6
+   },
+   "from": {
+    "XGroup": "5"
    }
   },
   {
@@ -327,6 +399,9 @@
    "group": "STROBE GRID",
    "set": {
     "XGroup": 6
+   },
+   "from": {
+    "XGroup": "4"
    }
   },
   {
@@ -342,6 +417,10 @@
    "set": {
     "XGroup": 6,
     "X": 6
+   },
+   "from": {
+    "XGroup": "4",
+    "X": "4"
    }
   },
   {
@@ -356,6 +435,9 @@
    "group": "STROBE GRID",
    "set": {
     "XGroup": 6
+   },
+   "from": {
+    "XGroup": "4"
    }
   },
   {
@@ -371,6 +453,10 @@
    "set": {
     "XGroup": 6,
     "X": 5
+   },
+   "from": {
+    "XGroup": "4",
+    "X": "3"
    }
   },
   {
@@ -385,6 +471,9 @@
    "group": "STROBE LIN",
    "set": {
     "XGroup": 6
+   },
+   "from": {
+    "XGroup": "4"
    }
   },
   {
@@ -400,6 +489,10 @@
    "set": {
     "XGroup": 6,
     "X": 5
+   },
+   "from": {
+    "XGroup": "4",
+    "X": "3"
    }
   },
   {
@@ -414,6 +507,9 @@
    "group": "STROBE LIN",
    "set": {
     "XGroup": 6
+   },
+   "from": {
+    "XGroup": "4"
    }
   },
   {
@@ -429,6 +525,10 @@
    "set": {
     "XGroup": 6,
     "X": 6
+   },
+   "from": {
+    "XGroup": "4",
+    "X": "4"
    }
   },
   {
@@ -443,6 +543,9 @@
    "group": "STROBE GRID",
    "set": {
     "XGroup": 6
+   },
+   "from": {
+    "XGroup": "4"
    }
   },
   {
@@ -458,6 +561,10 @@
    "set": {
     "XGroup": 6,
     "X": 6
+   },
+   "from": {
+    "XGroup": "4",
+    "X": "4"
    }
   },
   {
@@ -472,6 +579,9 @@
    "group": "STROBE GRID",
    "set": {
     "XGroup": 6
+   },
+   "from": {
+    "XGroup": "4"
    }
   },
   {
@@ -487,6 +597,10 @@
    "set": {
     "XGroup": 6,
     "X": 5
+   },
+   "from": {
+    "XGroup": "4",
+    "X": "3"
    }
   },
   {
@@ -501,6 +615,9 @@
    "group": "STROBE XY",
    "set": {
     "XWings": 2
+   },
+   "from": {
+    "XWings": "None"
    }
   },
   {
@@ -515,6 +632,9 @@
    "group": "STROBE XY",
    "set": {
     "XWings": 2
+   },
+   "from": {
+    "XWings": "None"
    }
   },
   {
@@ -529,6 +649,9 @@
    "group": "STROBE XY",
    "set": {
     "XWings": 2
+   },
+   "from": {
+    "XWings": "None"
    }
   },
   {
@@ -543,6 +666,9 @@
    "group": "STROBE XY",
    "set": {
     "XWings": 2
+   },
+   "from": {
+    "XWings": "None"
    }
   },
   {
@@ -557,6 +683,9 @@
    "group": "STROBE XY",
    "set": {
     "XWings": 2
+   },
+   "from": {
+    "XWings": "None"
    }
   },
   {
@@ -571,6 +700,9 @@
    "group": "STROBE XY",
    "set": {
     "XWings": 2
+   },
+   "from": {
+    "XWings": "None"
    }
   },
   {
@@ -585,6 +717,9 @@
    "group": "WASH XY",
    "set": {
     "XWidth": 8
+   },
+   "from": {
+    "XWidth": "12"
    }
   },
   {
@@ -599,6 +734,9 @@
    "group": "WASH XY",
    "set": {
     "XWidth": 8
+   },
+   "from": {
+    "XWidth": "12"
    }
   },
   {
@@ -613,6 +751,9 @@
    "group": "WASH XY",
    "set": {
     "XWidth": 8
+   },
+   "from": {
+    "XWidth": "12"
    }
   },
   {
@@ -627,6 +768,9 @@
    "group": "WASH XY",
    "set": {
     "XWidth": 8
+   },
+   "from": {
+    "XWidth": "12"
    }
   },
   {
@@ -641,6 +785,9 @@
    "group": "WASH XY",
    "set": {
     "XWidth": 8
+   },
+   "from": {
+    "XWidth": "12"
    }
   },
   {
@@ -655,6 +802,9 @@
    "group": "WASH XY",
    "set": {
     "XWidth": 8
+   },
+   "from": {
+    "XWidth": "12"
    }
   }
  ],

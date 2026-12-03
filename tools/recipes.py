@@ -193,7 +193,8 @@ def main() -> int:
             if ch and not check:
                 plan.append({"rule": rule["id"], "owner": l["owner"], "index": l["index"], "line": l["name"],
                              "sequence": l["_seq"], "sequenceNo": l["_no"], "cue": l["_cue"], "part": l["_part"],
-                             "group": l["_group"], "set": ch})
+                             "group": l["_group"], "set": ch,
+                             "from": {k: (p.get(k.upper()) or "").strip() for k in ch}})
 
     bump_plan = plan_bumps(rules, inv, lines, say, covered)
 
@@ -260,7 +261,8 @@ def main() -> int:
         print(f"written: {a.plan}")
     if a.write:
         write_block(Path(a.write), "bumps", lua_bumps(bump_plan, a.rules, a.inventory))
-        print(f"written: GENERATED bumps block in {a.write}")
+        write_block(Path(a.write), "recipes", lua_recipes(plan, a.rules, a.inventory))
+        print(f"written: GENERATED bumps and recipes blocks in {a.write}")
     print(f"{len(plan)} planned line changes: {dict(by_rule)}")
     return 0
 
@@ -353,6 +355,20 @@ def lua_bumps(bump_plan: list[dict], rules_path: str, inv_path: str) -> str:
             out.append(f"    {{ cue = {c['cue']}, lines = {{ {ls} }} }},")
         out.append("  } },")
     out += ["}", "-- END GENERATED: bumps"]
+    return "\n".join(out)
+
+
+def lua_recipes(plan: list[dict], rules_path: str, inv_path: str) -> str:
+    out = [f"-- BEGIN GENERATED: recipes (tools/recipes.py {rules_path} {Path(inv_path).name} --write)",
+           "-- Per recipe line: sequence, cue, part (Index), line (Index), line name, and per property the",
+           "-- value the inventory read (from) and the target (to). The plugin changes a line only while it holds from.",
+           "local RECIPE_TARGETS = {"]
+    for c in plan:
+        sets = ", ".join(f"{{ prop = {lua_str(k)}, from = {lua_str(c['from'][k])}, to = {v} }}" for k, v in c["set"].items())
+        out.append(f"  {{ rule = {lua_str(c['rule'])}, sequence = {lua_str(c['sequence'])}, no = {c['sequenceNo']}, "
+                   f"cue = {c['cue']:g}, part = {c['part']}, line = {c['index']}, name = {lua_str(c['line'])}, "
+                   f"sets = {{ {sets} }} }},")
+    out += ["}", "-- END GENERATED: recipes"]
     return "\n".join(out)
 
 

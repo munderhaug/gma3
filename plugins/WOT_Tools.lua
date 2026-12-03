@@ -37,7 +37,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.7.1"
+local VERSION = "0.8.0"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -2422,6 +2422,59 @@ local BUMP_TARGETS = {
 }
 -- END GENERATED: bumps
 
+-- BEGIN GENERATED: recipes (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_115613.json.gz --write)
+-- Per recipe line: sequence, cue, part (Index), line (Index), line name, and per property the
+-- value the inventory read (from) and the target (to). The plugin changes a line only while it holds from.
+local RECIPE_TARGETS = {
+  { rule = "wash-width", sequence = "CIRCLE1 LETS GET [08]", no = 715, cue = 1, part = 1, line = 1, name = "[20 'WASH SYM'/14 'Circle']", sets = { { prop = "XGroup", from = "3", to = 4 } } },
+  { rule = "wash-width", sequence = "DIM1 LETS GET [08]", no = 716, cue = 1, part = 1, line = 1, name = "[20 'WASH SYM'/5 'Snap']", sets = { { prop = "XGroup", from = "3", to = 4 } } },
+  { rule = "wash-width", sequence = "DIM2 FREESTYLA [08]", no = 703, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/5 'Snap']", sets = { { prop = "XGroup", from = "3", to = 4 } } },
+  { rule = "wash-width", sequence = "FREAD VERSE 1 KNIPS [01]", no = 251, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/4 'Ramp Down']", sets = { { prop = "XGroup", from = "3", to = 4 } } },
+  { rule = "wash-width", sequence = "KEYS BUMPS 2 [07]", no = 626, cue = 1, part = 1, line = 1, name = "[1 'WASH LIN'/11 '100']", sets = { { prop = "XGroup", from = "3", to = 4 } } },
+  { rule = "wash-width", sequence = "KEYS BUMPS 2 [07]", no = 626, cue = 2, part = 1, line = 1, name = "[1 'WASH LIN'/11 '100']", sets = { { prop = "XGroup", from = "3", to = 4 } } },
+  { rule = "wash-width", sequence = "KEYS BUMPS 2 [07]", no = 626, cue = 3, part = 1, line = 1, name = "[1 'WASH LIN'/11 '100']", sets = { { prop = "XGroup", from = "3", to = 4 } } },
+  { rule = "wash-width", sequence = "STROBE1 SHE BANGS [08]", no = 721, cue = 1, part = 1, line = 2, name = "[2 'WASH GRID']", sets = { { prop = "XGroup", from = "3", to = 4 } } },
+  { rule = "wash-width", sequence = "STROBE1 SHE BANGS [08]", no = 721, cue = 1, part = 1, line = 3, name = "[2 'WASH GRID'/3 'OPEN WIDE']", sets = { { prop = "XGroup", from = "3", to = 4 } } },
+  { rule = "strobe-steps", sequence = "BUMP VERSE1 FREDAG [01]", no = 256, cue = 1, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 } } },
+  { rule = "strobe-steps", sequence = "BUMP VERSE1 FREDAG [01]", no = 256, cue = 2, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 } } },
+  { rule = "strobe-steps", sequence = "BUMP VERSE1 FREDAG [01]", no = 256, cue = 3, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "3", to = 5 } } },
+  { rule = "strobe-steps", sequence = "BUMP VERSE1 FREDAG [01]", no = 256, cue = 3, part = 1, line = 2, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "4", to = 6 } } },
+  { rule = "strobe-steps", sequence = "BUMP1 FREESTYLA [01]", no = 701, cue = 1, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 } } },
+  { rule = "strobe-steps", sequence = "BUMP1 FREESTYLA [01]", no = 701, cue = 2, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "3", to = 5 } } },
+  { rule = "strobe-steps", sequence = "BUMP1 FREESTYLA [01]", no = 701, cue = 3, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 } } },
+  { rule = "strobe-steps", sequence = "BUMP1 FREESTYLA [01]", no = 701, cue = 4, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "4", to = 6 } } },
+  { rule = "strobe-steps", sequence = "KEYS BUMP 2 GUILTY GO", no = 660, cue = 1, part = 1, line = 1, name = "[9 'STROBE LIN'/11 '100']", sets = { { prop = "XGroup", from = "5", to = 6 } } },
+  { rule = "strobe-steps", sequence = "KEYS BUMP 2 GUILTY GO", no = 660, cue = 2, part = 1, line = 1, name = "[9 'STROBE LIN'/11 '100']", sets = { { prop = "XGroup", from = "5", to = 6 } } },
+  { rule = "strobe-steps", sequence = "KEYS BUMP 2 GUILTY GO", no = 660, cue = 3, part = 1, line = 1, name = "[9 'STROBE LIN'/11 '100']", sets = { { prop = "XGroup", from = "5", to = 6 }, { prop = "X", from = "3", to = 5 } } },
+  { rule = "strobe-steps", sequence = "KEYS BUMP 2 GUILTY GO", no = 660, cue = 4, part = 1, line = 1, name = "[9 'STROBE LIN'/11 '100']", sets = { { prop = "XGroup", from = "5", to = 6 }, { prop = "X", from = "4", to = 6 } } },
+  { rule = "strobe-steps", sequence = "KEYS BUMP 2 GUILTY GO", no = 660, cue = 5, part = 1, line = 1, name = "[9 'STROBE LIN'/11 '100']", sets = { { prop = "XGroup", from = "5", to = 6 } } },
+  { rule = "strobe-steps", sequence = "MYSTISK INTRO BUMP [07]", no = 570, cue = 1, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 } } },
+  { rule = "strobe-steps", sequence = "MYSTISK INTRO BUMP [07]", no = 570, cue = 2, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "4", to = 6 } } },
+  { rule = "strobe-steps", sequence = "MYSTISK INTRO BUMP [07]", no = 570, cue = 3, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 } } },
+  { rule = "strobe-steps", sequence = "MYSTISK INTRO BUMP [07]", no = 570, cue = 4, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "3", to = 5 } } },
+  { rule = "strobe-steps", sequence = "STROBE G4", no = 5103, cue = 1, part = 1, line = 1, name = "[9 'STROBE LIN'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 } } },
+  { rule = "strobe-steps", sequence = "STROBE G4", no = 5103, cue = 2, part = 1, line = 1, name = "[9 'STROBE LIN'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "3", to = 5 } } },
+  { rule = "strobe-steps", sequence = "STROBE G4", no = 5103, cue = 3, part = 1, line = 1, name = "[9 'STROBE LIN'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 } } },
+  { rule = "strobe-steps", sequence = "STROBE G4", no = 5103, cue = 4, part = 1, line = 1, name = "[9 'STROBE LIN'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "4", to = 6 } } },
+  { rule = "strobe-steps", sequence = "SYNTH BUMP SWEET [07]", no = 576, cue = 1, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 } } },
+  { rule = "strobe-steps", sequence = "SYNTH BUMP SWEET [07]", no = 576, cue = 2, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "4", to = 6 } } },
+  { rule = "strobe-steps", sequence = "SYNTH BUMP SWEET [07]", no = 576, cue = 3, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 } } },
+  { rule = "strobe-steps", sequence = "SYNTH BUMP SWEET [07]", no = 576, cue = 4, part = 1, line = 1, name = "[10 'STROBE GRID'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 6 }, { prop = "X", from = "3", to = 5 } } },
+  { rule = "strobe-thirds", sequence = "KEYS 3 SYNTH WAVE GO", no = 634, cue = 1, part = 1, line = 1, name = "1", sets = { { prop = "XWings", from = "None", to = 2 } } },
+  { rule = "strobe-thirds", sequence = "KEYS 3 SYNTH WAVE GO", no = 634, cue = 2, part = 1, line = 1, name = "[27 'STROBE XY'/11 '100']", sets = { { prop = "XWings", from = "None", to = 2 } } },
+  { rule = "strobe-thirds", sequence = "KEYS 3 SYNTH WAVE GO", no = 634, cue = 3, part = 1, line = 1, name = "[27 'STROBE XY'/11 '100']", sets = { { prop = "XWings", from = "None", to = 2 } } },
+  { rule = "strobe-thirds", sequence = "PERC1 [07]", no = 627, cue = 1, part = 1, line = 1, name = "[27 'STROBE XY'/11 '100']", sets = { { prop = "XWings", from = "None", to = 2 } } },
+  { rule = "strobe-thirds", sequence = "PERC1 [07]", no = 627, cue = 2, part = 1, line = 1, name = "[27 'STROBE XY'/11 '100']", sets = { { prop = "XWings", from = "None", to = 2 } } },
+  { rule = "strobe-thirds", sequence = "PERC1 [07]", no = 627, cue = 3, part = 1, line = 1, name = "[27 'STROBE XY'/11 '100']", sets = { { prop = "XWings", from = "None", to = 2 } } },
+  { rule = "wash-xy-width", sequence = "BUILD CHASE 2", no = 246, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/1 'Sine']", sets = { { prop = "XWidth", from = "12", to = 8 } } },
+  { rule = "wash-xy-width", sequence = "CHORUS CRAZY [08]", no = 710, cue = 1, part = 1, line = 4, name = "[19 'WASH XY'/1 'Sine']", sets = { { prop = "XWidth", from = "12", to = 8 } } },
+  { rule = "wash-xy-width", sequence = "DANS PÅ BORDET BUILD", no = 202, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/4 'Ramp Down']", sets = { { prop = "XWidth", from = "12", to = 8 } } },
+  { rule = "wash-xy-width", sequence = "DIM2 FAST SHE BANGS [08]", no = 718, cue = 1, part = 1, line = 2, name = "[19 'WASH XY'/5 'Snap']", sets = { { prop = "XWidth", from = "12", to = 8 } } },
+  { rule = "wash-xy-width", sequence = "FREADG CHORUS#2", no = 247, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/19 'Flyout']", sets = { { prop = "XWidth", from = "12", to = 8 } } },
+  { rule = "wash-xy-width", sequence = "FREESTYLA DIM1 [08]", no = 698, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/1 'Sine']", sets = { { prop = "XWidth", from = "12", to = 8 } } },
+}
+-- END GENERATED: recipes
+
 -- A hold cue has no recipe lines, no own data and no command. On Go it replays the
 -- tracked look of the cue before it. The bumps tool keeps such cues untouched and
 -- leaves them out of the cue count (INTRO BUMP LETS GET [08] cue 2.1, Martin 2026-12-03).
@@ -2605,6 +2658,157 @@ local function toolBumps(apply)
 end
 
 ------------------------------------------------------------------------------
+-- recipes: set MAtricks on recipe lines from the rules (tools/recipes.py plan).
+-- A line changes only while it still holds the inventory's value ("from"); a line at
+-- the target is "same"; any other value is "differs" and left alone.
+------------------------------------------------------------------------------
+local function sameValue(a, b)
+  a, b = tostring(a or ""):match("^%s*(.-)%s*$"), tostring(b or ""):match("^%s*(.-)%s*$")
+  local na, nb = number(a), number(b)
+  if na and nb and a:match("^%-?[%d%.]+$") and b:match("^%-?[%d%.]+$") then return math.abs(na - nb) < 1e-6 end
+  return a:lower() == b:lower()
+end
+
+local function childByIndex(h, i)
+  for _, c in ipairs(children(h)) do
+    local ok, n = pcall(function() return c:Index() end)
+    if ok and n == i then return c end
+  end
+  return nil
+end
+
+-- The recipe line of a target, its command address, or nil and why not.
+local function recipeLine(t)
+  local no, seq = sequenceNo(t.sequence)
+  if not seq or no ~= t.no then return nil, nil, string.format("sequence %s, expected %d", tostring(no), t.no) end
+  local cue
+  for _, c in ipairs(children(seq)) do
+    local n = number(get(c, "No"))
+    if class(c) == "Cue" and n and math.abs(n - t.cue) < 1e-6 then cue = c end
+  end
+  if not cue then return nil, nil, "no cue " .. tostring(t.cue) end
+  local pt = childByIndex(cue, t.part)
+  if not pt then return nil, nil, "no part " .. tostring(t.part) end
+  local ln = childByIndex(pt, t.line)
+  if not ln then return nil, nil, "no line " .. tostring(t.line) end
+  if normName(str(ln.name)) ~= normName(t.name) then
+    return nil, nil, "line " .. tostring(t.line) .. " is " .. normName(str(ln.name))
+  end
+  local partNo = (addr(pt, false) or ""):match("%.(%d+)$")
+  local ci = cmdlineIndex(ln)
+  if not partNo or not ci then return nil, nil, "no command address" end
+  return ln, string.format("Sequence %d Cue %s Part %s.%d", t.no, string.format("%g", t.cue), partNo, ci)
+end
+
+local function recipeRows()
+  local rows, counts = {}, { change = 0, same = 0, differs = 0, missing = 0, sets = 0 }
+  for _, t in ipairs(RECIPE_TARGETS) do
+    local ln, address, why = recipeLine(t)
+    local row = { rule = t.rule, sequence = t.sequence, cue = t.cue, line = t.name, sets = {} }
+    if not ln then
+      row.status, row.error = "missing", why
+      warn("%s cue %g: %s; skipped", t.sequence, t.cue, why)
+    else
+      row.address, row.speed = address, get(ln, "SPEEDX")
+      local differs, change = false, false
+      for _, st in ipairs(t.sets) do
+        local now = get(ln, st.prop:upper())
+        local s1 = { prop = st.prop, now = now, from = st.from, to = st.to }
+        if sameValue(now, st.to) then s1.status = "same"
+        elseif sameValue(now, st.from) then s1.status = "change"; change = true
+        else s1.status = "differs"; differs = true end
+        row.sets[#row.sets + 1] = s1
+      end
+      row.status = differs and "differs" or (change and "change" or "same")
+      if differs then warn("%s cue %g %s: value differs from the plan; line left alone", t.sequence, t.cue, normName(t.name)) end
+    end
+    counts[row.status] = counts[row.status] + 1
+    if row.status == "change" then
+      for _, s1 in ipairs(row.sets) do if s1.status == "change" then counts.sets = counts.sets + 1 end end
+    end
+    row.h = ln
+    rows[#rows + 1] = row
+  end
+  return rows, counts
+end
+
+local function toolRecipes(apply)
+  local rows, counts = recipeRows()
+  report.recipes = {}
+  local byRule = {}
+  for _, r in ipairs(rows) do
+    byRule[r.rule] = byRule[r.rule] or { change = 0, same = 0, differs = 0, missing = 0 }
+    byRule[r.rule][r.status] = byRule[r.rule][r.status] + 1
+    local copy = {}
+    for k, v in pairs(r) do if k ~= "h" then copy[k] = v end end
+    report.recipes[#report.recipes + 1] = copy
+  end
+  report.byRule, report.counts = byRule, counts
+  note("%d lines: %d to change (%d property sets), %d same, %d differ, %d missing",
+    #rows, counts.change, counts.sets, counts.same, counts.differs, counts.missing)
+
+  -- Syntax check (no-op): set one line's property to its own value.
+  for _, r in ipairs(rows) do
+    local s1 = r.status == "change" and r.sets[1]
+    if s1 and number(s1.now) then
+      local u = CreateUndo("WOT recipes syntax check")
+      report.syntaxCheck = { command = string.format('Set %s Property "%s" "%s"', r.address, s1.prop, s1.now) }
+      report.syntaxCheck.result = run(report.syntaxCheck.command, u)
+      pcall(CloseUndo, u)
+      report.syntaxCheck.readBack = get(r.h, s1.prop:upper())
+      if not isOk(report.syntaxCheck.result) then warn("syntax check refused: %s", report.syntaxCheck.result) end
+      break
+    end
+  end
+  if not apply or counts.change == 0 then return end
+  if report.syntaxCheck and not isOk(report.syntaxCheck.result) then return end
+
+  local lines = {}
+  for rule, c in pairs(byRule) do lines[#lines + 1] = string.format("%s: %d lines", rule, c.change) end
+  table.sort(lines)
+  if not askConfirm("WOT_Tools: recipes", "Recipe line MAtricks:\n" .. table.concat(lines, "\n") ..
+      string.format("\n%d property sets. Lines that differ from the plan are left alone. One undo: one Oops reverts it.", counts.sets)) then return end
+  OPEN_UNDO = CreateUndo("WOT recipes " .. tostring(VENUE))
+  local undo = OPEN_UNDO
+  local applied = { sets = 0, failed = 0, log = {} }
+  report.applied = applied
+  for _, r in ipairs(rows) do
+    if applied.failed > 0 then break end
+    if r.status == "change" then
+      for _, s1 in ipairs(r.sets) do
+        if s1.status == "change" and applied.failed == 0 then
+          local cmd = string.format('Set %s Property "%s" "%s"', r.address, s1.prop, tostring(s1.to))
+          local res = run(cmd, undo)
+          applied.log[#applied.log + 1] = cmd .. " -> " .. res
+          if isOk(res) then applied.sets = applied.sets + 1
+          else applied.failed = applied.failed + 1; warn("refused: %s -> %s; stopped", cmd, res) end
+        end
+      end
+    end
+    breathe()
+  end
+  -- Read back: every changed line at its target, cook status.
+  local mismatches, failedCook = 0, {}
+  for _, r in ipairs(rows) do
+    if r.status == "change" and r.h then
+      for _, s1 in ipairs(r.sets) do
+        local now = get(r.h, s1.prop:upper())
+        if not sameValue(now, s1.to) then
+          mismatches = mismatches + 1
+          warn("read-back: %s %s %s = %s, want %s", r.sequence, normName(r.line), s1.prop, tostring(now), tostring(s1.to))
+        end
+      end
+      local f = get(r.h, "FAILEDCOOKEDPART")
+      if f and f ~= "None" and f ~= "" then failedCook[#failedCook + 1] = string.format("%s cue %g %s: %s", r.sequence, r.cue, normName(r.line), f) end
+    end
+  end
+  applied.mismatches, applied.failedCook = mismatches, failedCook
+  pcall(CloseUndo, undo)
+  OPEN_UNDO = nil
+  note("applied: %d property sets, %d failed, %d read-back mismatches, %d failed cooks", applied.sets, applied.failed, mismatches, #failedCook)
+end
+
+------------------------------------------------------------------------------
 -- main
 ------------------------------------------------------------------------------
 local function outPath(tool)
@@ -2635,7 +2839,7 @@ local function main(display, argument)
     SELECTION_UNDO = CreateUndo("WOT " .. name .. " (selection only)")
     fn()
   end
-  local known = { positions = true, layouts = true, stored = true, groups = true, gridprobe = true, strobes = true, timecode = true, bumps = true }
+  local known = { positions = true, layouts = true, stored = true, groups = true, gridprobe = true, strobes = true, timecode = true, bumps = true, recipes = true }
   if known[tool] then
     local okRun, err = pcall(function()
       if tool == "positions" then toolPositions(apply)
@@ -2647,6 +2851,7 @@ local function main(display, argument)
       elseif tool == "timecode" then toolTimecode()
       elseif tool == "bumps" then
         if args[2] == "probe" then probeBumps() else toolBumps(apply) end
+      elseif tool == "recipes" then toolRecipes(apply)
       elseif tool == "strobes" then
         if args[2] == "probe" then selectionOnly("strobes", probeStrobeColour)
         else selectionOnly("strobes", function() toolStrobes(apply) end) end
@@ -2663,7 +2868,7 @@ local function main(display, argument)
     end
   else
     tool = "help"
-    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply", "strobes probe", "timecode", "bumps", "bumps apply", "bumps probe" }
+    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply", "strobes probe", "timecode", "bumps", "bumps apply", "bumps probe", "recipes", "recipes apply" }
     -- Discovery: where does onPC keep the loaded show's name? (no API for it in HelpLua)
     local okS, status = pcall(GetShowFileStatus)
     report.showProbe = { showFileStatus = okS and tostring(status) or nil,

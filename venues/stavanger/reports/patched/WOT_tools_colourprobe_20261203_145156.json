@@ -1,0 +1,116 @@
+{
+  "argument": "colourprobe trial",
+  "created": "2026-12-03 14:51:55",
+  "dryRun": true,
+  "log": [
+    "colourprobe trial: 4 trials"
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.10.0",
+  "rawFirst": {
+    "attribute": "CTC",
+    "keys": [
+      "1:table=table: 0x7a8ec7efa0",
+      "2:table=table: 0x7a8ec7f090",
+      "gridpos:number=0",
+      "gridposmatr:number=0",
+      "mask_active_phaser:number=64",
+      "mask_active_value:number=2",
+      "mask_cooked:number=0",
+      "mask_individual:number=64",
+      "preset_store_mode:number=0",
+      "selective:boolean=false",
+      "ui_channel_index:number=656"
+    ],
+    "subfixture": "401.1"
+  },
+  "rawSample": {
+    "attribute": "CTC",
+    "keys": [
+      "1:table=table: 0x7a8ec7efa0",
+      "2:table=table: 0x7a8ec7f090",
+      "gridpos:number=0",
+      "gridposmatr:number=0",
+      "mask_active_phaser:number=64",
+      "mask_active_value:number=2",
+      "mask_cooked:number=0",
+      "mask_individual:number=64",
+      "preset_store_mode:number=0",
+      "selective:boolean=false",
+      "ui_channel_index:number=656"
+    ],
+    "subfixture": "401.1"
+  },
+  "software": "2.5.1.1",
+  "tool": "colourprobe",
+  "trials": [
+    {
+      "commands": [
+        "Fixture 401.1 -> OK",
+        "Attribute \"CTC\" At 0 -> OK"
+      ],
+      "name": "ctc cf2 abs",
+      "set": "ok",
+      "values": {
+        "401.1": {
+          "CTC": {
+            "abs": 0.0,
+            "absValue": 0,
+            "cf": 0
+          }
+        }
+      }
+    },
+    {
+      "commands": [
+        "Fixture 401.1 -> OK",
+        "Attribute \"CTC\" At 0 -> OK"
+      ],
+      "name": "ctc cf1 absvalue",
+      "set": "ok",
+      "values": {
+        "401.1": {
+          "CTC": {
+            "abs": 0.0,
+            "absValue": 0,
+            "cf": 0
+          }
+        }
+      }
+    },
+    {
+      "commands": [
+        "Fixture 401.1 -> OK",
+        "Attribute \"CTC\" At 0 -> OK"
+      ],
+      "name": "ctc absvalue only",
+      "set": "ok",
+      "values": {
+        "401.1": {
+          "CTC": {
+            "abs": 0.0,
+            "absValue": 0,
+            "cf": 0
+          }
+        }
+      }
+    },
+    {
+      "commands": [
+        "Fixture 401.1 -> OK",
+        "Attribute \"CTC\" At Absolute 3000 -> OK"
+      ],
+      "name": "ctc typed Kelvin form",
+      "values": {
+        "401.1": {
+          "CTC": {
+            "abs": 100.0,
+            "absValue": 657930,
+            "cf": 0
+          }
+        }
+      }
+    }
+  ],
+  "warnings": []
+}

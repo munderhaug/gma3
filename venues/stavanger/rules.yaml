@@ -173,7 +173,7 @@ roles:
             407: "6.163", 408: "6.190", 409: "6.217", 410: "6.244", 411: "6.271", 412: "6.298"}
     lin_tiebreak: top_to_bottom     # 3 units share each X column: LX, then riser, then floor
     lin_order: [401, 405, 409, 402, 406, 410, 403, 407, 411, 404, 408, 412]
-    colour: AMBER
+    colour: WARMWHITE                # Martin 2026-12-03 (was AMBER)
   PLATE:
     design_count: 40
     fixtures: "role:BLINDER"          # same 12 VDO beams
@@ -302,7 +302,10 @@ effects:
     role: STROBE
     note: "XGroup 6 on the old gapped XY (DANS PÅ BORDET INTRO); remap X once the gap check is done"
     where: {groups: ["STROBE XY"], matricks: {XGroup: 6}, has_x: true}
-    check: true
+    # Dense XY (row 1: 301 . 302 306 . 303): X 4 hits dummy 306 (dark). Base X 1/3/4 = 301/302/303,
+    # so X 4 -> 6 (303). Decided 2026-12-03 (recommended, Martin: "come with your recommended solution").
+    set: {XGroup: 6}
+    map_x: {1: 1, 3: 3, 4: 6, 6: 6}
   - id: wash-xy-width
     role: WASH
     note: "WASH XY phasers with Width 12 matched the base show's 12-column gapped XY (one wave across). Dense XY: Width = unit count"
@@ -313,10 +316,21 @@ effects:
     note: "4 SPOT XY lines with Width 12 were half a wave in the base show too (dense grid): decide separately"
     where: {groups: ["SPOT XY"], matricks: {XWidth: 12}}
     check: true
+  - id: plate-xy-rows
+    role: PLATE
+    note: "Base: 40 plates in one row; Group 4 + Wings 2 (COL STR G4) and Group 3 + shuffle (KEY BUMPS [07]) lit an even quarter/third spread across the width per press. PLATE XY is now 4 columns x 3 rows, so columns split unevenly (X 3/4 dark, or 6/3/3). Rows split evenly: YGroup 3, the step moves from X to Y (row 1 LX, row 2 riser, row 3 floor; 4 VDOs per press, symmetric). Recommended 2026-12-03"
+    where: {sequences: ["COL STR G4", "KEY BUMPS [07]"], groups: ["PLATE XY"], has_x: true}
+    set: {YGroup: 3, XGroup: "None", XWings: "None", XShuffle: "None"}
+    x_to_y: true
+  - id: plate-g4b-cols
+    role: PLATE
+    note: "PLATE G4B#2 (2 presses, X 1 / X 4): Group 4 + Wings 2 on 4 columns leaves X 4 dark. Without wings, X 1 = left column, X 4 = right column: a quarter of the VDOs per press, mirrored pair. Recommended 2026-12-03"
+    where: {sequences: ["PLATE G4B#2"], groups: ["PLATE XY"], matricks: {XGroup: 4, XWings: 2}, has_x: true}
+    set: {XWings: "None"}
   - id: plate-xy-4x3
     role: PLATE
-    note: "PLATE XY is 4 columns x 3 rows (X steps light a column of 3). Group 4 + Wings 2 leaves X 3/4 dark; Group 3 lights columns 1 + 4 together"
-    where: {groups: ["PLATE XY", "PLATE GRID"], matricks: {XGroup: [3, 4]}}
+    note: "Remaining PLATE XY Group 3/4 lines (S-PLATE-DIM-FX busking phaser): keep, a phaser has no dark step"
+    where: {sequences: ["S-PLATE-DIM-FX"], groups: ["PLATE XY", "PLATE GRID"], matricks: {XGroup: [3, 4]}}
     check: true
   - id: spot-sym-no-wings
     role: SPOT
@@ -362,4 +376,5 @@ bumps:
 colour_by_role:
   - role: BLINDER
     groups: "BLINDER .*"
-    add_line: {preset: 'Preset 4."AMBER"'}
+    add_line: {preset: 'Preset 4."WARMWHITE"'}   # Martin 2026-12-03: a WARMWHITE preset instead of AMBER
+    skip_if_all_presets: ["0"]          # off cues (blinder lines at Dimmer 0) get no colour line

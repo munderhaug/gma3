@@ -1,0 +1,358 @@
+{
+  "argument": "colourlines probe",
+  "colourLines": [
+    {
+      "cue": 1,
+      "group": "BLINDER LIN",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "ALLSANG KLAPP SANG 2 [07]",
+      "status": "add"
+    },
+    {
+      "cue": 1,
+      "group": "BLINDER SYM",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "B-DIM-FX",
+      "status": "add"
+    },
+    {
+      "cue": 2,
+      "group": "BLINDER SYM",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "B-DIM-FX",
+      "status": "add"
+    },
+    {
+      "cue": 3,
+      "group": "BLINDER XY",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "B-DIM-FX",
+      "status": "add"
+    },
+    {
+      "cue": 4,
+      "group": "BLINDER XY",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "B-DIM-FX",
+      "status": "add"
+    },
+    {
+      "cue": 5,
+      "group": "BLINDER XY",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "B-DIM-FX",
+      "status": "add"
+    },
+    {
+      "cue": 6,
+      "group": "BLINDER XY",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "B-DIM-FX",
+      "status": "add"
+    },
+    {
+      "cue": 7,
+      "group": "BLINDER SYM",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "B-DIM-FX",
+      "status": "add"
+    },
+    {
+      "cue": 8,
+      "group": "BLINDER GRID",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "B-DIM-FX",
+      "status": "add"
+    },
+    {
+      "cue": 9,
+      "group": "BLINDER XY",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "B-DIM-FX",
+      "status": "add"
+    },
+    {
+      "cue": 1,
+      "group": "BLINDER SYM",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "BLIND G4#2",
+      "status": "add"
+    },
+    {
+      "cue": 2,
+      "group": "BLINDER SYM",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "BLIND G4#2",
+      "status": "add"
+    },
+    {
+      "cue": 3,
+      "group": "BLINDER SYM",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "BLIND G4#2",
+      "status": "add"
+    },
+    {
+      "cue": 4,
+      "group": "BLINDER SYM",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "BLIND G4#2",
+      "status": "add"
+    },
+    {
+      "cue": 1,
+      "group": "BLINDER XY",
+      "lines": 1,
+      "part": 2,
+      "preset": "WARMWHITE",
+      "sequence": "BLINDER FB",
+      "status": "add"
+    },
+    {
+      "cue": 1,
+      "group": "BLINDER LIN",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "BLINDER RND",
+      "status": "add"
+    },
+    {
+      "cue": 1,
+      "group": "BLINDER XY",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "CLAP 1 [07]",
+      "status": "add"
+    },
+    {
+      "cue": 2,
+      "group": "BLINDER XY",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "CLAP 1 [07]",
+      "status": "add"
+    },
+    {
+      "cue": 3,
+      "group": "BLINDER XY",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "CLAP 1 [07]",
+      "status": "add"
+    },
+    {
+      "cue": 4,
+      "group": "BLINDER XY",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "CLAP 1 [07]",
+      "status": "add"
+    },
+    {
+      "cue": 1,
+      "group": "BLINDER XY",
+      "lines": 2,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "CLAP CHASE FYF[01]",
+      "status": "add"
+    },
+    {
+      "cue": 5,
+      "group": "BLINDER LIN",
+      "lines": 4,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "GUILTY FINALE [08]",
+      "status": "add"
+    },
+    {
+      "cue": 1,
+      "group": "BLINDER GRID",
+      "lines": 2,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "KLAPP CHASE FREDAG",
+      "status": "add"
+    },
+    {
+      "cue": 14,
+      "group": "BLINDER LIN",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "NORSK CABARET DEL1 [01]",
+      "status": "add"
+    },
+    {
+      "cue": 23,
+      "group": "BLINDER XY",
+      "lines": 2,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "NORSK CABARET DEL2 [01]",
+      "status": "add"
+    },
+    {
+      "cue": 24,
+      "group": "BLINDER XY",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "NORSK CABARET DEL2 [01]",
+      "status": "add"
+    },
+    {
+      "cue": 1,
+      "group": "BLINDER XY",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "SNARE 1 [07]",
+      "status": "add"
+    },
+    {
+      "cue": 1,
+      "group": "BLINDER LIN",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "SNARE BUMP2 [07]",
+      "status": "add"
+    },
+    {
+      "cue": 15,
+      "group": "BLINDER LIN",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "SYNTH WAVE [07]",
+      "status": "add"
+    },
+    {
+      "cue": 26,
+      "group": "BLINDER LIN",
+      "lines": 6,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "SYNTH WAVE [07]",
+      "status": "add"
+    },
+    {
+      "cue": 28,
+      "group": "BLINDER LIN",
+      "lines": 5,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "SYNTH WAVE [07]",
+      "status": "add"
+    },
+    {
+      "cue": 30,
+      "group": "BLINDER LIN",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "SYNTH WAVE [07]",
+      "status": "add"
+    },
+    {
+      "cue": 37,
+      "group": "BLINDER LIN",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "SYNTH WAVE [07]",
+      "status": "add"
+    },
+    {
+      "cue": 1,
+      "group": "BLINDER LIN",
+      "lines": 1,
+      "part": 1,
+      "preset": "WARMWHITE",
+      "sequence": "TRUMPET FULL BUMP",
+      "status": "add"
+    }
+  ],
+  "confirm": {
+    "ok": true,
+    "seconds": 35,
+    "timeEnd": 1796306140.593966,
+    "timeStart": 1796306105.6246631,
+    "value": "true",
+    "valueType": "boolean"
+  },
+  "counts": {
+    "add": 34,
+    "missing": 0,
+    "same": 0
+  },
+  "created": "2026-12-03 14:55:05",
+  "dryRun": true,
+  "log": [
+    "34 parts: 34 to add a line, 0 same, 0 missing; preset WARMWHITE not found"
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.10.0",
+  "probe": {
+    "address": "Sequence 582 Cue 1 Part 0.2",
+    "after": [
+      "[11 'BLINDER LIN'/11 '100']"
+    ],
+    "before": [
+      "[11 'BLINDER LIN'/11 '100']"
+    ],
+    "class": "StandardRecipe",
+    "cooked": "Preset",
+    "deleted": "ok",
+    "index": 2,
+    "lineName": "[11 'BLINDER LIN'/17 'AMBER']",
+    "log": [
+      "appended Sequence 582.1000.0.2 -> Sequence 582 Cue 1 Part 0.2",
+      "Selection set unquoted -> Failed, reads nil",
+      "Selection assign -> OK, reads Group 11",
+      "Preset set unquoted -> Failed, reads nil",
+      "Preset assign -> OK, reads Preset 4.17"
+    ],
+    "presetForm": "assign",
+    "restored": true,
+    "selectionForm": "assign"
+  },
+  "software": "2.5.1.1",
+  "tool": "colourlines",
+  "warnings": []
+}

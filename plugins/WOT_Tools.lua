@@ -37,7 +37,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.9.4"
+local VERSION = "0.10.0"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -2290,8 +2290,7 @@ end
 -- and list the units that get a value, with their values. Shows what an X step lights on today's rig
 -- (MAtricks semantics such as Width are not documented). Then the timecode events of these sequences.
 ------------------------------------------------------------------------------
-local LIT_SEQUENCES = { "CHORUS BUMPS DANS [01]", "BLIND G4#2", "CLAP 1 [07]",
-                        "BUMP VERSE1 FREDAG [01]", "STROBE G4", "KEYS 3 SYNTH WAVE GO", "PERC1 [07]" }
+local LIT_SEQUENCES = { "COL STR G4", "KEY BUMPS [07]", "PLATE G4B#2", "DANS PÅ BORDET INTRO" }
 local LIT_SELECT = "Fixture 101 Thru 108 + 301 Thru 306 + 401 Thru 412"
 
 local function toolCueLit()
@@ -2457,7 +2456,7 @@ end
 -- Forms verified by `bumps probe` (2026-12-03): Set Sequence <n> Cue <c> Part <p>.<line> Property,
 -- Copy Sequence <n> Cue <c> At Sequence <n> Cue <new> /NoConfirmation.
 ------------------------------------------------------------------------------
--- BEGIN GENERATED: bumps (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_132610.json.gz --write)
+-- BEGIN GENERATED: bumps (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_143854.json.gz --write)
 -- Per sequence: cue count now and planned, the cue new cues copy, and per cue the Group/X per line group.
 local BUMP_TARGETS = {
   { sequence = "BUMP1 KEYS SANG 3 [07]", no = 589, cuesNow = 4, cues = 4, copyFrom = 1, plan = {
@@ -2523,14 +2522,22 @@ local BUMP_TARGETS = {
 }
 -- END GENERATED: bumps
 
--- BEGIN GENERATED: recipes (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_132610.json.gz --write)
+-- BEGIN GENERATED: recipes (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_143854.json.gz --write)
 -- Per recipe line: sequence, cue, part (Index), line (Index), line name, and per property the
 -- value the inventory read (from) and the target (to). The plugin changes a line only while it holds from.
 local RECIPE_TARGETS = {
-  { rule = "blind-g4-2-block", sequence = "BLIND G4#2", no = 5119, cue = 1, part = 1, line = 1, name = "[30 'BLINDER SYM'/11 '100']", sets = { { prop = "XBlock", from = "None", to = 3 } } },
-  { rule = "blind-g4-2-block", sequence = "BLIND G4#2", no = 5119, cue = 2, part = 1, line = 1, name = "[30 'BLINDER SYM'/11 '100']", sets = { { prop = "XBlock", from = "None", to = 3 } } },
-  { rule = "blind-g4-2-block", sequence = "BLIND G4#2", no = 5119, cue = 3, part = 1, line = 1, name = "[30 'BLINDER SYM'/11 '100']", sets = { { prop = "XBlock", from = "None", to = 3 } } },
-  { rule = "blind-g4-2-block", sequence = "BLIND G4#2", no = 5119, cue = 4, part = 1, line = 1, name = "[30 'BLINDER SYM'/11 '100']", sets = { { prop = "XBlock", from = "None", to = 3 } } },
+  { rule = "strobe-dans-pa-bordet", sequence = "DANS PÅ BORDET INTRO", no = 201, cue = 4, part = 1, line = 1, name = "[27 'STROBE XY'/11 '100']", sets = { { prop = "X", from = "4", to = 6 } } },
+  { rule = "plate-xy-rows", sequence = "COL STR G4", no = 5085, cue = 1, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", from = "None", to = 3 }, { prop = "XGroup", from = "4", to = "None" }, { prop = "XWings", from = "2", to = "None" }, { prop = "Y", from = "None", to = 1 }, { prop = "X", from = "1", to = "None" } } },
+  { rule = "plate-xy-rows", sequence = "COL STR G4", no = 5085, cue = 2, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", from = "None", to = 3 }, { prop = "XGroup", from = "4", to = "None" }, { prop = "XWings", from = "2", to = "None" }, { prop = "Y", from = "None", to = 2 }, { prop = "X", from = "2", to = "None" } } },
+  { rule = "plate-xy-rows", sequence = "COL STR G4", no = 5085, cue = 3, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", from = "None", to = 3 }, { prop = "XGroup", from = "4", to = "None" }, { prop = "XWings", from = "2", to = "None" }, { prop = "Y", from = "None", to = 3 }, { prop = "X", from = "3", to = "None" } } },
+  { rule = "plate-xy-rows", sequence = "COL STR G4", no = 5085, cue = 4, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", from = "None", to = 3 }, { prop = "XGroup", from = "4", to = "None" }, { prop = "XWings", from = "2", to = "None" }, { prop = "Y", from = "None", to = 2 }, { prop = "X", from = "2", to = "None" } } },
+  { rule = "plate-xy-rows", sequence = "KEY BUMPS [07]", no = 625, cue = 1, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", from = "None", to = 3 }, { prop = "XGroup", from = "3", to = "None" }, { prop = "XShuffle", from = "354", to = "None" }, { prop = "Y", from = "None", to = 1 }, { prop = "X", from = "1", to = "None" } } },
+  { rule = "plate-xy-rows", sequence = "KEY BUMPS [07]", no = 625, cue = 2, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", from = "None", to = 3 }, { prop = "XGroup", from = "3", to = "None" }, { prop = "XShuffle", from = "354", to = "None" }, { prop = "Y", from = "None", to = 2 }, { prop = "X", from = "2", to = "None" } } },
+  { rule = "plate-xy-rows", sequence = "KEY BUMPS [07]", no = 625, cue = 3, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", from = "None", to = 3 }, { prop = "XGroup", from = "3", to = "None" }, { prop = "XShuffle", from = "354", to = "None" }, { prop = "Y", from = "None", to = 1 }, { prop = "X", from = "1", to = "None" } } },
+  { rule = "plate-xy-rows", sequence = "KEY BUMPS [07]", no = 625, cue = 4, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", from = "None", to = 3 }, { prop = "XGroup", from = "3", to = "None" }, { prop = "XShuffle", from = "354", to = "None" }, { prop = "Y", from = "None", to = 2 }, { prop = "X", from = "2", to = "None" } } },
+  { rule = "plate-xy-rows", sequence = "KEY BUMPS [07]", no = 625, cue = 5, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", from = "None", to = 3 }, { prop = "XGroup", from = "3", to = "None" }, { prop = "XShuffle", from = "354", to = "None" }, { prop = "Y", from = "None", to = 3 }, { prop = "X", from = "3", to = "None" } } },
+  { rule = "plate-g4b-cols", sequence = "PLATE G4B#2", no = 5086, cue = 1, part = 2, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "XWings", from = "2", to = "None" } } },
+  { rule = "plate-g4b-cols", sequence = "PLATE G4B#2", no = 5086, cue = 2, part = 2, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "XWings", from = "2", to = "None" } } },
 }
 -- END GENERATED: recipes
 
@@ -2895,6 +2902,652 @@ end
 ------------------------------------------------------------------------------
 -- main
 ------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+-- tool: colourprobe (read only). Discovery for the VDO colour presets and WARMWHITE:
+-- the VDO's colour channel functions (401.1 [Beams], 401.2 [Backlights]), and the values
+-- each Color preset holds per fixture type. Then a programmer trial on 401.1 (no store),
+-- read back with GetProgPhaser, and ClearAll.
+------------------------------------------------------------------------------
+local COLOUR_POOL, COLOUR_TYPES = 4, { "70 SlimPAR Pro Tri", "74 Mini-B", "77 PL-1", "66 12P Hex", "72 SnowBAT Pro Quad 9" }
+local COLOUR_ATTRS = { ColorRGB_R = true, ColorRGB_G = true, ColorRGB_B = true, ColorRGB_W = true, CTC = true,
+                       Color1 = true, Color2 = true, ColorRGB_RY = true, ColorRGB_UV = true, ColorRGB_GY = true }
+
+local function uiMap()
+  local map = {}
+  local okC, n = pcall(GetSubfixtureCount)
+  if not okC or type(n) ~= "number" then return map end
+  for i = 0, n do
+    local okS, sf = pcall(GetSubfixture, i)
+    if okS and sf then
+      local fx, fid = fixtureOf(sf)
+      local t = fx and get(fx, "FIXTURETYPE") or "?"
+      local okU, chans = pcall(GetUIChannels, i)
+      if okU and type(chans) == "table" then
+        for _, ui in ipairs(chans) do
+          local okA, a = pcall(GetAttributeByUIChannel, ui)
+          map[ui] = { type = t, fid = fid, sf = addr(sf, false), attr = (okA and a) and str(a.name) or nil }
+        end
+      end
+    end
+    if i % 200 == 0 then breathe() end
+  end
+  return map
+end
+
+local function channelInfo(ui)
+  local okD, desc = pcall(GetUIChannel, ui)
+  if not okD or type(desc) ~= "table" then return { error = tostring(desc) } end
+  local rec = { attrIndex = desc.attr_index, logical = str(desc.logical_channel) }
+  local okF, cf = pcall(GetChannelFunction, ui, desc.attr_index)
+  if okF and cf then
+    rec.function_ = propTable(cf, 40)
+    rec.sets = {}
+    for _, s in ipairs(children(cf)) do
+      if #rec.sets < 40 then rec.sets[#rec.sets + 1] = propTable(s, 12) end
+    end
+    local okP, lc = pcall(function() return cf:Parent() end)
+    if okP and lc then
+      rec.functions = {}
+      for _, f in ipairs(children(lc)) do rec.functions[#rec.functions + 1] = str(f.name) .. " (" .. class(f) .. ")" end
+    end
+  else
+    rec.functionError = tostring(cf)
+  end
+  return rec
+end
+
+local function toolColourProbe()
+  -- 1. VDO channel functions
+  report.vdo = {}
+  for _, part in ipairs({ "401.1", "401.2" }) do
+    run("ClearAll")
+    run("Fixture " .. part)
+    local okF, idx = pcall(SelectionFirst)
+    local rec = { selectionIndex = okF and idx or nil, channels = {} }
+    if okF and idx then
+      local okU, chans = pcall(GetUIChannels, idx)
+      for _, ui in ipairs((okU and chans) or {}) do
+        local okA, a = pcall(GetAttributeByUIChannel, ui)
+        local attr = (okA and a) and str(a.name) or tostring(ui)
+        if COLOUR_ATTRS[attr] or attr == "Shutter1" then rec.channels[attr] = channelInfo(ui) end
+      end
+    end
+    report.vdo[part] = rec
+    breathe()
+  end
+  run("ClearAll")
+  -- 2. Colour preset values per type
+  local map = uiMap()
+  report.colourPresets = {}
+  local pool = DataPool().PresetPools[COLOUR_POOL]
+  local wanted = {}
+  for _, t in ipairs(COLOUR_TYPES) do wanted[t] = true end
+  for _, p in ipairs(children(pool)) do
+    local rec = { no = get(p, "No"), name = str(p.name), mode = get(p, "PresetMode"), byType = {} }
+    local ok, data = pcall(GetPresetData, p, false, true)
+    if ok and type(data) == "table" then
+      for k, entry in pairs(data) do
+        local ui = (type(entry) == "table" and tonumber(entry.ui_channel_index)) or tonumber(k)
+        local info = ui and map[ui]
+        if info and (wanted[info.type] or info.type:find("VDO")) and type(entry) == "table" then
+          local step = entry[1]
+          rec.byType[info.type] = rec.byType[info.type] or { fixture = info.sf }
+          rec.byType[info.type][info.attr or tostring(ui)] = type(step) == "table" and step.absolute or "?"
+        end
+      end
+    else
+      rec.error = tostring(data)
+    end
+    report.colourPresets[#report.colourPresets + 1] = rec
+    breathe()
+  end
+  -- 3. Programmer trial on 401.1 (not stored)
+  report.trial = {}
+  run("ClearAll")
+  run("Fixture 401.1")
+  for _, c in ipairs({ 'Attribute "ColorRGB_R" At 100', 'Attribute "ColorRGB_G" At 60', 'Attribute "ColorRGB_B" At 20' }) do
+    report.trial[#report.trial + 1] = { command = c, result = run(c) }
+  end
+  pcall(coroutine.yield, 0.2)
+  local vals = progValues()
+  report.trialValues = {}
+  for id, r in pairs(vals) do
+    local attrs = {}
+    for attr, ch in pairs(r.channels or {}) do attrs[attr] = chanValue(ch) end
+    report.trialValues[id] = attrs
+  end
+  run("ClearAll")
+  note("colourprobe: VDO channels, %d colour presets, trial read", #report.colourPresets)
+end
+
+
+-- colourprobe trial: programmer only (nothing stored), each step from ClearAll, read back raw.
+local COLOUR_TRIALS = {
+  { name = "ctc cf2 abs", cmds = { "Fixture 401.1", 'Attribute "CTC" At 0' }, set = { channel_function = 2, absolute = 11.11 } },
+  { name = "ctc cf1 absvalue", cmds = { "Fixture 401.1", 'Attribute "CTC" At 0' }, set = { channel_function = 1, absolute_value = 2039583 } },
+  { name = "ctc absvalue only", cmds = { "Fixture 401.1", 'Attribute "CTC" At 0' }, set = { absolute_value = 2039583 } },
+  { name = "ctc typed Kelvin form", cmds = { "Fixture 401.1", 'Attribute "CTC" At Absolute 3000' } },
+}
+
+local function rawValues()
+  local vals = progValues()
+  local out = {}
+  for id, r in pairs(vals) do
+    local attrs = {}
+    for attr, ch in pairs(r.channels or {}) do
+      local st = ch.steps and ch.steps[1] or {}
+      attrs[attr] = { abs = st.absolute, absValue = st.absoluteValue, cf = st.channelFunction, preset = ch.absPreset }
+    end
+    if next(attrs) then out[id] = attrs end
+  end
+  return out
+end
+
+local function toolColourTrial()
+  report.trials = {}
+  for _, t in ipairs(COLOUR_TRIALS) do
+    run("ClearAll")
+    local rec = { name = t.name, commands = {} }
+    for _, c in ipairs(t.cmds) do rec.commands[#rec.commands + 1] = c .. " -> " .. tostring(run(c)) end
+    if t.set then
+      run("Fixture 401.1")
+      local okS, idx = pcall(SelectionFirst)
+      local okU, chans = pcall(GetUIChannels, idx)
+      for _, ui in ipairs((okU and chans) or {}) do
+        local okA, a = pcall(GetAttributeByUIChannel, ui)
+        if okA and a and str(a.name) == "CTC" then
+          local ok, err = pcall(SetProgPhaserValue, ui, 1, t.set)
+          rec.set = ok and "ok" or tostring(err)
+        end
+      end
+    end
+    pcall(coroutine.yield, 0.2)
+    rec.values = rawValues()
+    report.trials[#report.trials + 1] = rec
+    breathe()
+  end
+  run("ClearAll")
+  note("colourprobe trial: %d trials", #report.trials)
+end
+
+------------------------------------------------------------------------------
+-- tool: vdocolour. The VDO Atomic Bold (blinders and plates) has no values in the Color presets
+-- (inventory 2026-12-03 14:38). Per Color preset, store the VDO's [Beams] (.1) and [Backlights] (.2)
+-- values: RGB as the SlimPAR Pro Tri holds them (the PL-1 precedent). CTC is left alone: SetProgPhaserValue
+-- and typed At can't reach its Kelvin function (trial 2026-12-03 14:51). New preset WARMWHITE (Martin): RGB 100/60/20. Values go into the programmer through
+-- SetProgPhaserValue (typed `At` on ColorRGB reads back inverted), then Store /Global /Merge.
+-- Dry run: plan and a programmer trial (nothing stored). Apply: Confirm, one undo, read back.
+------------------------------------------------------------------------------
+local VDO_PARTS, VDO_TYPE, DONOR_TYPE = { "401.1", "401.2" }, "76 VDO Atomic Bold", "70 SlimPAR Pro Tri"
+local CTC_MIN, CTC_MAX, CTC_FN, CTC_NEUTRAL = 2000, 11000, 1, 6500
+local WARMWHITE = { no = 20, name = "WARMWHITE", r = 100, g = 60, b = 20 }   -- about 3000 K; CTC is not settable from Lua (trial 14:51)
+
+local function ctcPercent(k) return (k - CTC_MIN) / (CTC_MAX - CTC_MIN) * 100 end
+
+local function partSuffix(a) return tostring(a or ""):match("%.(%d+)$") or "0" end
+
+-- ui -> { type, attr, part } for every patched subfixture (built once per run)
+local UIMAP = nil
+local function uiInfo()
+  if UIMAP then return UIMAP end
+  UIMAP = {}
+  local okC, n = pcall(GetSubfixtureCount)
+  if not okC or type(n) ~= "number" then return UIMAP end
+  for i = 0, n do
+    local okS, sf = pcall(GetSubfixture, i)
+    if okS and sf then
+      local fx = fixtureOf(sf)
+      local t = fx and get(fx, "FIXTURETYPE") or "?"
+      local a = addr(sf, false)
+      local okU, chans = pcall(GetUIChannels, i)
+      if okU and type(chans) == "table" then
+        for _, ui in ipairs(chans) do
+          local okA, at = pcall(GetAttributeByUIChannel, ui)
+          UIMAP[ui] = { type = t, attr = (okA and at) and str(at.name) or nil, part = partSuffix(a), sf = a }
+        end
+      end
+    end
+    if i % 200 == 0 then breathe() end
+  end
+  return UIMAP
+end
+
+-- Preset values grouped by type: [type][part][attr] = { abs, cf }
+local function presetValues(p)
+  local map, out = uiInfo(), {}
+  local ok, data = pcall(GetPresetData, p, false, true)
+  if not ok or type(data) ~= "table" then return out end
+  for k, entry in pairs(data) do
+    local ui = (type(entry) == "table" and tonumber(entry.ui_channel_index)) or tonumber(k)
+    local info = ui and map[ui]
+    if info and info.attr and type(entry) == "table" and type(entry[1]) == "table" then
+      out[info.type] = out[info.type] or {}
+      out[info.type][info.part] = out[info.type][info.part] or {}
+      out[info.type][info.part][info.attr] = { abs = entry[1].absolute, cf = entry[1].channel_function }
+    end
+  end
+  return out
+end
+
+local function typeCounts(vals)
+  local c = {}
+  for t, parts in pairs(vals) do
+    local n = 0
+    for _, attrs in pairs(parts) do for _ in pairs(attrs) do n = n + 1 end end
+    c[t] = n
+  end
+  return c
+end
+
+-- The VDO parts' UI channels by attribute: { ["401.1"] = { ColorRGB_R = ui, ... } }
+local function vdoUis(undo)
+  local out = {}
+  for _, part in ipairs(VDO_PARTS) do
+    run("ClearAll", undo); run("Fixture " .. part, undo)
+    local okF, idx = pcall(SelectionFirst)
+    out[part] = {}
+    if okF and idx then
+      local okU, chans = pcall(GetUIChannels, idx)
+      for _, ui in ipairs((okU and chans) or {}) do
+        local okA, a = pcall(GetAttributeByUIChannel, ui)
+        if okA and a then out[part][str(a.name)] = ui end
+      end
+    end
+  end
+  run("ClearAll", undo)
+  return out
+end
+
+local function colourPool() return DataPool().PresetPools[4] end
+
+local function presetByNo(no)
+  for _, p in ipairs(children(colourPool())) do
+    if number(get(p, "No")) == no then return p end
+  end
+  return nil
+end
+
+-- Targets: every Color preset the SlimPAR has RGB in, plus WARMWHITE.
+local function vdoTargets()
+  local rows = {}
+  for _, p in ipairs(children(colourPool())) do
+    local no = number(get(p, "No"))
+    local vals = presetValues(p)
+    local donor = vals[DONOR_TYPE] and (vals[DONOR_TYPE]["0"] or select(2, next(vals[DONOR_TYPE])))
+    local row = { no = no, name = str(p.name), h = p, vdoNow = vals[VDO_TYPE], counts = typeCounts(vals) }
+    if no ~= WARMWHITE.no and donor and donor.ColorRGB_R and donor.ColorRGB_G and donor.ColorRGB_B then
+      row.values = { ColorRGB_R = { abs = donor.ColorRGB_R.abs, cf = 0 }, ColorRGB_G = { abs = donor.ColorRGB_G.abs, cf = 0 },
+                     ColorRGB_B = { abs = donor.ColorRGB_B.abs, cf = 0 } }
+      rows[#rows + 1] = row
+    elseif no ~= WARMWHITE.no then
+      warn("Preset 4.%s %s: no %s RGB to copy; skipped", tostring(no), row.name, DONOR_TYPE)
+    end
+  end
+  local ww = presetByNo(WARMWHITE.no)
+  if ww and normName(str(ww.name)) ~= WARMWHITE.name then
+    warn("Preset 4.%d is %s, not empty or %s: WARMWHITE blocked", WARMWHITE.no, str(ww.name), WARMWHITE.name)
+  else
+    local vals = ww and presetValues(ww) or {}
+    rows[#rows + 1] = { no = WARMWHITE.no, name = WARMWHITE.name, h = ww, new = (ww == nil), vdoNow = vals[VDO_TYPE], counts = typeCounts(vals),
+      values = { ColorRGB_R = { abs = WARMWHITE.r, cf = 0 }, ColorRGB_G = { abs = WARMWHITE.g, cf = 0 },
+                 ColorRGB_B = { abs = WARMWHITE.b, cf = 0 } } }
+  end
+  for _, r in ipairs(rows) do
+    local same = r.vdoNow ~= nil
+    for _, part in ipairs(VDO_PARTS) do
+      for attr, v in pairs(r.values) do
+        local now = r.vdoNow and r.vdoNow[partSuffix(part)] and r.vdoNow[partSuffix(part)][attr]
+        if not now or math.abs((now.abs or -99) - v.abs) > 0.6 or (now.cf or 0) ~= v.cf then same = false end
+      end
+    end
+    r.status = same and "same" or (r.vdoNow and "differs" or "add")
+  end
+  return rows
+end
+
+local function loadVdo(values, uis, undo)
+  run("ClearAll", undo)
+  local res = {}
+  for _, part in ipairs(VDO_PARTS) do
+    res[part] = run("Fixture " .. part, undo)
+    for attr, v in pairs(values) do
+      local ui = uis[part][attr]
+      if ui then
+        -- Typed At on ColorRGB reads back as 100 - value on every type tried (colourprobe trial 14:44),
+        -- and preset data holds the read-back value, so type 100 - target. SetProgPhaserValue is ignored.
+        local typed = 100 - v.abs
+        local r2 = run(string.format('Attribute "%s" At %.2f', attr, typed), undo)
+        if not isOk(r2) then res[part .. " " .. attr] = r2 end
+      else
+        res[part .. " " .. attr] = "no UI channel"
+      end
+    end
+  end
+  return res
+end
+
+local function progCheck(values, undo)
+  run("Fixture " .. VDO_PARTS[1]:match("^(%d+)"), undo)   -- the parent: progValues reads its parts too
+  pcall(coroutine.yield, 0.2)
+  local vals = progValues()
+  local bad = {}
+  for _, part in ipairs(VDO_PARTS) do
+    local r = vals[part]
+    for attr, v in pairs(values) do
+      local ch = r and r.channels and r.channels[attr]
+      local st = ch and ch.steps and ch.steps[1]
+      if not st or math.abs((st.absolute or -99) - v.abs) > 0.6 or (st.channelFunction or 0) ~= v.cf then
+        bad[#bad + 1] = string.format("%s %s = %s/cf %s, want %.2f/cf %d", part, attr, tostring(st and st.absolute),
+          tostring(st and st.channelFunction), v.abs, v.cf)
+      end
+    end
+  end
+  return bad
+end
+
+local function toolVdoColour(apply)
+  local rows = vdoTargets()
+  report.vdoColour = {}
+  local counts = { add = 0, same = 0, differs = 0 }
+  for _, r in ipairs(rows) do
+    counts[r.status] = counts[r.status] + 1
+    local vals = {}
+    for attr, v in pairs(r.values) do vals[attr] = string.format("%.2f (cf %d)", v.abs, v.cf) end
+    report.vdoColour[#report.vdoColour + 1] = { no = r.no, name = r.name, status = r.status, new = r.new, values = vals, typeChannels = r.counts }
+  end
+  report.counts = counts
+  note("%d presets: %d to add VDO values, %d same, %d differ (left alone)", #rows, counts.add, counts.same, counts.differs)
+  -- Programmer trial (nothing stored): load the first target and WARMWHITE, read back.
+  local uis = vdoUis()
+  report.vdoUis = uis
+  report.trial = {}
+  for _, r in ipairs(rows) do
+    if r.status == "add" then
+      local res = loadVdo(r.values, uis)
+      report.trial[#report.trial + 1] = { preset = r.name, load = res, mismatches = progCheck(r.values) }
+    end
+  end
+  run("ClearAll")
+  local trialBad = 0
+  for _, t in ipairs(report.trial) do trialBad = trialBad + #t.mismatches end
+  if trialBad > 0 then warn("programmer trial: %d values did not read back; apply blocked", trialBad) end
+  if not apply or counts.add == 0 or trialBad > 0 then return end
+
+  if not askConfirm("WOT_Tools: vdocolour", string.format(
+      "Store VDO values (Beams + Backlights) into %d Color presets%s.\nOther fixture types' values are kept (/Merge). One undo: one Oops reverts it.",
+      counts.add, presetByNo(WARMWHITE.no) and "" or ", and create Preset 4.20 WARMWHITE")) then return end
+  OPEN_UNDO = CreateUndo("WOT vdocolour " .. tostring(VENUE))
+  local undo = OPEN_UNDO
+  local applied = { stores = 0, failed = 0, log = {} }
+  report.applied = applied
+  for _, r in ipairs(rows) do
+    if r.status == "add" and applied.failed == 0 then
+      loadVdo(r.values, uis, undo)
+      local bad = progCheck(r.values, undo)
+      if #bad > 0 then applied.failed = applied.failed + 1; warn("%s: programmer values wrong (%s); stopped", r.name, bad[1]) break end
+      local cmds = r.new and { string.format("Store Preset 4.%d /Global", r.no), string.format('Label Preset 4.%d "%s"', r.no, r.name) }
+                         or { string.format("Store Preset 4.%d /Global /Merge", r.no) }
+      for _, c in ipairs(cmds) do
+        local res = run(c, undo)
+        applied.log[#applied.log + 1] = r.name .. ": " .. c .. " -> " .. res
+        if not isOk(res) then applied.failed = applied.failed + 1; warn("refused: %s -> %s; stopped", c, res) break end
+      end
+      if applied.failed == 0 then applied.stores = applied.stores + 1 end
+      run("ClearAll", undo)
+      breathe()
+    end
+  end
+  run("ClearAll", undo)
+  -- Read back: VDO values at target, other types' channel counts unchanged.
+  local mism = {}
+  for _, r in ipairs(rows) do
+    if r.status == "add" then
+      local p = r.h or presetByNo(r.no)
+      local vals = p and presetValues(p) or {}
+      local rb = { name = r.name, label = p and str(p.name) or nil, mode = p and get(p, "PresetMode") or nil }
+      for t, n in pairs(r.counts) do
+        local now = typeCounts(vals)[t]
+        if now ~= n then mism[#mism + 1] = string.format("%s: %s channels %s -> %s", r.name, t, tostring(n), tostring(now)) end
+      end
+      for _, part in ipairs(VDO_PARTS) do
+        for attr, v in pairs(r.values) do
+          local now = vals[VDO_TYPE] and vals[VDO_TYPE][partSuffix(part)] and vals[VDO_TYPE][partSuffix(part)][attr]
+          if not now or math.abs((now.abs or -99) - v.abs) > 0.6 or (now.cf or 0) ~= v.cf then
+            mism[#mism + 1] = string.format("%s: VDO %s %s = %s, want %.2f", r.name, part, attr, tostring(now and now.abs), v.abs)
+          end
+        end
+      end
+      if r.new and normName(rb.label or "") ~= r.name then mism[#mism + 1] = r.name .. ": label reads " .. tostring(rb.label) end
+      report.vdoColour[#report.vdoColour + 1] = { readBack = rb }
+    end
+  end
+  applied.mismatches = mism
+  pcall(CloseUndo, undo)
+  OPEN_UNDO = nil
+  note("applied: %d presets stored, %d failed, %d read-back mismatches", applied.stores, applied.failed, #mism)
+end
+
+------------------------------------------------------------------------------
+-- tool: colourlines. Colour per role (rules colour_by_role): append a recipe line
+-- <role group> + <colour preset> to each planned cue part (GENERATED colourlines block).
+-- `colourlines probe`: after Confirm, under one undo, append one line to the first part, try the
+-- Selection/Preset command forms with the existing AMBER preset, read back, delete the line again.
+------------------------------------------------------------------------------
+-- BEGIN GENERATED: colourlines (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_143854.json.gz --write)
+-- Per cue part: the role group that gets a colour line (appended last) and the colour preset.
+local COLOUR_LINES = {
+  { role = "BLINDER", sequence = "ALLSANG KLAPP SANG 2 [07]", no = 582, cue = 1, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "B-DIM-FX", no = 5109, cue = 1, part = 1, group = "BLINDER SYM", groupNo = 30, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "B-DIM-FX", no = 5109, cue = 2, part = 1, group = "BLINDER SYM", groupNo = 30, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "B-DIM-FX", no = 5109, cue = 3, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "B-DIM-FX", no = 5109, cue = 4, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "B-DIM-FX", no = 5109, cue = 5, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "B-DIM-FX", no = 5109, cue = 6, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "B-DIM-FX", no = 5109, cue = 7, part = 1, group = "BLINDER SYM", groupNo = 30, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "B-DIM-FX", no = 5109, cue = 8, part = 1, group = "BLINDER GRID", groupNo = 12, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "B-DIM-FX", no = 5109, cue = 9, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "BLIND G4#2", no = 5119, cue = 1, part = 1, group = "BLINDER SYM", groupNo = 30, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "BLIND G4#2", no = 5119, cue = 2, part = 1, group = "BLINDER SYM", groupNo = 30, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "BLIND G4#2", no = 5119, cue = 3, part = 1, group = "BLINDER SYM", groupNo = 30, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "BLIND G4#2", no = 5119, cue = 4, part = 1, group = "BLINDER SYM", groupNo = 30, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "BLINDER FB", no = 5118, cue = 1, part = 2, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "BLINDER RND", no = 5120, cue = 1, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "CLAP 1 [07]", no = 635, cue = 1, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "CLAP 1 [07]", no = 635, cue = 2, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "CLAP 1 [07]", no = 635, cue = 3, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "CLAP 1 [07]", no = 635, cue = 4, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "CLAP CHASE FYF[01]", no = 211, cue = 1, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "GUILTY FINALE [08]", no = 104, cue = 5, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "KLAPP CHASE FREDAG", no = 255, cue = 1, part = 1, group = "BLINDER GRID", groupNo = 12, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "NORSK CABARET DEL1 [01]", no = 101, cue = 14, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "NORSK CABARET DEL2 [01]", no = 102, cue = 23, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "NORSK CABARET DEL2 [01]", no = 102, cue = 24, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "SNARE 1 [07]", no = 628, cue = 1, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "SNARE BUMP2 [07]", no = 631, cue = 1, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "SYNTH WAVE [07]", no = 103, cue = 15, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "SYNTH WAVE [07]", no = 103, cue = 26, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "SYNTH WAVE [07]", no = 103, cue = 28, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "SYNTH WAVE [07]", no = 103, cue = 30, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "SYNTH WAVE [07]", no = 103, cue = 37, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
+  { role = "BLINDER", sequence = "TRUMPET FULL BUMP", no = 196, cue = 1, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
+}
+-- END GENERATED: colourlines
+
+local COLOUR_FORMS = { selection = "assign", preset = "assign" }   -- colourlines probe 2026-12-03 14:58: Assign ... At <line> reads back; Set Property does not
+local CUR_UNDO = nil
+-- Forms tried in order; the first that reads back wins (probe). f(a, ln, num1, num2) returns the result text.
+local SELECTION_FORMS = {
+  { name = "set unquoted", f = function(a, ln, g) return run(string.format('Set %s Property "Selection" Group %d', a, g), CUR_UNDO) end },
+  { name = "assign", f = function(a, ln, g) return run(string.format('Assign Group %d At %s', g, a), CUR_UNDO) end },
+  { name = "lua set", f = function(a, ln, g) local ok, e = pcall(function() ln:Set("Selection", "Group " .. g) end); return ok and "OK" or tostring(e) end },
+}
+local PRESET_FORMS = {
+  { name = "set unquoted", f = function(a, ln, pool, no) return run(string.format('Set %s Property "Preset" Preset %d.%d', a, pool, no), CUR_UNDO) end },
+  { name = "assign", f = function(a, ln, pool, no) return run(string.format('Assign Preset %d.%d At %s', pool, no, a), CUR_UNDO) end },
+  { name = "lua set", f = function(a, ln, pool, no) local ok, e = pcall(function() ln:Set("Preset", string.format("Preset %d.%d", pool, no)) end); return ok and "OK" or tostring(e) end },
+}
+
+local function refNum(h, prop)
+  local ok, v = pcall(function() return h:Get(prop) end)
+  if not ok or v == nil then return nil end
+  if type(v) ~= "userdata" then return tostring(v) end
+  local okA, a = pcall(ToAddr, v, false)
+  return okA and a or nil
+end
+
+local function cuePart(t)
+  local no, seq = sequenceNo(t.sequence)
+  if not seq or no ~= t.no then return nil, string.format("sequence %s, expected %d", tostring(no), t.no) end
+  for _, c in ipairs(children(seq)) do
+    local n = number(get(c, "No"))
+    if class(c) == "Cue" and n and math.abs(n - t.cue) < 1e-6 then
+      local pt = childByIndex(c, t.part)
+      if pt then return pt end
+      return nil, "no part " .. tostring(t.part)
+    end
+  end
+  return nil, "no cue " .. tostring(t.cue)
+end
+
+local function colourPresetNo(t)
+  local pool = DataPool().PresetPools[t.presetPool]
+  for _, p in ipairs(children(pool)) do
+    if normName(str(p.name)) == t.presetName then return number(get(p, "No")) end
+  end
+  return nil
+end
+
+local function lineAddress(t, pt, ln)
+  local partNo = (addr(pt, false) or ""):match("%.(%d+)$")
+  local ci = cmdlineIndex(ln)
+  if not partNo or not ci then return nil end
+  return string.format("Sequence %d Cue %s Part %s.%d", t.no, string.format("%g", t.cue), partNo, ci)
+end
+
+local function hasColourLine(pt, t, presetNo)
+  for _, ln in ipairs(children(pt)) do
+    if refNum(ln, "SELECTION") == ("Group " .. t.groupNo) and presetNo and refNum(ln, "PRESET") == string.format("Preset %d.%d", t.presetPool, presetNo) then
+      return true
+    end
+  end
+  return false
+end
+
+-- Append a line and set its group and preset; returns the line, its address and a log.
+local function addColourLine(t, pt, presetNo, presetName, undo, forms)
+  local log = {}
+  local okA, ln = pcall(function() return pt:Append("StandardRecipe", undo) end)
+  if not okA or not ln then return nil, nil, { "Append failed: " .. tostring(ln) } end
+  local a = lineAddress(t, pt, ln)
+  log[#log + 1] = "appended " .. tostring(addr(ln, false)) .. " -> " .. tostring(a)
+  if not a then return ln, nil, log end
+  CUR_UNDO = undo
+  local function try(prop, list, want, ...)
+    for _, form in ipairs(list) do
+      local res = form.f(a, ln, ...)
+      local rb = refNum(ln, prop:upper())
+      log[#log + 1] = string.format("%s %s -> %s, reads %s", prop, form.name, tostring(res), tostring(rb))
+      if rb == want then return form.name end
+      if forms then break end
+    end
+    return nil
+  end
+  local function pick(list, name) for _, f in ipairs(list) do if f.name == name then return { f } end end return {} end
+  local selForms = forms and pick(SELECTION_FORMS, forms.selection) or SELECTION_FORMS
+  local preForms = forms and pick(PRESET_FORMS, forms.preset) or PRESET_FORMS
+  local fs = try("Selection", selForms, "Group " .. t.groupNo, t.groupNo)
+  local fp = try("Preset", preForms, string.format("Preset %d.%d", t.presetPool, presetNo), t.presetPool, presetNo)
+  CUR_UNDO = nil
+  return ln, a, log, fs, fp
+end
+
+local function toolColourLines(mode)
+  report.colourLines = {}
+  local counts = { add = 0, same = 0, missing = 0 }
+  local presetNo = COLOUR_LINES[1] and colourPresetNo(COLOUR_LINES[1]) or nil
+  for _, t in ipairs(COLOUR_LINES) do
+    local pt, why = cuePart(t)
+    local row = { sequence = t.sequence, cue = t.cue, part = t.part, group = t.group, preset = t.presetName }
+    if not pt then row.status, row.error = "missing", why
+    elseif hasColourLine(pt, t, presetNo) then row.status = "same"
+    else row.status = "add"; row.lines = #children(pt) end
+    counts[row.status] = counts[row.status] + 1
+    row.h = pt
+    report.colourLines[#report.colourLines + 1] = row
+  end
+  report.counts, report.presetNo = counts, presetNo
+  note("%d parts: %d to add a line, %d same, %d missing; preset %s %s", #COLOUR_LINES, counts.add, counts.same,
+    counts.missing, COLOUR_LINES[1] and COLOUR_LINES[1].presetName or "?", presetNo and ("= 4." .. presetNo) or "not found")
+  local clean = {}
+  for _, r in ipairs(report.colourLines) do local c = {}; for k, v in pairs(r) do if k ~= "h" then c[k] = v end end; clean[#clean + 1] = c end
+
+  if mode == "probe" then
+    local first
+    for _, r in ipairs(report.colourLines) do if r.status == "add" then first = r break end end
+    if not first then report.colourLines = clean; return end
+    local t
+    for _, x in ipairs(COLOUR_LINES) do if x.sequence == first.sequence and x.cue == first.cue and x.part == first.part then t = x end end
+    if not askConfirm("WOT_Tools: colourlines probe", string.format(
+        "Probe on %s cue %g: append one recipe line (%s + AMBER), read it back, delete it again. One undo.", t.sequence, t.cue, t.group)) then
+      report.colourLines = clean; return end
+    OPEN_UNDO = CreateUndo("WOT colourlines probe")
+    local undo = OPEN_UNDO
+    local pt = first.h
+    local before = {}
+    for _, ln in ipairs(children(pt)) do before[#before + 1] = str(ln.name) end
+    local ln, a, log, fs, fp = addColourLine(t, pt, 17, "AMBER", undo)
+    local probe = { before = before, address = a, log = log, selectionForm = fs, presetForm = fp }
+    if ln then
+      probe.lineName = str(ln.name)
+      probe.cooked = get(ln, "FAILEDCOOKEDPART")
+      probe.class = class(ln)
+      local okI, idx = pcall(function() return ln:Index() end)
+      probe.index = okI and idx or nil
+      local okD, err = pcall(function() pt:Delete(idx, undo) end)
+      probe.deleted = okD and "ok" or tostring(err)
+    end
+    probe.after = {}
+    for _, l2 in ipairs(children(pt)) do probe.after[#probe.after + 1] = str(l2.name) end
+    probe.restored = (#probe.after == #before)
+    for i = 1, #before do if probe.after[i] ~= before[i] then probe.restored = false end end
+    if not probe.restored then warn("probe: the part does not read as before; one Oops reverts the probe") end
+    report.probe = probe
+    pcall(CloseUndo, undo)
+    OPEN_UNDO = nil
+    report.colourLines = clean
+    return
+  end
+  report.colourLines = clean
+  if mode ~= "apply" or counts.add == 0 then return end
+  if not presetNo then warn("preset %s not found: apply blocked (run vdocolour apply first)", COLOUR_LINES[1].presetName) return end
+  if not (COLOUR_FORMS and COLOUR_FORMS.selection and COLOUR_FORMS.preset) then warn("no verified command forms: run colourlines probe first") return end
+  if not askConfirm("WOT_Tools: colourlines", string.format(
+      "Append a %s line to %d cue parts (the part's own blinder group). One undo: one Oops reverts it.", COLOUR_LINES[1].presetName, counts.add)) then return end
+  OPEN_UNDO = CreateUndo("WOT colourlines " .. tostring(VENUE))
+  local undo = OPEN_UNDO
+  local applied = { lines = 0, failed = 0, log = {}, failedCook = {} }
+  report.applied = applied
+  for i, r in ipairs(report.colourLines) do
+    if r.status == "add" and applied.failed == 0 then
+      local t = COLOUR_LINES[i]
+      local pt = cuePart(t)
+      local ln, a, log, fs, fp = addColourLine(t, pt, presetNo, t.presetName, undo, COLOUR_FORMS)
+      for _, l in ipairs(log) do applied.log[#applied.log + 1] = l end
+      if ln and fs and fp then
+        applied.lines = applied.lines + 1
+        local f = get(ln, "FAILEDCOOKEDPART")
+        if f and f ~= "None" and f ~= "" then applied.failedCook[#applied.failedCook + 1] = string.format("%s cue %g: %s", t.sequence, t.cue, f) end
+      else
+        applied.failed = applied.failed + 1; warn("%s cue %g: line not set; stopped", t.sequence, t.cue)
+      end
+      breathe()
+    end
+  end
+  pcall(CloseUndo, undo)
+  OPEN_UNDO = nil
+  note("applied: %d lines, %d failed, %d failed cooks", applied.lines, applied.failed, #applied.failedCook)
+end
+
 local function outPath(tool)
   local okP, base = pcall(GetPath, Enums.PathType.Library)
   if not okP or not base then base = "" end
@@ -2923,7 +3576,7 @@ local function main(display, argument)
     SELECTION_UNDO = CreateUndo("WOT " .. name .. " (selection only)")
     fn()
   end
-  local known = { positions = true, layouts = true, stored = true, groups = true, gridprobe = true, strobes = true, timecode = true, bumps = true, recipes = true, tempo = true, cuelit = true }
+  local known = { positions = true, layouts = true, stored = true, groups = true, gridprobe = true, strobes = true, timecode = true, bumps = true, recipes = true, tempo = true, cuelit = true, colourprobe = true, vdocolour = true, colourlines = true }
   if known[tool] then
     local okRun, err = pcall(function()
       if tool == "positions" then toolPositions(apply)
@@ -2938,6 +3591,10 @@ local function main(display, argument)
       elseif tool == "recipes" then toolRecipes(apply)
       elseif tool == "tempo" then toolTempo()
       elseif tool == "cuelit" then selectionOnly("cuelit", toolCueLit)
+      elseif tool == "vdocolour" then selectionOnly("vdocolour", function() toolVdoColour(apply) end)
+      elseif tool == "colourlines" then toolColourLines(args[2])
+      elseif tool == "colourprobe" then
+        if args[2] == "trial" then selectionOnly("colourprobe", toolColourTrial) else selectionOnly("colourprobe", toolColourProbe) end
       elseif tool == "strobes" then
         if args[2] == "probe" then selectionOnly("strobes", probeStrobeColour)
         else selectionOnly("strobes", function() toolStrobes(apply) end) end
@@ -2954,7 +3611,7 @@ local function main(display, argument)
     end
   else
     tool = "help"
-    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply", "strobes probe", "timecode", "bumps", "bumps apply", "bumps probe", "recipes", "recipes apply", "tempo", "cuelit" }
+    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply", "strobes probe", "timecode", "bumps", "bumps apply", "bumps probe", "recipes", "recipes apply", "tempo", "cuelit", "colourprobe", "colourprobe trial", "vdocolour", "vdocolour apply", "colourlines", "colourlines probe", "colourlines apply" }
     -- Discovery: where does onPC keep the loaded show's name? (no API for it in HelpLua)
     local okS, status = pcall(GetShowFileStatus)
     report.showProbe = { showFileStatus = okS and tostring(status) or nil,

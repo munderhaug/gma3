@@ -1,0 +1,194 @@
+{
+  "argument": "colourprobe trial",
+  "created": "2026-12-03 14:44:36",
+  "dryRun": true,
+  "log": [
+    "colourprobe trial: 6 trials"
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.10.0",
+  "rawFirst": {
+    "attribute": "ColorRGB_R",
+    "keys": [
+      "1:table=table: 0x7a9de7a7f0",
+      "gridpos:number=0",
+      "gridposmatr:number=0",
+      "mask_active_phaser:number=64",
+      "mask_active_value:number=2",
+      "mask_cooked:number=0",
+      "mask_individual:number=64",
+      "preset_store_mode:number=0",
+      "selective:boolean=false",
+      "ui_channel_index:number=710"
+    ],
+    "subfixture": "705"
+  },
+  "rawSample": {
+    "attribute": "ColorRGB_R",
+    "keys": [
+      "1:table=table: 0x7a9de7a7f0",
+      "gridpos:number=0",
+      "gridposmatr:number=0",
+      "mask_active_phaser:number=64",
+      "mask_active_value:number=2",
+      "mask_cooked:number=0",
+      "mask_individual:number=64",
+      "preset_store_mode:number=0",
+      "selective:boolean=false",
+      "ui_channel_index:number=710"
+    ],
+    "subfixture": "705"
+  },
+  "software": "2.5.1.1",
+  "tool": "colourprobe",
+  "trials": [
+    {
+      "commands": [
+        "Fixture 705 -> OK",
+        "Attribute \"ColorRGB_R\" At 100 -> OK",
+        "Attribute \"ColorRGB_G\" At 60 -> OK",
+        "Attribute \"ColorRGB_B\" At 20 -> OK"
+      ],
+      "name": "slimpar typed",
+      "values": {
+        "705": {
+          "ColorRGB_B": {
+            "abs": 80.0000011920929,
+            "absValue": 13421773,
+            "cf": 0
+          },
+          "ColorRGB_G": {
+            "abs": 39.999997615814209,
+            "absValue": 6710886,
+            "cf": 0
+          },
+          "ColorRGB_R": {
+            "abs": 0.0,
+            "absValue": 0,
+            "cf": 0
+          }
+        }
+      }
+    },
+    {
+      "commands": [
+        "Fixture 705 -> OK",
+        "At Preset 4.17 -> OK"
+      ],
+      "name": "slimpar preset AMBER",
+      "values": {
+        "705": {
+          "ColorRGB_B": {
+            "abs": 0.59171915054321289,
+            "absValue": 99274,
+            "cf": 0,
+            "preset": "Preset 'Color'.'AMBER'"
+          },
+          "ColorRGB_G": {
+            "abs": 25.443798303604126,
+            "absValue": 4268761,
+            "cf": 0,
+            "preset": "Preset 'Color'.'AMBER'"
+          },
+          "ColorRGB_R": {
+            "abs": 100.0,
+            "absValue": 16777216,
+            "cf": 0,
+            "preset": "Preset 'Color'.'AMBER'"
+          }
+        }
+      }
+    },
+    {
+      "commands": [
+        "Fixture 401.1 -> OK",
+        "Attribute \"ColorRGB_R\" At 100 -> OK",
+        "Attribute \"ColorRGB_G\" At 60 -> OK",
+        "Attribute \"ColorRGB_B\" At 20 -> OK"
+      ],
+      "name": "vdo typed",
+      "values": {
+        "401.1": {
+          "ColorRGB_B": {
+            "abs": 80.0000011920929,
+            "absValue": 13421773,
+            "cf": 0
+          },
+          "ColorRGB_G": {
+            "abs": 39.999997615814209,
+            "absValue": 6710886,
+            "cf": 0
+          },
+          "ColorRGB_R": {
+            "abs": 0.0,
+            "absValue": 0,
+            "cf": 0
+          }
+        }
+      }
+    },
+    {
+      "commands": [
+        "Fixture 705 -> OK",
+        "Attribute \"ColorRGB_R\" At 100 -> OK",
+        "Attribute \"ColorRGB_G\" At 25 -> OK",
+        "Attribute \"ColorRGB_B\" At 0 -> OK",
+        "Fixture 401.1 At Fixture 705 -> OK",
+        "Fixture 401.1 -> OK"
+      ],
+      "name": "copy slimpar to vdo",
+      "values": {
+        "401.1": {
+          "ColorRGB_B": {
+            "abs": 100.0,
+            "absValue": 16777216,
+            "cf": 0
+          },
+          "ColorRGB_G": {
+            "abs": 69.156807661056519,
+            "absValue": 11602587,
+            "cf": 0
+          },
+          "ColorRGB_R": {
+            "abs": 26.514315605163574,
+            "absValue": 4448364,
+            "cf": 0
+          }
+        }
+      }
+    },
+    {
+      "commands": [
+        "Fixture 401.1 -> OK",
+        "Attribute \"CTC\" At 3200 -> OK"
+      ],
+      "name": "vdo ctc 3200",
+      "values": {
+        "401.1": {
+          "CTC": {
+            "abs": 100.0,
+            "absValue": 657930,
+            "cf": 0
+          }
+        }
+      }
+    },
+    {
+      "commands": [
+        "Fixture 401.1 -> OK",
+        "Attribute \"CTC\" At 50 -> OK"
+      ],
+      "name": "vdo ctc 50",
+      "values": {
+        "401.1": {
+          "CTC": {
+            "abs": 50.0,
+            "absValue": 328965,
+            "cf": 0
+          }
+        }
+      }
+    }
+  ],
+  "warnings": []
+}

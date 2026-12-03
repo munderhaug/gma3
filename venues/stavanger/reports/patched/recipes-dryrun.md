@@ -1,4 +1,4 @@
-# Rules engine dry run: `WOT_inventory_20261203_132610.json.gz`
+# Rules engine dry run: `WOT_inventory_20261203_143854.json.gz`
 Rules: `venues/stavanger/rules.yaml`. Offline (no onPC). 730 recipe lines in Default-pool sequences; skipped: 12 in STUNT-BUTTONS.
 
 Unit counts (design → now): WASH 6 → 8, SPOT 6 → 6, STROBE 4 → 6, BLINDER 4 → 12, PLATE 40 → 12. Dummies count as units.
@@ -28,24 +28,25 @@ Unit counts (design → now): WASH 6 → 8, SPOT 6 → 6, STROBE 4 → 6, BLINDE
 
 | Sequence | Cue | Part | Line | Group | Class | Preset / values | Speed | MAtricks now | Change |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| BLIND G4#2 | 1 | 1 | 1 | BLINDER SYM | std | 100 | 60.00 BPM | XGroup 4, XWings 2, X 1 | XBlock → 3 |
-| BLIND G4#2 | 2 | 1 | 1 | BLINDER SYM | std | 100 | 60.00 BPM | XGroup 4, XWings 2, X 3 | XBlock → 3 |
-| BLIND G4#2 | 3 | 1 | 1 | BLINDER SYM | std | 100 | 60.00 BPM | XGroup 4, XWings 2, X 2 | XBlock → 3 |
-| BLIND G4#2 | 4 | 1 | 1 | BLINDER SYM | std | 100 | 60.00 BPM | XGroup 4, XWings 2, X 4 | XBlock → 3 |
+| BLIND G4#2 | 1 | 1 | 1 | BLINDER SYM | std | 100 | 60.00 BPM | XGroup 4, XWings 2, XBlock 3, X 1 | none |
+| BLIND G4#2 | 2 | 1 | 1 | BLINDER SYM | std | 100 | 60.00 BPM | XGroup 4, XWings 2, XBlock 3, X 3 | none |
+| BLIND G4#2 | 3 | 1 | 1 | BLINDER SYM | std | 100 | 60.00 BPM | XGroup 4, XWings 2, XBlock 3, X 2 | none |
+| BLIND G4#2 | 4 | 1 | 1 | BLINDER SYM | std | 100 | 60.00 BPM | XGroup 4, XWings 2, XBlock 3, X 4 | none |
 
 ## strobe-thirds: 0 lines
 - XGroup 3 without wings: add Wings 2, so X=1 outer pair, X=2 floor pair, X=3 centre
 - Change: set {'XWings': 2}
 
-## strobe-dans-pa-bordet (check only): 4 lines
+## strobe-dans-pa-bordet: 4 lines
 - XGroup 6 on the old gapped XY (DANS PÅ BORDET INTRO); remap X once the gap check is done
+- Change: set {'XGroup': 6}, X map {1: 1, 3: 3, 4: 6, 6: 6}
 
 | Sequence | Cue | Part | Line | Group | Class | Preset / values | Speed | MAtricks now | Change |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| DANS PÅ BORDET INTRO | 1 | 1 | 1 | STROBE XY | std | 100 | 60.00 BPM | XGroup 6, X 1 | check |
-| DANS PÅ BORDET INTRO | 2 | 1 | 1 | STROBE XY | std | 100 | 60.00 BPM | XGroup 6, X 3 | check |
-| DANS PÅ BORDET INTRO | 4 | 1 | 1 | STROBE XY | std | 100 | 60.00 BPM | XGroup 6, X 4 | check |
-| DANS PÅ BORDET INTRO | 5 | 1 | 1 | STROBE XY | std | 100 | 60.00 BPM | XGroup 6, X 1 | check |
+| DANS PÅ BORDET INTRO | 1 | 1 | 1 | STROBE XY | std | 100 | 60.00 BPM | XGroup 6, X 1 | none |
+| DANS PÅ BORDET INTRO | 2 | 1 | 1 | STROBE XY | std | 100 | 60.00 BPM | XGroup 6, X 3 | none |
+| DANS PÅ BORDET INTRO | 4 | 1 | 1 | STROBE XY | std | 100 | 60.00 BPM | XGroup 6, X 4 | X → 6 |
+| DANS PÅ BORDET INTRO | 5 | 1 | 1 | STROBE XY | std | 100 | 60.00 BPM | XGroup 6, X 1 | none |
 
 ## wash-xy-width: 0 lines
 - WASH XY phasers with Width 12 matched the base show's 12-column gapped XY (one wave across). Dense XY: Width = unit count
@@ -61,22 +62,36 @@ Unit counts (design → now): WASH 6 → 8, SPOT 6 → 6, STROBE 4 → 6, BLINDE
 | DIM2 FAST SHE BANGS [08] | 1 | 1 | 1 | SPOT XY | phaser | Snap | 60.00 BPM | XWidth 12 | check |
 | FREADG CHORUS#2 | 1 | 1 | 2 | SPOT XY | phaser | Flyout | 60.00 BPM | XWidth 12 | check |
 
-## plate-xy-4x3 (check only): 12 lines
-- PLATE XY is 4 columns x 3 rows (X steps light a column of 3). Group 4 + Wings 2 leaves X 3/4 dark; Group 3 lights columns 1 + 4 together
+## plate-xy-rows: 9 lines
+- Base: 40 plates in one row; Group 4 + Wings 2 (COL STR G4) and Group 3 + shuffle (KEY BUMPS [07]) lit an even quarter/third spread across the width per press. PLATE XY is now 4 columns x 3 rows, so columns split unevenly (X 3/4 dark, or 6/3/3). Rows split evenly: YGroup 3, the step moves from X to Y (row 1 LX, row 2 riser, row 3 floor; 4 VDOs per press, symmetric). Recommended 2026-12-03
+- Change: set {'YGroup': 3, 'XGroup': 'None', 'XWings': 'None', 'XShuffle': 'None'}
 
 | Sequence | Cue | Part | Line | Group | Class | Preset / values | Speed | MAtricks now | Change |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| COL STR G4 | 1 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 4, XWings 2, X 1 | check |
-| COL STR G4 | 2 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 4, XWings 2, X 2 | check |
-| COL STR G4 | 3 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 4, XWings 2, X 3 | check |
-| COL STR G4 | 4 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 4, XWings 2, X 2 | check |
-| KEY BUMPS [07] | 1 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 3, X 1, XShuffle 354 | check |
-| KEY BUMPS [07] | 2 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 3, X 2, XShuffle 354 | check |
-| KEY BUMPS [07] | 3 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 3, X 1, XShuffle 354 | check |
-| KEY BUMPS [07] | 4 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 3, X 2, XShuffle 354 | check |
-| KEY BUMPS [07] | 5 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 3, X 3, XShuffle 354 | check |
-| PLATE G4B#2 | 1 | 2 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 4, XWings 2, X 1 | check |
-| PLATE G4B#2 | 2 | 2 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 4, XWings 2, X 4 | check |
+| COL STR G4 | 1 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 4, XWings 2, X 1 | YGroup → 3, XGroup → None, XWings → None, Y → 1, X → None |
+| COL STR G4 | 2 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 4, XWings 2, X 2 | YGroup → 3, XGroup → None, XWings → None, Y → 2, X → None |
+| COL STR G4 | 3 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 4, XWings 2, X 3 | YGroup → 3, XGroup → None, XWings → None, Y → 3, X → None |
+| COL STR G4 | 4 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 4, XWings 2, X 2 | YGroup → 3, XGroup → None, XWings → None, Y → 2, X → None |
+| KEY BUMPS [07] | 1 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 3, X 1, XShuffle 354 | YGroup → 3, XGroup → None, XShuffle → None, Y → 1, X → None |
+| KEY BUMPS [07] | 2 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 3, X 2, XShuffle 354 | YGroup → 3, XGroup → None, XShuffle → None, Y → 2, X → None |
+| KEY BUMPS [07] | 3 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 3, X 1, XShuffle 354 | YGroup → 3, XGroup → None, XShuffle → None, Y → 1, X → None |
+| KEY BUMPS [07] | 4 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 3, X 2, XShuffle 354 | YGroup → 3, XGroup → None, XShuffle → None, Y → 2, X → None |
+| KEY BUMPS [07] | 5 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 3, X 3, XShuffle 354 | YGroup → 3, XGroup → None, XShuffle → None, Y → 3, X → None |
+
+## plate-g4b-cols: 2 lines
+- PLATE G4B#2 (2 presses, X 1 / X 4): Group 4 + Wings 2 on 4 columns leaves X 4 dark. Without wings, X 1 = left column, X 4 = right column: a quarter of the VDOs per press, mirrored pair. Recommended 2026-12-03
+- Change: set {'XWings': 'None'}
+
+| Sequence | Cue | Part | Line | Group | Class | Preset / values | Speed | MAtricks now | Change |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| PLATE G4B#2 | 1 | 2 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 4, XWings 2, X 1 | XWings → None |
+| PLATE G4B#2 | 2 | 2 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 4, XWings 2, X 4 | XWings → None |
+
+## plate-xy-4x3 (check only): 1 lines
+- Remaining PLATE XY Group 3/4 lines (S-PLATE-DIM-FX busking phaser): keep, a phaser has no dark step
+
+| Sequence | Cue | Part | Line | Group | Class | Preset / values | Speed | MAtricks now | Change |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | S-PLATE-DIM-FX | 9 | 1 | 1 | PLATE XY | std | RND3 | 60.00 BPM | XGroup 4, XWings 2 | check |
 
 ## spot-sym-no-wings (check only): 1 lines
@@ -196,9 +211,11 @@ Unit counts (design → now): WASH 6 → 8, SPOT 6 → 6, STROBE 4 → 6, BLINDE
 | 7 | X 6 |
 | 8 | X 7 |
 
-## colour-by-role BLINDER: add `BLINDER .*` + Preset 4."AMBER" to 43 of 43 cue parts
+## colour-by-role BLINDER: add `BLINDER .*` + Preset 4."WARMWHITE" to 34 of 43 cue parts
 - Parts that already have a line with that preset on these groups are left alone. Which group the new line uses is still open (the part's own BLINDER group, or BLINDER LIN).
-- ALLSANG KLAPP SANG 2 [07] (1), B-DIM-FX (9), BLIND G4#2 (4), BLINDER FB (1), BLINDER RND (1), CLAP 1 [07] (4), CLAP CHASE FYF[01] (1), GUILTY FINALE [08] (2), KLAPP CHASE FREDAG (1), NORSK CABARET DEL1 [01] (3), NORSK CABARET DEL2 [01] (3), SNARE 1 [07] (1), SNARE BUMP2 [07] (1), SYNTH WAVE [07] (9), TRUMPET FULL BUMP (2)
+- ALLSANG KLAPP SANG 2 [07] (1), B-DIM-FX (9), BLIND G4#2 (4), BLINDER FB (1), BLINDER RND (1), CLAP 1 [07] (4), CLAP CHASE FYF[01] (1), GUILTY FINALE [08] (1), KLAPP CHASE FREDAG (1), NORSK CABARET DEL1 [01] (1), NORSK CABARET DEL2 [01] (2), SNARE 1 [07] (1), SNARE BUMP2 [07] (1), SYNTH WAVE [07] (5), TRUMPET FULL BUMP (1)
+- Skipped 9 parts whose BLINDER lines only go to 0 (off cues): NORSK CABARET DEL1 [01] cue 13, NORSK CABARET DEL1 [01] cue 14.1, NORSK CABARET DEL2 [01] cue 25, SYNTH WAVE [07] cue 15.1, SYNTH WAVE [07] cue 27, SYNTH WAVE [07] cue 29, SYNTH WAVE [07] cue 31, GUILTY FINALE [08] cue 6, TRUMPET FULL BUMP cue 2
+- New line per part: the part's own BLINDER group (one line per group, appended last).
 
 ## Not covered yet: MAtricks lines on roles whose count changed
 Roles: WASH (6 → 8), STROBE (4 → 6), BLINDER (4 → 12), PLATE (40 → 12). Grouped by group and MAtricks; these need a rule or a look.
@@ -228,5 +245,5 @@ Roles: WASH (6 → 8), STROBE (4 → 6), BLINDER (4 → 12), PLATE (40 → 12). 
 | --- | --- | --- | --- | --- |
 | PLATE SYM | XGroup <6>, XWings <2> | 1 | – | S-PLATE-DIM-FX |
 
-## Plan: 4 line changes from rules that aren't check-only
-- blind-g4-2-block: 4
+## Plan: 12 line changes from rules that aren't check-only
+- strobe-dans-pa-bordet: 1, plate-xy-rows: 9, plate-g4b-cols: 2

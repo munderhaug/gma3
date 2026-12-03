@@ -26,7 +26,7 @@ from rig import group_targets, lua_str, write_block  # tools/rig.py, same folder
 
 NBSP = " "
 MKEYS = {"XGroup": "XGROUP", "XWings": "XWINGS", "XWidth": "XWIDTH", "XBlock": "XBLOCK",
-         "X": "X", "XShuffle": "XSHUFFLE", "XShift": "XSHIFT"}
+         "X": "X", "XShuffle": "XSHUFFLE", "XShift": "XSHIFT", "Y": "Y", "YGroup": "YGROUP"}
 SHOWN = ["XGroup", "XWings", "XBlock", "XWidth", "X", "XShuffle"]
 OWNER = re.compile(r"^(?P<pool>[^/]+)/Seq (?P<no>\d+) '(?P<seq>.*)'/Cue (?P<cue>\d+)/Part (?P<part>\d+)$")
 
@@ -91,9 +91,15 @@ def matches(rule: dict, line: dict, group: str) -> bool:
 def change_for(rule: dict, line: dict) -> dict:
     out = {}
     for key, v in (rule.get("set") or {}).items():
-        if mval(line["props"], key) != v:
+        have = mval(line["props"], key)
+        if v == "None" and have is None:
+            continue                       # already unset
+        if have != v:
             out[key] = v
     x = mval(line["props"], "X")
+    if rule.get("x_to_y") and x is not None:
+        out["Y"], out["X"] = x, "None"     # the step moves from X to Y (rows instead of columns)
+        return out
     if rule.get("map_x") and x is not None:
         new = {int(k): v for k, v in rule["map_x"].items()}.get(int(x))
         if new is None:
@@ -207,22 +213,38 @@ def main() -> int:
                 plan.append({"rule": rule["id"], "owner": l["owner"], "index": l["index"], "line": l["name"],
                              "sequence": l["_seq"], "sequenceNo": l["_no"], "cue": l["_cue"], "part": l["_part"],
                              "group": l["_group"], "set": ch,
-                             "from": {k: (p.get(k.upper()) or "").strip() for k in ch}})
+                             "from": {k: (p.get(MKEYS.get(k, k.upper())) or "None").strip() for k in ch}})
 
     plan += plan_phasers(rules, lines, plan, say, roles, covered, bool(base))
     bump_plan = plan_bumps(rules, inv, lines, say, covered)
 
     # Colour per role: parts with a line on the role's groups that lack the colour line.
+    colour_plan = []
     for cr in rules.get("colour_by_role") or []:
         rx = re.compile(norm(cr["groups"]))
+        skip_seqs = {norm(q) for q in cr.get("skip_sequences") or []}
         want = re.search(r'"(.*)"', cr["add_line"]["preset"])
         want = want.group(1) if want else cr["add_line"]["preset"]
         parts = collections.defaultdict(list)
         for l in lines:
-            if rx.fullmatch(l["_group"]):
+            if rx.fullmatch(l["_group"]) and not norm(l["_seq"]) in skip_seqs:
                 parts[l["owner"]].append(l)
         need = [(o, ls) for o, ls in parts.items()
                 if not any(norm(x["props"].get("PRESET")) == want for x in ls)]
+        off = {norm(v) for v in cr.get("skip_if_all_presets") or []}
+        skipped = [(o, ls) for o, ls in need if off and all(norm(x["props"].get("PRESET")) in off for x in ls)]
+        need = [(o, ls) for o, ls in need if (o, ls) not in skipped]
+        pm = re.match(r'Preset (\d+)\."(.*)"', cr["add_line"]["preset"])
+        for o, ls in sorted(need, key=lambda x: (x[1][0]["_seq"], x[1][0]["_cue"])):
+            seen = []
+            for x in sorted(ls, key=lambda x: x["index"]):
+                gref = (x.get("refs") or {}).get("SELECTION") or {}
+                gno = re.match(r"Group (\d+)$", gref.get("addrNum", ""))
+                if gno and gno.group(1) not in seen:
+                    seen.append(gno.group(1))
+                    colour_plan.append({"role": cr["role"], "sequence": x["_seq"], "sequenceNo": x["_no"], "cue": x["_cue"],
+                                        "part": x["_part"], "group": norm(gref.get("name")), "groupNo": int(gno.group(1)),
+                                        "presetPool": int(pm.group(1)) if pm else None, "presetName": pm.group(2) if pm else want})
         say("")
         say(f"## colour-by-role {cr['role']}: add `{group_rx_text(cr)}` + {cr['add_line']['preset']} "
             f"to {len(need)} of {len(parts)} cue parts")
@@ -230,6 +252,10 @@ def main() -> int:
             "uses is still open (the part's own BLINDER group, or BLINDER LIN).")
         by_seq = collections.Counter(ls[0]["_seq"] for _, ls in need)
         say("- " + ", ".join(f"{s} ({n})" for s, n in sorted(by_seq.items())))
+        if skipped:
+            say(f"- Skipped {len(skipped)} parts whose {cr['role']} lines only go to " + ", ".join(sorted(off)) + " (off cues): "
+                + ", ".join(f"{ls[0]['_seq']} cue {ls[0]['_cue']:g}" for _, ls in skipped))
+        say(f"- New line per part: the part's own {cr['role']} group (one line per group, appended last).")
 
     # Lines on changed roles with MAtricks that no rule covers.
     say("")
@@ -276,6 +302,7 @@ def main() -> int:
     if a.write:
         write_block(Path(a.write), "bumps", lua_bumps(bump_plan, a.rules, a.inventory))
         write_block(Path(a.write), "recipes", lua_recipes(plan, a.rules, a.inventory))
+        write_block(Path(a.write), "colourlines", lua_colourlines(colour_plan, a.rules, a.inventory))
         print(f"written: GENERATED bumps and recipes blocks in {a.write}")
     print(f"{len(plan)} planned line changes: {dict(by_rule)}")
     return 0
@@ -483,11 +510,23 @@ def lua_recipes(plan: list[dict], rules_path: str, inv_path: str) -> str:
            "-- value the inventory read (from) and the target (to). The plugin changes a line only while it holds from.",
            "local RECIPE_TARGETS = {"]
     for c in plan:
-        sets = ", ".join(f"{{ prop = {lua_str(k)}, from = {lua_str(c['from'][k])}, to = {v} }}" for k, v in c["set"].items())
+        sets = ", ".join(f"{{ prop = {lua_str(k)}, from = {lua_str(c['from'][k])}, to = {lua_str(v) if isinstance(v, str) else v} }}" for k, v in c["set"].items())
         out.append(f"  {{ rule = {lua_str(c['rule'])}, sequence = {lua_str(c['sequence'])}, no = {c['sequenceNo']}, "
                    f"cue = {c['cue']:g}, part = {c['part']}, line = {c['index']}, name = {lua_str(c['line'])}, "
                    f"sets = {{ {sets} }} }},")
     out += ["}", "-- END GENERATED: recipes"]
+    return "\n".join(out)
+
+
+def lua_colourlines(plan: list[dict], rules_path: str, inv_path: str) -> str:
+    out = [f"-- BEGIN GENERATED: colourlines (tools/recipes.py {rules_path} {Path(inv_path).name} --write)",
+           "-- Per cue part: the role group that gets a colour line (appended last) and the colour preset.",
+           "local COLOUR_LINES = {"]
+    for c in plan:
+        out.append(f"  {{ role = {lua_str(c['role'])}, sequence = {lua_str(c['sequence'])}, no = {c['sequenceNo']}, "
+                   f"cue = {c['cue']:g}, part = {c['part']}, group = {lua_str(c['group'])}, groupNo = {c['groupNo']}, "
+                   f"presetPool = {c['presetPool']}, presetName = {lua_str(c['presetName'])} }},")
+    out += ["}", "-- END GENERATED: colourlines"]
     return "\n".join(out)
 
 

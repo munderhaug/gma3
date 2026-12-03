@@ -1,0 +1,44 @@
+# Stavanger: whole-show check and the last fixes (2026-12-03)
+
+Fresh inventory after every apply: `reports/patched/WOT_inventory_20261203_143854.json.gz`.
+
+## Cook report (FAILEDCOOKEDPART, base show vs now)
+| Failure | Base | Now | Why |
+| --- | --- | --- | --- |
+| GroupPartlyCooked | 1 | 28 | COLOR 1 / row1 lines in NORSK CABARET DEL1/DEL2 [01], SYNTH WAVE [07], GUILTY FINALE [08], COLORSTACKROW1: the colour preset has no VDO values (below) |
+| Preset | 8 | 9 | the same gap |
+| Matricks | 417 | 414 | the dark X steps: BLIND G4#2 2/4 (by design), COL STR G4, PLATE G4B#2 (fixed by the plate rules below) |
+| Group | 31 | 31 | unchanged |
+New since the base show, besides the above: Phaser 91 'Sinus Bump 1x', 92 'Chase Bump 1x', SONG-PHASER 107 'BUILD DANS PÅ BORDET' (preset recipes, look by hand). Fixed since the base: PERC1 [07], KEYS 3 SYNTH WAVE GO, CLAP 1 [07].
+
+## Preset coverage (`tools/preset_coverage.py`)
+- **The VDO Atomic Bold has no values in any Color preset** (pool 4, 19 presets). The PLATE role plays on the VDOs (COLOR 1 and row1 hold them), so the song colour lines leave the VDOs uncoloured. Mini-B, Viper and PL-1 were filled; the VDO was not.
+- Beam 'SHUTTER FAST' lacks the VDO (PLATE LIN in BEAM SHUTTER FAST#2); Color 'SEA GREEN' lacks the Mini-B. Left for Martin.
+- SONG-PHASER 106 'FYFAEN BLINDER CLAPP' (Selective) holds no data at all, in the base show too: CLAP CHASE FYF[01] plays nothing from it.
+- SHOW PHASERS and most SONG-PHASERS are Universal: no gap.
+
+## VDO colour (`WOT_Tools vdocolour`, v0.10.0)
+- Each Color preset gets the VDO's [Beams] (.1) and [Backlights] (.2) RGB, copied from the SlimPAR Pro Tri's values in the same preset (as Martin did for the PL-1). Stored with `/Global /Merge`: other types' values stay; the read-back checks every type's channel count.
+- **WARMWHITE** (Martin): new Preset 4.20, RGB 100 / 60 / 20 (about 3000 K). Trim by eye.
+- Found on the way (colourprobe, programmer only): typed `Attribute "ColorRGB_R" At v` reads back as 100 − v on every type (SlimPAR too), and preset data holds the read-back value, so the tool types 100 − target. `SetProgPhaserValue` changes nothing. The VDO's CTC (2000–11000 K) can't be reached from a command or Lua (lands in "CTC Disable"), so no preset touches CTC.
+- Dry run 14:52 (`reports/patched/WOT_tools_vdocolour_20261203_145243.json`): 20 presets to fill, every one loaded into the programmer and read back exactly.
+
+## WARMWHITE lines on blinder cues (`WOT_Tools colourlines`)
+- Rule `colour_by_role` (rules.yaml): each cue part with a BLINDER line gets a line `<the part's own BLINDER group> + Preset 4."WARMWHITE"`, appended last. Off cues (blinder lines at Dimmer 0) are skipped: 9 parts. 34 parts get a line.
+- Probe 14:58 (`…_145831.json`): `Pt:Append("StandardRecipe", undo)` makes the line; `Assign Group <n> At <line>` and `Assign Preset 4.<n> At <line>` set it (a quoted or unquoted `Set … Property "Selection"/"Preset"` does not). The probe line was deleted again; the part reads as before.
+- Dry run: 34 parts to add, 0 missing. Needs WARMWHITE first (vdocolour apply).
+
+## PLATE XY and the strobe intro (`WOT_Tools recipes`)
+| Sequence | Base (40 plates in one row) | Now (4 × 3 VDOs) | Change |
+| --- | --- | --- | --- |
+| COL STR G4 (X 1, 2, 3, 2) | an even quarter, spread over the width | press 3 dark | rows: YGroup 3, step X → Y: LX row, riser row, floor row, riser row |
+| KEY BUMPS [07] (Group 3 + shuffle, X 1, 2, 1, 2, 3) | a random third | 6 / 3 / 3 VDOs | rows, as above (4 VDOs per press; the shuffle goes) |
+| PLATE G4B#2 (X 1, 4) | a quarter per press | press 2 dark | no wings: left column, right column |
+| DANS PÅ BORDET INTRO (STROBE XY Group 6, X 1, 3, 4, 1) | 301, 302, 303, 301 | press 3 = dummy 306 (dark) | X 4 → 6: 303 |
+| S-PLATE-DIM-FX (busking phaser) | – | – | keep: a phaser has no dark step |
+Dry run 14:51 (`…_recipes_20261203_145116.json`): 12 lines, 48 property sets, every syntax check OK (Y, YGroup, X None included). `cuelit` now reads these four sequences for the read-back.
+
+## Smaller decisions (recommended)
+- 4 SPOT XY Width 12 lines: keep. The spots kept their count; the base show played them the same way.
+- INTRO SIN SANG 4 [07] (SPOT SYM, no Wings): keep. Dummy 206 holds the sixth spot's phase, so the five spots keep the design's spacing.
+- The wash phaser inside a preset: none found in the fresh inventory (no preset line on a WASH group with X MAtricks).

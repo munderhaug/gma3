@@ -170,6 +170,9 @@ roles:
             407: "6.163", 408: "6.190", 409: "6.217", 410: "6.244", 411: "6.271", 412: "6.298"}
     lin_tiebreak: top_to_bottom     # 3 units share each X column: LX, then riser, then floor
     lin_order: [401, 405, 409, 402, 406, 410, 403, 407, 411, 404, 408, 412]
+    # SYM over three rows (Martin, 2026-12-03): a loop from the centre riser, every pair a mirror image
+    # (1st/12th, 2nd/11th, ...). Used by BLINDER SYM and PLATE SYM; tools/rig.py checks the mirror.
+    sym_order: [407, 403, 404, 408, 412, 411, 410, 409, 405, 401, 402, 406]
     colour: AMBER
   PLATE:
     design_count: 40
@@ -185,7 +188,8 @@ roles:
 #   XY uses grid too for now. MAtricks do count empty grid columns (verified 2026-12-03, strobes.md);
 #   XY stays dense (Martin, 2026-12-03): every step lights something, and the rules count units.
 # - layout: sym  = centre-out mirror, as WASH SYM and SPOT SYM in the base show: the left half
-#   from the centre outwards, then the right half from the outside in.
+#   from the centre outwards, then the right half from the outside in. A role's sym_order replaces
+#   that (VDOs on three rows). Dummies stay in: they pair with the centre unit under Wings.
 # - side: left / right = units left / right of centre column 9. The centre column and dummies are in neither.
 # - No layout = lin (the COLOR and row groups: no recipe line on them uses MAtricks).
 # - The first matching entry wins (e.g. PLATE LIN before PLATE .*).
@@ -222,7 +226,8 @@ groups:
   - {match: "STROBE FLOOR",          fixtures: "role:STROBE", layout: lin}
   - {match: "STROBE LX", fixtures: []}
   - {match: "BLINDER LIN",           fixtures: "role:BLINDER", layout: lin}
-  - {match: "BLINDER (GRID|XY|SYM)", fixtures: "role:BLINDER", layout: grid}
+  - {match: "BLINDER SYM",           fixtures: "role:BLINDER", layout: sym}   # sym_order
+  - {match: "BLINDER (GRID|XY)",     fixtures: "role:BLINDER", layout: grid}
   - {match: "BLINDER LEFT",          fixtures: "role:BLINDER", side: left, layout: grid}
   - {match: "BLINDER RIGHT",         fixtures: "role:BLINDER", side: right, layout: grid}
   - {match: "BLINDER LX",    fixtures: [401, 402, 403, 404], layout: lin}      # VDO 1-4
@@ -232,7 +237,8 @@ groups:
   - {match: "PLATE RIGHT",           fixtures: "role:PLATE", side: right, layout: grid}
   - {match: "PLATE LX",    fixtures: [401, 402, 403, 404], layout: lin}
   - {match: "PLATE FLOOR", fixtures: [405, 406, 407, 408, 409, 410, 411, 412], layout: grid}
-  - {match: "PLATE .*",              fixtures: "role:PLATE", layout: grid}   # LIN/GRID/XY/SYM: all 12 VDOs
+  - {match: "PLATE SYM",             fixtures: "role:PLATE", layout: sym}     # BLINDER sym_order
+  - {match: "PLATE .*",              fixtures: "role:PLATE", layout: grid}   # GRID/XY: all 12 VDOs
   - {match: "COLOR 1|row1", fixtures: ["role:WASH", "role:PLATE"]}
   - {match: "COLOR 2|row2", fixtures: "role:SPOT"}
   # All the Atomics: Atomic 3000 (301-305, dummy 306) and VDO Atomic Bold (401-412).

@@ -185,11 +185,48 @@ def resolve_fixtures(spec, roles: dict) -> list[int]:
     return out
 
 
+def sym_order_for(rules: dict, fids: list[int]) -> list[int] | None:
+    """A role's explicit sym_order, if it holds exactly these FIDs (e.g. the 12 VDOs on three rows)."""
+    for r in rules["roles"].values():
+        so = r.get("sym_order")
+        if isinstance(so, list) and sorted(int(f) for f in so) == sorted(fids):
+            return [int(f) for f in so]
+    return None
+
+
+def sym_check(rules: dict) -> list[str]:
+    """SYM orders whose pairs (1st and last, 2nd and second last, ...) are not mirror images:
+    same row, columns mirrored about the centre. A dummy may pair with its role's centre unit."""
+    centre = rules["layout"]["centre_column"]
+    by_fid = {u["fid"]: u for u in units(rules)}
+    msgs = []
+    for role, r in rules["roles"].items():
+        if not isinstance(r.get("positions"), dict):
+            continue
+        fids = resolve_fixtures(f"role:{role}", rules["roles"])
+        if len(fids) % 2:
+            continue
+        order = []
+        for c in group_cells(rules, fids, "sym"):
+            if c["fid"] not in order:
+                order.append(c["fid"])
+        n = len(order)
+        for i in range(n // 2):
+            a, b = by_fid[order[i]], by_fid[order[n - 1 - i]]
+            if {a["fid"], b["fid"]} & set(r.get("dummies", [])) and r.get("centre") in (a["fid"], b["fid"]):
+                continue
+            if a["row"] != b["row"] or a["col"] + b["col"] != 2 * centre:
+                msgs.append(f"{role}: SYM pair {a['fid']} ({a['row']} col {a['col']}) / "
+                            f"{b['fid']} ({b['row']} col {b['col']}) is not a mirror")
+    return msgs
+
+
 def group_cells(rules: dict, fids: list[int], layout: str | None) -> list[dict]:
     """Grid cells for a group: per unit its x/y, then one cell entry per selected part (group_select).
 
     lin:  one row in column order; units in the same column top to bottom (LX, RISER, FLOOR).
-    sym:  lin order, left half reversed, then right half reversed (centre out, then outside in).
+    sym:  the role's sym_order if it holds exactly these units; otherwise lin order, left half
+          reversed, then right half reversed (centre out, then outside in). sym_check() checks the mirror.
     grid: X = column rank in the group, Y = row rank in the group (no empty columns or rows).
     """
     by_fid = {u["fid"]: u for u in units(rules)}
@@ -203,6 +240,8 @@ def group_cells(rules: dict, fids: list[int], layout: str | None) -> list[dict]:
     layout = layout or "lin"
     if layout == "lin":
         placed = [(u, i, 0) for i, u in enumerate(order)]
+    elif layout == "sym" and sym_order_for(rules, fids):
+        placed = [(by_fid[f], i, 0) for i, f in enumerate(sym_order_for(rules, fids))]
     elif layout == "sym":
         if len(order) % 2:
             raise SystemExit(f"group: sym needs an even count, got {len(order)} ({[u['fid'] for u in order]})")
@@ -365,7 +404,7 @@ def main() -> int:
         if inv is None:
             raise SystemExit("groups needs --inventory")
         targets, left = group_targets(rules, inv)
-        for msg in lin_order_check(rules):
+        for msg in lin_order_check(rules) + sym_check(rules):
             print("WARNING", msg)
         for t in targets:
             cells = " ".join(f"{c['id']}@{c['x']}/{c['y']}" for c in t["cells"]) or "(empty)"

@@ -1,0 +1,538 @@
+{
+  "applied": {
+    "copies": 4,
+    "failed": 0,
+    "log": [
+      "Copy Sequence 598 Cue 1 At Sequence 598 Cue 7 /NoConfirmation -> OK",
+      "Copy Sequence 598 Cue 1 At Sequence 598 Cue 8 /NoConfirmation -> OK",
+      "Set Sequence 598 Cue 1 Part 0.1 Property \"XGroup\" \"8\" -> OK",
+      "Set Sequence 598 Cue 2 Part 0.1 Property \"XGroup\" \"8\" -> OK",
+      "Set Sequence 598 Cue 2 Part 0.1 Property \"X\" \"8\" -> OK",
+      "Set Sequence 598 Cue 3 Part 0.1 Property \"XGroup\" \"8\" -> OK",
+      "Set Sequence 598 Cue 4 Part 0.1 Property \"XGroup\" \"8\" -> OK",
+      "Set Sequence 598 Cue 4 Part 0.1 Property \"X\" \"7\" -> OK",
+      "Set Sequence 598 Cue 5 Part 0.1 Property \"XGroup\" \"8\" -> OK",
+      "Set Sequence 598 Cue 6 Part 0.1 Property \"XGroup\" \"8\" -> OK",
+      "Set Sequence 598 Cue 6 Part 0.1 Property \"X\" \"6\" -> OK",
+      "Set Sequence 598 Cue 7 Part 0.1 Property \"XGroup\" \"8\" -> OK",
+      "Set Sequence 598 Cue 7 Part 0.1 Property \"X\" \"4\" -> OK",
+      "Set Sequence 598 Cue 8 Part 0.1 Property \"XGroup\" \"8\" -> OK",
+      "Set Sequence 598 Cue 8 Part 0.1 Property \"X\" \"5\" -> OK",
+      "Copy Sequence 199 Cue 1 At Sequence 199 Cue 7 /NoConfirmation -> OK",
+      "Copy Sequence 199 Cue 1 At Sequence 199 Cue 8 /NoConfirmation -> OK",
+      "Set Sequence 199 Cue 1 Part 0.1 Property \"XGroup\" \"8\" -> OK",
+      "Set Sequence 199 Cue 2 Part 0.1 Property \"XGroup\" \"8\" -> OK",
+      "Set Sequence 199 Cue 2 Part 0.1 Property \"X\" \"4\" -> OK",
+      "Set Sequence 199 Cue 3 Part 0.1 Property \"XGroup\" \"8\" -> OK",
+      "Set Sequence 199 Cue 4 Part 0.1 Property \"XGroup\" \"8\" -> OK",
+      "Set Sequence 199 Cue 4 Part 0.1 Property \"X\" \"3\" -> OK",
+      "Set Sequence 199 Cue 5 Part 0.1 Property \"XGroup\" \"8\" -> OK",
+      "Set Sequence 199 Cue 5 Part 0.1 Property \"X\" \"5\" -> OK",
+      "Set Sequence 199 Cue 6 Part 0.1 Property \"XGroup\" \"8\" -> OK",
+      "Set Sequence 199 Cue 6 Part 0.1 Property \"X\" \"8\" -> OK",
+      "Set Sequence 199 Cue 7 Part 0.1 Property \"XGroup\" \"8\" -> OK",
+      "Set Sequence 199 Cue 7 Part 0.1 Property \"X\" \"6\" -> OK",
+      "Set Sequence 199 Cue 8 Part 0.1 Property \"XGroup\" \"8\" -> OK",
+      "Set Sequence 199 Cue 8 Part 0.1 Property \"X\" \"7\" -> OK"
+    ],
+    "mismatches": 0,
+    "sets": 27
+  },
+  "argument": "bumps apply",
+  "confirm": {
+    "ok": true,
+    "seconds": 14,
+    "timeEnd": 1796300217.6762581,
+    "timeStart": 1796300203.369657,
+    "value": "true",
+    "valueType": "boolean"
+  },
+  "created": "2026-12-03 13:16:42",
+  "dryRun": false,
+  "log": [
+    "INTRO BUMP LETS GET [08]: hold cue(s) 2.1 (no lines, no data) kept as they are, not counted",
+    "6 sequences, 23 cue copies + line sets to do",
+    "applied: 4 cue copies, 27 line sets, 0 failed, 0 read-back mismatches"
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.9.2",
+  "readBack": [
+    {
+      "cues": 4,
+      "failedCook": [],
+      "holdCues": [],
+      "left": 0,
+      "sequence": "BUMP1 KEYS SANG 3 [07]"
+    },
+    {
+      "cues": 4,
+      "failedCook": [],
+      "holdCues": [],
+      "left": 0,
+      "sequence": "WASH 4 BUMP"
+    },
+    {
+      "cues": 12,
+      "failedCook": [],
+      "holdCues": [],
+      "left": 0,
+      "sequence": "BUMP2 SHE BANGS [08]"
+    },
+    {
+      "cues": 12,
+      "failedCook": [],
+      "holdCues": [
+        2.1
+      ],
+      "left": 0,
+      "sequence": "INTRO BUMP LETS GET [08]"
+    },
+    {
+      "cues": 8,
+      "failedCook": [],
+      "holdCues": [],
+      "left": 0,
+      "sequence": "INTRO BUMPS SANG 4 [07]"
+    },
+    {
+      "cues": 8,
+      "failedCook": [],
+      "holdCues": [],
+      "left": 0,
+      "sequence": "PRE INTRO BUMPS [01]"
+    }
+  ],
+  "sequences": [
+    {
+      "cuesNow": 4,
+      "cuesPlanned": 4,
+      "no": 589,
+      "rows": [
+        {
+          "cue": 1,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 2,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 3,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 4,
+          "new": false,
+          "sets": []
+        }
+      ],
+      "sequence": "BUMP1 KEYS SANG 3 [07]",
+      "todo": 0
+    },
+    {
+      "cuesNow": 4,
+      "cuesPlanned": 4,
+      "no": 5031,
+      "rows": [
+        {
+          "cue": 1,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 2,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 3,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 4,
+          "new": false,
+          "sets": []
+        }
+      ],
+      "sequence": "WASH 4 BUMP",
+      "todo": 0
+    },
+    {
+      "cuesNow": 12,
+      "cuesPlanned": 12,
+      "no": 720,
+      "rows": [
+        {
+          "cue": 1,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 2,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 3,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 4,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 5,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 6,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 7,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 8,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 9,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 10,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 11,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 12,
+          "new": false,
+          "sets": []
+        }
+      ],
+      "sequence": "BUMP2 SHE BANGS [08]",
+      "todo": 0
+    },
+    {
+      "cuesNow": 12,
+      "cuesPlanned": 12,
+      "holdCues": [
+        2.1
+      ],
+      "no": 723,
+      "rows": [
+        {
+          "cue": 1,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 2,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 3,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 4,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 5,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 6,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 7,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 8,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 9,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 10,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 11,
+          "new": false,
+          "sets": []
+        },
+        {
+          "cue": 12,
+          "new": false,
+          "sets": []
+        }
+      ],
+      "sequence": "INTRO BUMP LETS GET [08]",
+      "todo": 0
+    },
+    {
+      "cuesNow": 6,
+      "cuesPlanned": 8,
+      "no": 598,
+      "rows": [
+        {
+          "cue": 1,
+          "new": false,
+          "sets": [
+            {
+              "address": "Sequence 598 Cue 1 Part 0.1",
+              "from": 6,
+              "prop": "XGroup",
+              "to": 8
+            }
+          ]
+        },
+        {
+          "cue": 2,
+          "new": false,
+          "sets": [
+            {
+              "address": "Sequence 598 Cue 2 Part 0.1",
+              "from": 6,
+              "prop": "XGroup",
+              "to": 8
+            },
+            {
+              "address": "Sequence 598 Cue 2 Part 0.1",
+              "from": 6,
+              "prop": "X",
+              "to": 8
+            }
+          ]
+        },
+        {
+          "cue": 3,
+          "new": false,
+          "sets": [
+            {
+              "address": "Sequence 598 Cue 3 Part 0.1",
+              "from": 6,
+              "prop": "XGroup",
+              "to": 8
+            }
+          ]
+        },
+        {
+          "cue": 4,
+          "new": false,
+          "sets": [
+            {
+              "address": "Sequence 598 Cue 4 Part 0.1",
+              "from": 6,
+              "prop": "XGroup",
+              "to": 8
+            },
+            {
+              "address": "Sequence 598 Cue 4 Part 0.1",
+              "from": 5,
+              "prop": "X",
+              "to": 7
+            }
+          ]
+        },
+        {
+          "cue": 5,
+          "new": false,
+          "sets": [
+            {
+              "address": "Sequence 598 Cue 5 Part 0.1",
+              "from": 6,
+              "prop": "XGroup",
+              "to": 8
+            }
+          ]
+        },
+        {
+          "cue": 6,
+          "new": false,
+          "sets": [
+            {
+              "address": "Sequence 598 Cue 6 Part 0.1",
+              "from": 6,
+              "prop": "XGroup",
+              "to": 8
+            },
+            {
+              "address": "Sequence 598 Cue 6 Part 0.1",
+              "from": 4,
+              "prop": "X",
+              "to": 6
+            }
+          ]
+        },
+        {
+          "cue": 7,
+          "new": true,
+          "sets": []
+        },
+        {
+          "cue": 8,
+          "new": true,
+          "sets": []
+        }
+      ],
+      "sequence": "INTRO BUMPS SANG 4 [07]",
+      "todo": 11
+    },
+    {
+      "cuesNow": 6,
+      "cuesPlanned": 8,
+      "no": 199,
+      "rows": [
+        {
+          "cue": 1,
+          "new": false,
+          "sets": [
+            {
+              "address": "Sequence 199 Cue 1 Part 0.1",
+              "from": 6,
+              "prop": "XGroup",
+              "to": 8
+            }
+          ]
+        },
+        {
+          "cue": 2,
+          "new": false,
+          "sets": [
+            {
+              "address": "Sequence 199 Cue 2 Part 0.1",
+              "from": 6,
+              "prop": "XGroup",
+              "to": 8
+            },
+            {
+              "address": "Sequence 199 Cue 2 Part 0.1",
+              "from": 3,
+              "prop": "X",
+              "to": 4
+            }
+          ]
+        },
+        {
+          "cue": 3,
+          "new": false,
+          "sets": [
+            {
+              "address": "Sequence 199 Cue 3 Part 0.1",
+              "from": 6,
+              "prop": "XGroup",
+              "to": 8
+            }
+          ]
+        },
+        {
+          "cue": 4,
+          "new": false,
+          "sets": [
+            {
+              "address": "Sequence 199 Cue 4 Part 0.1",
+              "from": 6,
+              "prop": "XGroup",
+              "to": 8
+            },
+            {
+              "address": "Sequence 199 Cue 4 Part 0.1",
+              "from": 4,
+              "prop": "X",
+              "to": 3
+            }
+          ]
+        },
+        {
+          "cue": 5,
+          "new": false,
+          "sets": [
+            {
+              "address": "Sequence 199 Cue 5 Part 0.1",
+              "from": 6,
+              "prop": "XGroup",
+              "to": 8
+            },
+            {
+              "address": "Sequence 199 Cue 5 Part 0.1",
+              "from": 6,
+              "prop": "X",
+              "to": 5
+            }
+          ]
+        },
+        {
+          "cue": 6,
+          "new": false,
+          "sets": [
+            {
+              "address": "Sequence 199 Cue 6 Part 0.1",
+              "from": 6,
+              "prop": "XGroup",
+              "to": 8
+            },
+            {
+              "address": "Sequence 199 Cue 6 Part 0.1",
+              "from": 5,
+              "prop": "X",
+              "to": 8
+            }
+          ]
+        },
+        {
+          "cue": 7,
+          "new": true,
+          "sets": []
+        },
+        {
+          "cue": 8,
+          "new": true,
+          "sets": []
+        }
+      ],
+      "sequence": "PRE INTRO BUMPS [01]",
+      "todo": 12
+    }
+  ],
+  "software": "2.5.1.1",
+  "syntaxCheck": {
+    "command": "Set Sequence 589 Cue 1 Part 0.1 Property \"XGroup\" \"4\"",
+    "result": "OK"
+  },
+  "toDo": 23,
+  "tool": "bumps",
+  "warnings": []
+}

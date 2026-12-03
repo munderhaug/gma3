@@ -55,3 +55,13 @@ Read with `WOT_Tools cuelit` (v0.9.1, read only: select, `At Sequence n Cue c Pa
 Width steps like Group (column modulo), the open question in `strobes.md`. Unchanged: KEYS BUMPS 2 [07] (A-B-A figure) and STROBE1 SHE BANGS [08] (one cue).
 
 Dry runs 13:12 (v0.9.2): `bumps` (report 131206) 6 sequences, 23 copies and sets (4 new cues, 19 line sets), the four earlier bump sequences read as done; `recipes` (report 131208) 6 lines, 10 sets, 65 same, syntax checks for XWidth, X, XBlock ("None") and XWings all OK.
+
+## Applied 13:16 and 13:21, checked with cuelit 13:21 (v0.9.2)
+- `bumps apply` 13:16 (report 131657): 4 cue copies, 27 line sets, 0 failed, 0 mismatches, 0 failed cooks; INTRO BUMPS SANG 4 [07] and PRE INTRO BUMPS [01] have 8 cues; the four earlier bump sequences unchanged.
+- `recipes apply` 13:21 (report 132103): 10 sets, 0 failed, 0 failed cooks. The 2 read-back "mismatches" are XWings 1 stored as None: onPC normalises one wing to no wings.
+- `cuelit` 13:21 (report 132126), what each hit lights now:
+  - INTRO BUMPS SANG 4 [07]: 101, 108, 102, 107, 103, 106, 104, 105 (outside-in, one wash per hit)
+  - PRE INTRO BUMPS [01]: 101, 104, 102, 103 / 105, 108, 106, 107
+  - SWEET DREAMS BLACKOUT CLAP [07]: washes (101+105), (103+107), (102+106), (104+108); strobes 301, 305, 304, 303 (no dark hit; 302 centre and dummy 306 not used, as in strobe-steps)
+  - WASH 2 BUMP: 101–104 / 105–108. Verified: Block 4 + Group 2 gives halves.
+- Each of the two applies is one undo (`WOT bumps stavanger`, `WOT recipes stavanger`).

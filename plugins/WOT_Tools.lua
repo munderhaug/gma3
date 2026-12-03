@@ -37,7 +37,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.5.0"
+local VERSION = "0.5.4"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -1831,6 +1831,170 @@ local function toolStored()
 end
 
 ------------------------------------------------------------------------------
+-- tool: strobes (read only; uses the programmer and the selection, then ClearAll)
+-- The 3 cue parts whose hand-stored values cover 301, 303, 304 and 305 but not the new 302
+-- (`stored`, 2026-12-03). For each part: select the strobes, take the cue's values into the
+-- programmer with At (manual 2.5, keyword_at.html: "At Cue 3"), and read them per UI channel
+-- with GetProgPhaser. The forms with Sequence and Part are not in the manual, so every form
+-- tried and onPC's answer go in the report. Purpose: are the four donors' values the same,
+-- and which one should 302 get.
+------------------------------------------------------------------------------
+local STROBE_PARTS = {
+  { sequence = "inngang", no = 41, cue = 1, part = 0 },
+  { sequence = "NORSK CABARET DEL1 [01]", no = 101, cue = 0, part = 0 },
+  { sequence = "GUILTY FINALE [08]", no = 104, cue = 0, part = 0 },
+}
+local STROBE_SELECT = "Fixture 301 Thru 305"
+
+local function sequenceNo(name)
+  for _, seq in ipairs(children(DataPool().Sequences)) do
+    if normName(str(seq.name)) == normName(name) then return number(get(seq, "No")), seq end
+  end
+  return nil, nil
+end
+
+-- The UI channels of a subfixture and of its parts (a selected Atomic lists only the parent).
+local function channelOwners(sf, out, depth)
+  out[#out + 1] = sf
+  if depth < 3 then
+    for _, c in ipairs(children(sf)) do
+      if class(c):lower() == "fixture" or class(c):lower() == "subfixture" then channelOwners(c, out, depth + 1) end
+    end
+  end
+  return out
+end
+
+local function phaserRecord(ph)
+  local c = { maskValue = tonumber(ph.mask_active_value), maskPhaser = tonumber(ph.mask_active_phaser),
+              absPreset = str(ph.abs_preset), relPreset = str(ph.rel_preset), fade = ph.fade,
+              delay = ph.delay, speed = ph.speed, phase = ph.phase, steps = {} }
+  for s, v in ipairs(ph) do
+    if type(v) == "table" then
+      c.steps[s] = { absolute = v.absolute, absoluteValue = v.absolute_value,
+                     channelFunction = v.channel_function, relative = v.relative }
+    end
+  end
+  return c
+end
+
+local function rawKeys(ph)
+  local keys = {}
+  for k, v in pairs(ph) do keys[#keys + 1] = tostring(k) .. ":" .. type(v) .. "=" .. tostring(v) end
+  table.sort(keys)
+  return keys
+end
+
+local function progValues()
+  local out, active = {}, 0
+  local okF, idx = pcall(SelectionFirst)
+  local guard = 0
+  while okF and idx and guard < 200 do
+    local okS, sel = pcall(GetSubfixture, idx)
+    for _, sf in ipairs((okS and sel) and channelOwners(sel, {}, 0) or {}) do
+      local id = subfixtureId(sf)
+      local rec = { selectionIndex = idx, class = class(sf), uiChannels = 0, channels = {} }
+      local okU, chans = pcall(GetUIChannels, sf)
+      if okU and type(chans) == "table" then
+        rec.uiChannels = #chans
+        for _, ui in ipairs(chans) do
+          local okA, a = pcall(GetAttributeByUIChannel, ui)
+          local attr = (okA and a) and str(a.name) or ("ui" .. tostring(ui))
+          local okP, ph = pcall(GetProgPhaser, ui, false)
+          if okP and type(ph) == "table" then
+            if not report.rawFirst then report.rawFirst = { subfixture = id, attribute = attr, keys = rawKeys(ph) } end
+            local c = phaserRecord(ph)
+            local any = (c.maskValue or 0) ~= 0 or (c.maskPhaser or 0) ~= 0 or c.absPreset or c.relPreset
+            if any then
+              rec.channels[attr] = c
+              active = active + 1
+              if not report.rawSample then report.rawSample = { subfixture = id, attribute = attr, keys = rawKeys(ph) } end
+            end
+          elseif not okP then
+            rec.errors = (rec.errors or 0) + 1
+            rec.lastError = tostring(ph)
+          end
+        end
+      else
+        rec.uiChannelsError = tostring(chans)
+      end
+      out[id] = rec
+    end
+    local okN, nidx = pcall(SelectionNext, idx)
+    if not okN then break end
+    idx, guard = nidx, guard + 1
+  end
+  return out, active
+end
+
+local function toolStrobes()
+  report.parts = {}
+  -- Control: a known programmer value, to prove the read works (programmer only).
+  run("ClearAll")
+  local ctl = { select = run(STROBE_SELECT), command = "At 50" }
+  ctl.result = run("At 50")
+  pcall(coroutine.yield, 0.2)
+  ctl.values, ctl.activeChannels = progValues()
+  -- Diagnostic: what the API returns for the first selected fixture after At 50.
+  local diag = { children = {}, channels = {} }
+  local okF, idx = pcall(SelectionFirst)
+  diag.firstIndex = okF and idx or nil
+  local okS, sf = pcall(GetSubfixture, idx or -1)
+  if okS and sf then
+    diag.subfixture = subfixtureId(sf)
+    for _, c in ipairs(children(sf)) do
+      diag.children[#diag.children + 1] = class(c) .. " " .. tostring(str(c.name)) .. " " .. tostring(addr(c, false))
+    end
+    local okI, byIdx = pcall(GetUIChannels, idx)
+    diag.uiByIndex = okI and byIdx or tostring(byIdx)
+    local okH, byH = pcall(GetUIChannels, sf)
+    diag.uiByHandle = okH and byH or tostring(byH)
+    for _, ui in ipairs((okI and type(byIdx) == "table") and byIdx or {}) do
+      local okA, a = pcall(GetAttributeByUIChannel, ui)
+      local r1ok, r1 = pcall(GetProgPhaser, ui, false)
+      local r2ok, r2 = pcall(GetProgPhaser, ui, true)
+      local r3ok, r3 = pcall(GetProgPhaserValue, ui, 1)
+      diag.channels[#diag.channels + 1] = {
+        ui = ui, attr = (okA and a) and str(a.name) or tostring(a),
+        progPhaser = r1ok and (type(r1) == "table" and rawKeys(r1) or (type(r1) .. ":" .. tostring(r1))) or ("error: " .. tostring(r1)),
+        progPhaserOnly = r2ok and (type(r2) == "table" and rawKeys(r2) or (type(r2) .. ":" .. tostring(r2))) or ("error: " .. tostring(r2)),
+        progPhaserValue1 = r3ok and (type(r3) == "table" and rawKeys(r3) or (type(r3) .. ":" .. tostring(r3))) or ("error: " .. tostring(r3)),
+      }
+    end
+  end
+  ctl.diag = diag
+  report.control = ctl
+  for _, p in ipairs(STROBE_PARTS) do
+    local rec = { sequence = p.sequence, cue = p.cue, part = p.part, attempts = {} }
+    local no = sequenceNo(p.sequence)
+    rec.sequenceNo = no
+    if no ~= p.no then
+      warn("%s: sequence number %s, expected %d; skipped", p.sequence, tostring(no), p.no)
+    else
+      local forms = {
+        string.format("At Sequence %d Cue %d Part %d", no, p.cue, p.part),
+        string.format("At Sequence %d Cue %d", no, p.cue),
+      }
+      for _, form in ipairs(forms) do
+        run("ClearAll")
+        local selRes = run(STROBE_SELECT)
+        local res = run(form)
+        pcall(coroutine.yield, 0.2)
+        local att = { command = form, select = selRes, result = res }
+        if isOk(res) then
+          att.values, att.activeChannels = progValues()
+        end
+        rec.attempts[#rec.attempts + 1] = att
+        breathe()
+        if att.activeChannels and att.activeChannels > 0 then break end
+      end
+    end
+    report.parts[#report.parts + 1] = rec
+  end
+  run("ClearAll")
+  note("programmer cleared (ClearAll)")
+end
+
+------------------------------------------------------------------------------
 -- main
 ------------------------------------------------------------------------------
 local function outPath(tool)
@@ -1861,7 +2025,7 @@ local function main(display, argument)
     SELECTION_UNDO = CreateUndo("WOT " .. name .. " (selection only)")
     fn()
   end
-  local known = { positions = true, layouts = true, stored = true, groups = true, gridprobe = true }
+  local known = { positions = true, layouts = true, stored = true, groups = true, gridprobe = true, strobes = true }
   if known[tool] then
     local okRun, err = pcall(function()
       if tool == "positions" then toolPositions(apply)
@@ -1870,6 +2034,7 @@ local function main(display, argument)
       elseif tool == "stored" then selectionOnly("stored", toolStored)
       elseif tool == "groups" then toolGroups(apply)
       elseif tool == "gridprobe" then selectionOnly("gridprobe", toolGridProbe)
+      elseif tool == "strobes" then selectionOnly("strobes", toolStrobes)
       end
     end)
     if not okRun then
@@ -1883,7 +2048,7 @@ local function main(display, argument)
     end
   else
     tool = "help"
-    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe" }
+    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes" }
     -- Discovery: where does onPC keep the loaded show's name? (no API for it in HelpLua)
     local okS, status = pcall(GetShowFileStatus)
     report.showProbe = { showFileStatus = okS and tostring(status) or nil,

@@ -34,6 +34,8 @@
 - **Not applied:** it would also move 47 elements that were rearranged in onPC after the 01:28 apply: the BLINDER view (rows 100 apart instead of 200), the STROBE view (shifted about 13 units) and SPOT 201/202 (Y −150). Waiting for Martin.
 - **Why they were rearranged:** Martin moved the rows closer by hand, because the single-role views used all six bands of ALL and needed scrolling. Now a rule: each view spaces only the bands it shows (`tools/rig.py`).
 - **Dry run with that rule** (`WOT_tools_layouts_20261203_110319.json`): ALL unchanged apart from 206, 306 (+ parts) and QUANTUIM; the single-role views (WASH, SPOT, PLATE, STROBE, BLINDER) move to rows 100 apart, centred. 102 to move, 6 to add, 2 to delete.
+- **Apply, 2026-12-03 11:05** (`WOT_tools_layouts_20261203_110553.json`, Martin confirmed in onPC): 181 commands, every move and add read back at its target, nothing else changed. The 2 deletes were refused: `Delete Layout 1.13 /NoConfirmation` and `Delete Layout 4.7 /NoConfirmation` → `Not allowed`. The manual (2.5) documents no command-line removal of a layout element, only the minus tool in the layout window.
+- **Check dry run, 11:06** (`WOT_tools_layouts_20261203_110633.json`): 0 to move, 0 to add, 2 to delete (QUANTUIM in ALL and SPOT). Martin removes those two by hand.
 
 ## WOT_Tools groups (v0.3.1–v0.4.2, 2026-12-03 01:33–01:54)
 - **Discovery, `gridprobe`** (v0.3.1 `WOT_tools_gridprobe_20261203_013305.json.gz`, v0.3.2 `WOT_tools_gridprobe_20261203_013928.json`):

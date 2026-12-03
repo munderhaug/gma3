@@ -50,3 +50,10 @@ Dry run 14:51 (`…_recipes_20261203_145116.json`): 12 lines, 48 property sets, 
 - `cuelit` 15:02 (`…_cuelit_20261203_150245.json`): COL STR G4 lights rows LX / riser / floor / riser; KEY BUMPS [07] rows 1, 2, 1, 2, 3; PLATE G4B#2 left column (401 405 409), right column (404 408 412); DANS PÅ BORDET INTRO 301, 302, 303, 301; BLIND G4#2 gives WARMWHITE to all 24 VDO parts; COLORSTACKROW1 now colours all VDO parts (plus the washes) in every colour.
 - Fresh inventory 15:03 (`WOT_inventory_20261203_150355.json.gz`): Preset cook failures back to the base show's 8; Matricks 414 → 412 (the dark plate steps). Coverage: the VDO gap is closed; only SHUTTER FAST (VDO) and SEA GREEN (Mini-B) remain.
 - GroupPartlyCooked reads 63 (28 before): the 34 new WARMWHITE lines and the COLOR 1 / row1 colour lines. cuelit shows every VDO part getting the colour, so the "partly" is most likely the VDO parent fixtures in these groups (the BLINDER/COLOR groups hold the parent and both parts in one cell, and the parent has no colour channels). Not a missing colour.
+
+## The three "new" preset cook failures (checked 2026-12-03)
+Phaser 91 'Sinus Bump 1x', Phaser 92 'Chase Bump 1x' and SONG-PHASER 107 'BUILD DANS PÅ BORDET' read `FAILEDCOOKEDPART` Matricks with `EMPTYLASTCOOKING` Yes. Not a rig problem:
+- Their recipe lines have no selection and `DIRECTPROGRAMMERCOOKING` Yes: they cook against whatever is selected when the preset is called. With nothing selected the last cook is empty and reads "Matricks".
+- That is the normal state: in the base show 342 such preset lines already read Matricks/empty (340 now). These three were last cooked with a selection in the base show; 5 others went the other way (11 → 13 read clean).
+- Their lines are unchanged from the base show (shape, phase, speed, no MAtricks), and no sequence line references them.
+Nothing to fix.

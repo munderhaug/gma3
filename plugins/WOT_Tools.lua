@@ -37,7 +37,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.6.3"
+local VERSION = "0.6.4"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 

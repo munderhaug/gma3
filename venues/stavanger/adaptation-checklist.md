@@ -101,7 +101,8 @@ Start from the carried-over values, then correct them.
   - SIDEFILL, haz, front col, norge, red, inngang, goborot
   - the six WASH/SPOT STUNT PT sequences and SMOKE TIMER
   - the older SYNTH WAVE and GUILTY FINALE blocks, if still played
-- [ ] Update the layouts ALL, WASH, SPOT, PLATE, STROBE and BLINDER to the plot's front view: `layout-plan.md`.
+- [x] Update the layouts ALL, WASH, SPOT, PLATE, STROBE and BLINDER to the plot's front view: `layout-plan.md`. Done 2026-12-03 01:28 with `WOT_Tools layouts apply`; check the look in onPC.
+- [ ] Dummy 206 and `QUANTUIM` are still in ALL and SPOT (left alone; in ALL they sit on 301's spot): delete them, or tell Claude to.
 - [ ] Run each song block's timecode in onPC with 3D:
   - NORSK CABARET DEL1 [01]
   - NORSK CABARET DEL2 [01]

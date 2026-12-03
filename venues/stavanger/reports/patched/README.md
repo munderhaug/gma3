@@ -25,6 +25,8 @@
 
 ## WOT_Tools layouts (v0.3.0, 2026-12-03 01:26)
 - **`layouts` dry run** (`WOT_tools_layouts_20261203_012641.json`): ALL 13 to move and 51 to add, WASH 8 to move, SPOT 5, STROBE 12 to move and 3 to add (302 and its parts), BLINDER 36 to move, PLATE 36 to add. The syntax check `Set Layout 1.3 Property "PosY" "95"` returned `OK` and changed nothing. Left alone: the dummy 206 and `QUANTUIM` (no FID) in ALL and SPOT.
+- **`layouts apply`** (`WOT_tools_layouts_20261203_012800.json`, Martin confirmed in onPC): 600 commands under one undo, 0 failed. 90 Assigns added every missing fixture and part (a fixture's parts don't come along with it); every element read back at its target; nothing else changed.
+- **Check:** a fresh dry run (`WOT_tools_layouts_20261203_012815.json`) reads all 164 elements in place. Only the left-alone 206 and `QUANTUIM` overlap anything (301's spot in ALL).
 
 ## Findings
 - **Patch matches the rules:** all 32 role FIDs have the right type, mode and DMX address; the dummies 206 and 306 are unpatched.

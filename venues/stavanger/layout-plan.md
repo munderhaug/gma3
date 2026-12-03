@@ -51,7 +51,8 @@ If you'd rather have your stage map's 3 rows × 17 columns (VDOs in the same row
    - moves elements with `Set <element> Property "<position property>" "<value>"`, using the element addresses and property names found in step 1
    - adds missing fixtures with `Assign Fixture <id> At Layout <no>` (fixture first, then any part that didn't come along). The dry run can't test it without adding, so the apply stops adding at the first refusal
    - deletes nothing: it lists elements outside the rig, and you delete them by hand or tell me to
-5. **Verify.** Rerun the dry run (nothing left to move), then look at each layout view next to `plot.png`.
+   - Done 2026-12-03 01:28 (`reports/patched/WOT_tools_layouts_20261203_012800.json`, Martin confirmed in onPC): 600 commands under one undo (`WOT layouts stavanger`), 0 failed. 90 `Assign Fixture … At Layout …` added every missing fixture and part (parts need their own Assign). Every element read back at its target; nothing else changed.
+5. **Verify.** Rerun the dry run (nothing left to move), then look at each layout view next to `plot.png`. Dry run done 2026-12-03 01:28 (`WOT_tools_layouts_20261203_012815.json`): all 164 elements in place. The look in onPC is Martin's check.
 
 **Assumed until seen in onPC:** `POSX`/`POSY` is the element's centre, and Y grows upwards (parts that MA3 placed step down and to the right, at +30/−30). If the bands come out upside down, set `y_up: false` and run it again.
 

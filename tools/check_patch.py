@@ -22,7 +22,7 @@ import sys
 
 import yaml
 
-from rig import positions3d, units  # tools/rig.py, same folder
+from rig import group_targets, positions3d, units  # tools/rig.py, same folder
 
 NBSP = " "
 
@@ -158,6 +158,7 @@ def main() -> int:
     sf = inv["subfixtures"]
     groups = {g["name"].replace(NBSP, " "): g for g in inv["groups"] if g.get("dataPool") == "Default"}
     side_of = {u["fid"]: u["side"] for u in units(rules)}
+    row_of = {u["fid"]: u["row"] for u in units(rules)}
     seen, ok = set(), 0
     for rule in rules["groups"]:
         if "new" in rule:
@@ -166,6 +167,9 @@ def main() -> int:
         exp = set(resolve(rule["fixtures"], roles))
         if rule.get("side"):
             exp = {f for f in exp if side_of.get(f) == rule["side"]}
+        if rule.get("row"):
+            want = rule["row"] if isinstance(rule["row"], list) else [rule["row"]]
+            exp = {f for f in exp if row_of.get(f) in want}
         for name in sorted(groups):
             if name in seen or not re.fullmatch(rule["match"], name):
                 continue
@@ -180,6 +184,21 @@ def main() -> int:
                 return (f"{v[0]}–{v[-1]} ({len(v)})" if len(v) > 6 else ", ".join(map(str, v))) or "–"
             say(f"- `{name}`: missing {short(miss)}; extra {short(extra)}")
     say(f"- {ok} groups match.")
+    if rules.get("group_mirrors"):
+        targets, _ = group_targets(rules, inv)
+        mirrors = [m for m in targets if m["rule"].startswith("mirror of ")]
+        bad = []
+        for m in mirrors:
+            g = groups.get(m["name"])
+            want = sorted(f"{c['id']}@{c['x']}/{c['y']}" for c in m["cells"])
+            have = sorted(f"{str((sf.get(str(x['subfixture'])) or {}).get('address', '?')).replace('Fixture ', '')}"
+                          f"@{x.get('x')}/{x.get('y')}" for x in (g or {}).get("fixtures", []))
+            if not g:
+                bad.append(f"`{m['name']}` ({m['no']}) missing")
+            elif have != want:
+                bad.append(f"`{m['name']}`: grid {', '.join(have)} (want {', '.join(want)})")
+        say(f"- Subfixture groups (group_mirrors): {len(mirrors) - len(bad)} of {len(mirrors)} as the rules"
+            + ("; " + "; ".join(bad) if bad else "") + ".")
 
     pos_off = 0
     if rules.get("space3d"):

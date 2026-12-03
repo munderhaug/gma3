@@ -96,3 +96,10 @@
 - **302 values** (`strobes`, details in `../../strobes.md`): read 111503; dry run 111805; first apply 112231 stored 302.2 R/G/B 0 (RGB At is inverted on the Atomic plate; probes 112333, 112403); fixed by copying from 301.2 (dry run 112446, apply 112816: 302.2 white, 0 mismatches, no other stored part changed).
 - **LEFT/RIGHT = floor/riser** (Martin): dry run 112537, apply 113940 (the confirm dialog stood open 11 minutes): 4 stores, 0 failed, nothing else changed. STROBE LEFT 304, 305; STROBE RIGHT 301, 302, 306, 303; SPOT LEFT 203, 204, 206, 205; SPOT RIGHT 201, 202.
 - **Subfixture groups** (Martin: names STROBE BL / BOLD BL, pool = parent + 72): dry run 114002 (16 new, 0 change, 0 skipped), apply 114430: 16 stores, 0 failed, nothing else changed.
+
+## Inventory refresh, 2026-12-03 11:56
+- **File:** `WOT_inventory_20261203_115613.json.gz` (WOT_Inventory v0.2.1, group grids read). Check: `patch-check.md` (rewritten).
+- **Patch:** 32 of 32 fixtures as the rules (type, mode, DMX); 701–704 out of scope.
+- **Groups:** 44 rule groups match, STROBE ALL exists, and the 16 subfixture groups (STROBE BL / BOLD BL) match the rules cell for cell. `check_patch.py` now applies `row:` and checks `group_mirrors`.
+- **Recipe lines:** 1072, as in the baseline inventory (the 1060 in CLAUDE.md came from WOT_RecipeReport, which counts differently).
+- **3D:** the 10 floor units (203–206, 304, 305, 409–412) sit at Y −1 instead of the rules' −3, and 206 is rotated 0 / 86 / −9. They were at target after the 01:16 apply, so they were moved in onPC since. Waiting for Martin.

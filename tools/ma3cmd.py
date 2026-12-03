@@ -49,11 +49,17 @@ def loopback(host: str) -> bool:
 
 
 def wait_for(pattern: str, since: float, timeout: float) -> Path | None:
-    """Wait for a file matching pattern (relative to the gma3 library) newer than since."""
-    full = pattern if os.path.isabs(pattern) else str(LIBRARY / pattern)
+    """Wait for a file matching pattern newer than since. A relative pattern is looked up in the
+    gma3 library and, if it names no folder, also in ma3-show-tools/ (where the plugins report)."""
+    if os.path.isabs(pattern):
+        fulls = [pattern]
+    else:
+        fulls = [str(LIBRARY / pattern)]
+        if "/" not in pattern:
+            fulls.append(str(LIBRARY / "ma3-show-tools" / pattern))
     end = time.time() + timeout
     while time.time() < end:
-        hits = [Path(p) for p in glob.glob(full) if os.path.getmtime(p) >= since]
+        hits = [Path(p) for full in fulls for p in glob.glob(full) if os.path.getmtime(p) >= since]
         if hits:
             newest = max(hits, key=lambda p: p.stat().st_mtime)
             time.sleep(0.5)  # let the plugin finish writing

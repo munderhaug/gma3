@@ -28,6 +28,23 @@
 - **`layouts apply`** (`WOT_tools_layouts_20261203_012800.json`, Martin confirmed in onPC): 600 commands under one undo, 0 failed. 90 Assigns added every missing fixture and part (a fixture's parts don't come along with it); every element read back at its target; nothing else changed.
 - **Check:** a fresh dry run (`WOT_tools_layouts_20261203_012815.json`) reads all 164 elements in place. Only the left-alone 206 and `QUANTUIM` overlap anything (301's spot in ALL).
 
+## WOT_Tools groups (v0.3.1–v0.4.2, 2026-12-03 01:33–01:54)
+- **Discovery, `gridprobe`** (v0.3.1 `WOT_tools_gridprobe_20261203_013305.json.gz`, v0.3.2 `WOT_tools_gridprobe_20261203_013928.json`):
+  - The Lua API reads the selection grid (`SelectionFirst`/`SelectionNext`) but can't write it.
+  - The command line can: `Grid x/y` (0-based) puts the next selected fixture in that cell, and the cursor then moves on in X.
+  - `Fixture 304.1` / `.2` select the parts: [Beam Strb] / [Beam Plate] on the Atomics, [Beams] / [Backlights] on the VDOs.
+  - Calling a group brings back its stored grid, gaps and offsets included (STROBE XY: X 7, 9, 10, 12).
+- **`groups` dry run, v0.4.0** (`WOT_tools_groups_20261203_014936.json.gz`): a `+` list of parts (`Fixture 301.1 + 304.1`) is refused with `Object not found`. Single parts and `+` lists of fixtures work. v0.4.1 places every cell with its own `Grid x/y` + `Fixture <id>`.
+- **`groups` dry run, v0.4.1** (`WOT_tools_groups_20261203_015029.json`): 45 targets. Nothing stored.
+  - 41 groups to change, STROBE ALL new (pool 67), SPOT LX to empty. WASH FLOOR and STROBE LX are already right (empty).
+  - All 42 target selections built in the programmer read back exactly as their targets (1380 commands, none refused).
+  - 22 groups have no rule and are left alone: BEAM, LEDPAR, FRONT, HAZE, SMOKE, SPOT CENTER LX, row3–5, Group 156.
+  - The PLATE groups and COLOR 1/row1 still hold 701–740, so they include the arena lights 701–704 until the apply.
+- **`groups` dry run, v0.4.2** (`WOT_tools_groups_20261203_015440.json`): the same result.
+  - Oops also undoes fixture selections (manual 2.5, `keyword_oops.html`, when the profile's Oops Selection is on), so a plain run would leave hundreds of oops steps.
+  - v0.4.2 puts the check's selections in one oops entry (`WOT groups check (selection only)`).
+  - The apply runs its selections, stores, read-backs and final clear under one undo (`WOT groups stavanger`), so one Oops reverts it.
+
 ## Findings
 - **Patch matches the rules:** all 32 role FIDs have the right type, mode and DMX address; the dummies 206 and 306 are unpatched.
 - **Dummies are the role's own type** (Viper / Atomic 3K LED, no DMX), not the Dummy fixture type from the stage map.
@@ -36,4 +53,4 @@
 - **Strobes:** 302 and 306 are new fixtures (not pasted), so they have no data and are in no group. The old 302 is now 303, the old 303 is 304 and the old 304 is 305. Strobe presets are global (one fixture per type, now 304), so presets are fine; stored cue values of the old strobes follow their new FIDs.
 - **701–704 are now `PL-1` arena lights** (mode 8 bit, DMX 1.070–1.105): out of scope, Martin handles them (`out_of_scope` in the rules, 2026-12-03). 705–740 are unchanged and unpatched.
 - **3D positions (before the apply):** spots and strobes sat in FID order on one line (302 and 306 at 0/0/0), so all 32 role FIDs were off their targets. Set from `space3d` in the rules by `WOT_Tools positions apply`, 2026-12-03 00:54. The group builder takes positions from `rules.yaml`, so they only matter for the visualiser and the layouts.
-- **Groups still to do (25 + STROBE ALL)** with the group rules of 2026-12-03, which also check LEFT/RIGHT by side (`patch-check.md`, regenerated 2026-12-03). STROBE LEFT/RIGHT now hold a strobe from the wrong side: renumbering moved the old 302 to 303, on the right. Group order and grid positions are not checked yet: that is the group builder's job.
+- **Groups still to do (25 + STROBE ALL)** with the group rules of 2026-12-03, which also check LEFT/RIGHT by side (`patch-check.md`, regenerated 2026-12-03). STROBE LEFT/RIGHT now hold a strobe from the wrong side: renumbering moved the old 302 to 303, on the right. The group builder (`WOT_Tools groups`, dry run above) also sets the order and the grid.

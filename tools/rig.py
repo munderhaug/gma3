@@ -5,15 +5,20 @@ Usage:
     .venv/bin/python tools/rig.py units     venues/stavanger/rules.yaml   # FID, role, row, column, side
     .venv/bin/python tools/rig.py positions venues/stavanger/rules.yaml   # 3D targets per FID
     .venv/bin/python tools/rig.py layouts   venues/stavanger/rules.yaml   # layout-view targets
-    .venv/bin/python tools/rig.py lua       venues/stavanger/rules.yaml --write plugins/WOT_Tools.lua
+    .venv/bin/python tools/rig.py groups    venues/stavanger/rules.yaml --inventory <inventory.json.gz>
+    .venv/bin/python tools/rig.py lua       venues/stavanger/rules.yaml --inventory <inventory.json.gz> \
+                                            --write plugins/WOT_Tools.lua
 
-`lua --write` replaces the GENERATED blocks "positions", "objects" and "layouts" (between
-"-- BEGIN GENERATED: <name>" and "-- END GENERATED: <name>") in the plugin.
+`lua --write` replaces the GENERATED blocks "positions", "objects", "layouts" and (with --inventory)
+"groups" (between "-- BEGIN GENERATED: <name>" and "-- END GENERATED: <name>") in the plugin.
+The group rules match the group names in a WOT_Inventory report, so groups need --inventory.
 Read-only otherwise. Needs PyYAML.
 """
 from __future__ import annotations
 
 import argparse
+import gzip
+import json
 import math
 import re
 import sys
@@ -154,6 +159,118 @@ def layout_targets(rules: dict) -> list[dict]:
     return out
 
 
+NBSP = "\u00a0"
+
+
+def load_inventory(path: str | Path) -> dict:
+    opener = gzip.open if str(path).endswith(".gz") else open
+    with opener(path, "rt", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def resolve_fixtures(spec, roles: dict) -> list[int]:
+    """FIDs of a fixtures spec: a list of FIDs and/or "role:<ROLE>" (followed through), in order, once each."""
+    out: list[int] = []
+
+    def walk(x):
+        if isinstance(x, str) and x.startswith("role:"):
+            walk(roles[x[5:]]["fixtures"])
+        elif isinstance(x, list):
+            for y in x:
+                walk(y)
+        elif x is not None:
+            if int(x) not in out:
+                out.append(int(x))
+    walk(spec)
+    return out
+
+
+def group_cells(rules: dict, fids: list[int], layout: str | None) -> list[dict]:
+    """Grid cells for a group: per unit its x/y, then one cell entry per selected part (group_select).
+
+    lin:  one row in column order; units in the same column top to bottom (LX, RISER, FLOOR).
+    sym:  lin order, left half reversed, then right half reversed (centre out, then outside in).
+    grid: X = column rank in the group, Y = row rank in the group (no empty columns or rows).
+    """
+    by_fid = {u["fid"]: u for u in units(rules)}
+    rows = rules["layout"]["rows"]
+    select = rules.get("group_select") or {}
+    missing = [f for f in fids if f not in by_fid]
+    if missing:
+        raise SystemExit(f"group: FIDs without a position in the rules: {missing}")
+    members = [by_fid[f] for f in fids]
+    order = sorted(members, key=lambda u: (u["col"], rows.index(u["row"]), u["fid"]))
+    layout = layout or "lin"
+    if layout == "lin":
+        placed = [(u, i, 0) for i, u in enumerate(order)]
+    elif layout == "sym":
+        if len(order) % 2:
+            raise SystemExit(f"group: sym needs an even count, got {len(order)} ({[u['fid'] for u in order]})")
+        half = len(order) // 2
+        placed = [(u, i, 0) for i, u in enumerate(order[:half][::-1] + order[half:][::-1])]
+    elif layout == "grid":
+        cols = sorted({u["col"] for u in members})
+        rws = sorted({rows.index(u["row"]) for u in members})
+        placed = [(u, cols.index(u["col"]), rws.index(rows.index(u["row"]))) for u in order]
+    else:
+        raise SystemExit(f"group: unknown layout {layout!r}")
+    cells = []
+    for u, x, y in placed:
+        for part in select.get(u["role"], ["fixture"]):
+            cid = str(u["fid"]) if part == "fixture" else f"{u['fid']}.{part}"
+            cells.append({"id": cid, "fid": u["fid"], "x": x, "y": y,
+                          "role": u["role"], "row": u["row"], "col": u["col"], "dummy": u["dummy"]})
+    return cells
+
+
+def group_targets(rules: dict, inventory: dict) -> tuple[list[dict], list[dict]]:
+    """Targets for the Default-pool groups the rules match (first match wins), plus new groups.
+
+    Returns (targets, left_alone). Names are compared with NBSP read as a space."""
+    roles = rules["roles"]
+    side_of = {u["fid"]: u["side"] for u in units(rules)}
+    pool = sorted(((int(g["no"]), g["name"].replace(NBSP, " ")) for g in inventory["groups"]
+                   if g.get("dataPool", "Default") == "Default"))
+    seen: set[int] = set()
+    out = []
+    for rule in rules["groups"]:
+        fids = resolve_fixtures(rule.get("fixtures"), roles)
+        if rule.get("side"):
+            fids = [f for f in fids if side_of.get(f) == rule["side"]]
+        layout = rule.get("layout") or "lin"
+        if "new" in rule:
+            have = [no for no, name in pool if name == rule["new"]]
+            no = have[0] if have else int(rule["pool_no"])
+            if not have and any(n == no for n, _ in pool):
+                raise SystemExit(f"new group {rule['new']!r}: pool number {no} is taken")
+            seen.add(no)
+            out.append({"no": no, "name": rule["new"], "new": not have, "rule": f"new: {rule['new']}",
+                        "layout": layout, "cells": group_cells(rules, fids, layout)})
+            continue
+        for no, name in pool:
+            if no in seen or not re.fullmatch(rule["match"], name):
+                continue
+            seen.add(no)
+            out.append({"no": no, "name": name, "new": False, "rule": rule["match"],
+                        "layout": layout if fids else "empty", "cells": group_cells(rules, fids, layout)})
+    left = [{"no": no, "name": name} for no, name in pool if no not in seen]
+    return out, left
+
+
+def lin_order_check(rules: dict) -> list[str]:
+    """Roles whose lin_order in the rules differs from the computed column order."""
+    msgs = []
+    for role, r in rules["roles"].items():
+        if isinstance(r.get("lin_order"), list):
+            got = []
+            for c in group_cells(rules, resolve_fixtures(f"role:{role}", rules["roles"]), "lin"):
+                if c["fid"] not in got:
+                    got.append(c["fid"])
+            if got != [int(f) for f in r["lin_order"]]:
+                msgs.append(f"{role}: lin_order {r['lin_order']} but column order gives {got}")
+    return msgs
+
+
 def lua_str(s: str) -> str:
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -201,6 +318,19 @@ def lua_layouts(rules: dict, rules_path: str) -> str:
     return "\n".join(lines)
 
 
+def lua_groups(rules: dict, inventory: dict, rules_path: str, inv_path: str) -> str:
+    targets, _ = group_targets(rules, inventory)
+    lines = [f"-- BEGIN GENERATED: groups (tools/rig.py lua {rules_path} --inventory {Path(inv_path).name})",
+             "-- Per group: pool number and name (NBSP read as a space) as in the inventory; cells = {id, x, y}.",
+             "local GROUP_TARGETS = {"]
+    for t in targets:
+        cells = ", ".join(f"{{ {lua_str(c['id'])}, {c['x']}, {c['y']} }}" for c in t["cells"])
+        lines.append(f"  {{ no = {t['no']}, name = {lua_str(t['name'])}{', new = true' if t['new'] else ''}, "
+                     f"layout = {lua_str(t['layout'])}, cells = {{ {cells} }} }},  -- rule {t['rule']}")
+    lines += ["}", "-- END GENERATED: groups"]
+    return "\n".join(lines)
+
+
 def write_block(path: Path, name: str, block: str) -> None:
     text = path.read_text(encoding="utf-8")
     pat = re.compile(rf"-- BEGIN GENERATED: {name}.*?-- END GENERATED: {name}", re.S)
@@ -211,11 +341,13 @@ def write_block(path: Path, name: str, block: str) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("what", choices=["units", "positions", "layouts", "lua"])
+    ap.add_argument("what", choices=["units", "positions", "layouts", "groups", "lua"])
     ap.add_argument("rules")
+    ap.add_argument("--inventory", metavar="JSON", help="WOT_Inventory report (.json or .json.gz) for the group names")
     ap.add_argument("--write", metavar="PLUGIN", help="with lua: replace the GENERATED block in this file")
     a = ap.parse_args()
     rules = load(a.rules)
+    inv = load_inventory(a.inventory) if a.inventory else None
 
     if a.what == "units":
         for u in units(rules):
@@ -229,6 +361,17 @@ def main() -> int:
         for t in objects3d(rules):
             print(f"object {t['name']!r} ({t['what']}{', optional' if t['optional'] else ''}): "
                   + ", ".join(f"{k} {t[k]:g}" for k in OBJ_KEYS if k in t))
+    elif a.what == "groups":
+        if inv is None:
+            raise SystemExit("groups needs --inventory")
+        targets, left = group_targets(rules, inv)
+        for msg in lin_order_check(rules):
+            print("WARNING", msg)
+        for t in targets:
+            cells = " ".join(f"{c['id']}@{c['x']}/{c['y']}" for c in t["cells"]) or "(empty)"
+            print(f"Group {t['no']:>3} {t['name']!r:18} {'NEW ' if t['new'] else ''}{t['layout']:5} "
+                  f"[{t['rule']}] {len(t['cells'])} cells: {cells}")
+        print("left alone: " + ", ".join(f"{g['no']} {g['name']}" for g in left))
     elif a.what == "layouts":
         for t in layout_targets(rules):
             print(f"Layout {t['layout']:>2} {t['name']:8} {t['id']:6} x {t['x']:5} y {t['y']:5}  {t['w']} x {t['h']}"
@@ -237,6 +380,10 @@ def main() -> int:
         blocks = {"positions": lua_positions(rules, a.rules), "objects": lua_objects(rules, a.rules)}
         if rules.get("layout_view"):
             blocks["layouts"] = lua_layouts(rules, a.rules)
+        if inv is not None:
+            blocks["groups"] = lua_groups(rules, inv, a.rules, a.inventory)
+        else:
+            print("note: no --inventory, so the groups block is left as it is", file=sys.stderr)
         for name, block in blocks.items():
             if a.write:
                 write_block(Path(a.write), name, block)

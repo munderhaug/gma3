@@ -67,6 +67,8 @@ Base show: `WOT_CLEANUP2.show` (grandMA3 2.5). Work in onPC on a copy. Save befo
 ### 2.3 Groups
 Keep every group number and name. Order units by stage position, never by FID: LIN is one row in X order, and XY/SYM/GRID are X × Y grids with the rows LX / riser / floor (`rig.md`, `rules.yaml`).
 
+`WOT_Tools groups` builds all of these from the rules (dry run 2026-12-03 01:50: every target selection read back as planned). `groups apply` ticks the lines below.
+
 - [ ] **WASH:** add 101 and 108 at the ends of every WASH group. WASH FLOOR stays empty.
 - [ ] **SPOT:** all layouts = 201–206 by position (LIN: 203, 201, 204, 206, 202, 205). SPOT FLOOR = all, SPOT LX empty. This also fixes the stale SPOT LX/FLOOR groups.
 - [ ] **STROBE:** all layouts and STROBE FLOOR = 301–306 by position (LIN: 301, 304, 302, 306, 305, 303). STROBE LX empty.

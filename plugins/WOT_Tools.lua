@@ -1,4 +1,4 @@
--- WOT_Tools.lua  (grandMA3 onPC 2.5.1.1)  v0.3.0
+-- WOT_Tools.lua  (grandMA3 onPC 2.5.1.1)  v0.3.1
 --
 -- One plugin for the WOT show tools. The plugin argument picks the tool, so a new tool
 -- only needs a file update and ReloadAllPlugins, not a new import into the plugin pool:
@@ -13,7 +13,14 @@
 --                                           then moves and sizes the elements, under one undo (asks first)
 --   Plugin "WOT_Tools" "layouts dump"       read only: every layout element with all its properties,
 --                                           and the Plugin pool
+--   Plugin "WOT_Tools" "groups"             dry run: each group's content and grid vs the rules; builds
+--                                           each target selection in the programmer and reads it back
+--   Plugin "WOT_Tools" "groups apply"       stores the groups (Store Group <no> /Overwrite) under one
+--                                           undo (asks first), checking each one as it goes
 --   Plugin "WOT_Tools" "stored"             read only: fixtures with stored values per cue part
+--   Plugin "WOT_Tools" "gridprobe"          discovery for the group builder: where the Grid keyword and
+--                                           part addresses put fixtures in the selection grid
+--                                           (changes only the selection, clears it at the end)
 --
 -- Rules (CLAUDE.md): dry run by default; changes run under one undo, so one oops reverts
 -- the run; every run writes gma3_library/ma3-show-tools/WOT_tools_<tool>_<stamp>.json.
@@ -27,7 +34,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.3.0"
+local VERSION = "0.4.2"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -258,6 +265,57 @@ local LAYOUT_TARGETS = {
 }
 -- END GENERATED: layouts
 
+-- BEGIN GENERATED: groups (tools/rig.py lua venues/stavanger/rules.yaml --inventory WOT_inventory_20261203_001235.json.gz)
+-- Per group: pool number and name (NBSP read as a space) as in the inventory; cells = {id, x, y}.
+local GROUP_TARGETS = {
+  { no = 1, name = "WASH LIN", layout = "lin", cells = { { "101", 0, 0 }, { "102", 1, 0 }, { "103", 2, 0 }, { "104", 3, 0 }, { "105", 4, 0 }, { "106", 5, 0 }, { "107", 6, 0 }, { "108", 7, 0 } } },  -- rule WASH LIN
+  { no = 2, name = "WASH GRID", layout = "grid", cells = { { "101", 0, 0 }, { "102", 1, 0 }, { "103", 2, 0 }, { "104", 3, 0 }, { "105", 4, 0 }, { "106", 5, 0 }, { "107", 6, 0 }, { "108", 7, 0 } } },  -- rule WASH (GRID|XY)
+  { no = 19, name = "WASH XY", layout = "grid", cells = { { "101", 0, 0 }, { "102", 1, 0 }, { "103", 2, 0 }, { "104", 3, 0 }, { "105", 4, 0 }, { "106", 5, 0 }, { "107", 6, 0 }, { "108", 7, 0 } } },  -- rule WASH (GRID|XY)
+  { no = 20, name = "WASH SYM", layout = "sym", cells = { { "104", 0, 0 }, { "103", 1, 0 }, { "102", 2, 0 }, { "101", 3, 0 }, { "108", 4, 0 }, { "107", 5, 0 }, { "106", 6, 0 }, { "105", 7, 0 } } },  -- rule WASH SYM
+  { no = 55, name = "WASH LX", layout = "lin", cells = { { "101", 0, 0 }, { "102", 1, 0 }, { "103", 2, 0 }, { "104", 3, 0 }, { "105", 4, 0 }, { "106", 5, 0 }, { "107", 6, 0 }, { "108", 7, 0 } } },  -- rule WASH LX
+  { no = 37, name = "WASH LEFT", layout = "lin", cells = { { "101", 0, 0 }, { "102", 1, 0 }, { "103", 2, 0 }, { "104", 3, 0 } } },  -- rule WASH LEFT
+  { no = 38, name = "WASH RIGHT", layout = "lin", cells = { { "105", 0, 0 }, { "106", 1, 0 }, { "107", 2, 0 }, { "108", 3, 0 } } },  -- rule WASH RIGHT
+  { no = 56, name = "WASH FLOOR", layout = "empty", cells = {  } },  -- rule WASH FLOOR
+  { no = 3, name = "SPOT LIN", layout = "lin", cells = { { "203", 0, 0 }, { "201", 1, 0 }, { "204", 2, 0 }, { "206", 3, 0 }, { "202", 4, 0 }, { "205", 5, 0 } } },  -- rule SPOT LIN
+  { no = 4, name = "SPOT GRID", layout = "grid", cells = { { "203", 0, 1 }, { "201", 1, 0 }, { "204", 2, 1 }, { "206", 3, 1 }, { "202", 4, 0 }, { "205", 5, 1 } } },  -- rule SPOT (GRID|XY)
+  { no = 21, name = "SPOT XY", layout = "grid", cells = { { "203", 0, 1 }, { "201", 1, 0 }, { "204", 2, 1 }, { "206", 3, 1 }, { "202", 4, 0 }, { "205", 5, 1 } } },  -- rule SPOT (GRID|XY)
+  { no = 22, name = "SPOT SYM", layout = "sym", cells = { { "204", 0, 0 }, { "201", 1, 0 }, { "203", 2, 0 }, { "205", 3, 0 }, { "202", 4, 0 }, { "206", 5, 0 } } },  -- rule SPOT SYM
+  { no = 39, name = "SPOT LEFT", layout = "lin", cells = { { "203", 0, 0 }, { "201", 1, 0 } } },  -- rule SPOT LEFT
+  { no = 40, name = "SPOT RIGHT", layout = "lin", cells = { { "202", 0, 0 }, { "205", 1, 0 } } },  -- rule SPOT RIGHT
+  { no = 58, name = "SPOT FLOOR", layout = "lin", cells = { { "203", 0, 0 }, { "201", 1, 0 }, { "204", 2, 0 }, { "206", 3, 0 }, { "202", 4, 0 }, { "205", 5, 0 } } },  -- rule SPOT FLOOR
+  { no = 57, name = "SPOT LX", layout = "empty", cells = {  } },  -- rule SPOT LX
+  { no = 9, name = "STROBE LIN", layout = "lin", cells = { { "301.1", 0, 0 }, { "304.1", 1, 0 }, { "302.1", 2, 0 }, { "306.1", 3, 0 }, { "305.1", 4, 0 }, { "303.1", 5, 0 } } },  -- rule STROBE LIN
+  { no = 10, name = "STROBE GRID", layout = "grid", cells = { { "301.1", 0, 0 }, { "304.1", 1, 1 }, { "302.1", 2, 0 }, { "306.1", 3, 0 }, { "305.1", 4, 1 }, { "303.1", 5, 0 } } },  -- rule STROBE (GRID|XY|SYM)
+  { no = 27, name = "STROBE XY", layout = "grid", cells = { { "301.1", 0, 0 }, { "304.1", 1, 1 }, { "302.1", 2, 0 }, { "306.1", 3, 0 }, { "305.1", 4, 1 }, { "303.1", 5, 0 } } },  -- rule STROBE (GRID|XY|SYM)
+  { no = 28, name = "STROBE SYM", layout = "grid", cells = { { "301.1", 0, 0 }, { "304.1", 1, 1 }, { "302.1", 2, 0 }, { "306.1", 3, 0 }, { "305.1", 4, 1 }, { "303.1", 5, 0 } } },  -- rule STROBE (GRID|XY|SYM)
+  { no = 45, name = "STROBE LEFT", layout = "lin", cells = { { "301.1", 0, 0 }, { "304.1", 1, 0 } } },  -- rule STROBE LEFT
+  { no = 46, name = "STROBE RIGHT", layout = "lin", cells = { { "305.1", 0, 0 }, { "303.1", 1, 0 } } },  -- rule STROBE RIGHT
+  { no = 64, name = "STROBE FLOOR", layout = "lin", cells = { { "301.1", 0, 0 }, { "304.1", 1, 0 }, { "302.1", 2, 0 }, { "306.1", 3, 0 }, { "305.1", 4, 0 }, { "303.1", 5, 0 } } },  -- rule STROBE FLOOR
+  { no = 63, name = "STROBE LX", layout = "empty", cells = {  } },  -- rule STROBE LX
+  { no = 11, name = "BLINDER LIN", layout = "lin", cells = { { "401", 0, 0 }, { "401.1", 0, 0 }, { "401.2", 0, 0 }, { "405", 1, 0 }, { "405.1", 1, 0 }, { "405.2", 1, 0 }, { "409", 2, 0 }, { "409.1", 2, 0 }, { "409.2", 2, 0 }, { "402", 3, 0 }, { "402.1", 3, 0 }, { "402.2", 3, 0 }, { "406", 4, 0 }, { "406.1", 4, 0 }, { "406.2", 4, 0 }, { "410", 5, 0 }, { "410.1", 5, 0 }, { "410.2", 5, 0 }, { "403", 6, 0 }, { "403.1", 6, 0 }, { "403.2", 6, 0 }, { "407", 7, 0 }, { "407.1", 7, 0 }, { "407.2", 7, 0 }, { "411", 8, 0 }, { "411.1", 8, 0 }, { "411.2", 8, 0 }, { "404", 9, 0 }, { "404.1", 9, 0 }, { "404.2", 9, 0 }, { "408", 10, 0 }, { "408.1", 10, 0 }, { "408.2", 10, 0 }, { "412", 11, 0 }, { "412.1", 11, 0 }, { "412.2", 11, 0 } } },  -- rule BLINDER LIN
+  { no = 12, name = "BLINDER GRID", layout = "grid", cells = { { "401", 0, 0 }, { "401.1", 0, 0 }, { "401.2", 0, 0 }, { "405", 0, 1 }, { "405.1", 0, 1 }, { "405.2", 0, 1 }, { "409", 0, 2 }, { "409.1", 0, 2 }, { "409.2", 0, 2 }, { "402", 1, 0 }, { "402.1", 1, 0 }, { "402.2", 1, 0 }, { "406", 1, 1 }, { "406.1", 1, 1 }, { "406.2", 1, 1 }, { "410", 1, 2 }, { "410.1", 1, 2 }, { "410.2", 1, 2 }, { "403", 2, 0 }, { "403.1", 2, 0 }, { "403.2", 2, 0 }, { "407", 2, 1 }, { "407.1", 2, 1 }, { "407.2", 2, 1 }, { "411", 2, 2 }, { "411.1", 2, 2 }, { "411.2", 2, 2 }, { "404", 3, 0 }, { "404.1", 3, 0 }, { "404.2", 3, 0 }, { "408", 3, 1 }, { "408.1", 3, 1 }, { "408.2", 3, 1 }, { "412", 3, 2 }, { "412.1", 3, 2 }, { "412.2", 3, 2 } } },  -- rule BLINDER (GRID|XY|SYM)
+  { no = 29, name = "BLINDER XY", layout = "grid", cells = { { "401", 0, 0 }, { "401.1", 0, 0 }, { "401.2", 0, 0 }, { "405", 0, 1 }, { "405.1", 0, 1 }, { "405.2", 0, 1 }, { "409", 0, 2 }, { "409.1", 0, 2 }, { "409.2", 0, 2 }, { "402", 1, 0 }, { "402.1", 1, 0 }, { "402.2", 1, 0 }, { "406", 1, 1 }, { "406.1", 1, 1 }, { "406.2", 1, 1 }, { "410", 1, 2 }, { "410.1", 1, 2 }, { "410.2", 1, 2 }, { "403", 2, 0 }, { "403.1", 2, 0 }, { "403.2", 2, 0 }, { "407", 2, 1 }, { "407.1", 2, 1 }, { "407.2", 2, 1 }, { "411", 2, 2 }, { "411.1", 2, 2 }, { "411.2", 2, 2 }, { "404", 3, 0 }, { "404.1", 3, 0 }, { "404.2", 3, 0 }, { "408", 3, 1 }, { "408.1", 3, 1 }, { "408.2", 3, 1 }, { "412", 3, 2 }, { "412.1", 3, 2 }, { "412.2", 3, 2 } } },  -- rule BLINDER (GRID|XY|SYM)
+  { no = 30, name = "BLINDER SYM", layout = "grid", cells = { { "401", 0, 0 }, { "401.1", 0, 0 }, { "401.2", 0, 0 }, { "405", 0, 1 }, { "405.1", 0, 1 }, { "405.2", 0, 1 }, { "409", 0, 2 }, { "409.1", 0, 2 }, { "409.2", 0, 2 }, { "402", 1, 0 }, { "402.1", 1, 0 }, { "402.2", 1, 0 }, { "406", 1, 1 }, { "406.1", 1, 1 }, { "406.2", 1, 1 }, { "410", 1, 2 }, { "410.1", 1, 2 }, { "410.2", 1, 2 }, { "403", 2, 0 }, { "403.1", 2, 0 }, { "403.2", 2, 0 }, { "407", 2, 1 }, { "407.1", 2, 1 }, { "407.2", 2, 1 }, { "411", 2, 2 }, { "411.1", 2, 2 }, { "411.2", 2, 2 }, { "404", 3, 0 }, { "404.1", 3, 0 }, { "404.2", 3, 0 }, { "408", 3, 1 }, { "408.1", 3, 1 }, { "408.2", 3, 1 }, { "412", 3, 2 }, { "412.1", 3, 2 }, { "412.2", 3, 2 } } },  -- rule BLINDER (GRID|XY|SYM)
+  { no = 47, name = "BLINDER LEFT", layout = "grid", cells = { { "401", 0, 0 }, { "401.1", 0, 0 }, { "401.2", 0, 0 }, { "405", 0, 1 }, { "405.1", 0, 1 }, { "405.2", 0, 1 }, { "409", 0, 2 }, { "409.1", 0, 2 }, { "409.2", 0, 2 }, { "402", 1, 0 }, { "402.1", 1, 0 }, { "402.2", 1, 0 }, { "406", 1, 1 }, { "406.1", 1, 1 }, { "406.2", 1, 1 }, { "410", 1, 2 }, { "410.1", 1, 2 }, { "410.2", 1, 2 } } },  -- rule BLINDER LEFT
+  { no = 48, name = "BLINDER RIGHT", layout = "grid", cells = { { "403", 0, 0 }, { "403.1", 0, 0 }, { "403.2", 0, 0 }, { "407", 0, 1 }, { "407.1", 0, 1 }, { "407.2", 0, 1 }, { "411", 0, 2 }, { "411.1", 0, 2 }, { "411.2", 0, 2 }, { "404", 1, 0 }, { "404.1", 1, 0 }, { "404.2", 1, 0 }, { "408", 1, 1 }, { "408.1", 1, 1 }, { "408.2", 1, 1 }, { "412", 1, 2 }, { "412.1", 1, 2 }, { "412.2", 1, 2 } } },  -- rule BLINDER RIGHT
+  { no = 65, name = "BLINDER LX", layout = "lin", cells = { { "401", 0, 0 }, { "401.1", 0, 0 }, { "401.2", 0, 0 }, { "402", 1, 0 }, { "402.1", 1, 0 }, { "402.2", 1, 0 }, { "403", 2, 0 }, { "403.1", 2, 0 }, { "403.2", 2, 0 }, { "404", 3, 0 }, { "404.1", 3, 0 }, { "404.2", 3, 0 } } },  -- rule BLINDER LX
+  { no = 66, name = "BLINDER FLOOR", layout = "grid", cells = { { "405", 0, 0 }, { "405.1", 0, 0 }, { "405.2", 0, 0 }, { "409", 0, 1 }, { "409.1", 0, 1 }, { "409.2", 0, 1 }, { "406", 1, 0 }, { "406.1", 1, 0 }, { "406.2", 1, 0 }, { "410", 1, 1 }, { "410.1", 1, 1 }, { "410.2", 1, 1 }, { "407", 2, 0 }, { "407.1", 2, 0 }, { "407.2", 2, 0 }, { "411", 2, 1 }, { "411.1", 2, 1 }, { "411.2", 2, 1 }, { "408", 3, 0 }, { "408.1", 3, 0 }, { "408.2", 3, 0 }, { "412", 3, 1 }, { "412.1", 3, 1 }, { "412.2", 3, 1 } } },  -- rule BLINDER FLOOR
+  { no = 7, name = "PLATE LIN", layout = "lin", cells = { { "401", 0, 0 }, { "401.1", 0, 0 }, { "401.2", 0, 0 }, { "405", 1, 0 }, { "405.1", 1, 0 }, { "405.2", 1, 0 }, { "409", 2, 0 }, { "409.1", 2, 0 }, { "409.2", 2, 0 }, { "402", 3, 0 }, { "402.1", 3, 0 }, { "402.2", 3, 0 }, { "406", 4, 0 }, { "406.1", 4, 0 }, { "406.2", 4, 0 }, { "410", 5, 0 }, { "410.1", 5, 0 }, { "410.2", 5, 0 }, { "403", 6, 0 }, { "403.1", 6, 0 }, { "403.2", 6, 0 }, { "407", 7, 0 }, { "407.1", 7, 0 }, { "407.2", 7, 0 }, { "411", 8, 0 }, { "411.1", 8, 0 }, { "411.2", 8, 0 }, { "404", 9, 0 }, { "404.1", 9, 0 }, { "404.2", 9, 0 }, { "408", 10, 0 }, { "408.1", 10, 0 }, { "408.2", 10, 0 }, { "412", 11, 0 }, { "412.1", 11, 0 }, { "412.2", 11, 0 } } },  -- rule PLATE LIN
+  { no = 43, name = "PLATE LEFT", layout = "grid", cells = { { "401", 0, 0 }, { "401.1", 0, 0 }, { "401.2", 0, 0 }, { "405", 0, 1 }, { "405.1", 0, 1 }, { "405.2", 0, 1 }, { "409", 0, 2 }, { "409.1", 0, 2 }, { "409.2", 0, 2 }, { "402", 1, 0 }, { "402.1", 1, 0 }, { "402.2", 1, 0 }, { "406", 1, 1 }, { "406.1", 1, 1 }, { "406.2", 1, 1 }, { "410", 1, 2 }, { "410.1", 1, 2 }, { "410.2", 1, 2 } } },  -- rule PLATE LEFT
+  { no = 44, name = "PLATE RIGHT", layout = "grid", cells = { { "403", 0, 0 }, { "403.1", 0, 0 }, { "403.2", 0, 0 }, { "407", 0, 1 }, { "407.1", 0, 1 }, { "407.2", 0, 1 }, { "411", 0, 2 }, { "411.1", 0, 2 }, { "411.2", 0, 2 }, { "404", 1, 0 }, { "404.1", 1, 0 }, { "404.2", 1, 0 }, { "408", 1, 1 }, { "408.1", 1, 1 }, { "408.2", 1, 1 }, { "412", 1, 2 }, { "412.1", 1, 2 }, { "412.2", 1, 2 } } },  -- rule PLATE RIGHT
+  { no = 61, name = "PLATE LX", layout = "lin", cells = { { "401", 0, 0 }, { "401.1", 0, 0 }, { "401.2", 0, 0 }, { "402", 1, 0 }, { "402.1", 1, 0 }, { "402.2", 1, 0 }, { "403", 2, 0 }, { "403.1", 2, 0 }, { "403.2", 2, 0 }, { "404", 3, 0 }, { "404.1", 3, 0 }, { "404.2", 3, 0 } } },  -- rule PLATE LX
+  { no = 62, name = "PLATE FLOOR", layout = "grid", cells = { { "405", 0, 0 }, { "405.1", 0, 0 }, { "405.2", 0, 0 }, { "409", 0, 1 }, { "409.1", 0, 1 }, { "409.2", 0, 1 }, { "406", 1, 0 }, { "406.1", 1, 0 }, { "406.2", 1, 0 }, { "410", 1, 1 }, { "410.1", 1, 1 }, { "410.2", 1, 1 }, { "407", 2, 0 }, { "407.1", 2, 0 }, { "407.2", 2, 0 }, { "411", 2, 1 }, { "411.1", 2, 1 }, { "411.2", 2, 1 }, { "408", 3, 0 }, { "408.1", 3, 0 }, { "408.2", 3, 0 }, { "412", 3, 1 }, { "412.1", 3, 1 }, { "412.2", 3, 1 } } },  -- rule PLATE FLOOR
+  { no = 8, name = "PLATE GRID", layout = "grid", cells = { { "401", 0, 0 }, { "401.1", 0, 0 }, { "401.2", 0, 0 }, { "405", 0, 1 }, { "405.1", 0, 1 }, { "405.2", 0, 1 }, { "409", 0, 2 }, { "409.1", 0, 2 }, { "409.2", 0, 2 }, { "402", 1, 0 }, { "402.1", 1, 0 }, { "402.2", 1, 0 }, { "406", 1, 1 }, { "406.1", 1, 1 }, { "406.2", 1, 1 }, { "410", 1, 2 }, { "410.1", 1, 2 }, { "410.2", 1, 2 }, { "403", 2, 0 }, { "403.1", 2, 0 }, { "403.2", 2, 0 }, { "407", 2, 1 }, { "407.1", 2, 1 }, { "407.2", 2, 1 }, { "411", 2, 2 }, { "411.1", 2, 2 }, { "411.2", 2, 2 }, { "404", 3, 0 }, { "404.1", 3, 0 }, { "404.2", 3, 0 }, { "408", 3, 1 }, { "408.1", 3, 1 }, { "408.2", 3, 1 }, { "412", 3, 2 }, { "412.1", 3, 2 }, { "412.2", 3, 2 } } },  -- rule PLATE .*
+  { no = 25, name = "PLATE XY", layout = "grid", cells = { { "401", 0, 0 }, { "401.1", 0, 0 }, { "401.2", 0, 0 }, { "405", 0, 1 }, { "405.1", 0, 1 }, { "405.2", 0, 1 }, { "409", 0, 2 }, { "409.1", 0, 2 }, { "409.2", 0, 2 }, { "402", 1, 0 }, { "402.1", 1, 0 }, { "402.2", 1, 0 }, { "406", 1, 1 }, { "406.1", 1, 1 }, { "406.2", 1, 1 }, { "410", 1, 2 }, { "410.1", 1, 2 }, { "410.2", 1, 2 }, { "403", 2, 0 }, { "403.1", 2, 0 }, { "403.2", 2, 0 }, { "407", 2, 1 }, { "407.1", 2, 1 }, { "407.2", 2, 1 }, { "411", 2, 2 }, { "411.1", 2, 2 }, { "411.2", 2, 2 }, { "404", 3, 0 }, { "404.1", 3, 0 }, { "404.2", 3, 0 }, { "408", 3, 1 }, { "408.1", 3, 1 }, { "408.2", 3, 1 }, { "412", 3, 2 }, { "412.1", 3, 2 }, { "412.2", 3, 2 } } },  -- rule PLATE .*
+  { no = 26, name = "PLATE SYM", layout = "grid", cells = { { "401", 0, 0 }, { "401.1", 0, 0 }, { "401.2", 0, 0 }, { "405", 0, 1 }, { "405.1", 0, 1 }, { "405.2", 0, 1 }, { "409", 0, 2 }, { "409.1", 0, 2 }, { "409.2", 0, 2 }, { "402", 1, 0 }, { "402.1", 1, 0 }, { "402.2", 1, 0 }, { "406", 1, 1 }, { "406.1", 1, 1 }, { "406.2", 1, 1 }, { "410", 1, 2 }, { "410.1", 1, 2 }, { "410.2", 1, 2 }, { "403", 2, 0 }, { "403.1", 2, 0 }, { "403.2", 2, 0 }, { "407", 2, 1 }, { "407.1", 2, 1 }, { "407.2", 2, 1 }, { "411", 2, 2 }, { "411.1", 2, 2 }, { "411.2", 2, 2 }, { "404", 3, 0 }, { "404.1", 3, 0 }, { "404.2", 3, 0 }, { "408", 3, 1 }, { "408.1", 3, 1 }, { "408.2", 3, 1 }, { "412", 3, 2 }, { "412.1", 3, 2 }, { "412.2", 3, 2 } } },  -- rule PLATE .*
+  { no = 126, name = "COLOR 1", layout = "lin", cells = { { "101", 0, 0 }, { "401", 1, 0 }, { "401.1", 1, 0 }, { "401.2", 1, 0 }, { "405", 2, 0 }, { "405.1", 2, 0 }, { "405.2", 2, 0 }, { "409", 3, 0 }, { "409.1", 3, 0 }, { "409.2", 3, 0 }, { "102", 4, 0 }, { "103", 5, 0 }, { "402", 6, 0 }, { "402.1", 6, 0 }, { "402.2", 6, 0 }, { "406", 7, 0 }, { "406.1", 7, 0 }, { "406.2", 7, 0 }, { "410", 8, 0 }, { "410.1", 8, 0 }, { "410.2", 8, 0 }, { "104", 9, 0 }, { "105", 10, 0 }, { "403", 11, 0 }, { "403.1", 11, 0 }, { "403.2", 11, 0 }, { "407", 12, 0 }, { "407.1", 12, 0 }, { "407.2", 12, 0 }, { "411", 13, 0 }, { "411.1", 13, 0 }, { "411.2", 13, 0 }, { "106", 14, 0 }, { "107", 15, 0 }, { "404", 16, 0 }, { "404.1", 16, 0 }, { "404.2", 16, 0 }, { "408", 17, 0 }, { "408.1", 17, 0 }, { "408.2", 17, 0 }, { "412", 18, 0 }, { "412.1", 18, 0 }, { "412.2", 18, 0 }, { "108", 19, 0 } } },  -- rule COLOR 1|row1
+  { no = 144, name = "row1", layout = "lin", cells = { { "101", 0, 0 }, { "401", 1, 0 }, { "401.1", 1, 0 }, { "401.2", 1, 0 }, { "405", 2, 0 }, { "405.1", 2, 0 }, { "405.2", 2, 0 }, { "409", 3, 0 }, { "409.1", 3, 0 }, { "409.2", 3, 0 }, { "102", 4, 0 }, { "103", 5, 0 }, { "402", 6, 0 }, { "402.1", 6, 0 }, { "402.2", 6, 0 }, { "406", 7, 0 }, { "406.1", 7, 0 }, { "406.2", 7, 0 }, { "410", 8, 0 }, { "410.1", 8, 0 }, { "410.2", 8, 0 }, { "104", 9, 0 }, { "105", 10, 0 }, { "403", 11, 0 }, { "403.1", 11, 0 }, { "403.2", 11, 0 }, { "407", 12, 0 }, { "407.1", 12, 0 }, { "407.2", 12, 0 }, { "411", 13, 0 }, { "411.1", 13, 0 }, { "411.2", 13, 0 }, { "106", 14, 0 }, { "107", 15, 0 }, { "404", 16, 0 }, { "404.1", 16, 0 }, { "404.2", 16, 0 }, { "408", 17, 0 }, { "408.1", 17, 0 }, { "408.2", 17, 0 }, { "412", 18, 0 }, { "412.1", 18, 0 }, { "412.2", 18, 0 }, { "108", 19, 0 } } },  -- rule COLOR 1|row1
+  { no = 127, name = "COLOR 2", layout = "lin", cells = { { "203", 0, 0 }, { "201", 1, 0 }, { "204", 2, 0 }, { "206", 3, 0 }, { "202", 4, 0 }, { "205", 5, 0 } } },  -- rule COLOR 2|row2
+  { no = 145, name = "row2", layout = "lin", cells = { { "203", 0, 0 }, { "201", 1, 0 }, { "204", 2, 0 }, { "206", 3, 0 }, { "202", 4, 0 }, { "205", 5, 0 } } },  -- rule COLOR 2|row2
+  { no = 67, name = "STROBE ALL", new = true, layout = "grid", cells = { { "301.1", 0, 1 }, { "401", 1, 0 }, { "401.1", 1, 0 }, { "401.2", 1, 0 }, { "405", 1, 1 }, { "405.1", 1, 1 }, { "405.2", 1, 1 }, { "409", 1, 2 }, { "409.1", 1, 2 }, { "409.2", 1, 2 }, { "304.1", 2, 2 }, { "402", 3, 0 }, { "402.1", 3, 0 }, { "402.2", 3, 0 }, { "406", 3, 1 }, { "406.1", 3, 1 }, { "406.2", 3, 1 }, { "410", 3, 2 }, { "410.1", 3, 2 }, { "410.2", 3, 2 }, { "302.1", 4, 1 }, { "306.1", 5, 1 }, { "403", 6, 0 }, { "403.1", 6, 0 }, { "403.2", 6, 0 }, { "407", 6, 1 }, { "407.1", 6, 1 }, { "407.2", 6, 1 }, { "411", 6, 2 }, { "411.1", 6, 2 }, { "411.2", 6, 2 }, { "305.1", 7, 2 }, { "404", 8, 0 }, { "404.1", 8, 0 }, { "404.2", 8, 0 }, { "408", 8, 1 }, { "408.1", 8, 1 }, { "408.2", 8, 1 }, { "412", 8, 2 }, { "412.1", 8, 2 }, { "412.2", 8, 2 }, { "303.1", 9, 1 } } },  -- rule new: STROBE ALL
+}
+-- END GENERATED: groups
+
 -- Position and rotation (fixtures and objects); objects can also set their scale.
 local PROPS = {
   { key = "x",  prop = "PosX", read = "POSX", tol = 0.005, fmt = "%.3f" },
@@ -371,8 +429,15 @@ local function allProps(h, names)
   return out
 end
 
+-- Selection-only tools put their selection changes in one oops entry (CreateUndo), so Oops
+-- doesn't have to step back through hundreds of selections (Oops also undoes fixture selections
+-- when the user profile's "Oops Selection" is on; manual 2.5, keyword_oops.html).
+local SELECTION_UNDO = nil
+local OPEN_UNDO = nil          -- an apply's undo, closed by main() if the tool fails half-way
+
 -- Cmd() treats its first argument as a format string, so escape '%'.
 local function run(command, undo)
+  undo = undo or SELECTION_UNDO
   local safe = command:gsub("%%", "%%%%")
   local ok, res
   if undo then ok, res = pcall(Cmd, safe, undo) else ok, res = pcall(Cmd, safe) end
@@ -1217,6 +1282,396 @@ local function toolLayouts(apply)
 end
 
 ------------------------------------------------------------------------------
+-- tool: groups (dry run: each group's current content vs its target, and each target selection
+-- built in the programmer and read back; "apply": stores them under one undo, asks first).
+-- Groups are found by name (NBSP read as a space); GROUP_TARGETS comes from tools/rig.py.
+-- A selection is built with "Grid x/y" (0-based cell for the next selected fixture) and
+-- "Fixture <id>" per cell; parts are <fid>.1 / <fid>.2 (verified with gridprobe, 2026-12-03).
+-- Changes the programmer selection and clears it at the end.
+------------------------------------------------------------------------------
+local NBSP = "\xC2\xA0"
+local function normName(s) return (tostring(s or ""):gsub(NBSP, " ")) end
+
+-- "304.1" for a part, "304" for a fixture (ToAddr gives "Fixture 304.1").
+local function subfixtureId(sf)
+  local a = addr(sf, false)
+  local id = a and a:match("^Fixture%s+([%d%.]+)$")
+  if id then return id end
+  local _, fid = fixtureOf(sf)
+  return tostring(fid or "?") .. " " .. tostring(str(sf.name))
+end
+
+local function cellKey(id, x, y, z)
+  local k = string.format("%s@%d/%d", id, x or -99, y or -99)
+  if z and z ~= 0 then k = k .. "/" .. z end
+  return k
+end
+
+-- The programmer selection as sorted cell keys ("304.1@2/0").
+local function selectionCells()
+  local keys = {}
+  local okF, idx, x, y, z = pcall(SelectionFirst)
+  local guard = 0
+  while okF and idx and guard < 2000 do
+    local okS, sf = pcall(GetSubfixture, idx)
+    keys[#keys + 1] = cellKey((okS and sf) and subfixtureId(sf) or ("?" .. tostring(idx)), x, y, z)
+    okF, idx, x, y, z = pcall(SelectionNext, idx)
+    guard = guard + 1
+  end
+  table.sort(keys)
+  return keys
+end
+
+-- Multiset difference: the keys of a that b doesn't have.
+local function minus(a, b)
+  local count, out = {}, {}
+  for _, k in ipairs(b) do count[k] = (count[k] or 0) + 1 end
+  for _, k in ipairs(a) do
+    if (count[k] or 0) > 0 then count[k] = count[k] - 1 else out[#out + 1] = k end
+  end
+  return out
+end
+
+local function targetKeys(t)
+  local out = {}
+  for _, c in ipairs(t.cells) do out[#out + 1] = cellKey(c[1], c[2], c[3]) end
+  table.sort(out)
+  return out
+end
+
+-- Commands that select a target: "Grid x/y" before every id, so parts land in their fixture's
+-- cell. (A "+" list of parts, "Fixture 301.1 + 304.1", is refused with "Object not found";
+-- single parts and "+" lists of fixtures work: groups dry run, 2026-12-03.)
+local function selectCommands(cells)
+  local cmds = {}
+  for _, c in ipairs(cells) do
+    cmds[#cmds + 1] = string.format("Grid %d/%d", c[2], c[3])
+    cmds[#cmds + 1] = "Fixture " .. c[1]
+  end
+  return cmds
+end
+
+-- Build a target's selection in the programmer and compare it with the target.
+local function buildSelection(t, undo)
+  run("ClearSelection", undo)
+  local cmds = selectCommands(t.cells)
+  local refused = {}
+  for _, c in ipairs(cmds) do
+    local res = run(c, undo)
+    if not isOk(res) then refused[#refused + 1] = c .. " -> " .. res end
+    breathe()
+  end
+  local have, want = selectionCells(), targetKeys(t)
+  local missing, extra = minus(want, have), minus(have, want)
+  return { commands = #cmds, refused = refused, missing = missing, extra = extra,
+           ok = (#refused == 0 and #missing == 0 and #extra == 0) }
+end
+
+local function groupsNow()
+  local okP, pool = pcall(function() return DataPool().Groups end)
+  local byName, byNo, dup = {}, {}, {}
+  for _, g in ipairs((okP and pool) and children(pool) or {}) do
+    local no, name = tonumber(get(g, "NO") or ""), normName(str(g.name))
+    if byName[name] then dup[name] = true else byName[name] = g end
+    if no then byNo[no] = g end
+  end
+  return byName, byNo, dup
+end
+
+local function groupCells(no, undo)
+  run("ClearSelection", undo)
+  run(string.format("Group %d", no), undo)
+  return selectionCells()
+end
+
+local GROUP_VOLATILE = { MEMORYFOOTPRINT = true }
+local function groupProps(g)
+  local p = allProps(g)
+  for k in pairs(GROUP_VOLATILE) do p[k] = nil end
+  return p
+end
+
+local function propChanges(a, b)
+  local out = {}
+  for k, v in pairs(a) do if b[k] ~= v then out[#out + 1] = string.format("%s: %s -> %s", k, v, tostring(b[k])) end end
+  for k, v in pairs(b) do if a[k] == nil then out[#out + 1] = string.format("%s: nil -> %s", k, v) end end
+  table.sort(out)
+  return out
+end
+
+local function selectionHasMatricks()
+  local okS, sel = pcall(Selection)
+  if not okS or not sel then return nil end
+  return get(sel, "HASANYMATRICKSDATA")
+end
+
+local function toolGroups(apply)
+  report.venue = VENUE
+  SELECTION_UNDO = CreateUndo("WOT groups check (selection only)")
+  local byName, byNo, dup = groupsNow()
+  local rows, H = {}, {}
+  local counts = { same = 0, change = 0, new = 0, empty = 0, skipped = 0, selectionOk = 0, selectionBad = 0 }
+  local targeted = {}
+
+  for _, t in ipairs(GROUP_TARGETS) do
+    local row = { no = t.no, name = t.name, layout = t.layout, new = t.new or nil, target = targetKeys(t) }
+    rows[#rows + 1] = row
+    local g = byName[t.name]
+    if dup[t.name] then
+      row.status, row.error = "skipped", "more than one group with this name"
+    elseif g then
+      local no = tonumber(get(g, "NO") or "") or t.no
+      if no ~= t.no then row.movedFrom, row.no = t.no, no end
+      targeted[row.no] = true
+      H[row] = g
+      row.before = groupCells(row.no)
+      row.missing, row.extra = minus(row.target, row.before), minus(row.before, row.target)
+      if #row.missing == 0 and #row.extra == 0 then row.status = "same"
+      elseif #t.cells == 0 then row.status = "empty"
+      else row.status = "change" end
+    elseif t.new then
+      if byNo[t.no] then
+        row.status, row.error = "skipped", "pool number taken by " .. normName(str(byNo[t.no].name))
+      else
+        row.status, row.missing, row.extra = "new", row.target, {}
+        targeted[t.no] = true
+      end
+    else
+      row.status, row.error = "skipped", "no group with this name"
+    end
+    counts[row.status] = (counts[row.status] or 0) + 1
+    if row.error then warn("Group %s %s: %s, left alone", tostring(t.no), t.name, row.error) end
+
+    -- Build the target selection and read it back (the programmer only).
+    if (row.status == "change" or row.status == "new") then
+      local check = buildSelection(t)
+      row.selectionCheck = check
+      if check.ok then counts.selectionOk = counts.selectionOk + 1
+      else
+        counts.selectionBad = counts.selectionBad + 1
+        warn("Group %d %s: the built selection differs from the target (missing %d, extra %d, refused %d)",
+          t.no, t.name, #check.missing, #check.extra, #check.refused)
+      end
+    end
+    note("Group %s %s: %s%s", tostring(row.no or t.no), t.name, row.status,
+      (row.status == "change" or row.status == "new") and string.format(" (%d cells; %d to add, %d to drop; selection %s)",
+        #t.cells, #row.missing, #row.extra, row.selectionCheck.ok and "OK" or "DIFFERS")
+      or (row.status == "empty" and string.format(" (drop all %d)", #row.before) or ""))
+    breathe()
+  end
+  report.rows = rows
+
+  report.leftAlone = {}
+  for no, g in pairs(byNo) do
+    if not targeted[no] then report.leftAlone[#report.leftAlone + 1] = string.format("%d %s", no, normName(str(g.name))) end
+  end
+  table.sort(report.leftAlone, function(a, b) return tonumber(a:match("^%d+")) < tonumber(b:match("^%d+")) end)
+  report.counts = counts
+  report.selectionMatricks = selectionHasMatricks()
+  run("ClearSelection")
+  pcall(CloseUndo, SELECTION_UNDO)
+  SELECTION_UNDO = nil
+  note("%d targets: %d same, %d to change, %d new, %d to empty, %d skipped; %d selections built as the target, %d differ; %d groups left alone",
+    #rows, counts.same, counts.change, counts.new, counts.empty, counts.skipped, counts.selectionOk, counts.selectionBad, #report.leftAlone)
+
+  if not apply then
+    note("dry run: no group stored. 'groups apply' stores them (Store Group <no> /Overwrite) under one undo.")
+    return
+  end
+  if counts.selectionBad > 0 then warn("not applying: %d selections differ from their targets", counts.selectionBad); return end
+  if report.selectionMatricks ~= "No" then
+    warn("not applying: the programmer selection has MAtricks data (%s); a store would keep it", tostring(report.selectionMatricks))
+    return
+  end
+  local todo = counts.change + counts.new + counts.empty
+  if todo == 0 then note("nothing to apply"); return end
+  local okC, yes = pcall(Confirm, "WOT_Tools: groups",
+    string.format("Store %d groups (%d new, %d emptied) from the rules (venue %s)?\nOne undo: one Oops reverts all of it.",
+      todo, counts.new, counts.empty, tostring(VENUE)))
+  if not (okC and yes == true) then report.cancelled = true; note("cancelled"); return end
+
+  local propsBefore = {}
+  for no, g in pairs(byNo) do propsBefore[no] = groupProps(g) end
+  OPEN_UNDO = CreateUndo("WOT groups " .. tostring(VENUE))
+  local undo = OPEN_UNDO
+  local stored, failed, stop = 0, 0, false
+  -- Order: groups that are empty now first (no cue plays them, so a store surprise costs nothing),
+  -- then the rest in rules order, then the new group, then the groups to empty.
+  local function rank(row)
+    if row.status == "empty" then return 3 end
+    if row.status == "new" then return 2 end
+    if row.before and #row.before == 0 then return 0 end
+    return 1
+  end
+  local order = {}
+  for i = 1, #rows do order[i] = i end
+  table.sort(order, function(a, b)
+    local ra, rb = rank(rows[a]), rank(rows[b])
+    if ra ~= rb then return ra < rb end
+    return a < b
+  end)
+  report.applyOrder = {}
+  for _, i in ipairs(order) do
+    local row, t = rows[i], GROUP_TARGETS[i]
+    if row.status == "change" or row.status == "new" or row.status == "empty" then
+      report.applyOrder[#report.applyOrder + 1] = string.format("%d %s", row.no or t.no, t.name)
+    end
+  end
+  for _, i in ipairs(order) do
+    local row, t = rows[i], GROUP_TARGETS[i]
+    if not stop and (row.status == "change" or row.status == "new" or row.status == "empty") then
+      local command
+      if row.status == "empty" then
+        run("ClearSelection", undo)
+        run(string.format("Group %d", row.no), undo)
+        command = string.format("Store Group %d /Remove", row.no)
+      else
+        local check = buildSelection(t, undo)
+        if not check.ok then
+          row.error, stop = "selection differs at apply time", true
+          warn("Group %d %s: the built selection differs from the target; stopped", row.no, t.name)
+        end
+        command = (row.status == "new") and string.format('Store Group %d "%s"', t.no, t.name)
+                  or string.format("Store Group %d /Overwrite", row.no)
+      end
+      if not stop then
+        row.command = command
+        row.result = run(command, undo)
+        stored = stored + 1
+        local _, nowByNo = groupsNow()
+        local g = nowByNo[row.no or t.no]
+        row.after = groupCells(row.no or t.no, undo)
+        row.afterMissing, row.afterExtra = minus(row.target, row.after), minus(row.after, row.target)
+        if g then
+          row.propChanges = propChanges(propsBefore[row.no or t.no] or {}, groupProps(g))
+          row.nameAfter = normName(str(g.name))
+        end
+        local okRow = isOk(row.result) and g ~= nil and #row.afterMissing == 0 and #row.afterExtra == 0
+                      and row.nameAfter == t.name and (row.status == "new" or #row.propChanges == 0)
+        if not okRow then
+          failed, stop = failed + 1, true
+          warn("Group %d %s: %s -> %s; after the store: %d missing, %d extra, %d property changes, name %s. Stopped: one Oops in onPC reverts this run",
+            row.no or t.no, t.name, command, tostring(row.result), #row.afterMissing, #row.afterExtra,
+            #(row.propChanges or {}), tostring(row.nameAfter))
+        end
+      end
+      breathe()
+    end
+  end
+  run("ClearSelection", undo)
+  pcall(CloseUndo, undo)
+  OPEN_UNDO = nil
+
+  -- Groups that changed without being a target, or vanished.
+  local _, after = groupsNow()
+  local unexpected = {}
+  for no, p in pairs(propsBefore) do
+    if not targeted[no] then
+      local g = after[no]
+      if not g then unexpected[#unexpected + 1] = string.format("%d vanished", no)
+      else
+        local ch = propChanges(p, groupProps(g))
+        if #ch > 0 then unexpected[#unexpected + 1] = string.format("%d: %s", no, table.concat(ch, ", ")) end
+      end
+    end
+  end
+  for no in pairs(after) do
+    if not propsBefore[no] and not targeted[no] then unexpected[#unexpected + 1] = string.format("%d appeared", no) end
+  end
+  report.unexpectedChanges = unexpected
+  if #unexpected > 0 then warn("%d groups outside the targets changed, appeared or vanished: check them", #unexpected) end
+  report.applied = { stores = stored, failed = failed, stopped = stop, unexpected = #unexpected }
+  note("applied: %d stores, %d failed%s, %d unexpected changes", stored, failed, stop and " (stopped)" or "", #unexpected)
+end
+
+------------------------------------------------------------------------------
+-- tool: gridprobe (discovery for the group builder; changes the programmer selection,
+-- then clears it; no show data). How does onPC 2.5 hold the selection grid, and what
+-- does each way of selecting do to it?
+------------------------------------------------------------------------------
+-- Every property with its type, read-only flag and enum values (when it has an enum).
+local function propTable(h, max)
+  local out = {}
+  local okN, n = pcall(function() return h:PropertyCount() end)
+  if not okN or not n then return out end
+  for i = 0, n do                                   -- index base not documented
+    local okName, name = pcall(function() return h:PropertyName(i) end)
+    if okName and name and name ~= "" then
+      local e = { name = name, value = get(h, name) }
+      local okT, t = pcall(function() return h:PropertyType(i) end)
+      if okT then e.type = t end
+      local okI, info = pcall(function() return h:PropertyInfo(i) end)
+      if okI and type(info) == "table" then
+        e.readOnly = info.ReadOnly
+        if info.EnumCollection and info.EnumCollection ~= "" then
+          e.enum = info.EnumCollection
+          local okE, coll = pcall(function() return Enums[info.EnumCollection] end)
+          if okE and type(coll) == "table" then
+            e.enumValues = {}
+            for k, v in pairs(coll) do e.enumValues[#e.enumValues + 1] = tostring(k) .. "=" .. tostring(v) end
+            table.sort(e.enumValues)
+          end
+        end
+      end
+      out[#out + 1] = e
+      if max and #out >= max then break end
+    end
+  end
+  return out
+end
+
+-- The programmer selection: subfixture, its FID (or its parent's), grid x/y/z.
+local function readGrid()
+  local out = {}
+  local okF, idx, x, y, z = pcall(SelectionFirst)
+  local guard = 0
+  while okF and idx and guard < 500 do
+    local okS, sf = pcall(GetSubfixture, idx)
+    local fid = nil
+    if okS and sf then local _, f = fixtureOf(sf); fid = f end
+    out[#out + 1] = { subfixture = idx, fid = fid, name = okS and sf and str(sf.name) or nil, x = x, y = y, z = z }
+    okF, idx, x, y, z = pcall(SelectionNext, idx)
+    guard = guard + 1
+  end
+  return out
+end
+
+local function dumpOf(h, max)
+  local ok, d = pcall(function() return h:Dump() end)
+  return ok and d and tostring(d):sub(1, max) or nil
+end
+
+local function toolGridProbe()
+  -- Read only: changes the programmer selection, clears it at the end.
+  -- v0.3.1 found: one Fixture command per unit appends in X; a group call brings back its stored
+  -- grid (gaps and offsets kept). v0.3.2 tests the Grid keyword (manual 2.5: "Grid 2/2" moves the
+  -- grid cursor; fixtures selected next land there) and the part addresses.
+  report.experiments = {}
+  local function experiment(name, expect, commands)
+    run("ClearSelection")
+    local e = { name = name, expect = expect, results = {} }
+    for _, c in ipairs(commands) do e.results[#e.results + 1] = c .. " -> " .. run(c) end
+    e.grid = readGrid()
+    for axis, fn in pairs({ X = SelectionComponentX, Y = SelectionComponentY }) do
+      local okC, mn, mx, idx, blk, grp = pcall(fn)
+      if okC then e["component" .. axis] = { min = mn, max = mx, index = idx, block = blk, group = grp } end
+    end
+    local cells = {}
+    for _, g in ipairs(e.grid) do cells[#cells + 1] = string.format("%s %s@%d/%d", tostring(g.fid), tostring(g.name), g.x or -1, g.y or -1) end
+    note("experiment %s: %s (expect %s)", name, table.concat(cells, ", "), expect)
+    report.experiments[#report.experiments + 1] = e
+  end
+  experiment("cursor", "301@0/1", { "Grid 0/1", "Fixture 301" })
+  experiment("cells", "301@0/0, 304@2/0, 303@1/1", { "Grid 0/0", "Fixture 301", "Grid 2/0", "Fixture 304", "Grid 1/1", "Fixture 303" })
+  experiment("append", "301@3/1, 303@4/1?", { "Grid 3/1", "Fixture 301", "Fixture 303" })
+  experiment("range", "401-404@0-3/2", { "Grid 0/2", "Fixture 401 Thru 404" })
+  experiment("parts", "names of .1/.2", { "Grid 0/0", "Fixture 304.1", "Grid 1/0", "Fixture 304.2",
+                                           "Grid 0/1", "Fixture 401.1", "Grid 1/1", "Fixture 401.2" })
+  run("ClearSelection")
+  note("selection cleared")
+end
+
+------------------------------------------------------------------------------
 -- tool: stored (read only; changes the programmer selection)
 ------------------------------------------------------------------------------
 local function readSelectionFids()
@@ -1299,6 +1754,7 @@ end
 
 local function main(display, argument)
   counter = 0
+  SELECTION_UNDO, OPEN_UNDO = nil, nil
   report = { plugin = "WOT_Tools", pluginVersion = VERSION, log = {}, warnings = {} }
   local okV, ver = pcall(Version)
   local okT, now = pcall(os.date, "%Y-%m-%d %H:%M:%S")
@@ -1311,13 +1767,33 @@ local function main(display, argument)
   local apply = (args[2] == "apply")
   report.dryRun = not apply
 
-  if tool == "positions" then toolPositions(apply)
-  elseif tool == "layouts" then
-    if args[2] == "dump" then toolLayoutsDump() else toolLayouts(apply) end
-  elseif tool == "stored" then toolStored()
+  local function selectionOnly(name, fn)
+    SELECTION_UNDO = CreateUndo("WOT " .. name .. " (selection only)")
+    fn()
+  end
+  local known = { positions = true, layouts = true, stored = true, groups = true, gridprobe = true }
+  if known[tool] then
+    local okRun, err = pcall(function()
+      if tool == "positions" then toolPositions(apply)
+      elseif tool == "layouts" then
+        if args[2] == "dump" then toolLayoutsDump() else toolLayouts(apply) end
+      elseif tool == "stored" then selectionOnly("stored", toolStored)
+      elseif tool == "groups" then toolGroups(apply)
+      elseif tool == "gridprobe" then selectionOnly("gridprobe", toolGridProbe)
+      end
+    end)
+    if not okRun then
+      report.error = tostring(err)
+      ErrPrintf("WOT_Tools: %s failed: %s", tool, tostring(err))
+    end
+    if SELECTION_UNDO then pcall(CloseUndo, SELECTION_UNDO); SELECTION_UNDO = nil end
+    if OPEN_UNDO then
+      pcall(CloseUndo, OPEN_UNDO); OPEN_UNDO = nil
+      warn("the run stopped half-way: one Oops in onPC reverts what it changed")
+    end
   else
     tool = "help"
-    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "stored" }
+    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe" }
     -- Discovery: where does onPC keep the loaded show's name? (no API for it in HelpLua)
     local okS, status = pcall(GetShowFileStatus)
     report.showProbe = { showFileStatus = okS and tostring(status) or nil,

@@ -186,7 +186,19 @@ roles:
 # - layout: sym  = centre-out mirror, as WASH SYM and SPOT SYM in the base show: the left half
 #   from the centre outwards, then the right half from the outside in.
 # - side: left / right = units left / right of centre column 9. The centre column and dummies are in neither.
+# - No layout = lin (the COLOR and row groups: no recipe line on them uses MAtricks).
 # - The first matching entry wins (e.g. PLATE LIN before PLATE .*).
+# - new: a group the show doesn't have yet, stored at pool number pool_no (checked to be free).
+# The group builder (WOT_Tools groups) places each unit with "Grid x/y" + "Fixture <id>" and stores the
+# selection with Store Group <no> /Overwrite; group_select says what it selects per unit, all in the
+# unit's grid cell, as the base show's groups do: fixture = the fixture, 1 / 2 = its parts .1 / .2
+# (Atomic 3K LED: .1 [Beam Strb], .2 [Beam Plate]; VDO: .1 [Beams], .2 [Backlights]; read in onPC).
+# PLATE groups get the BLINDER selection, since they are the same 12 VDOs.
+group_select:
+  WASH: [fixture]
+  SPOT: [fixture]
+  STROBE: [1]                       # [Beam Strb] only, as every STROBE group in the base show
+  BLINDER: [fixture, 1, 2]          # the VDO with [Beams] and [Backlights], as the BLINDER groups
 groups:
   - {match: "WASH LIN",              fixtures: "role:WASH", layout: lin}
   - {match: "WASH (GRID|XY)",        fixtures: "role:WASH", layout: grid}
@@ -223,7 +235,7 @@ groups:
   - {match: "COLOR 1|row1", fixtures: ["role:WASH", "role:PLATE"]}
   - {match: "COLOR 2|row2", fixtures: "role:SPOT"}
   # All the Atomics: Atomic 3000 (301-305, dummy 306) and VDO Atomic Bold (401-412).
-  - {new: "STROBE ALL", fixtures: ["role:STROBE", "role:BLINDER"], layout: grid}
+  - {new: "STROBE ALL", pool_no: 67, fixtures: ["role:STROBE", "role:BLINDER"], layout: grid}   # 67: next after BLINDER FLOOR
 
 effects:
   - id: wash-width

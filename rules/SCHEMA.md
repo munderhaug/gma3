@@ -18,12 +18,24 @@ roles:                       # one entry per role in docs/conventions.md
     dummies: [204]           # unpatched, keeps mirrored effects even
     centre: 203
 
-groups:                      # what each group family contains at this venue
-  - match: "WASH (LIN|GRID|XY|SYM|LX)"   # regex on the group name (normalise NBSP)
+group_select:                # what a group selects per unit, all in the unit's grid cell
+  STROBE: [1]                # fixture = the fixture, 1 / 2 = its parts .1 / .2; default [fixture]
+  BLINDER: [fixture, 1, 2]
+
+groups:                      # what each group family contains at this venue; first match wins
+  - match: "WASH (LIN|GRID|XY|SYM|LX)"   # regex (full match) on the group name, NBSP read as a space
     fixtures: role:WASH
-    order: left_to_right
+    layout: lin              # lin | grid | sym (tools/rig.py group_cells); none = lin
+  - match: "SPOT LEFT"
+    fixtures: role:SPOT
+    side: left               # left / right of the centre column; centre and dummies in neither
+    layout: lin
   - match: "WASH FLOOR"
     fixtures: []
+  - new: "STROBE ALL"        # a group the show doesn't have yet
+    pool_no: 67              # its pool number (not "no": YAML reads no as false)
+    fixtures: [role:STROBE, role:BLINDER]
+    layout: grid
 
 effects:                     # MAtricks/speed adaptation when a count changes
   - id: wash-width

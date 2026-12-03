@@ -7,7 +7,7 @@ Fresh inventory after every apply: `reports/patched/WOT_inventory_20261203_14385
 | --- | --- | --- | --- |
 | GroupPartlyCooked | 1 | 28 | COLOR 1 / row1 lines in NORSK CABARET DEL1/DEL2 [01], SYNTH WAVE [07], GUILTY FINALE [08], COLORSTACKROW1: the colour preset has no VDO values (below) |
 | Preset | 8 | 9 | the same gap |
-| Matricks | 417 | 414 | the dark X steps: BLIND G4#2 2/4 (by design), COL STR G4, PLATE G4B#2 (fixed by the plate rules below) |
+| Matricks | 417 | 414 | the dark X steps: BLIND G4#2 2/4 (by design), COL STR G4, PLATE G4B#2 (fixed by the plate rules below; BLIND G4#2 by the column rule, 15:28) |
 | Group | 31 | 31 | unchanged |
 New since the base show, besides the above: Phaser 91 'Sinus Bump 1x', 92 'Chase Bump 1x', SONG-PHASER 107 'BUILD DANS PÅ BORDET' (preset recipes, look by hand). Fixed since the base: PERC1 [07], KEYS 3 SYNTH WAVE GO, CLAP 1 [07].
 
@@ -64,6 +64,16 @@ The show has 214 sequences in Default (83 song-tagged, 131 others: busking FX, b
 - **Stored values** (`WOT_Tools stored`, `reports/patched/WOT_tools_stored_20261203_151550.json`): 28 parts hold hand-stored values (inngang, red, norge, goborot, Sequence 43, the old GUILTY FINALE block, haze/smoke/fan, BLINDER DIM, the song cue 0s). Every one holds every unit of each role it touches; the only gap is dummy 306 in inngang (no DMX).
 - **STUNT-BUTTONS:** 322 buttons, no stored values. They run commands: `$STUNTGO Sequence "<busking sequence>" Cue n`, colour-stack row gotos, and MAtricks setters (below). 12 recipe lines, all on BEAM LIN (the BEAM role is empty here and in the base show).
 - **Pool MAtricks:** WASH STUNT PT (STUNT pool, Group 6 + Wings 2) drives WASH SYM, STROBE SYM and PLATE SYM in W-DIM-FX, W-PT, S-BEAM-DIM-FX, S-PLATE-DIM-FX: on 8 washes it still steps one unit per group within each wing, mirrored, as on 6. SPOT STUNT PT is unchanged with the spots. SHOW PHASERS presets use Wings/Shuffle only: count-independent.
-- **Stunt MAtricks buttons:** WASH/SPOT STUNT PT GROUPS, WINGS, BLOCKS offer 0–6 (sequences 5162–5167, `Set DataPool "STUNT" MAtricks … Property XGROUP n`). With Wings 2 that still covers one-per-unit on 8 washes (Group 4 and up). With no wings, Groups 6 on 8 washes pairs 1 + 7 and 2 + 8; a Groups 8 button doesn't exist. Optional: add cue 8 to WASH STUNT PT GROUPS plus a button (needs a place on the stunt page).
+- **Stunt MAtricks buttons:** WASH/SPOT STUNT PT GROUPS, WINGS, BLOCKS offer 0–6 (sequences 5162–5167, `Set DataPool "STUNT" MAtricks … Property XGROUP n`). With Wings 2 that still covers one-per-unit on 8 washes (Group 4 and up). With no wings, Groups 6 on 8 washes pairs 1 + 7 and 2 + 8. **Cue 8 'GROUP = 8' added** to WASH STUNT PT GROUPS (Martin, 2026-12-03; `WOT_Tools stuntgroups apply` 15:28: copy of cue 6, part command `… Property XGROUP 8`, read back; cue 7 'Cue 7' stays empty as before). No STUNT-BUTTONS button fires it yet: Martin places one (a copy of WASH_PT_GROUPS_6 with `$STUNTGO Sequence "WASH STUNT PT GROUPS" Cue 8`).
 - **Macros** (`WOT_Tools macros`, 88 in Default): none names fixtures, groups or MAtricks values. Only templates (`Assign Group Xkeys At Sequence y Cue 1 Part 0.1`) and Lua DMX-invert helpers.
 - **OFF PROTECT, IMPORT:** no lines, no stored values.
+
+## Blinder/plate bumps: columns and rows (Martin, 2026-12-03)
+Martin's rule: a 4-cue bump lights one column per cue, left to right (401+405+409 → 402+406+410 → 403+407+411 → 404+408+412) or odd/even (columns 1, 3, 2, 4); a 3-cue bump lights one row per cue, top down. No cue dark.
+- Every blinder/plate sequence with an X/Y step (inventory 150355): BLIND G4#2, CLAP 1 [07], COL STR G4 (4 cues each), KEY BUMPS [07] (5 cues), PLATE G4B#2 (2 cues). No 3-cue blinder/plate bump exists.
+- Rules (`rules.yaml`): `blinder-plate-columns` (BLIND G4#2, CLAP 1 [07]: odd/even, as the base show ordered them) and `plate-columns` (COL STR G4: left to right). The step comes from the cue's place in the sequence (`steps` rule in `tools/recipes.py`). They replace `blind-g4-2-block` and take COL STR G4 out of `plate-xy-rows`.
+- BLIND G4#2 moves from BLINDER SYM to BLINDER XY (`Assign Group 29 At Sequence 5119 Cue c Part 0.1`), XWings and XBlock cleared. The apply re-sends every MAtricks target after the Assign; the preset read back unchanged. Its WARMWHITE line stays on BLINDER SYM (colour on all).
+- COL STR G4: rows → columns (XGroup 4, X 1–4; YGroup/Y cleared).
+- Kept: CLAP 1 [07] (already odd/even columns), KEY BUMPS [07] (5 cues, rows 1, 2, 1, 2, 3 as designed), PLATE G4B#2 (2 cues: left column, right column).
+- Dry run 15:28 (`WOT_tools_recipes_20261203_152801.json`): 8 lines, 24 sets, 0 differ, syntax checks OK. Applied 15:28 (`…_152848.json`, Martin confirmed in onPC): 4 group assigns, 32 sets, 0 failed, 0 read-back mismatches, 0 failed cooks; one undo `WOT recipes stavanger`. A dry run after it (`…_152928.json`) reads all 8 as same.
+- `cuelit` 15:29 (`WOT_tools_cuelit_20261203_152910.json`), dimmer per press: COL STR G4 401+405+409, 402+406+410, 403+407+411, 404+408+412; BLIND G4#2 401+405+409, 403+407+411, 402+406+410, 404+408+412. No dark press left (the Block 3 version had presses 2 and 4 dark).

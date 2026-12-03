@@ -1,25 +1,120 @@
 {
- "inventory": "WOT_inventory_20261203_143854.json.gz",
+ "inventory": "WOT_inventory_20261203_150355.json.gz",
  "changes": [
   {
-   "rule": "strobe-dans-pa-bordet",
-   "owner": "Default/Seq 201 'DANS PÅ BORDET INTRO'/Cue 4000/Part 1",
+   "rule": "blinder-plate-columns",
+   "owner": "Default/Seq 5119 'BLIND G4#2'/Cue 1000/Part 1",
    "index": 1,
-   "line": "[27 'STROBE XY'/11 '100']",
-   "sequence": "DANS PÅ BORDET INTRO",
-   "sequenceNo": 201,
-   "cue": 4.0,
+   "line": "[30 'BLINDER SYM'/11 '100']",
+   "sequence": "BLIND G4#2",
+   "sequenceNo": 5119,
+   "cue": 1.0,
    "part": 1,
-   "group": "STROBE XY",
+   "group": "BLINDER SYM",
    "set": {
-    "X": 6
+    "XGroup": 4,
+    "X": 1,
+    "XWings": "None",
+    "XBlock": "None"
+   },
+   "assign": {
+    "groupNo": 29,
+    "group": "BLINDER XY",
+    "toName": "[29 'BLINDER XY'/11 '100']"
    },
    "from": {
-    "X": "4"
+    "XGroup": "4",
+    "X": "1",
+    "XWings": "2",
+    "XBlock": "3"
    }
   },
   {
-   "rule": "plate-xy-rows",
+   "rule": "blinder-plate-columns",
+   "owner": "Default/Seq 5119 'BLIND G4#2'/Cue 2000/Part 1",
+   "index": 1,
+   "line": "[30 'BLINDER SYM'/11 '100']",
+   "sequence": "BLIND G4#2",
+   "sequenceNo": 5119,
+   "cue": 2.0,
+   "part": 1,
+   "group": "BLINDER SYM",
+   "set": {
+    "XGroup": 4,
+    "X": 3,
+    "XWings": "None",
+    "XBlock": "None"
+   },
+   "assign": {
+    "groupNo": 29,
+    "group": "BLINDER XY",
+    "toName": "[29 'BLINDER XY'/11 '100']"
+   },
+   "from": {
+    "XGroup": "4",
+    "X": "3",
+    "XWings": "2",
+    "XBlock": "3"
+   }
+  },
+  {
+   "rule": "blinder-plate-columns",
+   "owner": "Default/Seq 5119 'BLIND G4#2'/Cue 3000/Part 1",
+   "index": 1,
+   "line": "[30 'BLINDER SYM'/11 '100']",
+   "sequence": "BLIND G4#2",
+   "sequenceNo": 5119,
+   "cue": 3.0,
+   "part": 1,
+   "group": "BLINDER SYM",
+   "set": {
+    "XGroup": 4,
+    "X": 2,
+    "XWings": "None",
+    "XBlock": "None"
+   },
+   "assign": {
+    "groupNo": 29,
+    "group": "BLINDER XY",
+    "toName": "[29 'BLINDER XY'/11 '100']"
+   },
+   "from": {
+    "XGroup": "4",
+    "X": "2",
+    "XWings": "2",
+    "XBlock": "3"
+   }
+  },
+  {
+   "rule": "blinder-plate-columns",
+   "owner": "Default/Seq 5119 'BLIND G4#2'/Cue 4000/Part 1",
+   "index": 1,
+   "line": "[30 'BLINDER SYM'/11 '100']",
+   "sequence": "BLIND G4#2",
+   "sequenceNo": 5119,
+   "cue": 4.0,
+   "part": 1,
+   "group": "BLINDER SYM",
+   "set": {
+    "XGroup": 4,
+    "X": 4,
+    "XWings": "None",
+    "XBlock": "None"
+   },
+   "assign": {
+    "groupNo": 29,
+    "group": "BLINDER XY",
+    "toName": "[29 'BLINDER XY'/11 '100']"
+   },
+   "from": {
+    "XGroup": "4",
+    "X": "4",
+    "XWings": "2",
+    "XBlock": "3"
+   }
+  },
+  {
+   "rule": "plate-columns",
    "owner": "Default/Seq 5085 'COL STR G4'/Cue 1000/Part 1",
    "index": 1,
    "line": "[25 'PLATE XY'/11 '100']",
@@ -29,22 +124,20 @@
    "part": 1,
    "group": "PLATE XY",
    "set": {
-    "YGroup": 3,
-    "XGroup": "None",
-    "XWings": "None",
-    "Y": 1,
-    "X": "None"
+    "XGroup": 4,
+    "X": 1,
+    "YGroup": "None",
+    "Y": "None"
    },
    "from": {
-    "YGroup": "None",
-    "XGroup": "4",
-    "XWings": "2",
-    "Y": "None",
-    "X": "1"
+    "XGroup": "None",
+    "X": "None",
+    "YGroup": "3",
+    "Y": "1"
    }
   },
   {
-   "rule": "plate-xy-rows",
+   "rule": "plate-columns",
    "owner": "Default/Seq 5085 'COL STR G4'/Cue 2000/Part 1",
    "index": 1,
    "line": "[25 'PLATE XY'/11 '100']",
@@ -54,22 +147,20 @@
    "part": 1,
    "group": "PLATE XY",
    "set": {
-    "YGroup": 3,
-    "XGroup": "None",
-    "XWings": "None",
-    "Y": 2,
-    "X": "None"
+    "XGroup": 4,
+    "X": 2,
+    "YGroup": "None",
+    "Y": "None"
    },
    "from": {
-    "YGroup": "None",
-    "XGroup": "4",
-    "XWings": "2",
-    "Y": "None",
-    "X": "2"
+    "XGroup": "None",
+    "X": "None",
+    "YGroup": "3",
+    "Y": "2"
    }
   },
   {
-   "rule": "plate-xy-rows",
+   "rule": "plate-columns",
    "owner": "Default/Seq 5085 'COL STR G4'/Cue 3000/Part 1",
    "index": 1,
    "line": "[25 'PLATE XY'/11 '100']",
@@ -79,22 +170,20 @@
    "part": 1,
    "group": "PLATE XY",
    "set": {
-    "YGroup": 3,
-    "XGroup": "None",
-    "XWings": "None",
-    "Y": 3,
-    "X": "None"
+    "XGroup": 4,
+    "X": 3,
+    "YGroup": "None",
+    "Y": "None"
    },
    "from": {
-    "YGroup": "None",
-    "XGroup": "4",
-    "XWings": "2",
-    "Y": "None",
-    "X": "3"
+    "XGroup": "None",
+    "X": "None",
+    "YGroup": "3",
+    "Y": "3"
    }
   },
   {
-   "rule": "plate-xy-rows",
+   "rule": "plate-columns",
    "owner": "Default/Seq 5085 'COL STR G4'/Cue 4000/Part 1",
    "index": 1,
    "line": "[25 'PLATE XY'/11 '100']",
@@ -104,177 +193,16 @@
    "part": 1,
    "group": "PLATE XY",
    "set": {
-    "YGroup": 3,
-    "XGroup": "None",
-    "XWings": "None",
-    "Y": 2,
-    "X": "None"
-   },
-   "from": {
+    "XGroup": 4,
+    "X": 4,
     "YGroup": "None",
-    "XGroup": "4",
-    "XWings": "2",
-    "Y": "None",
-    "X": "2"
-   }
-  },
-  {
-   "rule": "plate-xy-rows",
-   "owner": "Default/Seq 625 'KEY BUMPS [07]'/Cue 1000/Part 1",
-   "index": 1,
-   "line": "[25 'PLATE XY'/11 '100']",
-   "sequence": "KEY BUMPS [07]",
-   "sequenceNo": 625,
-   "cue": 1.0,
-   "part": 1,
-   "group": "PLATE XY",
-   "set": {
-    "YGroup": 3,
+    "Y": "None"
+   },
+   "from": {
     "XGroup": "None",
-    "XShuffle": "None",
-    "Y": 1,
-    "X": "None"
-   },
-   "from": {
-    "YGroup": "None",
-    "XGroup": "3",
-    "XShuffle": "354",
-    "Y": "None",
-    "X": "1"
-   }
-  },
-  {
-   "rule": "plate-xy-rows",
-   "owner": "Default/Seq 625 'KEY BUMPS [07]'/Cue 2000/Part 1",
-   "index": 1,
-   "line": "[25 'PLATE XY'/11 '100']",
-   "sequence": "KEY BUMPS [07]",
-   "sequenceNo": 625,
-   "cue": 2.0,
-   "part": 1,
-   "group": "PLATE XY",
-   "set": {
-    "YGroup": 3,
-    "XGroup": "None",
-    "XShuffle": "None",
-    "Y": 2,
-    "X": "None"
-   },
-   "from": {
-    "YGroup": "None",
-    "XGroup": "3",
-    "XShuffle": "354",
-    "Y": "None",
-    "X": "2"
-   }
-  },
-  {
-   "rule": "plate-xy-rows",
-   "owner": "Default/Seq 625 'KEY BUMPS [07]'/Cue 3000/Part 1",
-   "index": 1,
-   "line": "[25 'PLATE XY'/11 '100']",
-   "sequence": "KEY BUMPS [07]",
-   "sequenceNo": 625,
-   "cue": 3.0,
-   "part": 1,
-   "group": "PLATE XY",
-   "set": {
-    "YGroup": 3,
-    "XGroup": "None",
-    "XShuffle": "None",
-    "Y": 1,
-    "X": "None"
-   },
-   "from": {
-    "YGroup": "None",
-    "XGroup": "3",
-    "XShuffle": "354",
-    "Y": "None",
-    "X": "1"
-   }
-  },
-  {
-   "rule": "plate-xy-rows",
-   "owner": "Default/Seq 625 'KEY BUMPS [07]'/Cue 4000/Part 1",
-   "index": 1,
-   "line": "[25 'PLATE XY'/11 '100']",
-   "sequence": "KEY BUMPS [07]",
-   "sequenceNo": 625,
-   "cue": 4.0,
-   "part": 1,
-   "group": "PLATE XY",
-   "set": {
-    "YGroup": 3,
-    "XGroup": "None",
-    "XShuffle": "None",
-    "Y": 2,
-    "X": "None"
-   },
-   "from": {
-    "YGroup": "None",
-    "XGroup": "3",
-    "XShuffle": "354",
-    "Y": "None",
-    "X": "2"
-   }
-  },
-  {
-   "rule": "plate-xy-rows",
-   "owner": "Default/Seq 625 'KEY BUMPS [07]'/Cue 5000/Part 1",
-   "index": 1,
-   "line": "[25 'PLATE XY'/11 '100']",
-   "sequence": "KEY BUMPS [07]",
-   "sequenceNo": 625,
-   "cue": 5.0,
-   "part": 1,
-   "group": "PLATE XY",
-   "set": {
-    "YGroup": 3,
-    "XGroup": "None",
-    "XShuffle": "None",
-    "Y": 3,
-    "X": "None"
-   },
-   "from": {
-    "YGroup": "None",
-    "XGroup": "3",
-    "XShuffle": "354",
-    "Y": "None",
-    "X": "3"
-   }
-  },
-  {
-   "rule": "plate-g4b-cols",
-   "owner": "Default/Seq 5086 'PLATE G4B#2'/Cue 1000/Part 2",
-   "index": 1,
-   "line": "[25 'PLATE XY'/11 '100']",
-   "sequence": "PLATE G4B#2",
-   "sequenceNo": 5086,
-   "cue": 1.0,
-   "part": 2,
-   "group": "PLATE XY",
-   "set": {
-    "XWings": "None"
-   },
-   "from": {
-    "XWings": "2"
-   }
-  },
-  {
-   "rule": "plate-g4b-cols",
-   "owner": "Default/Seq 5086 'PLATE G4B#2'/Cue 2000/Part 2",
-   "index": 1,
-   "line": "[25 'PLATE XY'/11 '100']",
-   "sequence": "PLATE G4B#2",
-   "sequenceNo": 5086,
-   "cue": 2.0,
-   "part": 2,
-   "group": "PLATE XY",
-   "set": {
-    "XWings": "None"
-   },
-   "from": {
-    "XWings": "2"
+    "X": "None",
+    "YGroup": "3",
+    "Y": "2"
    }
   }
  ],

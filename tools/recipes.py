@@ -27,7 +27,7 @@ from rig import group_targets, lua_str, write_block  # tools/rig.py, same folder
 NBSP = " "
 MKEYS = {"XGroup": "XGROUP", "XWings": "XWINGS", "XWidth": "XWIDTH", "XBlock": "XBLOCK",
          "X": "X", "XShuffle": "XSHUFFLE", "XShift": "XSHIFT", "Y": "Y", "YGroup": "YGROUP"}
-SHOWN = ["XGroup", "XWings", "XBlock", "XWidth", "X", "XShuffle"]
+SHOWN = ["XGroup", "XWings", "XBlock", "XWidth", "X", "XShuffle", "YGroup", "Y"]
 OWNER = re.compile(r"^(?P<pool>[^/]+)/Seq (?P<no>\d+) '(?P<seq>.*)'/Cue (?P<cue>\d+)/Part (?P<part>\d+)$")
 
 
@@ -83,13 +83,33 @@ def matches(rule: dict, line: dict, group: str) -> bool:
             return False
     if w.get("has_x") and mval(line["props"], "X") is None:
         return False
+    if w.get("has_step") and mval(line["props"], "X") is None and mval(line["props"], "Y") is None:
+        return False
     if w.get("has_matricks") and not (has_matricks(line) or line["class"] == "PhaserRecipe"):
         return False
     return True
 
 
+def steps_targets(rule: dict, line: dict) -> dict:
+    """A step rule's full MAtricks target for one line: one grid column (axis X) or row (axis Y)
+    per cue, the step taken from the cue's place in the sequence (line["_step"])."""
+    st = rule["steps"]
+    ax = st["axis"].upper()
+    other = "Y" if ax == "X" else "X"
+    return {f"{ax}Group": st["count"], ax: line["_step"], f"{other}Group": "None", other: "None",
+            "XWings": "None", "XBlock": "None", "XShuffle": "None"}
+
+
 def change_for(rule: dict, line: dict) -> dict:
     out = {}
+    if rule.get("steps"):
+        for key, v in steps_targets(rule, line).items():
+            have = mval(line["props"], key)
+            if v == "None" and have is None:
+                continue
+            if have != v:
+                out[key] = v
+        return out
     for key, v in (rule.get("set") or {}).items():
         have = mval(line["props"], key)
         if v == "None" and have is None:
@@ -173,6 +193,7 @@ def main() -> int:
         return f"{int(c) if c == int(c) else c:g}"
 
     plan, covered = [], set()
+    groups_by_name = {norm(g["name"]): g for g in inv.get("groups") or []}
     bump_seqs = {norm(b["sequence"]) for b in rules.get("bumps") or []}
     for rule in rules.get("effects") or []:
         if rule.get("manual") or not rule.get("where"):
@@ -182,6 +203,20 @@ def main() -> int:
             continue
         hits = [l for l in lines if matches(rule, l, l["_group"])
                 and not (rule.get("skip_bumps") and norm(l["_seq"]) in bump_seqs)]
+        target_group = None
+        if rule.get("steps"):              # step per cue: the cue's place in its sequence picks the step
+            st = rule["steps"]
+            target_group = groups_by_name.get(norm(st.get("group"))) if st.get("group") else None
+            if st.get("group") and not target_group:
+                raise SystemExit(f"{rule['id']}: group {st['group']!r} not in the inventory")
+            by_seq = collections.defaultdict(set)
+            for l in hits:
+                by_seq[l["_seq"]].add(l["_cue"])
+            for l in hits:
+                order = st.get("order")
+                order = order.get(l["_seq"], order.get("default")) if isinstance(order, dict) else order
+                seq = step_order(order, st["count"])
+                l["_step"] = seq[sorted(by_seq[l["_seq"]]).index(l["_cue"]) % st["count"]]
         for l in lines:                    # applied already: the base show's values still match
             if l["_design"] and matches(rule, {**l, "props": l["_design"]}, l["_group"]):
                 covered.add(id(l))
@@ -205,14 +240,21 @@ def main() -> int:
             covered.add(id(l))
             ch = change_for(rule, l)
             p = l["props"]
+            assign = None
+            if target_group and norm(l["_group"]) != norm(target_group["name"]):
+                assign = {"groupNo": int(target_group["no"]), "group": norm(target_group["name"]),
+                          "toName": re.sub(r"^\[\d+ '[^']*'", f"[{target_group['no']} '{target_group['name']}'", l["name"])}
+                # after the Assign every target is sent and read back (unset ones only if set now)
+                ch = {k: v for k, v in steps_targets(rule, l).items() if not (v == "None" and mval(p, k) is None)}
+            shown = ([f"group → {assign['group']}"] if assign else []) + [f"{k} → {v}" for k, v in ch.items()]
             say(f"| {l['_seq']} | {cue(l)} | {l['_part']} | {l['index']} | {l['_group']} | "
                 f"{'phaser' if l['class'] == 'PhaserRecipe' else 'std'} | {norm(p.get('PRESET') or p.get('VALUES')) or '–'} | "
                 f"{p.get('SPEEDX', '').strip() or '–'} | {mstr(p)} | "
-                f"{'check' if check else (', '.join(f'{k} → {v}' for k, v in ch.items()) or 'none')} |")
+                f"{'check' if check else (', '.join(shown) or 'none')} |")
             if ch and not check:
                 plan.append({"rule": rule["id"], "owner": l["owner"], "index": l["index"], "line": l["name"],
                              "sequence": l["_seq"], "sequenceNo": l["_no"], "cue": l["_cue"], "part": l["_part"],
-                             "group": l["_group"], "set": ch,
+                             "group": l["_group"], "set": ch, **({"assign": assign} if assign else {}),
                              "from": {k: (p.get(MKEYS.get(k, k.upper())) or "None").strip() for k in ch}})
 
     plan += plan_phasers(rules, lines, plan, say, roles, covered, bool(base))
@@ -309,8 +351,10 @@ def main() -> int:
 
 
 def step_order(order: str, n: int) -> list[int]:
-    if order == "sequential":
+    if order in ("sequential", "left_to_right", "top_down"):
         return list(range(1, n + 1))
+    if order == "odd_even":                   # 1, 3, 5, ..., then 2, 4, 6, ...: on 4 1, 3, 2, 4
+        return list(range(1, n + 1, 2)) + list(range(2, n + 1, 2))
     if order == "outer_centre":
         return [1] + ([n] if n > 1 else []) + list(range(2, n))
     if order == "outside_in":                 # 1, N, 2, N-1, ...: on 6 the base show's 1, 6, 2, 5, 3, 4
@@ -513,7 +557,9 @@ def lua_recipes(plan: list[dict], rules_path: str, inv_path: str) -> str:
         sets = ", ".join(f"{{ prop = {lua_str(k)}, from = {lua_str(c['from'][k])}, to = {lua_str(v) if isinstance(v, str) else v} }}" for k, v in c["set"].items())
         out.append(f"  {{ rule = {lua_str(c['rule'])}, sequence = {lua_str(c['sequence'])}, no = {c['sequenceNo']}, "
                    f"cue = {c['cue']:g}, part = {c['part']}, line = {c['index']}, name = {lua_str(c['line'])}, "
-                   f"sets = {{ {sets} }} }},")
+                   f"sets = {{ {sets} }}"
+                   + (f", assign = {{ groupNo = {c['assign']['groupNo']}, group = {lua_str(c['assign']['group'])}, "
+                      f"toName = {lua_str(c['assign']['toName'])} }}" if c.get("assign") else "") + " },")
     out += ["}", "-- END GENERATED: recipes"]
     return "\n".join(out)
 

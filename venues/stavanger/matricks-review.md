@@ -15,7 +15,7 @@ Read with `WOT_Tools cuelit` (v0.9.3, read only; report `reports/patched/WOT_too
 | --- | --- | --- | --- |
 | CHORUS BUMPS DANS [01] (STROBE XY Group 3 + Wings 2, X 1 / 3; 68 hits in NORSK CABARET DEL1 [01]) | outer pair / inner pair | outer pair 301 + 303 / centre 302 | keep: same as strobe-thirds |
 | CLAP 1 [07] (BLINDER XY Group 4, X 1–4; fired only from the old SYNTH WAVE block) | gapped XY: 2 blinders, dark, 2 blinders, dark | one column of 3 VDOs per hit (401+405+409, 403+407+411, 402+406+410, 404+408+412) | keep: 4 even hits on the 4 × 3 grid |
-| BLIND G4#2 (BLINDER SYM Group 4 + Wings 2, X 1, 3, 2, 4; no timecode) | outer pair, dark, inner pair, dark | 4, 2, 4, 2 VDOs (406+407+409+412 / 401+404 / 402+403+410+411 / 405+408) | Block 3 applied 14:26 (below) |
+| BLIND G4#2 (BLINDER SYM Group 4 + Wings 2, X 1, 3, 2, 4; no timecode) | outer pair, dark, inner pair, dark | 4, 2, 4, 2 VDOs (406+407+409+412 / 401+404 / 402+403+410+411 / 405+408) | Block 3 applied 14:26, replaced by columns 15:28 (below) |
 | SWEET DREAMS BLACKOUT CLAP [07] washes (Width 4) | (1+5), 3, (2+6), 4 | even pairs | keep (decided earlier) |
 | W-DIM-FX, W-PT, S-BEAM-DIM-FX, B-DIM-FX, S-PLATE-DIM-FX (busking FX: pool MAtricks Group 6 + Wings 2, or Group 4 + Wings 2) | per unit or pairs per wing | washes 4 steps of pairs; strobes 3; blinder XY 2 column pairs; plate 6 | keep: per-wing groups scale by themselves and split evenly; speed is played live |
 
@@ -29,3 +29,6 @@ Read with `WOT_Tools cuelit` (v0.9.3, read only; report `reports/patched/WOT_too
 - Dry run 14:25 (`WOT_tools_recipes_20261203_142555.json`): 4 lines, 4 sets, syntax check OK. Applied 14:26 (`…_142606.json`): 4 sets, 0 failed, all read back at 3; one undo `WOT recipes stavanger`.
 - `cuelit` 14:26 (`WOT_tools_cuelit_20261203_142631.json`): press 1 lights 401–404 (LX row) + 406 + 407 (riser centre); press 2 dark; press 3 lights 405 + 408 (riser ends) + 409–412 (floor row); press 4 dark. 6 VDOs per lit press, as planned.
 - Cues 2 and 4 now report a failed cook (`Matricks`): their X step selects nothing, which is the dark press. The base show already flagged cue 4 the same way.
+
+## BLIND G4#2: columns instead (Martin, 2026-12-03 15:28)
+Superseded: Martin's bump rule (4 cues = one column per cue, no dark cue) replaced Block 3. Now BLINDER XY, XGroup 4, X 1, 3, 2, 4: 401+405+409, 403+407+411, 402+406+410, 404+408+412. Details: `show-check.md` (Blinder/plate bumps).

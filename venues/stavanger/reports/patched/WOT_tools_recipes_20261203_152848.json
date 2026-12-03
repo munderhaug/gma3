@@ -1,0 +1,558 @@
+{
+  "applied": {
+    "assigns": 4,
+    "failed": 0,
+    "failedCook": [],
+    "log": [
+      "Assign Group 29 At Sequence 5119 Cue 1 Part 0.1 -> OK",
+      "Set Sequence 5119 Cue 1 Part 0.1 Property \"XGroup\" \"4\" -> OK",
+      "Set Sequence 5119 Cue 1 Part 0.1 Property \"X\" \"1\" -> OK",
+      "Set Sequence 5119 Cue 1 Part 0.1 Property \"XWings\" \"None\" -> OK",
+      "Set Sequence 5119 Cue 1 Part 0.1 Property \"XBlock\" \"None\" -> OK",
+      "Assign Group 29 At Sequence 5119 Cue 2 Part 0.1 -> OK",
+      "Set Sequence 5119 Cue 2 Part 0.1 Property \"XGroup\" \"4\" -> OK",
+      "Set Sequence 5119 Cue 2 Part 0.1 Property \"X\" \"3\" -> OK",
+      "Set Sequence 5119 Cue 2 Part 0.1 Property \"XWings\" \"None\" -> OK",
+      "Set Sequence 5119 Cue 2 Part 0.1 Property \"XBlock\" \"None\" -> OK",
+      "Assign Group 29 At Sequence 5119 Cue 3 Part 0.1 -> OK",
+      "Set Sequence 5119 Cue 3 Part 0.1 Property \"XGroup\" \"4\" -> OK",
+      "Set Sequence 5119 Cue 3 Part 0.1 Property \"X\" \"2\" -> OK",
+      "Set Sequence 5119 Cue 3 Part 0.1 Property \"XWings\" \"None\" -> OK",
+      "Set Sequence 5119 Cue 3 Part 0.1 Property \"XBlock\" \"None\" -> OK",
+      "Assign Group 29 At Sequence 5119 Cue 4 Part 0.1 -> OK",
+      "Set Sequence 5119 Cue 4 Part 0.1 Property \"XGroup\" \"4\" -> OK",
+      "Set Sequence 5119 Cue 4 Part 0.1 Property \"X\" \"4\" -> OK",
+      "Set Sequence 5119 Cue 4 Part 0.1 Property \"XWings\" \"None\" -> OK",
+      "Set Sequence 5119 Cue 4 Part 0.1 Property \"XBlock\" \"None\" -> OK",
+      "Set Sequence 5085 Cue 1 Part 0.1 Property \"XGroup\" \"4\" -> OK",
+      "Set Sequence 5085 Cue 1 Part 0.1 Property \"X\" \"1\" -> OK",
+      "Set Sequence 5085 Cue 1 Part 0.1 Property \"YGroup\" \"None\" -> OK",
+      "Set Sequence 5085 Cue 1 Part 0.1 Property \"Y\" \"None\" -> OK",
+      "Set Sequence 5085 Cue 2 Part 0.1 Property \"XGroup\" \"4\" -> OK",
+      "Set Sequence 5085 Cue 2 Part 0.1 Property \"X\" \"2\" -> OK",
+      "Set Sequence 5085 Cue 2 Part 0.1 Property \"YGroup\" \"None\" -> OK",
+      "Set Sequence 5085 Cue 2 Part 0.1 Property \"Y\" \"None\" -> OK",
+      "Set Sequence 5085 Cue 3 Part 0.1 Property \"XGroup\" \"4\" -> OK",
+      "Set Sequence 5085 Cue 3 Part 0.1 Property \"X\" \"3\" -> OK",
+      "Set Sequence 5085 Cue 3 Part 0.1 Property \"YGroup\" \"None\" -> OK",
+      "Set Sequence 5085 Cue 3 Part 0.1 Property \"Y\" \"None\" -> OK",
+      "Set Sequence 5085 Cue 4 Part 0.1 Property \"XGroup\" \"4\" -> OK",
+      "Set Sequence 5085 Cue 4 Part 0.1 Property \"X\" \"4\" -> OK",
+      "Set Sequence 5085 Cue 4 Part 0.1 Property \"YGroup\" \"None\" -> OK",
+      "Set Sequence 5085 Cue 4 Part 0.1 Property \"Y\" \"None\" -> OK"
+    ],
+    "mismatches": 0,
+    "sets": 32
+  },
+  "argument": "recipes apply",
+  "byRule": {
+    "blinder-plate-columns": {
+      "change": 4,
+      "differs": 0,
+      "missing": 0,
+      "same": 0
+    },
+    "plate-columns": {
+      "change": 4,
+      "differs": 0,
+      "missing": 0,
+      "same": 0
+    }
+  },
+  "confirm": {
+    "ok": true,
+    "seconds": 1,
+    "timeEnd": 1796308128.499444,
+    "timeStart": 1796308127.220016,
+    "value": "true",
+    "valueType": "boolean"
+  },
+  "counts": {
+    "change": 8,
+    "differs": 0,
+    "missing": 0,
+    "same": 0,
+    "sets": 24
+  },
+  "created": "2026-12-03 15:28:46",
+  "dryRun": false,
+  "log": [
+    "8 lines: 8 to change (24 property sets), 0 same, 0 differ, 0 missing",
+    "applied: 4 group assigns, 32 property sets, 0 failed, 0 read-back mismatches, 0 failed cooks"
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.11.0",
+  "recipes": [
+    {
+      "address": "Sequence 5119 Cue 1 Part 0.1",
+      "assign": {
+        "group": "BLINDER XY",
+        "groupNo": 29,
+        "now": "[30 'BLINDER SYM'/11 '100']",
+        "readBack": "[29 'BLINDER XY'/11 '100']",
+        "status": "change",
+        "toName": "[29 'BLINDER XY'/11 '100']"
+      },
+      "cue": 1,
+      "line": "[30 'BLINDER SYM'/11 '100']",
+      "matricksBefore": {
+        "PRESET": "100 ",
+        "SPEEDX": "60.00 BPM",
+        "X": "1",
+        "XBLOCK": "3",
+        "XGROUP": "4",
+        "XSHUFFLE": "None",
+        "XWIDTH": "None",
+        "XWINGS": "2",
+        "Y": "None",
+        "YGROUP": "None"
+      },
+      "rule": "blinder-plate-columns",
+      "sequence": "BLIND G4#2",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "readBack": "4",
+          "status": "same",
+          "to": 4
+        },
+        {
+          "from": "1",
+          "now": "1",
+          "prop": "X",
+          "readBack": "1",
+          "status": "same",
+          "to": 1
+        },
+        {
+          "from": "2",
+          "now": "2",
+          "prop": "XWings",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "XBlock",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 5119 Cue 2 Part 0.1",
+      "assign": {
+        "group": "BLINDER XY",
+        "groupNo": 29,
+        "now": "[30 'BLINDER SYM'/11 '100']",
+        "readBack": "[29 'BLINDER XY'/11 '100']",
+        "status": "change",
+        "toName": "[29 'BLINDER XY'/11 '100']"
+      },
+      "cue": 2,
+      "line": "[30 'BLINDER SYM'/11 '100']",
+      "matricksBefore": {
+        "PRESET": "100 ",
+        "SPEEDX": "60.00 BPM",
+        "X": "3",
+        "XBLOCK": "3",
+        "XGROUP": "4",
+        "XSHUFFLE": "None",
+        "XWIDTH": "None",
+        "XWINGS": "2",
+        "Y": "None",
+        "YGROUP": "None"
+      },
+      "rule": "blinder-plate-columns",
+      "sequence": "BLIND G4#2",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "readBack": "4",
+          "status": "same",
+          "to": 4
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "X",
+          "readBack": "3",
+          "status": "same",
+          "to": 3
+        },
+        {
+          "from": "2",
+          "now": "2",
+          "prop": "XWings",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "XBlock",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 5119 Cue 3 Part 0.1",
+      "assign": {
+        "group": "BLINDER XY",
+        "groupNo": 29,
+        "now": "[30 'BLINDER SYM'/11 '100']",
+        "readBack": "[29 'BLINDER XY'/11 '100']",
+        "status": "change",
+        "toName": "[29 'BLINDER XY'/11 '100']"
+      },
+      "cue": 3,
+      "line": "[30 'BLINDER SYM'/11 '100']",
+      "matricksBefore": {
+        "PRESET": "100 ",
+        "SPEEDX": "60.00 BPM",
+        "X": "2",
+        "XBLOCK": "3",
+        "XGROUP": "4",
+        "XSHUFFLE": "None",
+        "XWIDTH": "None",
+        "XWINGS": "2",
+        "Y": "None",
+        "YGROUP": "None"
+      },
+      "rule": "blinder-plate-columns",
+      "sequence": "BLIND G4#2",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "readBack": "4",
+          "status": "same",
+          "to": 4
+        },
+        {
+          "from": "2",
+          "now": "2",
+          "prop": "X",
+          "readBack": "2",
+          "status": "same",
+          "to": 2
+        },
+        {
+          "from": "2",
+          "now": "2",
+          "prop": "XWings",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "XBlock",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 5119 Cue 4 Part 0.1",
+      "assign": {
+        "group": "BLINDER XY",
+        "groupNo": 29,
+        "now": "[30 'BLINDER SYM'/11 '100']",
+        "readBack": "[29 'BLINDER XY'/11 '100']",
+        "status": "change",
+        "toName": "[29 'BLINDER XY'/11 '100']"
+      },
+      "cue": 4,
+      "line": "[30 'BLINDER SYM'/11 '100']",
+      "matricksBefore": {
+        "PRESET": "100 ",
+        "SPEEDX": "60.00 BPM",
+        "X": "4",
+        "XBLOCK": "3",
+        "XGROUP": "4",
+        "XSHUFFLE": "None",
+        "XWIDTH": "None",
+        "XWINGS": "2",
+        "Y": "None",
+        "YGROUP": "None"
+      },
+      "rule": "blinder-plate-columns",
+      "sequence": "BLIND G4#2",
+      "sets": [
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "XGroup",
+          "readBack": "4",
+          "status": "same",
+          "to": 4
+        },
+        {
+          "from": "4",
+          "now": "4",
+          "prop": "X",
+          "readBack": "4",
+          "status": "same",
+          "to": 4
+        },
+        {
+          "from": "2",
+          "now": "2",
+          "prop": "XWings",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "XBlock",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 5085 Cue 1 Part 0.1",
+      "cue": 1,
+      "line": "[25 'PLATE XY'/11 '100']",
+      "rule": "plate-columns",
+      "sequence": "COL STR G4",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "XGroup",
+          "readBack": "4",
+          "status": "change",
+          "to": 4
+        },
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "X",
+          "readBack": "1",
+          "status": "change",
+          "to": 1
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "YGroup",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "1",
+          "now": "1",
+          "prop": "Y",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 5085 Cue 2 Part 0.1",
+      "cue": 2,
+      "line": "[25 'PLATE XY'/11 '100']",
+      "rule": "plate-columns",
+      "sequence": "COL STR G4",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "XGroup",
+          "readBack": "4",
+          "status": "change",
+          "to": 4
+        },
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "X",
+          "readBack": "2",
+          "status": "change",
+          "to": 2
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "YGroup",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "2",
+          "now": "2",
+          "prop": "Y",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 5085 Cue 3 Part 0.1",
+      "cue": 3,
+      "line": "[25 'PLATE XY'/11 '100']",
+      "rule": "plate-columns",
+      "sequence": "COL STR G4",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "XGroup",
+          "readBack": "4",
+          "status": "change",
+          "to": 4
+        },
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "X",
+          "readBack": "3",
+          "status": "change",
+          "to": 3
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "YGroup",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "Y",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    },
+    {
+      "address": "Sequence 5085 Cue 4 Part 0.1",
+      "cue": 4,
+      "line": "[25 'PLATE XY'/11 '100']",
+      "rule": "plate-columns",
+      "sequence": "COL STR G4",
+      "sets": [
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "XGroup",
+          "readBack": "4",
+          "status": "change",
+          "to": 4
+        },
+        {
+          "from": "None",
+          "now": "None",
+          "prop": "X",
+          "readBack": "4",
+          "status": "change",
+          "to": 4
+        },
+        {
+          "from": "3",
+          "now": "3",
+          "prop": "YGroup",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        },
+        {
+          "from": "2",
+          "now": "2",
+          "prop": "Y",
+          "readBack": "None",
+          "status": "change",
+          "to": "None"
+        }
+      ],
+      "speed": "60.00 BPM",
+      "status": "change"
+    }
+  ],
+  "software": "2.5.1.1",
+  "syntaxChecks": [
+    {
+      "command": "Set Sequence 5119 Cue 1 Part 0.1 Property \"XWings\" \"2\"",
+      "prop": "XWings",
+      "readBack": "2",
+      "result": "OK",
+      "unchanged": true
+    },
+    {
+      "command": "Set Sequence 5119 Cue 1 Part 0.1 Property \"XBlock\" \"3\"",
+      "prop": "XBlock",
+      "readBack": "3",
+      "result": "OK",
+      "unchanged": true
+    },
+    {
+      "command": "Set Sequence 5085 Cue 1 Part 0.1 Property \"XGroup\" \"None\"",
+      "prop": "XGroup",
+      "readBack": "None",
+      "result": "OK",
+      "unchanged": true
+    },
+    {
+      "command": "Set Sequence 5085 Cue 1 Part 0.1 Property \"X\" \"None\"",
+      "prop": "X",
+      "readBack": "None",
+      "result": "OK",
+      "unchanged": true
+    },
+    {
+      "command": "Set Sequence 5085 Cue 1 Part 0.1 Property \"YGroup\" \"3\"",
+      "prop": "YGroup",
+      "readBack": "3",
+      "result": "OK",
+      "unchanged": true
+    },
+    {
+      "command": "Set Sequence 5085 Cue 1 Part 0.1 Property \"Y\" \"1\"",
+      "prop": "Y",
+      "readBack": "1",
+      "result": "OK",
+      "unchanged": true
+    }
+  ],
+  "tool": "recipes",
+  "warnings": []
+}

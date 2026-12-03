@@ -1,0 +1,38 @@
+{
+  "argument": "stuntgroups",
+  "created": "2026-12-03 15:28:24",
+  "dryRun": true,
+  "log": [
+    "cue 8 to add: copy of cue 6, command Set DataPool \"STUNT\" MAtricks \"WASH STUNT PT\" Property XGROUP 8"
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.11.0",
+  "software": "2.5.1.1",
+  "stuntGroups": {
+    "commands": [
+      "Copy Sequence 5164 Cue 6 At Sequence 5164 Cue 8 /NoConfirmation",
+      "Label Sequence 5164 Cue 8 \"GROUP = 8\"",
+      "Label Sequence 5164 Cue 8 Part 0 \"GROUP = 8\""
+    ],
+    "cuesBefore": [
+      "nil 'OffCue'",
+      "  0 'CueZero'",
+      "  0 'GROUP = 0'",
+      "  1 'GROUP = 1'",
+      "  2 'GROUP = 2'",
+      "  3 'GROUP = 3'",
+      "  4 'GROUP = 4'",
+      "  5 'GROUP = 5'",
+      "  6 'GROUP = 6'",
+      "  7 'Cue 7'"
+    ],
+    "no": 5164,
+    "sequence": "WASH STUNT PT GROUPS",
+    "sourceCommand": "Set DataPool \"STUNT\" MAtricks \"WASH STUNT PT\" Property XGROUP 6",
+    "sourcePart": "0",
+    "status": "add",
+    "targetCommand": "Set DataPool \"STUNT\" MAtricks \"WASH STUNT PT\" Property XGROUP 8"
+  },
+  "tool": "stuntgroups",
+  "warnings": []
+}

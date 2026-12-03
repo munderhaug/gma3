@@ -37,7 +37,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.10.1"
+local VERSION = "0.11.0"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -2456,7 +2456,7 @@ end
 -- Forms verified by `bumps probe` (2026-12-03): Set Sequence <n> Cue <c> Part <p>.<line> Property,
 -- Copy Sequence <n> Cue <c> At Sequence <n> Cue <new> /NoConfirmation.
 ------------------------------------------------------------------------------
--- BEGIN GENERATED: bumps (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_143854.json.gz --write)
+-- BEGIN GENERATED: bumps (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_150355.json.gz --write)
 -- Per sequence: cue count now and planned, the cue new cues copy, and per cue the Group/X per line group.
 local BUMP_TARGETS = {
   { sequence = "BUMP1 KEYS SANG 3 [07]", no = 589, cuesNow = 4, cues = 4, copyFrom = 1, plan = {
@@ -2522,22 +2522,18 @@ local BUMP_TARGETS = {
 }
 -- END GENERATED: bumps
 
--- BEGIN GENERATED: recipes (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_143854.json.gz --write)
+-- BEGIN GENERATED: recipes (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_150355.json.gz --write)
 -- Per recipe line: sequence, cue, part (Index), line (Index), line name, and per property the
 -- value the inventory read (from) and the target (to). The plugin changes a line only while it holds from.
 local RECIPE_TARGETS = {
-  { rule = "strobe-dans-pa-bordet", sequence = "DANS PÅ BORDET INTRO", no = 201, cue = 4, part = 1, line = 1, name = "[27 'STROBE XY'/11 '100']", sets = { { prop = "X", from = "4", to = 6 } } },
-  { rule = "plate-xy-rows", sequence = "COL STR G4", no = 5085, cue = 1, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", from = "None", to = 3 }, { prop = "XGroup", from = "4", to = "None" }, { prop = "XWings", from = "2", to = "None" }, { prop = "Y", from = "None", to = 1 }, { prop = "X", from = "1", to = "None" } } },
-  { rule = "plate-xy-rows", sequence = "COL STR G4", no = 5085, cue = 2, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", from = "None", to = 3 }, { prop = "XGroup", from = "4", to = "None" }, { prop = "XWings", from = "2", to = "None" }, { prop = "Y", from = "None", to = 2 }, { prop = "X", from = "2", to = "None" } } },
-  { rule = "plate-xy-rows", sequence = "COL STR G4", no = 5085, cue = 3, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", from = "None", to = 3 }, { prop = "XGroup", from = "4", to = "None" }, { prop = "XWings", from = "2", to = "None" }, { prop = "Y", from = "None", to = 3 }, { prop = "X", from = "3", to = "None" } } },
-  { rule = "plate-xy-rows", sequence = "COL STR G4", no = 5085, cue = 4, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", from = "None", to = 3 }, { prop = "XGroup", from = "4", to = "None" }, { prop = "XWings", from = "2", to = "None" }, { prop = "Y", from = "None", to = 2 }, { prop = "X", from = "2", to = "None" } } },
-  { rule = "plate-xy-rows", sequence = "KEY BUMPS [07]", no = 625, cue = 1, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", from = "None", to = 3 }, { prop = "XGroup", from = "3", to = "None" }, { prop = "XShuffle", from = "354", to = "None" }, { prop = "Y", from = "None", to = 1 }, { prop = "X", from = "1", to = "None" } } },
-  { rule = "plate-xy-rows", sequence = "KEY BUMPS [07]", no = 625, cue = 2, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", from = "None", to = 3 }, { prop = "XGroup", from = "3", to = "None" }, { prop = "XShuffle", from = "354", to = "None" }, { prop = "Y", from = "None", to = 2 }, { prop = "X", from = "2", to = "None" } } },
-  { rule = "plate-xy-rows", sequence = "KEY BUMPS [07]", no = 625, cue = 3, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", from = "None", to = 3 }, { prop = "XGroup", from = "3", to = "None" }, { prop = "XShuffle", from = "354", to = "None" }, { prop = "Y", from = "None", to = 1 }, { prop = "X", from = "1", to = "None" } } },
-  { rule = "plate-xy-rows", sequence = "KEY BUMPS [07]", no = 625, cue = 4, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", from = "None", to = 3 }, { prop = "XGroup", from = "3", to = "None" }, { prop = "XShuffle", from = "354", to = "None" }, { prop = "Y", from = "None", to = 2 }, { prop = "X", from = "2", to = "None" } } },
-  { rule = "plate-xy-rows", sequence = "KEY BUMPS [07]", no = 625, cue = 5, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", from = "None", to = 3 }, { prop = "XGroup", from = "3", to = "None" }, { prop = "XShuffle", from = "354", to = "None" }, { prop = "Y", from = "None", to = 3 }, { prop = "X", from = "3", to = "None" } } },
-  { rule = "plate-g4b-cols", sequence = "PLATE G4B#2", no = 5086, cue = 1, part = 2, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "XWings", from = "2", to = "None" } } },
-  { rule = "plate-g4b-cols", sequence = "PLATE G4B#2", no = 5086, cue = 2, part = 2, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "XWings", from = "2", to = "None" } } },
+  { rule = "blinder-plate-columns", sequence = "BLIND G4#2", no = 5119, cue = 1, part = 1, line = 1, name = "[30 'BLINDER SYM'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 4 }, { prop = "X", from = "1", to = 1 }, { prop = "XWings", from = "2", to = "None" }, { prop = "XBlock", from = "3", to = "None" } }, assign = { groupNo = 29, group = "BLINDER XY", toName = "[29 'BLINDER XY'/11 '100']" } },
+  { rule = "blinder-plate-columns", sequence = "BLIND G4#2", no = 5119, cue = 2, part = 1, line = 1, name = "[30 'BLINDER SYM'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 4 }, { prop = "X", from = "3", to = 3 }, { prop = "XWings", from = "2", to = "None" }, { prop = "XBlock", from = "3", to = "None" } }, assign = { groupNo = 29, group = "BLINDER XY", toName = "[29 'BLINDER XY'/11 '100']" } },
+  { rule = "blinder-plate-columns", sequence = "BLIND G4#2", no = 5119, cue = 3, part = 1, line = 1, name = "[30 'BLINDER SYM'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 4 }, { prop = "X", from = "2", to = 2 }, { prop = "XWings", from = "2", to = "None" }, { prop = "XBlock", from = "3", to = "None" } }, assign = { groupNo = 29, group = "BLINDER XY", toName = "[29 'BLINDER XY'/11 '100']" } },
+  { rule = "blinder-plate-columns", sequence = "BLIND G4#2", no = 5119, cue = 4, part = 1, line = 1, name = "[30 'BLINDER SYM'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 4 }, { prop = "X", from = "4", to = 4 }, { prop = "XWings", from = "2", to = "None" }, { prop = "XBlock", from = "3", to = "None" } }, assign = { groupNo = 29, group = "BLINDER XY", toName = "[29 'BLINDER XY'/11 '100']" } },
+  { rule = "plate-columns", sequence = "COL STR G4", no = 5085, cue = 1, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "XGroup", from = "None", to = 4 }, { prop = "X", from = "None", to = 1 }, { prop = "YGroup", from = "3", to = "None" }, { prop = "Y", from = "1", to = "None" } } },
+  { rule = "plate-columns", sequence = "COL STR G4", no = 5085, cue = 2, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "XGroup", from = "None", to = 4 }, { prop = "X", from = "None", to = 2 }, { prop = "YGroup", from = "3", to = "None" }, { prop = "Y", from = "2", to = "None" } } },
+  { rule = "plate-columns", sequence = "COL STR G4", no = 5085, cue = 3, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "XGroup", from = "None", to = 4 }, { prop = "X", from = "None", to = 3 }, { prop = "YGroup", from = "3", to = "None" }, { prop = "Y", from = "3", to = "None" } } },
+  { rule = "plate-columns", sequence = "COL STR G4", no = 5085, cue = 4, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "XGroup", from = "None", to = 4 }, { prop = "X", from = "None", to = 4 }, { prop = "YGroup", from = "3", to = "None" }, { prop = "Y", from = "2", to = "None" } } },
 }
 -- END GENERATED: recipes
 
@@ -2759,8 +2755,9 @@ local function recipeLine(t)
   if not pt then return nil, nil, "no part " .. tostring(t.part) end
   local ln = childByIndex(pt, t.line)
   if not ln then return nil, nil, "no line " .. tostring(t.line) end
-  if normName(str(ln.name)) ~= normName(t.name) then
-    return nil, nil, "line " .. tostring(t.line) .. " is " .. normName(str(ln.name))
+  local nm = normName(str(ln.name))
+  if nm ~= normName(t.name) and not (t.assign and nm == normName(t.assign.toName)) then
+    return nil, nil, "line " .. tostring(t.line) .. " is " .. nm
   end
   local partNo = (addr(pt, false) or ""):match("%.(%d+)$")
   local ci = cmdlineIndex(ln)
@@ -2779,6 +2776,18 @@ local function recipeRows()
     else
       row.address, row.speed = address, get(ln, "SPEEDX")
       local differs, change = false, false
+      if t.assign then
+        -- Selection change: Assign Group <no> At <line> (verified form, colourlines). After it every
+        -- target is sent again and read back, so the line ends at the plan whatever Assign keeps.
+        row.assign = { groupNo = t.assign.groupNo, group = t.assign.group, toName = t.assign.toName,
+                       now = normName(str(ln.name)) }
+        row.assign.status = (row.assign.now == normName(t.assign.toName)) and "same" or "change"
+        if row.assign.status == "change" then change = true end
+        row.matricksBefore = {}
+        for _, k in ipairs({ "X", "Y", "XGROUP", "YGROUP", "XWINGS", "XBLOCK", "XSHUFFLE", "XWIDTH", "PRESET", "SPEEDX" }) do
+          row.matricksBefore[k] = get(ln, k)
+        end
+      end
       for _, st in ipairs(t.sets) do
         local now = get(ln, st.prop:upper())
         local s1 = { prop = st.prop, now = now, from = st.from, to = st.to }
@@ -2855,6 +2864,9 @@ local function toolRecipes(apply)
 
   local lines = {}
   for rule, c in pairs(byRule) do lines[#lines + 1] = string.format("%s: %d lines", rule, c.change) end
+  local nAssign = 0
+  for _, r in ipairs(rows) do if r.status == "change" and r.assign and r.assign.status == "change" then nAssign = nAssign + 1 end end
+  if nAssign > 0 then lines[#lines + 1] = string.format("%d lines move to another group (Assign Group)", nAssign) end
   table.sort(lines)
   if not askConfirm("WOT_Tools: recipes", "Recipe line MAtricks:\n" .. table.concat(lines, "\n") ..
       string.format("\n%d property sets. Lines that differ from the plan are left alone. One undo: one Oops reverts it.", counts.sets)) then return end
@@ -2865,8 +2877,19 @@ local function toolRecipes(apply)
   for _, r in ipairs(rows) do
     if applied.failed > 0 then break end
     if r.status == "change" then
+      local assigned = r.assign and r.assign.status == "change"
+      if assigned then
+        local cmd = string.format("Assign Group %d At %s", r.assign.groupNo, r.address)
+        local res = run(cmd, undo)
+        applied.log[#applied.log + 1] = cmd .. " -> " .. res
+        if isOk(res) then applied.assigns = (applied.assigns or 0) + 1
+        else applied.failed = applied.failed + 1; warn("refused: %s -> %s; stopped", cmd, res) end
+        -- on r.assign (shared with the report's copy of the row)
+        r.assign.matricksBefore, r.assign.matricksAfter = r.matricksBefore, {}
+        for k in pairs(r.matricksBefore or {}) do r.assign.matricksAfter[k] = get(r.h, k) end
+      end
       for _, s1 in ipairs(r.sets) do
-        if s1.status == "change" and applied.failed == 0 then
+        if (s1.status == "change" or (assigned and s1.status == "same")) and applied.failed == 0 then
           local cmd = string.format('Set %s Property "%s" "%s"', r.address, s1.prop, tostring(s1.to))
           local res = run(cmd, undo)
           applied.log[#applied.log + 1] = cmd .. " -> " .. res
@@ -2881,6 +2904,18 @@ local function toolRecipes(apply)
   local mismatches, failedCook = 0, {}
   for _, r in ipairs(rows) do
     if r.status == "change" and r.h then
+      if r.assign then
+        r.assign.readBack = normName(str(r.h.name))
+        if r.assign.readBack ~= normName(r.assign.toName) then
+          mismatches = mismatches + 1
+          warn("read-back: %s cue %g line is %s, want %s", r.sequence, r.cue, r.assign.readBack, normName(r.assign.toName))
+        end
+        local pr = get(r.h, "PRESET")
+        if pr ~= (r.matricksBefore or {}).PRESET then
+          mismatches = mismatches + 1
+          warn("read-back: %s cue %g preset %s, was %s", r.sequence, r.cue, tostring(pr), tostring((r.matricksBefore or {}).PRESET))
+        end
+      end
       for _, s1 in ipairs(r.sets) do
         local now = get(r.h, s1.prop:upper())
         s1.readBack = now
@@ -2896,7 +2931,7 @@ local function toolRecipes(apply)
   applied.mismatches, applied.failedCook = mismatches, failedCook
   pcall(CloseUndo, undo)
   OPEN_UNDO = nil
-  note("applied: %d property sets, %d failed, %d read-back mismatches, %d failed cooks", applied.sets, applied.failed, mismatches, #failedCook)
+  note("applied: %d group assigns, %d property sets, %d failed, %d read-back mismatches, %d failed cooks", applied.assigns or 0, applied.sets, applied.failed, mismatches, #failedCook)
 end
 
 ------------------------------------------------------------------------------
@@ -3333,43 +3368,9 @@ end
 -- `colourlines probe`: after Confirm, under one undo, append one line to the first part, try the
 -- Selection/Preset command forms with the existing AMBER preset, read back, delete the line again.
 ------------------------------------------------------------------------------
--- BEGIN GENERATED: colourlines (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_143854.json.gz --write)
+-- BEGIN GENERATED: colourlines (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_150355.json.gz --write)
 -- Per cue part: the role group that gets a colour line (appended last) and the colour preset.
 local COLOUR_LINES = {
-  { role = "BLINDER", sequence = "ALLSANG KLAPP SANG 2 [07]", no = 582, cue = 1, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "B-DIM-FX", no = 5109, cue = 1, part = 1, group = "BLINDER SYM", groupNo = 30, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "B-DIM-FX", no = 5109, cue = 2, part = 1, group = "BLINDER SYM", groupNo = 30, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "B-DIM-FX", no = 5109, cue = 3, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "B-DIM-FX", no = 5109, cue = 4, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "B-DIM-FX", no = 5109, cue = 5, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "B-DIM-FX", no = 5109, cue = 6, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "B-DIM-FX", no = 5109, cue = 7, part = 1, group = "BLINDER SYM", groupNo = 30, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "B-DIM-FX", no = 5109, cue = 8, part = 1, group = "BLINDER GRID", groupNo = 12, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "B-DIM-FX", no = 5109, cue = 9, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "BLIND G4#2", no = 5119, cue = 1, part = 1, group = "BLINDER SYM", groupNo = 30, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "BLIND G4#2", no = 5119, cue = 2, part = 1, group = "BLINDER SYM", groupNo = 30, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "BLIND G4#2", no = 5119, cue = 3, part = 1, group = "BLINDER SYM", groupNo = 30, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "BLIND G4#2", no = 5119, cue = 4, part = 1, group = "BLINDER SYM", groupNo = 30, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "BLINDER FB", no = 5118, cue = 1, part = 2, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "BLINDER RND", no = 5120, cue = 1, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "CLAP 1 [07]", no = 635, cue = 1, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "CLAP 1 [07]", no = 635, cue = 2, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "CLAP 1 [07]", no = 635, cue = 3, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "CLAP 1 [07]", no = 635, cue = 4, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "CLAP CHASE FYF[01]", no = 211, cue = 1, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "GUILTY FINALE [08]", no = 104, cue = 5, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "KLAPP CHASE FREDAG", no = 255, cue = 1, part = 1, group = "BLINDER GRID", groupNo = 12, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "NORSK CABARET DEL1 [01]", no = 101, cue = 14, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "NORSK CABARET DEL2 [01]", no = 102, cue = 23, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "NORSK CABARET DEL2 [01]", no = 102, cue = 24, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "SNARE 1 [07]", no = 628, cue = 1, part = 1, group = "BLINDER XY", groupNo = 29, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "SNARE BUMP2 [07]", no = 631, cue = 1, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "SYNTH WAVE [07]", no = 103, cue = 15, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "SYNTH WAVE [07]", no = 103, cue = 26, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "SYNTH WAVE [07]", no = 103, cue = 28, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "SYNTH WAVE [07]", no = 103, cue = 30, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "SYNTH WAVE [07]", no = 103, cue = 37, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
-  { role = "BLINDER", sequence = "TRUMPET FULL BUMP", no = 196, cue = 1, part = 1, group = "BLINDER LIN", groupNo = 11, presetPool = 4, presetName = "WARMWHITE" },
 }
 -- END GENERATED: colourlines
 
@@ -3568,6 +3569,91 @@ local function toolMacros()
   note("%d macros read", #report.macros)
 end
 
+------------------------------------------------------------------------------
+-- tool: stuntgroups [apply]. Adds cue 8 "GROUP = 8" to WASH STUNT PT GROUPS: a copy of
+-- cue 6 whose part command sets the STUNT MAtricks "WASH STUNT PT" to XGroup 8 (one step
+-- per wash on 8 washes). Copy and labels under one undo; the part command is set with Lua
+-- on the new part, which the same undo removes again.
+------------------------------------------------------------------------------
+local STUNT_CUE = { sequence = "WASH STUNT PT GROUPS", no = 5164, from = 6, to = 8, name = "GROUP = 8" }
+
+local function cueByNo(seq, c)
+  for _, h in ipairs(children(seq)) do
+    local n = number(get(h, "No"))
+    if class(h) == "Cue" and n and math.abs(n - c) < 1e-6 then return h end
+  end
+  return nil
+end
+
+local function commandPart(cue)
+  for _, pt in ipairs(children(cue)) do
+    local c = get(pt, "COMMAND")
+    if c and c:find("XGROUP", 1, true) then return pt, c end
+  end
+  return nil
+end
+
+local function toolStuntGroups(apply)
+  local t = STUNT_CUE
+  local no, seq = sequenceNo(t.sequence)
+  local r = { sequence = t.sequence, no = no }
+  report.stuntGroups = r
+  if not seq or no ~= t.no then warn("sequence %s is %s, expected %d", t.sequence, tostring(no), t.no); return end
+  local src = cueByNo(seq, t.from)
+  local srcPart, srcCmd
+  if src then srcPart, srcCmd = commandPart(src) end
+  if not srcPart then warn("cue %d has no XGROUP command part", t.from); return end
+  local want = srcCmd:gsub("XGROUP%s+%d+", "XGROUP " .. t.to)
+  r.sourceCommand, r.targetCommand = srcCmd, want
+  r.sourcePart = get(srcPart, "PART")
+  local cues = {}
+  for _, h in ipairs(children(seq)) do
+    if class(h) == "Cue" then cues[#cues + 1] = string.format("%s '%s'", tostring(get(h, "No")), str(h.name)) end
+  end
+  r.cuesBefore = cues
+  local dst = cueByNo(seq, t.to)
+  if dst then
+    local _, c = commandPart(dst)
+    r.status = (c == want) and "same" or "differs"
+    r.existing = { name = str(dst.name), command = c }
+    if r.status == "differs" then warn("cue %d already exists and is not the planned cue; left alone", t.to) end
+    note("cue %d: %s", t.to, r.status)
+    return
+  end
+  r.status = "add"
+  r.commands = {
+    string.format("Copy Sequence %d Cue %d At Sequence %d Cue %d /NoConfirmation", t.no, t.from, t.no, t.to),
+    string.format('Label Sequence %d Cue %d "%s"', t.no, t.to, t.name),
+    string.format('Label Sequence %d Cue %d Part %s "%s"', t.no, t.to, tostring(r.sourcePart or 0), t.name),
+  }
+  note("cue %d to add: copy of cue %d, command %s", t.to, t.from, want)
+  if not apply then return end
+  if not askConfirm("WOT_Tools: stuntgroups", string.format("Add cue %d '%s' to %s:\n%s\nOne undo: one Oops reverts it.", t.to, t.name, t.sequence, want)) then return end
+  OPEN_UNDO = CreateUndo("WOT stuntgroups " .. tostring(VENUE))
+  local undo = OPEN_UNDO
+  r.log = {}
+  for _, cmd in ipairs(r.commands) do
+    local res = run(cmd, undo)
+    r.log[#r.log + 1] = cmd .. " -> " .. res
+    if not isOk(res) then warn("refused: %s -> %s; stopped", cmd, res); pcall(CloseUndo, undo); OPEN_UNDO = nil; return end
+  end
+  local new = cueByNo(seq, t.to)
+  local pt = new and commandPart(new)
+  if not pt then warn("cue %d not found after the copy", t.to); pcall(CloseUndo, undo); OPEN_UNDO = nil; return end
+  local okS, e = pcall(function() pt:Set("Command", want) end)
+  r.log[#r.log + 1] = "Lua part:Set(\"Command\") -> " .. (okS and "OK" or tostring(e))
+  pcall(CloseUndo, undo)
+  OPEN_UNDO = nil
+  -- Read back
+  local _, c = commandPart(new)
+  r.readBack = { cue = str(new.name), part = str(pt.name), command = c }
+  r.ok = (c == want) and normName(str(new.name)) == t.name and normName(str(pt.name)) == t.name
+  local _, c6 = commandPart(cueByNo(seq, t.from))
+  r.sourceUnchanged = (c6 == srcCmd)
+  if not r.ok or not r.sourceUnchanged then warn("read-back differs: %s / %s / %s; cue %d %s", tostring(c), str(new.name), str(pt.name), t.from, r.sourceUnchanged and "unchanged" or "CHANGED") end
+  note("applied: cue %d '%s', command %s, read back %s", t.to, str(new.name), tostring(c), r.ok and "OK" or "differs")
+end
+
 local function outPath(tool)
   local okP, base = pcall(GetPath, Enums.PathType.Library)
   if not okP or not base then base = "" end
@@ -3596,7 +3682,7 @@ local function main(display, argument)
     SELECTION_UNDO = CreateUndo("WOT " .. name .. " (selection only)")
     fn()
   end
-  local known = { positions = true, layouts = true, stored = true, groups = true, gridprobe = true, strobes = true, timecode = true, bumps = true, recipes = true, tempo = true, cuelit = true, colourprobe = true, vdocolour = true, colourlines = true, macros = true }
+  local known = { positions = true, layouts = true, stored = true, groups = true, gridprobe = true, strobes = true, timecode = true, bumps = true, recipes = true, tempo = true, cuelit = true, colourprobe = true, vdocolour = true, colourlines = true, macros = true, stuntgroups = true }
   if known[tool] then
     local okRun, err = pcall(function()
       if tool == "positions" then toolPositions(apply)
@@ -3612,6 +3698,7 @@ local function main(display, argument)
       elseif tool == "tempo" then toolTempo()
       elseif tool == "cuelit" then selectionOnly("cuelit", toolCueLit)
       elseif tool == "macros" then toolMacros()
+      elseif tool == "stuntgroups" then toolStuntGroups(apply)
       elseif tool == "vdocolour" then selectionOnly("vdocolour", function() toolVdoColour(apply) end)
       elseif tool == "colourlines" then toolColourLines(args[2])
       elseif tool == "colourprobe" then
@@ -3632,7 +3719,7 @@ local function main(display, argument)
     end
   else
     tool = "help"
-    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply", "strobes probe", "timecode", "bumps", "bumps apply", "bumps probe", "recipes", "recipes apply", "tempo", "cuelit", "colourprobe", "colourprobe trial", "vdocolour", "vdocolour apply", "colourlines", "colourlines probe", "colourlines apply", "macros" }
+    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply", "strobes probe", "timecode", "bumps", "bumps apply", "bumps probe", "recipes", "recipes apply", "tempo", "cuelit", "colourprobe", "colourprobe trial", "vdocolour", "vdocolour apply", "colourlines", "colourlines probe", "colourlines apply", "macros", "stuntgroups", "stuntgroups apply" }
     -- Discovery: where does onPC keep the loaded show's name? (no API for it in HelpLua)
     local okS, status = pcall(GetShowFileStatus)
     report.showProbe = { showFileStatus = okS and tostring(status) or nil,

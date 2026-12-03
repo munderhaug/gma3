@@ -54,7 +54,7 @@ If you'd rather have your stage map's 3 rows × 17 columns (VDOs in the same row
    - Done 2026-12-03 01:28 (`reports/patched/WOT_tools_layouts_20261203_012800.json`, Martin confirmed in onPC): 600 commands under one undo (`WOT layouts stavanger`), 0 failed. 90 `Assign Fixture … At Layout …` added every missing fixture and part (parts need their own Assign). Every element read back at its target; nothing else changed.
 5. **Verify.** Rerun the dry run (nothing left to move), then look at each layout view next to `plot.png`. Dry run done 2026-12-03 01:28 (`WOT_tools_layouts_20261203_012815.json`): all 164 elements in place. The look in onPC is Martin's check.
 
-**Assumed until seen in onPC:** `POSX`/`POSY` is the element's centre, and Y grows upwards (parts that MA3 placed step down and to the right, at +30/−30). If the bands come out upside down, set `y_up: false` and run it again.
+**Checked in onPC (Martin, 2026-12-03):** Y grows upwards (the truss row is at the top), and `POSX`/`POSY` is taken as the element's centre. At a venue where the bands come out upside down, set `y_up: false` and run it again.
 
 ## Why not arrange from 3D in onPC
 The 3D model has only three depth rows (LX 0, riser −1, floor −3 m), so a top view shows three lines, not the plot. The plot is a front view, so the targets come from the rules.

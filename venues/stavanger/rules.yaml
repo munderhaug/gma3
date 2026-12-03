@@ -54,7 +54,7 @@ space3d:
 # overlap). Parts ([Beam Strb] [Beam Plate], [Beams] [Backlights]) sit right under their
 # fixture, side by side. Dummies are left out (no output). Layouts are picked by pool number
 # (names repeat: 2 and 35 are both WASH); the plugin checks the name.
-# Assumed until seen in onPC: POSX/POSY is the element's centre, and Y grows upwards.
+# POSX/POSY is the element's centre and Y grows upwards (Martin checked the views, 2026-12-03).
 layout_view:
   col_units: 25
   y_up: true

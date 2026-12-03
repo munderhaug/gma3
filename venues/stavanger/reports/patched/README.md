@@ -32,6 +32,8 @@
 - **What changed in the tool:** dummies get a half-width element right beside their centre unit (206 by 204, 306 by 302), and elements named in `layout_view.remove` (QUANTUIM, in ALL and SPOT) are deleted by the apply.
 - **Dry run** (`WOT_tools_layouts_20261203_110013.json`): 206 to move (ALL, SPOT), 306 and its parts to add (ALL, STROBE), QUANTUIM to delete (2). The element syntax check passed (`Set Layout 1.1 Property "PosY" "-25"` → OK).
 - **Not applied:** it would also move 47 elements that were rearranged in onPC after the 01:28 apply: the BLINDER view (rows 100 apart instead of 200), the STROBE view (shifted about 13 units) and SPOT 201/202 (Y −150). Waiting for Martin.
+- **Why they were rearranged:** Martin moved the rows closer by hand, because the single-role views used all six bands of ALL and needed scrolling. Now a rule: each view spaces only the bands it shows (`tools/rig.py`).
+- **Dry run with that rule** (`WOT_tools_layouts_20261203_110319.json`): ALL unchanged apart from 206, 306 (+ parts) and QUANTUIM; the single-role views (WASH, SPOT, PLATE, STROBE, BLINDER) move to rows 100 apart, centred. 102 to move, 6 to add, 2 to delete.
 
 ## WOT_Tools groups (v0.3.1–v0.4.2, 2026-12-03 01:33–01:54)
 - **Discovery, `gridprobe`** (v0.3.1 `WOT_tools_gridprobe_20261203_013305.json.gz`, v0.3.2 `WOT_tools_gridprobe_20261203_013928.json`):

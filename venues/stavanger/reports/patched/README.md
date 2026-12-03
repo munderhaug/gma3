@@ -104,3 +104,4 @@
 - **Recipe lines:** 1072, as in the baseline inventory (the 1060 in CLAUDE.md came from WOT_RecipeReport, which counts differently).
 - **3D:** the 10 floor units (203–206, 304, 305, 409–412) sit at Y −1 instead of the rules' −3, and 206 is rotated 0 / 86 / −9. They were at target after the 01:16 apply, so they were moved in onPC since. Waiting for Martin.
 - **Floor depth kept at −1** (Martin, 11:57): `space3d.rows.FLOOR` −3 → −1. Positions dry run 115810 (v0.6.5): 31 of 32 fixtures and all objects at target; only dummy 206's rotation differs (0 / 85.97 / −9.33, target 180 / 0 / 180).
+- **206 rotation reset** (12:02, `WOT_tools_positions_20261203_120214.json`): 3 commands, 0 failed; 206 reads back 180 / 0 / 180, nothing else changed. All 32 fixtures and 6 objects at target (RISER box not created yet).

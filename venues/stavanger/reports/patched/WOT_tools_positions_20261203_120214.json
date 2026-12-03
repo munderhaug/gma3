@@ -1,0 +1,917 @@
+{
+  "applied": {
+    "commands": 3,
+    "failed": 0,
+    "mismatches": 0,
+    "unexpected": 0
+  },
+  "argument": "positions apply",
+  "confirm": {
+    "ok": true,
+    "seconds": 215,
+    "timeEnd": 1796295733.8730249,
+    "timeStart": 1796295518.373389,
+    "value": "true",
+    "valueType": "boolean"
+  },
+  "created": "2026-12-03 11:58:37",
+  "dryRun": false,
+  "fixtures": [
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": -4.118,
+        "y": 0.0,
+        "z": 5.6
+      },
+      "change": [],
+      "fid": 101,
+      "name": "WASH 101#2",
+      "target": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 180,
+        "x": -4.118,
+        "y": 0,
+        "z": 5.6
+      }
+    },
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": -2.941,
+        "y": 0.0,
+        "z": 5.6
+      },
+      "change": [],
+      "fid": 102,
+      "name": "WASH 101",
+      "target": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 180,
+        "x": -2.941,
+        "y": 0,
+        "z": 5.6
+      }
+    },
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": -1.765,
+        "y": 0.0,
+        "z": 5.6
+      },
+      "change": [],
+      "fid": 103,
+      "name": "WASH 102",
+      "target": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 180,
+        "x": -1.765,
+        "y": 0,
+        "z": 5.6
+      }
+    },
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": -0.588,
+        "y": 0.0,
+        "z": 5.6
+      },
+      "change": [],
+      "fid": 104,
+      "name": "WASH 103",
+      "target": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 180,
+        "x": -0.588,
+        "y": 0,
+        "z": 5.6
+      }
+    },
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": 0.588,
+        "y": 0.0,
+        "z": 5.6
+      },
+      "change": [],
+      "fid": 105,
+      "name": "WASH 104",
+      "target": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 180,
+        "x": 0.588,
+        "y": 0,
+        "z": 5.6
+      }
+    },
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": 1.765,
+        "y": 0.0,
+        "z": 5.6
+      },
+      "change": [],
+      "fid": 106,
+      "name": "WASH 105",
+      "target": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 180,
+        "x": 1.765,
+        "y": 0,
+        "z": 5.6
+      }
+    },
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": 2.941,
+        "y": 0.0,
+        "z": 5.6
+      },
+      "change": [],
+      "fid": 107,
+      "name": "WASH 106",
+      "target": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 180,
+        "x": 2.941,
+        "y": 0,
+        "z": 5.6
+      }
+    },
+    {
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": 4.118,
+        "y": 0.0,
+        "z": 5.6
+      },
+      "change": [],
+      "fid": 108,
+      "name": "WASH 106#2",
+      "target": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 180,
+        "x": 4.118,
+        "y": 0,
+        "z": 5.6
+      }
+    },
+    {
+      "before": {
+        "rx": 180.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": -2.353,
+        "y": -1.0,
+        "z": 1.85
+      },
+      "change": [],
+      "fid": 201,
+      "name": "SPOT LX 1",
+      "target": {
+        "rx": 180,
+        "ry": 0,
+        "rz": 180,
+        "x": -2.353,
+        "y": -1,
+        "z": 1.85
+      }
+    },
+    {
+      "before": {
+        "rx": 180.0,
+        "ry": -0.0,
+        "rz": 180.0,
+        "x": 2.353,
+        "y": -1.0,
+        "z": 1.85
+      },
+      "change": [],
+      "fid": 202,
+      "name": "SPOT LX 2",
+      "target": {
+        "rx": 180,
+        "ry": 0,
+        "rz": 180,
+        "x": 2.353,
+        "y": -1,
+        "z": 1.85
+      }
+    },
+    {
+      "before": {
+        "rx": 180.0,
+        "ry": -0.0,
+        "rz": 180.0,
+        "x": -4.706,
+        "y": -1.0,
+        "z": 0.85
+      },
+      "change": [],
+      "fid": 203,
+      "name": "SPOT LX 3",
+      "target": {
+        "rx": 180,
+        "ry": 0,
+        "rz": 180,
+        "x": -4.706,
+        "y": -1,
+        "z": 0.85
+      }
+    },
+    {
+      "before": {
+        "rx": 180.0,
+        "ry": -0.0,
+        "rz": 180.0,
+        "x": 0.0,
+        "y": -1.0,
+        "z": 0.85
+      },
+      "change": [],
+      "fid": 204,
+      "name": "SPOT LX 4",
+      "target": {
+        "rx": 180,
+        "ry": 0,
+        "rz": 180,
+        "x": 0,
+        "y": -1,
+        "z": 0.85
+      }
+    },
+    {
+      "before": {
+        "rx": 180.0,
+        "ry": -0.0,
+        "rz": 180.0,
+        "x": 4.706,
+        "y": -1.0,
+        "z": 0.85
+      },
+      "change": [],
+      "fid": 205,
+      "name": "SPOT LX 5",
+      "target": {
+        "rx": 180,
+        "ry": 0,
+        "rz": 180,
+        "x": 4.706,
+        "y": -1,
+        "z": 0.85
+      }
+    },
+    {
+      "after": {
+        "rx": 180.0,
+        "ry": -0.0,
+        "rz": 180.0,
+        "x": 0.588,
+        "y": -1.0,
+        "z": 0.85
+      },
+      "before": {
+        "rx": 0.0,
+        "ry": 85.97,
+        "rz": -9.33,
+        "x": 0.588,
+        "y": -1.0,
+        "z": 0.85
+      },
+      "change": [
+        "RotX",
+        "RotY",
+        "RotZ"
+      ],
+      "dummy": true,
+      "fid": 206,
+      "name": "SPOT LX 6",
+      "results": {
+        "RotX": "OK",
+        "RotY": "OK",
+        "RotZ": "OK"
+      },
+      "target": {
+        "rx": 180,
+        "ry": 0,
+        "rz": 180,
+        "x": 0.588,
+        "y": -1,
+        "z": 0.85
+      }
+    },
+    {
+      "before": {
+        "rx": 90.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": -4.706,
+        "y": -1.0,
+        "z": 1.9
+      },
+      "change": [],
+      "fid": 301,
+      "name": "STROBE 1",
+      "target": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 180,
+        "x": -4.706,
+        "y": -1,
+        "z": 1.9
+      }
+    },
+    {
+      "before": {
+        "rx": 90.0,
+        "ry": -0.0,
+        "rz": 180.0,
+        "x": 0.0,
+        "y": -1.0,
+        "z": 1.9
+      },
+      "change": [],
+      "fid": 302,
+      "name": "STROBE 2",
+      "target": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 180,
+        "x": 0,
+        "y": -1,
+        "z": 1.9
+      }
+    },
+    {
+      "before": {
+        "rx": 90.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": 4.706,
+        "y": -1.0,
+        "z": 1.9
+      },
+      "change": [],
+      "fid": 303,
+      "name": "STROBE 3",
+      "target": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 180,
+        "x": 4.706,
+        "y": -1,
+        "z": 1.9
+      }
+    },
+    {
+      "before": {
+        "rx": 90.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": -2.353,
+        "y": -1.0,
+        "z": 0.9
+      },
+      "change": [],
+      "fid": 304,
+      "name": "STROBE 4",
+      "target": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 180,
+        "x": -2.353,
+        "y": -1,
+        "z": 0.9
+      }
+    },
+    {
+      "before": {
+        "rx": 90.0,
+        "ry": 0.0,
+        "rz": 180.0,
+        "x": 2.353,
+        "y": -1.0,
+        "z": 0.9
+      },
+      "change": [],
+      "fid": 305,
+      "name": "STROBE 5",
+      "target": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 180,
+        "x": 2.353,
+        "y": -1,
+        "z": 0.9
+      }
+    },
+    {
+      "before": {
+        "rx": 90.0,
+        "ry": -0.0,
+        "rz": 180.0,
+        "x": 0.588,
+        "y": -1.0,
+        "z": 1.9
+      },
+      "change": [],
+      "dummy": true,
+      "fid": 306,
+      "name": "Dummy",
+      "target": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 180,
+        "x": 0.588,
+        "y": -1,
+        "z": 1.9
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": -3.529,
+        "y": 0.0,
+        "z": 6.1
+      },
+      "change": [],
+      "fid": 401,
+      "name": "BLINDER 1",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": -3.529,
+        "y": 0,
+        "z": 6.1
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": -1.176,
+        "y": 0.0,
+        "z": 6.1
+      },
+      "change": [],
+      "fid": 402,
+      "name": "BLINDER 2",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": -1.176,
+        "y": 0,
+        "z": 6.1
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": 1.176,
+        "y": 0.0,
+        "z": 6.1
+      },
+      "change": [],
+      "fid": 403,
+      "name": "BLINDER 3",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": 1.176,
+        "y": 0,
+        "z": 6.1
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": 3.529,
+        "y": 0.0,
+        "z": 6.1
+      },
+      "change": [],
+      "fid": 404,
+      "name": "BLINDER 4",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": 3.529,
+        "y": 0,
+        "z": 6.1
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": -3.529,
+        "y": -1.0,
+        "z": 2.75
+      },
+      "change": [],
+      "fid": 405,
+      "name": "BLINDER 1#2",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": -3.529,
+        "y": -1,
+        "z": 2.75
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": -1.176,
+        "y": -1.0,
+        "z": 2.75
+      },
+      "change": [],
+      "fid": 406,
+      "name": "BLINDER 2#2",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": -1.176,
+        "y": -1,
+        "z": 2.75
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": 1.176,
+        "y": -1.0,
+        "z": 2.75
+      },
+      "change": [],
+      "fid": 407,
+      "name": "BLINDER 3#2",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": 1.176,
+        "y": -1,
+        "z": 2.75
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": 3.529,
+        "y": -1.0,
+        "z": 2.75
+      },
+      "change": [],
+      "fid": 408,
+      "name": "BLINDER 4#2",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": 3.529,
+        "y": -1,
+        "z": 2.75
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": -3.529,
+        "y": -1.0,
+        "z": 1.5
+      },
+      "change": [],
+      "fid": 409,
+      "name": "BLINDER 1#3",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": -3.529,
+        "y": -1,
+        "z": 1.5
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": -1.176,
+        "y": -1.0,
+        "z": 1.5
+      },
+      "change": [],
+      "fid": 410,
+      "name": "BLINDER 2#3",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": -1.176,
+        "y": -1,
+        "z": 1.5
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": 1.176,
+        "y": -1.0,
+        "z": 1.5
+      },
+      "change": [],
+      "fid": 411,
+      "name": "BLINDER 3#3",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": 1.176,
+        "y": -1,
+        "z": 1.5
+      }
+    },
+    {
+      "before": {
+        "rx": -90.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "x": 3.529,
+        "y": -1.0,
+        "z": 1.5
+      },
+      "change": [],
+      "fid": 412,
+      "name": "BLINDER 4#3",
+      "target": {
+        "rx": -90,
+        "ry": 0,
+        "rz": 0,
+        "x": 3.529,
+        "y": -1,
+        "z": 1.5
+      }
+    }
+  ],
+  "fixturesToChange": 1,
+  "log": [
+    "optional object RISER is not in the patch: skipped",
+    "1 of 32 fixtures and 0 of 7 objects differ from the targets",
+    "fixture syntax check: Set Fixture 206 Property \"PosY\" \"-1.000\" -> OK",
+    "object syntax check (cmdIndex): Set Stage 1.2.9.2.1 Property \"PosY\" \"-3.000\" -> OK",
+    "applied: 3 commands, 0 failed, 0 values still differ, 0 unexpected changes"
+  ],
+  "objectAddressForm": "cmdIndex",
+  "objectChain": [
+    {
+      "class": "Fixture",
+      "cmdlineIndex": 1,
+      "cmdlinePtrMatches": true,
+      "index": 1,
+      "name": "Box 1",
+      "no": "1"
+    },
+    {
+      "class": "Fixture",
+      "cmdlineIndex": 2,
+      "cmdlinePtrMatches": true,
+      "index": 2,
+      "name": "3D",
+      "no": "2 (7)"
+    },
+    {
+      "class": "Fixture",
+      "cmdlineIndex": 9,
+      "cmdlinePtrMatches": true,
+      "index": 9,
+      "name": "9999-MISC",
+      "no": "9 (3)"
+    },
+    {
+      "class": "Fixtures",
+      "cmdlineIndex": 2,
+      "cmdlinePtrMatches": true,
+      "index": 2,
+      "name": "Fixtures",
+      "no": "2 (9)"
+    },
+    {
+      "class": "Stage",
+      "cmdlineIndex": 1,
+      "cmdlinePtrMatches": true,
+      "index": 1,
+      "name": "STAGE 1",
+      "no": "1 (2)"
+    }
+  ],
+  "objectChecks": [
+    {
+      "address": "Stage 1.2.9.2.1",
+      "command": "Set Stage 1.2.9.2.1 Property \"PosY\" \"-3.000\"",
+      "form": "cmdIndex",
+      "fromAddr": "nil",
+      "object": "Box 1",
+      "ok": true,
+      "pass": true,
+      "result": "OK"
+    }
+  ],
+  "objects": [
+    {
+      "addrName": "Stage 1.2.10.3.2",
+      "addrNum": "Stage 1.2.10.3.2",
+      "address": "Stage 1.2.9.2.1",
+      "before": {
+        "rx": 0.0,
+        "ry": 0.0,
+        "rz": 0.0,
+        "sx": 10.0,
+        "sy": 6.0,
+        "sz": 0.8,
+        "x": 0.0,
+        "y": -3.0,
+        "z": 0.4
+      },
+      "change": [],
+      "fromAddrIsTarget": false,
+      "name": "Box 1",
+      "target": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 0,
+        "sx": 10,
+        "sy": 6,
+        "sz": 0.8,
+        "x": 0,
+        "y": -3,
+        "z": 0.4
+      },
+      "what": "stage deck"
+    },
+    {
+      "error": "not in the patch",
+      "name": "RISER",
+      "target": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 0,
+        "sx": 10,
+        "sy": 2,
+        "sz": 1,
+        "x": 0,
+        "y": -1,
+        "z": 1.3
+      },
+      "what": "riser"
+    },
+    {
+      "addrName": "Stage 1.2.10.3.4",
+      "addrNum": "Stage 1.2.10.3.4",
+      "address": "Stage 1.2.9.2.3",
+      "before": {
+        "z": 5.8
+      },
+      "change": [],
+      "fromAddrIsTarget": false,
+      "name": "eurotruss_FD34-300 1",
+      "target": {
+        "z": 5.8
+      },
+      "what": "LX truss"
+    },
+    {
+      "addrName": "Stage 1.2.10.3.6",
+      "addrNum": "Stage 1.2.10.3.6",
+      "address": "Stage 1.2.9.2.5",
+      "before": {
+        "z": 5.8
+      },
+      "change": [],
+      "fromAddrIsTarget": false,
+      "name": "eurotruss_FD34-300 2",
+      "target": {
+        "z": 5.8
+      },
+      "what": "LX truss"
+    },
+    {
+      "addrName": "Stage 1.2.10.3.5",
+      "addrNum": "Stage 1.2.10.3.5",
+      "address": "Stage 1.2.9.2.4",
+      "before": {
+        "z": 5.8
+      },
+      "change": [],
+      "fromAddrIsTarget": false,
+      "name": "eurotruss_FD34-300 2#2",
+      "target": {
+        "z": 5.8
+      },
+      "what": "LX truss"
+    },
+    {
+      "addrName": "Stage 1.2.10.3.7",
+      "addrNum": "Stage 1.2.10.3.7",
+      "address": "Stage 1.2.9.2.6",
+      "before": {
+        "z": 5.8
+      },
+      "change": [],
+      "fromAddrIsTarget": false,
+      "name": "eurotruss_FD34-300 3",
+      "target": {
+        "z": 5.8
+      },
+      "what": "LX truss"
+    },
+    {
+      "addrName": "Stage 1.2.10.3.8",
+      "addrNum": "Stage 1.2.10.3.8",
+      "address": "Stage 1.2.9.2.7",
+      "before": {
+        "z": 5.8
+      },
+      "change": [],
+      "fromAddrIsTarget": false,
+      "name": "eurotruss_FD34-300 4",
+      "target": {
+        "z": 5.8
+      },
+      "what": "LX truss"
+    }
+  ],
+  "objectsToChange": 0,
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.6.5",
+  "software": "2.5.1.1",
+  "syntaxCheck": {
+    "command": "Set Fixture 206 Property \"PosY\" \"-1.000\"",
+    "nameAfter": "SPOT LX 6",
+    "nameBefore": "SPOT LX 6",
+    "ok": true,
+    "posYAfter": "-1.000",
+    "posYBefore": "-1.000",
+    "result": "OK"
+  },
+  "syntaxOk": true,
+  "tool": "positions",
+  "unexpectedChanges": [],
+  "venue": "stavanger",
+  "warnings": []
+}

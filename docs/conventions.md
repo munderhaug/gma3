@@ -72,7 +72,7 @@ Decided with Martin, 2026-12-03. `tools/rig.py` builds every group from these ru
   - NORSK CABARET DEL2 [01]
   - SYNTH WAVE [07]
   - GUILTY FINALE [08]
-  - SYNTH WAVE (older version)
-  - GUILTY FINALE (older version)
+  - SYNTH WAVE (older version, not used: Martin, 2026-12-03)
+  - GUILTY FINALE (older version, not used: Martin, 2026-12-03)
 - **Addressing:** sequences, macros and timecodes are addressed by name, so keep their names unchanged.
 - **Tempo:** song cues set tempo with commands like `Master 3."SONG" At BPM 160`.

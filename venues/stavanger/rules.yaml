@@ -293,6 +293,26 @@ effects:
     note: "XGroup 6 on the old gapped XY (DANS PÅ BORDET INTRO); remap X once the gap check is done"
     where: {groups: ["STROBE XY"], matricks: {XGroup: 6}, has_x: true}
     check: true
+  - id: wash-xy-width
+    role: WASH
+    note: "WASH XY phasers with Width 12 matched the base show's 12-column gapped XY (one wave across). Dense XY: Width = unit count"
+    where: {groups: ["WASH XY"], matricks: {XWidth: 12}}
+    set: {XWidth: 8}
+  - id: spot-xy-width
+    role: SPOT
+    note: "4 SPOT XY lines with Width 12 were half a wave in the base show too (dense grid): decide separately"
+    where: {groups: ["SPOT XY"], matricks: {XWidth: 12}}
+    check: true
+  - id: plate-xy-4x3
+    role: PLATE
+    note: "PLATE XY is 4 columns x 3 rows (X steps light a column of 3). Group 4 + Wings 2 leaves X 3/4 dark; Group 3 lights columns 1 + 4 together"
+    where: {groups: ["PLATE XY", "PLATE GRID"], matricks: {XGroup: [3, 4]}}
+    check: true
+  - id: spot-sym-no-wings
+    role: SPOT
+    note: "SPOT SYM keeps dummy 206; a line without Wings steps over it (1/6 gap), e.g. INTRO SIN SANG 4 [07]"
+    where: {groups: ["SPOT SYM"], matricks: {XWings: null}, has_matricks: true}
+    check: true
 
 colour_by_role:
   - role: BLINDER

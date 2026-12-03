@@ -1,0 +1,871 @@
+{
+ "inventory": "WOT_inventory_20261203_115613.json.gz",
+ "changes": [
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 589 'BUMP1 KEYS SANG 3 [07]'/Cue 1000/Part 1",
+   "index": 1,
+   "line": "[20 'WASH SYM'/11 '100']",
+   "sequence": "BUMP1 KEYS SANG 3 [07]",
+   "sequenceNo": 589,
+   "cue": 1.0,
+   "part": 1,
+   "group": "WASH SYM",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 589 'BUMP1 KEYS SANG 3 [07]'/Cue 1000/Part 1",
+   "index": 2,
+   "line": "[20 'WASH SYM'/1 'WHITE']",
+   "sequence": "BUMP1 KEYS SANG 3 [07]",
+   "sequenceNo": 589,
+   "cue": 1.0,
+   "part": 1,
+   "group": "WASH SYM",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 589 'BUMP1 KEYS SANG 3 [07]'/Cue 2000/Part 1",
+   "index": 1,
+   "line": "[20 'WASH SYM'/11 '100']",
+   "sequence": "BUMP1 KEYS SANG 3 [07]",
+   "sequenceNo": 589,
+   "cue": 2.0,
+   "part": 1,
+   "group": "WASH SYM",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 589 'BUMP1 KEYS SANG 3 [07]'/Cue 2000/Part 1",
+   "index": 2,
+   "line": "[20 'WASH SYM'/1 'WHITE']",
+   "sequence": "BUMP1 KEYS SANG 3 [07]",
+   "sequenceNo": 589,
+   "cue": 2.0,
+   "part": 1,
+   "group": "WASH SYM",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 589 'BUMP1 KEYS SANG 3 [07]'/Cue 3000/Part 1",
+   "index": 1,
+   "line": "[20 'WASH SYM'/11 '100']",
+   "sequence": "BUMP1 KEYS SANG 3 [07]",
+   "sequenceNo": 589,
+   "cue": 3.0,
+   "part": 1,
+   "group": "WASH SYM",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 589 'BUMP1 KEYS SANG 3 [07]'/Cue 3000/Part 1",
+   "index": 2,
+   "line": "[20 'WASH SYM'/1 'WHITE']",
+   "sequence": "BUMP1 KEYS SANG 3 [07]",
+   "sequenceNo": 589,
+   "cue": 3.0,
+   "part": 1,
+   "group": "WASH SYM",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 720 'BUMP2 SHE BANGS [08]'/Cue 1000/Part 1",
+   "index": 1,
+   "line": "[2 'WASH GRID'/11 '100']",
+   "sequence": "BUMP2 SHE BANGS [08]",
+   "sequenceNo": 720,
+   "cue": 1.0,
+   "part": 1,
+   "group": "WASH GRID",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 720 'BUMP2 SHE BANGS [08]'/Cue 2000/Part 1",
+   "index": 2,
+   "line": "[2 'WASH GRID'/11 '100']",
+   "sequence": "BUMP2 SHE BANGS [08]",
+   "sequenceNo": 720,
+   "cue": 2.0,
+   "part": 1,
+   "group": "WASH GRID",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 720 'BUMP2 SHE BANGS [08]'/Cue 3000/Part 1",
+   "index": 2,
+   "line": "[2 'WASH GRID'/11 '100']",
+   "sequence": "BUMP2 SHE BANGS [08]",
+   "sequenceNo": 720,
+   "cue": 3.0,
+   "part": 1,
+   "group": "WASH GRID",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 715 'CIRCLE1 LETS GET [08]'/Cue 1000/Part 1",
+   "index": 1,
+   "line": "[20 'WASH SYM'/14 'Circle']",
+   "sequence": "CIRCLE1 LETS GET [08]",
+   "sequenceNo": 715,
+   "cue": 1.0,
+   "part": 1,
+   "group": "WASH SYM",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 716 'DIM1 LETS GET [08]'/Cue 1000/Part 1",
+   "index": 1,
+   "line": "[20 'WASH SYM'/5 'Snap']",
+   "sequence": "DIM1 LETS GET [08]",
+   "sequenceNo": 716,
+   "cue": 1.0,
+   "part": 1,
+   "group": "WASH SYM",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 703 'DIM2 FREESTYLA [08]'/Cue 1000/Part 1",
+   "index": 1,
+   "line": "[19 'WASH XY'/5 'Snap']",
+   "sequence": "DIM2 FREESTYLA [08]",
+   "sequenceNo": 703,
+   "cue": 1.0,
+   "part": 1,
+   "group": "WASH XY",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 251 'FREAD VERSE 1 KNIPS [01]'/Cue 1000/Part 1",
+   "index": 1,
+   "line": "[19 'WASH XY'/4 'Ramp Down']",
+   "sequence": "FREAD VERSE 1 KNIPS [01]",
+   "sequenceNo": 251,
+   "cue": 1.0,
+   "part": 1,
+   "group": "WASH XY",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 723 'INTRO BUMP LETS GET [08]'/Cue 1000/Part 1",
+   "index": 1,
+   "line": "[2 'WASH GRID'/11 '100']",
+   "sequence": "INTRO BUMP LETS GET [08]",
+   "sequenceNo": 723,
+   "cue": 1.0,
+   "part": 1,
+   "group": "WASH GRID",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 723 'INTRO BUMP LETS GET [08]'/Cue 2000/Part 1",
+   "index": 2,
+   "line": "[2 'WASH GRID'/11 '100']",
+   "sequence": "INTRO BUMP LETS GET [08]",
+   "sequenceNo": 723,
+   "cue": 2.0,
+   "part": 1,
+   "group": "WASH GRID",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 723 'INTRO BUMP LETS GET [08]'/Cue 3000/Part 1",
+   "index": 2,
+   "line": "[2 'WASH GRID'/11 '100']",
+   "sequence": "INTRO BUMP LETS GET [08]",
+   "sequenceNo": 723,
+   "cue": 3.0,
+   "part": 1,
+   "group": "WASH GRID",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 626 'KEYS BUMPS 2 [07]'/Cue 1000/Part 1",
+   "index": 1,
+   "line": "[1 'WASH LIN'/11 '100']",
+   "sequence": "KEYS BUMPS 2 [07]",
+   "sequenceNo": 626,
+   "cue": 1.0,
+   "part": 1,
+   "group": "WASH LIN",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 626 'KEYS BUMPS 2 [07]'/Cue 2000/Part 1",
+   "index": 1,
+   "line": "[1 'WASH LIN'/11 '100']",
+   "sequence": "KEYS BUMPS 2 [07]",
+   "sequenceNo": 626,
+   "cue": 2.0,
+   "part": 1,
+   "group": "WASH LIN",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 626 'KEYS BUMPS 2 [07]'/Cue 3000/Part 1",
+   "index": 1,
+   "line": "[1 'WASH LIN'/11 '100']",
+   "sequence": "KEYS BUMPS 2 [07]",
+   "sequenceNo": 626,
+   "cue": 3.0,
+   "part": 1,
+   "group": "WASH LIN",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 721 'STROBE1 SHE BANGS [08]'/Cue 1000/Part 1",
+   "index": 2,
+   "line": "[2 'WASH GRID']",
+   "sequence": "STROBE1 SHE BANGS [08]",
+   "sequenceNo": 721,
+   "cue": 1.0,
+   "part": 1,
+   "group": "WASH GRID",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 721 'STROBE1 SHE BANGS [08]'/Cue 1000/Part 1",
+   "index": 3,
+   "line": "[2 'WASH GRID'/3 'OPEN WIDE']",
+   "sequence": "STROBE1 SHE BANGS [08]",
+   "sequenceNo": 721,
+   "cue": 1.0,
+   "part": 1,
+   "group": "WASH GRID",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 5031 'WASH 4 BUMP'/Cue 1000/Part 2",
+   "index": 1,
+   "line": "[19 'WASH XY'/11 '100']",
+   "sequence": "WASH 4 BUMP",
+   "sequenceNo": 5031,
+   "cue": 1.0,
+   "part": 2,
+   "group": "WASH XY",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 5031 'WASH 4 BUMP'/Cue 2000/Part 2",
+   "index": 1,
+   "line": "[19 'WASH XY'/11 '100']",
+   "sequence": "WASH 4 BUMP",
+   "sequenceNo": 5031,
+   "cue": 2.0,
+   "part": 2,
+   "group": "WASH XY",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "wash-width",
+   "owner": "Default/Seq 5031 'WASH 4 BUMP'/Cue 3000/Part 2",
+   "index": 1,
+   "line": "[19 'WASH XY'/11 '100']",
+   "sequence": "WASH 4 BUMP",
+   "sequenceNo": 5031,
+   "cue": 3.0,
+   "part": 2,
+   "group": "WASH XY",
+   "set": {
+    "XGroup": 4
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 256 'BUMP VERSE1 FREDAG [01]'/Cue 1000/Part 1",
+   "index": 1,
+   "line": "[10 'STROBE GRID'/11 '100']",
+   "sequence": "BUMP VERSE1 FREDAG [01]",
+   "sequenceNo": 256,
+   "cue": 1.0,
+   "part": 1,
+   "group": "STROBE GRID",
+   "set": {
+    "XGroup": 6
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 256 'BUMP VERSE1 FREDAG [01]'/Cue 2000/Part 1",
+   "index": 1,
+   "line": "[10 'STROBE GRID'/11 '100']",
+   "sequence": "BUMP VERSE1 FREDAG [01]",
+   "sequenceNo": 256,
+   "cue": 2.0,
+   "part": 1,
+   "group": "STROBE GRID",
+   "set": {
+    "XGroup": 6
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 256 'BUMP VERSE1 FREDAG [01]'/Cue 3000/Part 1",
+   "index": 1,
+   "line": "[10 'STROBE GRID'/11 '100']",
+   "sequence": "BUMP VERSE1 FREDAG [01]",
+   "sequenceNo": 256,
+   "cue": 3.0,
+   "part": 1,
+   "group": "STROBE GRID",
+   "set": {
+    "XGroup": 6,
+    "X": 5
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 256 'BUMP VERSE1 FREDAG [01]'/Cue 3000/Part 1",
+   "index": 2,
+   "line": "[10 'STROBE GRID'/11 '100']",
+   "sequence": "BUMP VERSE1 FREDAG [01]",
+   "sequenceNo": 256,
+   "cue": 3.0,
+   "part": 1,
+   "group": "STROBE GRID",
+   "set": {
+    "XGroup": 6,
+    "X": 6
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 701 'BUMP1 FREESTYLA [01]'/Cue 1000/Part 1",
+   "index": 1,
+   "line": "[10 'STROBE GRID'/11 '100']",
+   "sequence": "BUMP1 FREESTYLA [01]",
+   "sequenceNo": 701,
+   "cue": 1.0,
+   "part": 1,
+   "group": "STROBE GRID",
+   "set": {
+    "XGroup": 6
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 701 'BUMP1 FREESTYLA [01]'/Cue 2000/Part 1",
+   "index": 1,
+   "line": "[10 'STROBE GRID'/11 '100']",
+   "sequence": "BUMP1 FREESTYLA [01]",
+   "sequenceNo": 701,
+   "cue": 2.0,
+   "part": 1,
+   "group": "STROBE GRID",
+   "set": {
+    "XGroup": 6,
+    "X": 5
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 701 'BUMP1 FREESTYLA [01]'/Cue 3000/Part 1",
+   "index": 1,
+   "line": "[10 'STROBE GRID'/11 '100']",
+   "sequence": "BUMP1 FREESTYLA [01]",
+   "sequenceNo": 701,
+   "cue": 3.0,
+   "part": 1,
+   "group": "STROBE GRID",
+   "set": {
+    "XGroup": 6
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 701 'BUMP1 FREESTYLA [01]'/Cue 4000/Part 1",
+   "index": 1,
+   "line": "[10 'STROBE GRID'/11 '100']",
+   "sequence": "BUMP1 FREESTYLA [01]",
+   "sequenceNo": 701,
+   "cue": 4.0,
+   "part": 1,
+   "group": "STROBE GRID",
+   "set": {
+    "XGroup": 6,
+    "X": 6
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 660 'KEYS BUMP 2 GUILTY GO'/Cue 1000/Part 1",
+   "index": 1,
+   "line": "[9 'STROBE LIN'/11 '100']",
+   "sequence": "KEYS BUMP 2 GUILTY GO",
+   "sequenceNo": 660,
+   "cue": 1.0,
+   "part": 1,
+   "group": "STROBE LIN",
+   "set": {
+    "XGroup": 6
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 660 'KEYS BUMP 2 GUILTY GO'/Cue 2000/Part 1",
+   "index": 1,
+   "line": "[9 'STROBE LIN'/11 '100']",
+   "sequence": "KEYS BUMP 2 GUILTY GO",
+   "sequenceNo": 660,
+   "cue": 2.0,
+   "part": 1,
+   "group": "STROBE LIN",
+   "set": {
+    "XGroup": 6
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 660 'KEYS BUMP 2 GUILTY GO'/Cue 3000/Part 1",
+   "index": 1,
+   "line": "[9 'STROBE LIN'/11 '100']",
+   "sequence": "KEYS BUMP 2 GUILTY GO",
+   "sequenceNo": 660,
+   "cue": 3.0,
+   "part": 1,
+   "group": "STROBE LIN",
+   "set": {
+    "XGroup": 6,
+    "X": 5
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 660 'KEYS BUMP 2 GUILTY GO'/Cue 4000/Part 1",
+   "index": 1,
+   "line": "[9 'STROBE LIN'/11 '100']",
+   "sequence": "KEYS BUMP 2 GUILTY GO",
+   "sequenceNo": 660,
+   "cue": 4.0,
+   "part": 1,
+   "group": "STROBE LIN",
+   "set": {
+    "XGroup": 6,
+    "X": 6
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 660 'KEYS BUMP 2 GUILTY GO'/Cue 5000/Part 1",
+   "index": 1,
+   "line": "[9 'STROBE LIN'/11 '100']",
+   "sequence": "KEYS BUMP 2 GUILTY GO",
+   "sequenceNo": 660,
+   "cue": 5.0,
+   "part": 1,
+   "group": "STROBE LIN",
+   "set": {
+    "XGroup": 6
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 570 'MYSTISK INTRO BUMP [07]'/Cue 1000/Part 1",
+   "index": 1,
+   "line": "[10 'STROBE GRID'/11 '100']",
+   "sequence": "MYSTISK INTRO BUMP [07]",
+   "sequenceNo": 570,
+   "cue": 1.0,
+   "part": 1,
+   "group": "STROBE GRID",
+   "set": {
+    "XGroup": 6
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 570 'MYSTISK INTRO BUMP [07]'/Cue 2000/Part 1",
+   "index": 1,
+   "line": "[10 'STROBE GRID'/11 '100']",
+   "sequence": "MYSTISK INTRO BUMP [07]",
+   "sequenceNo": 570,
+   "cue": 2.0,
+   "part": 1,
+   "group": "STROBE GRID",
+   "set": {
+    "XGroup": 6,
+    "X": 6
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 570 'MYSTISK INTRO BUMP [07]'/Cue 3000/Part 1",
+   "index": 1,
+   "line": "[10 'STROBE GRID'/11 '100']",
+   "sequence": "MYSTISK INTRO BUMP [07]",
+   "sequenceNo": 570,
+   "cue": 3.0,
+   "part": 1,
+   "group": "STROBE GRID",
+   "set": {
+    "XGroup": 6
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 570 'MYSTISK INTRO BUMP [07]'/Cue 4000/Part 1",
+   "index": 1,
+   "line": "[10 'STROBE GRID'/11 '100']",
+   "sequence": "MYSTISK INTRO BUMP [07]",
+   "sequenceNo": 570,
+   "cue": 4.0,
+   "part": 1,
+   "group": "STROBE GRID",
+   "set": {
+    "XGroup": 6,
+    "X": 5
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 5103 'STROBE G4'/Cue 1000/Part 1",
+   "index": 1,
+   "line": "[9 'STROBE LIN'/11 '100']",
+   "sequence": "STROBE G4",
+   "sequenceNo": 5103,
+   "cue": 1.0,
+   "part": 1,
+   "group": "STROBE LIN",
+   "set": {
+    "XGroup": 6
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 5103 'STROBE G4'/Cue 2000/Part 1",
+   "index": 1,
+   "line": "[9 'STROBE LIN'/11 '100']",
+   "sequence": "STROBE G4",
+   "sequenceNo": 5103,
+   "cue": 2.0,
+   "part": 1,
+   "group": "STROBE LIN",
+   "set": {
+    "XGroup": 6,
+    "X": 5
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 5103 'STROBE G4'/Cue 3000/Part 1",
+   "index": 1,
+   "line": "[9 'STROBE LIN'/11 '100']",
+   "sequence": "STROBE G4",
+   "sequenceNo": 5103,
+   "cue": 3.0,
+   "part": 1,
+   "group": "STROBE LIN",
+   "set": {
+    "XGroup": 6
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 5103 'STROBE G4'/Cue 4000/Part 1",
+   "index": 1,
+   "line": "[9 'STROBE LIN'/11 '100']",
+   "sequence": "STROBE G4",
+   "sequenceNo": 5103,
+   "cue": 4.0,
+   "part": 1,
+   "group": "STROBE LIN",
+   "set": {
+    "XGroup": 6,
+    "X": 6
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 576 'SYNTH BUMP SWEET [07]'/Cue 1000/Part 1",
+   "index": 1,
+   "line": "[10 'STROBE GRID'/11 '100']",
+   "sequence": "SYNTH BUMP SWEET [07]",
+   "sequenceNo": 576,
+   "cue": 1.0,
+   "part": 1,
+   "group": "STROBE GRID",
+   "set": {
+    "XGroup": 6
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 576 'SYNTH BUMP SWEET [07]'/Cue 2000/Part 1",
+   "index": 1,
+   "line": "[10 'STROBE GRID'/11 '100']",
+   "sequence": "SYNTH BUMP SWEET [07]",
+   "sequenceNo": 576,
+   "cue": 2.0,
+   "part": 1,
+   "group": "STROBE GRID",
+   "set": {
+    "XGroup": 6,
+    "X": 6
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 576 'SYNTH BUMP SWEET [07]'/Cue 3000/Part 1",
+   "index": 1,
+   "line": "[10 'STROBE GRID'/11 '100']",
+   "sequence": "SYNTH BUMP SWEET [07]",
+   "sequenceNo": 576,
+   "cue": 3.0,
+   "part": 1,
+   "group": "STROBE GRID",
+   "set": {
+    "XGroup": 6
+   }
+  },
+  {
+   "rule": "strobe-steps",
+   "owner": "Default/Seq 576 'SYNTH BUMP SWEET [07]'/Cue 4000/Part 1",
+   "index": 1,
+   "line": "[10 'STROBE GRID'/11 '100']",
+   "sequence": "SYNTH BUMP SWEET [07]",
+   "sequenceNo": 576,
+   "cue": 4.0,
+   "part": 1,
+   "group": "STROBE GRID",
+   "set": {
+    "XGroup": 6,
+    "X": 5
+   }
+  },
+  {
+   "rule": "strobe-thirds",
+   "owner": "Default/Seq 634 'KEYS 3 SYNTH WAVE GO'/Cue 1000/Part 1",
+   "index": 1,
+   "line": "1",
+   "sequence": "KEYS 3 SYNTH WAVE GO",
+   "sequenceNo": 634,
+   "cue": 1.0,
+   "part": 1,
+   "group": "STROBE XY",
+   "set": {
+    "XWings": 2
+   }
+  },
+  {
+   "rule": "strobe-thirds",
+   "owner": "Default/Seq 634 'KEYS 3 SYNTH WAVE GO'/Cue 2000/Part 1",
+   "index": 1,
+   "line": "[27 'STROBE XY'/11 '100']",
+   "sequence": "KEYS 3 SYNTH WAVE GO",
+   "sequenceNo": 634,
+   "cue": 2.0,
+   "part": 1,
+   "group": "STROBE XY",
+   "set": {
+    "XWings": 2
+   }
+  },
+  {
+   "rule": "strobe-thirds",
+   "owner": "Default/Seq 634 'KEYS 3 SYNTH WAVE GO'/Cue 3000/Part 1",
+   "index": 1,
+   "line": "[27 'STROBE XY'/11 '100']",
+   "sequence": "KEYS 3 SYNTH WAVE GO",
+   "sequenceNo": 634,
+   "cue": 3.0,
+   "part": 1,
+   "group": "STROBE XY",
+   "set": {
+    "XWings": 2
+   }
+  },
+  {
+   "rule": "strobe-thirds",
+   "owner": "Default/Seq 627 'PERC1 [07]'/Cue 1000/Part 1",
+   "index": 1,
+   "line": "[27 'STROBE XY'/11 '100']",
+   "sequence": "PERC1 [07]",
+   "sequenceNo": 627,
+   "cue": 1.0,
+   "part": 1,
+   "group": "STROBE XY",
+   "set": {
+    "XWings": 2
+   }
+  },
+  {
+   "rule": "strobe-thirds",
+   "owner": "Default/Seq 627 'PERC1 [07]'/Cue 2000/Part 1",
+   "index": 1,
+   "line": "[27 'STROBE XY'/11 '100']",
+   "sequence": "PERC1 [07]",
+   "sequenceNo": 627,
+   "cue": 2.0,
+   "part": 1,
+   "group": "STROBE XY",
+   "set": {
+    "XWings": 2
+   }
+  },
+  {
+   "rule": "strobe-thirds",
+   "owner": "Default/Seq 627 'PERC1 [07]'/Cue 3000/Part 1",
+   "index": 1,
+   "line": "[27 'STROBE XY'/11 '100']",
+   "sequence": "PERC1 [07]",
+   "sequenceNo": 627,
+   "cue": 3.0,
+   "part": 1,
+   "group": "STROBE XY",
+   "set": {
+    "XWings": 2
+   }
+  },
+  {
+   "rule": "wash-xy-width",
+   "owner": "Default/Seq 246 'BUILD CHASE 2'/Cue 1000/Part 1",
+   "index": 1,
+   "line": "[19 'WASH XY'/1 'Sine']",
+   "sequence": "BUILD CHASE 2",
+   "sequenceNo": 246,
+   "cue": 1.0,
+   "part": 1,
+   "group": "WASH XY",
+   "set": {
+    "XWidth": 8
+   }
+  },
+  {
+   "rule": "wash-xy-width",
+   "owner": "Default/Seq 710 'CHORUS CRAZY [08]'/Cue 1000/Part 1",
+   "index": 4,
+   "line": "[19 'WASH XY'/1 'Sine']",
+   "sequence": "CHORUS CRAZY [08]",
+   "sequenceNo": 710,
+   "cue": 1.0,
+   "part": 1,
+   "group": "WASH XY",
+   "set": {
+    "XWidth": 8
+   }
+  },
+  {
+   "rule": "wash-xy-width",
+   "owner": "Default/Seq 202 'DANS PÅ BORDET BUILD'/Cue 1000/Part 1",
+   "index": 1,
+   "line": "[19 'WASH XY'/4 'Ramp Down']",
+   "sequence": "DANS PÅ BORDET BUILD",
+   "sequenceNo": 202,
+   "cue": 1.0,
+   "part": 1,
+   "group": "WASH XY",
+   "set": {
+    "XWidth": 8
+   }
+  },
+  {
+   "rule": "wash-xy-width",
+   "owner": "Default/Seq 718 'DIM2 FAST SHE BANGS [08]'/Cue 1000/Part 1",
+   "index": 2,
+   "line": "[19 'WASH XY'/5 'Snap']",
+   "sequence": "DIM2 FAST SHE BANGS [08]",
+   "sequenceNo": 718,
+   "cue": 1.0,
+   "part": 1,
+   "group": "WASH XY",
+   "set": {
+    "XWidth": 8
+   }
+  },
+  {
+   "rule": "wash-xy-width",
+   "owner": "Default/Seq 247 'FREADG CHORUS#2'/Cue 1000/Part 1",
+   "index": 1,
+   "line": "[19 'WASH XY'/19 'Flyout']",
+   "sequence": "FREADG CHORUS#2",
+   "sequenceNo": 247,
+   "cue": 1.0,
+   "part": 1,
+   "group": "WASH XY",
+   "set": {
+    "XWidth": 8
+   }
+  },
+  {
+   "rule": "wash-xy-width",
+   "owner": "Default/Seq 698 'FREESTYLA DIM1 [08]'/Cue 1000/Part 1",
+   "index": 1,
+   "line": "[19 'WASH XY'/1 'Sine']",
+   "sequence": "FREESTYLA DIM1 [08]",
+   "sequenceNo": 698,
+   "cue": 1.0,
+   "part": 1,
+   "group": "WASH XY",
+   "set": {
+    "XWidth": 8
+   }
+  }
+ ]
+}

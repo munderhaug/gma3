@@ -144,7 +144,7 @@ Now (Stavanger): Martin's 3D review (2026-12-03): spread the rig over the 10 m s
 Next, in order:
 1. ~~User runs `WOT_RecipeReport`~~ Done 2026-12-02.
 2. **Inventory plugin** (`plugins/WOT_Inventory.lua`): v0.2.1 done (v0.2.1 = state reset per run). Patch check: `tools/check_patch.py` (rules vs inventory, plus a baseline diff). The baseline of the unpatched show is in `venues/stavanger/reports/baseline/` (full addresses in `line.refs`, parent FIDs, preset coverage by fixture type). Rerun it on the unpatched copy after any plugin change. Scope: full JSON of groups (with fixture lists and grid positions), recipe lines (group, preset, MAtricks, timing), MAtricks pool, preset coverage per fixture type, and cues with stored values.
-3. **Rules engine plugin:** reads a rules file converted from `venues/stavanger/rules.yaml` to Lua or JSON. Dry run gives a diff report; apply runs under one undo. First rules:
+3. **Rules engine plugin:** reads a rules file converted from `venues/stavanger/rules.yaml` to Lua or JSON. Dry run gives a diff report; apply runs under one undo. Offline dry run done 2026-12-03: `tools/recipes.py <rules> <inventory> --out recipes-dryrun.md --plan recipes-plan.json` (report and plan in `venues/stavanger/reports/patched/`): 61 planned line changes, 5 check-only rules, and the MAtricks lines no rule covers yet (WASH 35, BLINDER 10, STROBE 4, PLATE 1). Open: 20 of the 24 wash-width lines are 3-hit bumps (Group 4 leaves a fourth pair dark). First rules:
    - wash width: Groups 3 → 4, speed ×3/4 on step-locked effects
    - spot dummy
    - colour per role: an AMBER line added to blinder cues

@@ -22,12 +22,15 @@ The wash-width rule (applied 12:42) moved 4 phaser lines from XGroup 3 to XGroup
 | DIM1 LETS GET [08] | 253.1–260.1, 274.9–298.1, 319.8–346.7 s (INTRO, REF, CHORUS; SONG 132) | WASH SYM Snap + SPOT SYM Snap (spots stay Group 3) | SONG master | 2 | both 2/3 beat, in unison | washes 1/2 beat, spots 2/3 beat | washes and spots no longer hit together (4 against 3 per 2 beats) |
 | FREAD VERSE 1 KNIPS [01] | 253.6–286.3 s (NORSK CABARET DEL2 [01]) | WASH XY Ramp Down | own 110 BPM | 3 | 1 beat at 110 (3 groups in 3 beats) | 3/4 beat | step-locked: Measure 3 with 3 groups = one group per beat |
 
-## Proposal
-- **CIRCLE1 LETS GET [08]:** keep. The cycle isn't tied to the beat.
-- **FREAD VERSE 1 KNIPS [01]:** Measure 3 → 4. One group per beat at 110 again, and a full sweep per bar. Check that the song is about 110 BPM: no tempo command in that block.
-- **DIM2 FREESTYLA [08]:** keep Measure 2. The sweep stays 2 beats, and 4 steps land on straight 8ths at 160. Measure 2.67 would bring back the triplet steps instead.
-- **DIM1 LETS GET [08]:** washes now hit 4 times and spots 3 times per 2 beats. Options:
-  - keep (4 against 3)
-  - spots Measure 2 → 1.5, so every hit lands on an 8th (the spot sweep repeats every 1.5 beats)
-  - washes Measure 2 → 2.67, so hits line up with the spots on triplets (the wash sweep repeats every 2.67 beats)
-- Untested: the command form for Measure (`Set … Property "Measure" "4"`). It needs a syntax check before an apply.
+## Decision: one rule for every changed phaser (Martin, 2026-12-03: base it on what we adjusted, then "do what you think is the absolute best solution")
+Spots are unchanged (6 = 5 + dummy 206), so their lines are the reference and stay as they are. Only roles whose count changed are adjusted: washes 6 → 8. Blinders 4 → 12 have one phaser, and it stays. The rule is `phaser_scaling` in `rules.yaml`, planned by `tools/recipes.py`:
+- **Width:** keep the design's units per step. Group 3 → 4 and Group 6 → 8 on washes (Group 6 on 8 washes would pair units 1 + 7 and 2 + 8 by column modulo). Lines without Group spread per unit already. Group 5 (FREDAG INTRO), Group 2 + Wings 2 (CIRCLE FAST SHE BANGS) and Group 3 on 4 blinders (KLAPP CHASE FREDAG) never split evenly, so they stay.
+- **Timing:** step-locked shapes (Snap, Ramp Down, Ramp Up, Flyout, Trapeze) keep the design's step length: Measure × 4/3. DANS PÅ BORDET BUILD has no Measure and no master, so it gets speed 120 → 90. Smooth shapes (Sine, Relative Sine, Circle) keep their cycle: the wave still crosses the rig once per cycle, with each wash breathing at the same rate.
+- So DIM1 LETS GET hits with the spots again (both every ⅔ beat), and FREAD VERSE 1 KNIPS plays one group per beat again.
+- Full table, with every kept line and its reason: `reports/patched/recipes-dryrun.md` (section phaser-scaling).
+
+## Dry run 13:01 (`WOT_Tools recipes` v0.9.0, `reports/patched/WOT_tools_recipes_20261203_130104.json`)
+- 19 lines, 25 property sets: XGroup 6 → 8 on 12 lines, 3 → 4 on 1; Measure × 4/3 on 10 (2 → 2.6667, 2.5 → 3.3333, 3 → 4, 8 → 10.6667); SpeedX 120 → 90 on 1.
+- The 46 lines applied at 12:42 read as same (the plan is idempotent). 0 differ, 0 missing.
+- Syntax checks, a no-op per property, read back unchanged: `Set Sequence <n> Cue <c> Part <p>.<line> Property "XGroup"|"Measure"|"SpeedX" "<number>"` all OK (Measure reads " 2.00", SpeedX "120.00 BPM").
+- Open: how many decimals onPC keeps for Measure 2.6667. The read-back accepts ±0.006 and records the value. If it is 2.67, the drift against the spots is about 0.06 beat over DIM1's longest run (27 s).

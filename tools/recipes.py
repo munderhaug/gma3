@@ -196,6 +196,7 @@ def main() -> int:
                              "group": l["_group"], "set": ch,
                              "from": {k: (p.get(k.upper()) or "").strip() for k in ch}})
 
+    plan += plan_phasers(rules, lines, plan, say, roles)
     bump_plan = plan_bumps(rules, inv, lines, say, covered)
 
     # Colour per role: parts with a line on the role's groups that lack the colour line.
@@ -356,6 +357,91 @@ def lua_bumps(bump_plan: list[dict], rules_path: str, inv_path: str) -> str:
         out.append("  } },")
     out += ["}", "-- END GENERATED: bumps"]
     return "\n".join(out)
+
+
+def num(v):
+    """Leading number of a property value ("2.00", "120.00 BPM"), or None."""
+    m = re.match(r"\s*(-?\d+(?:\.\d+)?)", str(v or ""))
+    return float(m.group(1)) if m else None
+
+
+def clean(x: float):
+    x = round(x, 4)
+    return int(x) if x == int(x) else x
+
+
+def plan_phasers(rules: dict, lines: list[dict], plan: list[dict], say, roles: dict) -> list[dict]:
+    """Width and timing of phasers on roles whose count changed (rules: phaser_scaling)."""
+    ps = rules.get("phaser_scaling")
+    if not ps:
+        return []
+    locked = {norm(x).lower() for x in ps.get("step_locked_shapes") or []}
+    smooth = {norm(x).lower() for x in ps.get("smooth_shapes") or []}
+    bump_seqs = {norm(b["sequence"]) for b in rules.get("bumps") or []}
+    planned = collections.defaultdict(dict)          # (owner, index) -> sets from earlier rules
+    for c in plan:
+        planned[(c["owner"], c["index"])].update(c["set"])
+    out, rows = [], []
+    for l in sorted(lines, key=lambda l: (l["_seq"], l["_cue"], l["_part"], l["index"])):
+        r = role_of(l["_group"], roles)
+        if l["class"] != "PhaserRecipe" or r not in (ps.get("roles") or []):
+            continue
+        if ps.get("skip_bumps") and norm(l["_seq"]) in bump_seqs:
+            continue
+        n, new_n = roles[r].get("design_count"), unit_count(r, roles)
+        p, before = l["props"], planned[(l["owner"], l["index"])]
+        g_old = mval(p, "XGroup")
+        g_now = before.get("XGroup", g_old)              # after the rules applied earlier
+        wings = mval(p, "XWings") or 1
+        shape = norm(p.get("SHAPE") or p.get("VALUES") or p.get("PRESET"))
+        sets, notes = {}, []
+        g_new = g_now
+        if g_old is None:
+            pass                                         # per unit: scales by itself
+        elif g_now != g_old:
+            notes.append(f"Group {g_old} -> {g_now} by an earlier rule")
+        elif n % g_old == 0 and (g_old * new_n) % n == 0:
+            g_new = g_old * new_n // n
+            if g_new != g_old:
+                sets["XGroup"] = g_new
+        else:
+            notes.append(f"Group {g_old} doesn't split {n} units evenly: width left as is")
+        steps_old = min(g_old, n / wings) if g_old else n / wings
+        steps_new = min(g_new, new_n / wings) if g_new else new_n / wings
+        ratio = steps_new / steps_old
+        measure, speed, master = num(p.get("MEASURE")), num(p.get("SPEEDX")), norm(p.get("SPEEDMASTEROVERRIDE"))
+        master = "" if master in ("", "None") else master
+        kind = "step" if shape.lower() in locked else "smooth" if shape.lower() in smooth else "?"
+        if kind == "step" and ratio != 1:
+            if measure:
+                sets["Measure"] = clean(measure * ratio)
+            elif not master:
+                sets["SpeedX"] = clean(speed / ratio)
+            else:
+                notes.append("no Measure on the line and a speed master: timing by hand")
+        elif kind == "?":
+            notes.append(f"shape {shape!r} not classified: timing by hand")
+        rows.append((l, shape, kind, g_old, g_new, wings, steps_old, steps_new, measure, speed, master, sets, notes))
+        if sets:
+            out.append({"rule": "phaser-scaling", "owner": l["owner"], "index": l["index"], "line": l["name"],
+                        "sequence": l["_seq"], "sequenceNo": l["_no"], "cue": l["_cue"], "part": l["_part"],
+                        "group": l["_group"], "set": sets,
+                        "from": {k: (p.get(k.upper()) or "").strip() for k in sets}})
+    say("")
+    say(f"## phaser-scaling: {len(rows)} phasers on {', '.join(ps.get('roles') or [])}, {len(out)} to change")
+    say("- Width keeps the design's units per step; step-locked shapes keep the design's step length "
+        "(Measure x new/old steps); smooth shapes keep their cycle. Spots are the reference and stay.")
+    say("")
+    say("| Sequence | Cue | Group | Shape | Kind | Group (Wings) | Steps | Measure | Speed | Change | Note |")
+    say("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+    for (l, shape, kind, g_old, g_new, wings, so, sn, measure, speed, master, sets, notes) in rows:
+        gw = (f"{g_old}" if g_old == g_new else f"{g_old} -> {g_new}") if g_old else "per unit"
+        if wings != 1:
+            gw += f" (W{wings})"
+        say(f"| {l['_seq']} | {l['_cue']:g} | {l['_group']} | {shape} | {kind} | {gw} | {so:g} -> {sn:g} | "
+            f"{measure if measure is not None else '–'} | {f'{speed:g}' if speed else '–'}{' ' + master if master else ''} | "
+            f"{', '.join(f'{k} -> {v}' for k, v in sets.items()) or 'keep'} | {'; '.join(notes)} |")
+    return out
 
 
 def lua_recipes(plan: list[dict], rules_path: str, inv_path: str) -> str:

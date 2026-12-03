@@ -37,7 +37,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.8.1"
+local VERSION = "0.9.0"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -2505,6 +2505,25 @@ local RECIPE_TARGETS = {
   { rule = "wash-xy-width", sequence = "DIM2 FAST SHE BANGS [08]", no = 718, cue = 1, part = 1, line = 2, name = "[19 'WASH XY'/5 'Snap']", sets = { { prop = "XWidth", from = "12", to = 8 } } },
   { rule = "wash-xy-width", sequence = "FREADG CHORUS#2", no = 247, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/19 'Flyout']", sets = { { prop = "XWidth", from = "12", to = 8 } } },
   { rule = "wash-xy-width", sequence = "FREESTYLA DIM1 [08]", no = 698, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/1 'Sine']", sets = { { prop = "XWidth", from = "12", to = 8 } } },
+  { rule = "phaser-scaling", sequence = "CHORUS CRAZY [08]", no = 710, cue = 1, part = 1, line = 2, name = "[19 'WASH XY'/18 'Relative Sine']", sets = { { prop = "XGroup", from = "6", to = 8 } } },
+  { rule = "phaser-scaling", sequence = "CHORUS DANS [01]", no = 204, cue = 1, part = 1, line = 1, name = "[1 'WASH LIN'/3 'Ramp Up']", sets = { { prop = "XGroup", from = "6", to = 8 }, { prop = "Measure", from = "2.00", to = 2.6667 } } },
+  { rule = "phaser-scaling", sequence = "CRAZY TILT1 [08]", no = 708, cue = 1, part = 1, line = 2, name = "[19 'WASH XY'/18 'Relative Sine']", sets = { { prop = "XGroup", from = "6", to = 8 } } },
+  { rule = "phaser-scaling", sequence = "DANS PÅ BORDET BUILD", no = 202, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/4 'Ramp Down']", sets = { { prop = "SpeedX", from = "120.00 BPM", to = 90 } } },
+  { rule = "phaser-scaling", sequence = "DIM1 LETS GET [08]", no = 716, cue = 1, part = 1, line = 1, name = "[20 'WASH SYM'/5 'Snap']", sets = { { prop = "Measure", from = "2.00", to = 2.6667 } } },
+  { rule = "phaser-scaling", sequence = "DIM2 FAST SHE BANGS [08]", no = 718, cue = 1, part = 1, line = 2, name = "[19 'WASH XY'/5 'Snap']", sets = { { prop = "Measure", from = "2.00", to = 2.6667 } } },
+  { rule = "phaser-scaling", sequence = "DIM2 FREESTYLA [08]", no = 703, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/5 'Snap']", sets = { { prop = "Measure", from = "2.00", to = 2.6667 } } },
+  { rule = "phaser-scaling", sequence = "FEM FINE SLOW SIN [01] DEL2", no = 250, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/1 'Sine']", sets = { { prop = "XGroup", from = "6", to = 8 } } },
+  { rule = "phaser-scaling", sequence = "FREAD VERSE 1 KNIPS [01]", no = 251, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/4 'Ramp Down']", sets = { { prop = "Measure", from = "3.00", to = 4 } } },
+  { rule = "phaser-scaling", sequence = "FREADG CHORUS#2", no = 247, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/19 'Flyout']", sets = { { prop = "Measure", from = "3.00", to = 4 } } },
+  { rule = "phaser-scaling", sequence = "FREESTYLA DIM1 [08]", no = 698, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/1 'Sine']", sets = { { prop = "XGroup", from = "6", to = 8 } } },
+  { rule = "phaser-scaling", sequence = "INTRO DIM 2 SANG 2 [07]", no = 583, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/6 'Trapeze']", sets = { { prop = "XGroup", from = "6", to = 8 }, { prop = "Measure", from = "2.50", to = 3.3333 } } },
+  { rule = "phaser-scaling", sequence = "KLAPP CHASE FREDAG", no = 255, cue = 1, part = 1, line = 2, name = "[19 'WASH XY'/4 'Ramp Down']", sets = { { prop = "XGroup", from = "3", to = 4 }, { prop = "Measure", from = "3.00", to = 4 } } },
+  { rule = "phaser-scaling", sequence = "SANG 2 CHORUS [07]", no = 581, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/19 'Flyout']", sets = { { prop = "XGroup", from = "6", to = 8 }, { prop = "Measure", from = "8.00", to = 10.6667 } } },
+  { rule = "phaser-scaling", sequence = "SLOW INTRO PT [07]", no = 571, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/14 'Circle']", sets = { { prop = "XGroup", from = "6", to = 8 } } },
+  { rule = "phaser-scaling", sequence = "SWEET DREAMS CHASE FASTER [07]", no = 573, cue = 1, part = 1, line = 1, name = "DIM", sets = { { prop = "XGroup", from = "6", to = 8 }, { prop = "Measure", from = "2.00", to = 2.6667 } } },
+  { rule = "phaser-scaling", sequence = "SWEET DREAMS CHASE FASTER [07]", no = 573, cue = 1, part = 1, line = 3, name = "[19 'WASH XY'/18 'Relative Sine']", sets = { { prop = "XGroup", from = "6", to = 8 } } },
+  { rule = "phaser-scaling", sequence = "SWEET DREAMS CHASE [07]", no = 572, cue = 1, part = 1, line = 1, name = "[19 'WASH XY'/5 'Snap']", sets = { { prop = "XGroup", from = "6", to = 8 }, { prop = "Measure", from = "3.00", to = 4 } } },
+  { rule = "phaser-scaling", sequence = "SWEET DREAMS CHASE [07]", no = 572, cue = 1, part = 1, line = 3, name = "[19 'WASH XY'/18 'Relative Sine']", sets = { { prop = "XGroup", from = "6", to = 8 } } },
 }
 -- END GENERATED: recipes
 
@@ -2695,10 +2714,12 @@ end
 -- A line changes only while it still holds the inventory's value ("from"); a line at
 -- the target is "same"; any other value is "differs" and left alone.
 ------------------------------------------------------------------------------
+-- Numbers compare by value, units ignored ("120.00 BPM" = 120); 0.006 covers a value onPC
+-- shows with 2 decimals (2.6667 reads as 2.67). Anything else compares as text.
 local function sameValue(a, b)
   a, b = tostring(a or ""):match("^%s*(.-)%s*$"), tostring(b or ""):match("^%s*(.-)%s*$")
-  local na, nb = number(a), number(b)
-  if na and nb and a:match("^%-?[%d%.]+$") and b:match("^%-?[%d%.]+$") then return math.abs(na - nb) < 1e-6 end
+  local na, nb = tonumber(a:match("^%-?%d+%.?%d*")), tonumber(b:match("^%-?%d+%.?%d*"))
+  if na and nb then return math.abs(na - nb) < 0.006 end
   return a:lower() == b:lower()
 end
 
@@ -2780,21 +2801,42 @@ local function toolRecipes(apply)
   note("%d lines: %d to change (%d property sets), %d same, %d differ, %d missing",
     #rows, counts.change, counts.sets, counts.same, counts.differs, counts.missing)
 
-  -- Syntax check (no-op): set one line's property to its own value.
+  -- Syntax check (no-op), once per property to change: set one line's value to its own value
+  -- (the number only, as the apply sends it) and read it back unchanged.
+  report.syntaxChecks = {}
+  local checked, refused = {}, 0
   for _, r in ipairs(rows) do
-    local s1 = r.status == "change" and r.sets[1]
-    if s1 and number(s1.now) then
-      local u = CreateUndo("WOT recipes syntax check")
-      report.syntaxCheck = { command = string.format('Set %s Property "%s" "%s"', r.address, s1.prop, s1.now) }
-      report.syntaxCheck.result = run(report.syntaxCheck.command, u)
-      pcall(CloseUndo, u)
-      report.syntaxCheck.readBack = get(r.h, s1.prop:upper())
-      if not isOk(report.syntaxCheck.result) then warn("syntax check refused: %s", report.syntaxCheck.result) end
-      break
+    if r.status == "change" then
+      for _, s1 in ipairs(r.sets) do
+        local n = number(s1.now)
+        if s1.status == "change" and not checked[s1.prop] and n then
+          checked[s1.prop] = true
+          local u = CreateUndo("WOT recipes syntax check")
+          local sc = { prop = s1.prop, command = string.format('Set %s Property "%s" "%s"', r.address, s1.prop, string.format("%g", n)) }
+          sc.result = run(sc.command, u)
+          pcall(CloseUndo, u)
+          sc.readBack = get(r.h, s1.prop:upper())
+          sc.unchanged = sameValue(sc.readBack, s1.now)
+          if not isOk(sc.result) or not sc.unchanged then
+            refused = refused + 1
+            warn("syntax check %s: %s -> %s, reads %s", s1.prop, sc.command, tostring(sc.result), tostring(sc.readBack))
+          end
+          report.syntaxChecks[#report.syntaxChecks + 1] = sc
+        end
+      end
+    end
+  end
+  for _, r in ipairs(rows) do
+    for _, s1 in ipairs(r.sets) do
+      if r.status == "change" and s1.status == "change" and not checked[s1.prop] then
+        refused = refused + 1
+        warn("no syntax check for %s (value %s): apply blocked", s1.prop, tostring(s1.now))
+        checked[s1.prop] = true
+      end
     end
   end
   if not apply or counts.change == 0 then return end
-  if report.syntaxCheck and not isOk(report.syntaxCheck.result) then return end
+  if refused > 0 then warn("apply stopped: %d syntax check(s) failed", refused); return end
 
   local lines = {}
   for rule, c in pairs(byRule) do lines[#lines + 1] = string.format("%s: %d lines", rule, c.change) end
@@ -2826,6 +2868,7 @@ local function toolRecipes(apply)
     if r.status == "change" and r.h then
       for _, s1 in ipairs(r.sets) do
         local now = get(r.h, s1.prop:upper())
+        s1.readBack = now
         if not sameValue(now, s1.to) then
           mismatches = mismatches + 1
           warn("read-back: %s %s %s = %s, want %s", r.sequence, normName(r.line), s1.prop, tostring(now), tostring(s1.to))

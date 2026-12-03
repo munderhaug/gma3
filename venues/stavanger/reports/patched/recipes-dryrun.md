@@ -136,6 +136,41 @@ Unit counts (design → now): WASH 6 → 8, SPOT 6 → 6, STROBE 4 → 6, BLINDE
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | INTRO SIN SANG 4 [07] | 1 | 1 | 1 | SPOT SYM | phaser | Sine | 60.00 BPM | XShuffle 3214 | check |
 
+## phaser-scaling: 29 phasers on WASH, BLINDER, 19 to change
+- Width keeps the design's units per step; step-locked shapes keep the design's step length (Measure x new/old steps); smooth shapes keep their cycle. Spots are the reference and stay.
+
+| Sequence | Cue | Group | Shape | Kind | Group (Wings) | Steps | Measure | Speed | Change | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| BUILD CHASE 2 | 1 | WASH XY | Sine | smooth | per unit | 6 -> 8 | 4.0 | 120 | keep |  |
+| CHORUS CRAZY [08] | 1 | WASH XY | Relative Sine | smooth | 6 -> 8 | 6 -> 8 | – | 7.5 | XGroup -> 8 |  |
+| CHORUS CRAZY [08] | 1 | WASH XY | Sine | smooth | per unit | 6 -> 8 | 6.0 | 60 SONG | keep |  |
+| CHORUS DANS [01] | 1 | WASH LIN | Ramp Up | step | 6 -> 8 | 6 -> 8 | 2.0 | 120 | XGroup -> 8, Measure -> 2.6667 |  |
+| CIRCLE FAST SHE BANGS [08] | 1 | WASH SYM | Circle | smooth | 2 (W2) | 2 -> 2 | – | 22 | keep | Group 2 doesn't split 6 units evenly: width left as is |
+| CIRCLE1 LETS GET [08] | 1 | WASH SYM | Circle | smooth | 3 -> 4 (W2) | 3 -> 4 | – | 17 | keep | Group 3 -> 4 by an earlier rule |
+| CRAZY TILT1 [08] | 1 | WASH XY | Relative Sine | smooth | 6 -> 8 | 6 -> 8 | – | 7.5 | XGroup -> 8 |  |
+| DANS PÅ BORDET BUILD | 1 | WASH XY | Ramp Down | step | per unit | 6 -> 8 | – | 120 | SpeedX -> 90 |  |
+| DIM1 LETS GET [08] | 1 | WASH SYM | Snap | step | 3 -> 4 (W2) | 3 -> 4 | 2.0 | 60 SONG | Measure -> 2.6667 | Group 3 -> 4 by an earlier rule |
+| DIM2 FAST SHE BANGS [08] | 1 | WASH XY | Snap | step | per unit | 6 -> 8 | 2.0 | 60 SONG | Measure -> 2.6667 |  |
+| DIM2 FREESTYLA [08] | 1 | WASH XY | Snap | step | 3 -> 4 (W2) | 3 -> 4 | 2.0 | 60 SONG | Measure -> 2.6667 | Group 3 -> 4 by an earlier rule |
+| DIM3 SHE BANGS | 1 | WASH XY | Sine | smooth | per unit | 6 -> 8 | – | 60 SONG | keep |  |
+| FEM FINE SLOW SIN [01] DEL2 | 1 | WASH XY | Sine | smooth | 6 -> 8 | 6 -> 8 | 4.0 | 40 | XGroup -> 8 |  |
+| FREAD VERSE 1 KNIPS [01] | 1 | WASH XY | Ramp Down | step | 3 -> 4 (W2) | 3 -> 4 | 3.0 | 110 | Measure -> 4 | Group 3 -> 4 by an earlier rule |
+| FREADG CHORUS#2 | 1 | WASH XY | Flyout | step | per unit | 6 -> 8 | 3.0 | 60 | Measure -> 4 |  |
+| FREDAG INTRO [O1] | 1 | WASH XY | Sine | smooth | 5 | 5 -> 5 | 2.0 | 120 | keep | Group 5 doesn't split 6 units evenly: width left as is |
+| FREESTYLA DIM1 [08] | 1 | WASH XY | Sine | smooth | 6 -> 8 | 6 -> 8 | 2.0 | 60 SONG | XGroup -> 8 |  |
+| INTRO DIM 2 SANG 2 [07] | 1 | WASH XY | Trapeze | step | 6 -> 8 | 6 -> 8 | 2.5 | 60 SONG | XGroup -> 8, Measure -> 3.3333 |  |
+| INTRO DIM SANG 2 [07] | 1 | WASH XY | Sine | smooth | per unit | 6 -> 8 | 2.0 | 60 SONG | keep |  |
+| KLAPP CHASE FREDAG | 1 | BLINDER GRID | Ramp Down | step | 3 | 3 -> 3 | 3.0 | 104 | keep | Group 3 doesn't split 4 units evenly: width left as is |
+| KLAPP CHASE FREDAG | 1 | WASH XY | Ramp Down | step | 3 -> 4 | 3 -> 4 | 3.0 | 104 | XGroup -> 4, Measure -> 4 |  |
+| SANG 2 CHORUS [07] | 1 | WASH XY | Flyout | step | 6 -> 8 (W2) | 3 -> 4 | 8.0 | 60 | XGroup -> 8, Measure -> 10.6667 |  |
+| SANG 5 SIN [07] | 1 | WASH GRID | Sine | smooth | per unit | 6 -> 8 | 6.0 | 60 SONG | keep |  |
+| SANG5 CHOURS [07] | 1 | WASH LIN | Relative Sine | smooth | per unit | 6 -> 8 | – | 7.5 | keep |  |
+| SLOW INTRO PT [07] | 1 | WASH XY | Circle | smooth | 6 -> 8 | 6 -> 8 | – | 7.5 | XGroup -> 8 |  |
+| SWEET DREAMS CHASE FASTER [07] | 1 | WASH XY | Ramp Down | step | 6 -> 8 | 6 -> 8 | 2.0 | 60 SONG | XGroup -> 8, Measure -> 2.6667 |  |
+| SWEET DREAMS CHASE FASTER [07] | 1 | WASH XY | Relative Sine | smooth | 6 -> 8 | 6 -> 8 | – | 30 | XGroup -> 8 |  |
+| SWEET DREAMS CHASE [07] | 1 | WASH XY | Snap | step | 6 -> 8 | 6 -> 8 | 3.0 | 60 SONG | XGroup -> 8, Measure -> 4 |  |
+| SWEET DREAMS CHASE [07] | 1 | WASH XY | Relative Sine | smooth | 6 -> 8 | 6 -> 8 | – | 12 | XGroup -> 8 |  |
+
 ## bumps: rotating bump sequences, each role on its own step count
 - Each hit plays the next cue (Go+ then Off, Restart Mode Next Cue). Steps per role = grid columns / XWings; cues = lcm(steps). New cues are copies of cue 1 with Group and X set per line.
 
@@ -233,5 +268,5 @@ Roles: WASH (6 → 8), STROBE (4 → 6), BLINDER (4 → 12), PLATE (40 → 12). 
 | --- | --- | --- | --- | --- |
 | PLATE SYM | XGroup <6>, XWings <2> | 1 | – | S-PLATE-DIM-FX |
 
-## Plan: 46 line changes from rules that aren't check-only
-- wash-width: 9, strobe-steps: 25, strobe-thirds: 6, wash-xy-width: 6
+## Plan: 65 line changes from rules that aren't check-only
+- wash-width: 9, strobe-steps: 25, strobe-thirds: 6, wash-xy-width: 6, phaser-scaling: 19

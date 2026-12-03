@@ -315,6 +315,21 @@ effects:
     where: {groups: ["SPOT SYM"], matricks: {XWings: null}, has_matricks: true}
     check: true
 
+# Phasers on roles whose unit count changed (venues/stavanger/speeds.md, Martin 2026-12-03: base it
+# on what we adjusted; spots are unchanged, so their lines are the reference and stay as they are).
+# 1. Width: keep the design's units per step. XGroup g on the design count n (n divisible by g) becomes
+#    g x count / n when that is whole (washes 6 -> 8: Group 3 -> 4, Group 6 -> 8). Lines without XGroup
+#    spread per unit already. Anything else (Group 5 or 2 on 6 washes, Group 3 on 4 blinders) is listed, not changed.
+# 2. Timing: steps per cycle = min(Group, units / Wings), or units / Wings without Group. Measure is
+#    beats per cycle, so a shape that hits per step keeps the design's step length with
+#    Measure x new steps / old steps; with no Measure on the line and no speed master, speed x the inverse.
+#    Smooth shapes keep their cycle: the wave still crosses the rig once per cycle.
+phaser_scaling:
+  roles: [WASH, BLINDER]
+  step_locked_shapes: ["Snap", "Ramp Down", "Ramp Up", "Flyout", "Trapeze"]
+  smooth_shapes: ["Sine", "Relative Sine", "Circle"]
+  skip_bumps: true
+
 # Rotating bumps (venues/stavanger/bumps.md). The timecode fires each hit as Go+ then Off, and the
 # sequences have Restart Mode Next Cue + Wrap Around, so each hit plays the next cue. Every role on
 # the lines rotates over its own step count = grid columns of its group / XWings, and the sequence

@@ -37,7 +37,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.8.0"
+local VERSION = "0.8.1"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -2213,13 +2213,14 @@ local function timecodePool()
   return nil, nil
 end
 
-local function toolTimecode()
+local function toolTimecode(names, cap)
+  names, cap = names or TC_SEQUENCES, cap or 400
   report.events, report.timecodes = {}, {}
   local pool, how = timecodePool()
   report.poolAccess = how
   if not pool then warn("no timecode pool found"); return end
   local wanted = {}
-  for _, n in ipairs(TC_SEQUENCES) do wanted[#wanted + 1] = normName(n) end
+  for _, n in ipairs(names) do wanted[#wanted + 1] = normName(n) end
   local classes = {}
   local function walk(h, path, depth, tcName)
     if depth > 10 then return end
@@ -2235,7 +2236,7 @@ local function toolTimecode()
           if s:find(n, 1, true) then hit = n end
         end
       end
-      if hit and #report.events < 400 then
+      if hit and #report.events < cap then
         report.events[#report.events + 1] = { timecode = tcName, sequence = hit, path = here, class = cl, props = props }
       end
       breathe()
@@ -2249,6 +2250,38 @@ local function toolTimecode()
   end
   report.classes = classes
   note("%d timecode shows, %d events naming the bump sequences", #report.timecodes, #report.events)
+end
+
+------------------------------------------------------------------------------
+-- tool: tempo (read only). For the speed review of phaser lines: every cue or part property
+-- in the Default sequences that mentions BPM or the SONG master (song cues set the tempo with
+-- `Master 3."SONG" At BPM <n>`), and the timecode events of the phaser sequences in TEMPO_SEQUENCES.
+------------------------------------------------------------------------------
+local TEMPO_SEQUENCES = { "CIRCLE1 LETS GET [08]", "DIM1 LETS GET [08]", "DIM2 FREESTYLA [08]", "FREAD VERSE 1 KNIPS [01]",
+                         "Track 1 'GUILTY FINALE [08]'" }
+
+local function toolTempo()
+  report.tempoCommands = {}
+  for _, seq in ipairs(children(DataPool().Sequences)) do
+    local sname = normName(str(seq.name))
+    for _, c in ipairs(children(seq)) do
+      local objs = { c }
+      for _, pt in ipairs(children(c)) do objs[#objs + 1] = pt end
+      for _, o in ipairs(objs) do
+        for k, v in pairs(allProps(o)) do
+          local u = tostring(v):upper()
+          if (u:find("BPM", 1, true) or u:find("SONG", 1, true) or u:find("MASTER", 1, true))
+              and not k:upper():find("SPEED", 1, true) and k:upper() ~= "NAME" then
+            report.tempoCommands[#report.tempoCommands + 1] = { sequence = sname, cue = get(c, "No"),
+              cueName = normName(str(c.name)), class = class(o), prop = k, value = tostring(v) }
+          end
+        end
+      end
+    end
+    breathe()
+  end
+  note("%d cue/part properties mention BPM, SONG or Master", #report.tempoCommands)
+  toolTimecode(TEMPO_SEQUENCES, 2000)
 end
 
 ------------------------------------------------------------------------------
@@ -2839,7 +2872,7 @@ local function main(display, argument)
     SELECTION_UNDO = CreateUndo("WOT " .. name .. " (selection only)")
     fn()
   end
-  local known = { positions = true, layouts = true, stored = true, groups = true, gridprobe = true, strobes = true, timecode = true, bumps = true, recipes = true }
+  local known = { positions = true, layouts = true, stored = true, groups = true, gridprobe = true, strobes = true, timecode = true, bumps = true, recipes = true, tempo = true }
   if known[tool] then
     local okRun, err = pcall(function()
       if tool == "positions" then toolPositions(apply)
@@ -2852,6 +2885,7 @@ local function main(display, argument)
       elseif tool == "bumps" then
         if args[2] == "probe" then probeBumps() else toolBumps(apply) end
       elseif tool == "recipes" then toolRecipes(apply)
+      elseif tool == "tempo" then toolTempo()
       elseif tool == "strobes" then
         if args[2] == "probe" then selectionOnly("strobes", probeStrobeColour)
         else selectionOnly("strobes", function() toolStrobes(apply) end) end
@@ -2868,7 +2902,7 @@ local function main(display, argument)
     end
   else
     tool = "help"
-    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply", "strobes probe", "timecode", "bumps", "bumps apply", "bumps probe", "recipes", "recipes apply" }
+    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply", "strobes probe", "timecode", "bumps", "bumps apply", "bumps probe", "recipes", "recipes apply", "tempo" }
     -- Discovery: where does onPC keep the loaded show's name? (no API for it in HelpLua)
     local okS, status = pcall(GetShowFileStatus)
     report.showProbe = { showFileStatus = okS and tostring(status) or nil,

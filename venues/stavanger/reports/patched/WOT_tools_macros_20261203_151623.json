@@ -1,0 +1,1791 @@
+{
+  "argument": "macros",
+  "created": "2026-12-03 15:16:23",
+  "dryRun": true,
+  "log": [
+    "88 macros read"
+  ],
+  "macros": [
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "SetGlobalVariable \"MATools_song\" \"NORSK CABARET DEL1 [01]\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Go+ Macro \"SONG-APP\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Call Macro \"START_SONG\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "NORSK CABARET DEL1 [01]",
+      "no": "1 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "SetGlobalVariable \"MATools_song\" \"NORSK CABARET DEL2 [01]\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Go+ Macro \"SONG-APP\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Call Macro \"START_SONG\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "NORSK CABARET DEL2 [01]",
+      "no": "2 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "SetGlobalVariable \"MATools_song\" \"SYNTH WAVE [07]\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Go+ Macro \"SONG-APP\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Call Macro \"START_SONG\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Master 3.\"SONG\" At BPM 126",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "SYNTH WAVE [07]",
+      "no": "3 (4)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "SetGlobalVariable \"MATools_song\" \"GUILTY FINALE [08]\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Go+ Macro \"SONG-APP\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Call Macro \"START_SONG\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Master 3.\"SONG\" At BPM 160",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "GUILTY FINALE [08]",
+      "no": "4 (4)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "SetGlobalVariable \"MATools_song\" \"SYNTH WAVE\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Go+ Macro \"SONG-APP\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Call Macro \"START_SONG\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "SYNTH WAVE",
+      "no": "7 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "SetGlobalVariable \"MATools_song\" \"GUILTY FINALE\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Go+ Macro \"SONG-APP\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Call Macro \"START_SONG\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "GUILTY FINALE",
+      "no": "8 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Off Sequence 101 Thru 4000 - Sequence $\"MATools_song\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Off Timecode 1 Thru - Timecode $\"MATools_song\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Page $\"MATools_song\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Top Sequence $\"MATools_song\" Cue .5",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "On Sequence $\"MATools_song\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Select Sequence $\"MATools_song\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Top Timecode $\"MATools_song\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Select Timecode $\"MATools_song\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "On Timecode $\"MATools_song\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "START_SONG",
+      "no": "30 (12)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "SetUserVariable TimecodeOffset (\"Offset?\")",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Set Timecode 1 Thru Property 'OffsetTCSlot' $\"TimecodeOffset\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "OFFSET TC",
+      "no": "31 (2)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Set Timecode Thru Property \"TCSLOT\" \"-1\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "INTERNAL",
+      "no": "32 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Set Timecode Thru Property \"TCSLOT\" \"1\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "SLOT 1",
+      "no": "33 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Set Timecode Thru Property \"TCSLOT\" \"2\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "SLOT2",
+      "no": "34 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Off Timecode Thru",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Off Sequence 101 Thru 4000",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "OFF TC",
+      "no": "35 (2)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "SetGlobalVariable \"MATools_song\" \"ENTRANCE\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Go+ DataPool \"SONGS\" Macro \"SONG-APP\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Call DataPool 3 Macro \"START_SONG\"",
+          "enabled": "Yes",
+          "wait": "0.10"
+        },
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "SONG-TEMPLATE",
+      "no": "36 (4)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Clone",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "CLONE",
+      "no": "48 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Page 1",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "PAGE 1",
+      "no": "49 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Off Sequence 1 Thru - $\"MATools_song\"",
+          "enabled": "Yes",
+          "wait": "0.10"
+        },
+        {
+          "command": "Page $\"MATools_song\"",
+          "enabled": "Yes",
+          "wait": "0.10"
+        },
+        {
+          "command": "Top Sequence $\"MATools_song\"",
+          "enabled": "Yes",
+          "wait": "0.10"
+        },
+        {
+          "command": "On Sequence $\"MATools_song\"",
+          "enabled": "Yes",
+          "wait": "0.10"
+        },
+        {
+          "command": "Select Sequence $\"MATools_song\"",
+          "enabled": "Yes",
+          "wait": "0.10"
+        },
+        {
+          "command": "Off Timecode 1 Thru",
+          "enabled": "Yes",
+          "wait": "0.10"
+        },
+        {
+          "command": "Top Timecode $\"MATools_song\"",
+          "enabled": "Yes",
+          "wait": "0.10"
+        },
+        {
+          "command": "Select Timecode $\"MATools_song\"",
+          "enabled": "Yes",
+          "wait": "0.10"
+        },
+        {
+          "command": "On Timecode $\"MATools_song\"",
+          "enabled": "Yes",
+          "wait": "0.10"
+        },
+        {
+          "command": "FaderMaster $\"MATools_song\" At 100",
+          "enabled": "Yes",
+          "wait": "0.10"
+        }
+      ],
+      "name": "OLD START SONG",
+      "no": "51 (10)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Pause Timecode $\"MATools_song\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "PLAY/PAUSE",
+      "no": "52 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Assign Appearance \"OFF-SONG\" At Macro 1 Thru If Tag \"TC\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Assign Appearance \"OFF-SEQ\" At Sequence 1 Thru If Tag \"TC\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Assign Appearance \"OFF-TC\" At Timecode 1 Thru If Tag \"TC\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Assign Appearance \"OFF-PAGE\" At Page 1 Thru If Tag \"TC\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Assign Appearance \"ON-SONG\" At Sequence $\"MATools_song\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Assign Appearance \"ON-SONG\" At Macro $\"MATools_song\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Assign Appearance \"ON-SONG\" At Timecode $\"MATools_song\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Assign Appearance \"BLACK\" At Page $\"MATools_song\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "SONG-APP",
+      "no": "53 (9)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Set Sequence 189 Thru 332 Property \"UseExecutorTime\" \"0\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "CMD_SET_SEQ",
+      "no": "120 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Go+ Loaded",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "GO LOADED",
+      "no": "121 (2)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "SET-FX-USER-VAR",
+      "no": "122 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Store Offset",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "STORE OFFSET",
+      "no": "123 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Store Default",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "STORE DEFAULT",
+      "no": "124 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Assign Group Xkeys At Sequence y Cue 1 Part 0.1",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "CMD_RECIPE_LINE",
+      "no": "125 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Copy UIGridSelection",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "COPY RECIPE",
+      "no": "126 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Paste UIGridSelection",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "PASTE RECIPE",
+      "no": "127 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Lua \"for _,idx in ipairs(SelectionTable()) do GetSubfixture(idx).DmxInvertTilt = 0 end\"",
+          "enabled": "Yes",
+          "wait": "Go"
+        }
+      ],
+      "name": "INVERT DMXTILT OFF",
+      "no": "1002 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Lua \"for _,idx in ipairs(SelectionTable()) do GetSubfixture(idx).DmxInvertTilt = 1 end\"",
+          "enabled": "Yes",
+          "wait": "Go"
+        }
+      ],
+      "name": "INVERT DMXTILT ON",
+      "no": "1003 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Lua \"for _,idx in ipairs(SelectionTable()) do GetSubfixture(idx).DmxInvertPan = 0 end\"",
+          "enabled": "Yes",
+          "wait": "Go"
+        }
+      ],
+      "name": "INVERT DMXPAN OFF",
+      "no": "1004 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Lua \"for _,idx in ipairs(SelectionTable()) do GetSubfixture(idx).DmxInvertPan = 1 end\"",
+          "enabled": "Yes",
+          "wait": "Go"
+        }
+      ],
+      "name": "INVERT DMXPAN ON",
+      "no": "1005 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "STUTN FORM",
+      "no": "5053 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Assign Shape \"Sine\" At Preset 22.*.* If Tag \"STUNT DIM FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Assign Shape \"Sine\" At Preset 22.*.* If Tag \"STUNT COLOR FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Assign Shape \"Sine\" At Preset 22.*.* If Tag \"STUNT ZOOM FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "STUNT SINE",
+      "no": "5054 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Assign Shape \"Linear\" At Preset 22.*.* If Tag \"STUNT DIM FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Assign Shape \"linear\" At Preset 22.*.* If Tag \"STUNT COLOR FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Assign Shape \"linear\" At Preset 22.*.* If Tag \"STUNT ZOOM FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "STUNT LINEAR",
+      "no": "5055 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Assign Shape \"Ramp Up\" At Preset 22.*.* If Tag \"STUNT DIM FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Assign Shape \"Ramp Up\" At Preset 22.*.* If Tag \"STUNT COLOR FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Assign Shape \"Ramp Up\" At Preset 22.*.* If Tag \"STUNT ZOOM FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "STUNT RAMP UP",
+      "no": "5056 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Assign Shape \"Ramp Down\" At Preset 22.*.* If Tag \"STUNT DIM FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Assign Shape \"Ramp Down\" At Preset 22.*.* If Tag \"STUNT COLOR FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Assign Shape \"Ramp Down\" At Preset 22.*.* If Tag \"STUNT ZOOM FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "STUNT RAMP DOWN",
+      "no": "5057 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Assign Shape \"Snap\" At Preset 22.*.* If Tag \"STUNT DIM FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Assign Shape \"Snap\" At Preset 22.*.* If Tag \"STUNT COLOR FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Assign Shape \"Snap\" At Preset 22.*.* If Tag \"STUNT ZOOM FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "STUNT SNAP",
+      "no": "5058 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Assign Shape \"Chase\" At Preset 22.*.* If Tag \"STUNT DIM FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Assign Shape \"Chase\" At Preset 22.*.* If Tag \"STUNT COLOR FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Assign Shape \"Chase\" At Preset 22.*.* If Tag \"STUNT ZOOM FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "STUNT CHASE",
+      "no": "5059 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Assign Shape \"Strobe\" At Preset 22.*.* If Tag \"STUNT DIM FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Assign Shape \"Strobe\" At Preset 22.*.* If Tag \"STUNT COLOR FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "STUNT STROBE",
+      "no": "5060 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "STUNT PHASER PT",
+      "no": "5071 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy Preset 21.\"STUNT_PT_TILT_SIN\" At Preset 21.\"STUNT_WASH_PT_FX\" \"STUNT_WASH_PT_FX\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "WASH-STUNT-TILT",
+      "no": "5072 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy Preset 21.\"STUNT_PT_CIRCLE\" At Preset 21.\"STUNT_WASH_PT_FX\" \"STUNT_WASH_PT_FX\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "WASH-STUNT-PT",
+      "no": "5073 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy Preset 21.\"STUNT_PT_PAN_SIN\" At Preset 21.\"STUNT_WASH_PT_FX\" \"STUNT_WASH_PT_FX\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "WASH-STUNT-PAN",
+      "no": "5074 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy Preset 21.\"STUNT-FLYOUT\" At Preset 21.\"STUNT_WASH_PT_FX\" \"STUNT_WASH_PT_FX\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "WASH-STUNT-FLYOUT",
+      "no": "5075 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy Preset 21.\"STUNT_PT_PAN_SIN\" At Preset 21.\"STUNT_SPOT_PT_FX\" \"STUNT_SPOT_PT_FX\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "SPOT-STUNT-PAN",
+      "no": "5076 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "0.05"
+        },
+        {
+          "command": "Copy Preset 21.\"STUNT_PT_TILT_SIN\" At Preset 21.\"STUNT_SPOT_PT_FX\" \"STUNT_SPOT_PT_FX\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "0.05"
+        },
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "0.05"
+        }
+      ],
+      "name": "SPOT-STUNT-TILT",
+      "no": "5077 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "0.05"
+        },
+        {
+          "command": "Copy Preset 21.\"STUNT_PT_CIRCLE\" At Preset 21.\"STUNT_SPOT_PT_FX\" \"STUNT_SPOT_PT_FX\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "0.05"
+        },
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "0.05"
+        }
+      ],
+      "name": "SPOT-STUNT-PT",
+      "no": "5078 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "0.05"
+        },
+        {
+          "command": "Copy Preset 21.\"STUNT-FLYOUT\" At Preset 21.\"STUNT_SPOT_PT_FX\" \"STUNT_SPOT_PT_FX\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "0.05"
+        },
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "0.05"
+        }
+      ],
+      "name": "SPOT-STUNT-PT#2",
+      "no": "5079 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy Preset 21.\"STUNT-FLYOUT\" At Preset 21.\"STUNT_SPOT_PT_FX\" \"STUNT_SPOT_PT_FX\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "SPOT-STUNT-FLYOUT",
+      "no": "5080 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX LOW COLOR",
+      "no": "5089 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"WHITE\" At Preset 4.\"FX_LOW\" \"FX_LOW\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_LOW_WHITE",
+      "no": "5090 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"RED\" At Preset 4.\"FX_LOW\" \"FX_LOW\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_LOW_RED",
+      "no": "5091 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"ORANGE\" At Preset 4.\"FX_LOW\" \"FX_LOW\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_LOW_ORANGE",
+      "no": "5092 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"YELLOW\" At Preset 4.\"FX_LOW\" \"FX_LOW\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_LOW_YELLOW",
+      "no": "5093 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"FERN GREEN\" At Preset 4.\"FX_LOW\" \"FX_LOW\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_LOW_FERNGREEN",
+      "no": "5094 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"GREEN\" At Preset 4.\"FX_LOW\" \"FX_LOW\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_LOW_GREEN",
+      "no": "5095 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"SEA GREEN\" At Preset 4.\"FX_LOW\" \"FX_LOW\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_LOW_SEAGREEN",
+      "no": "5096 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"CYAN\" At Preset 4.\"FX_LOW\" \"FX_LOW\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_LOW_CYAN",
+      "no": "5097 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"BLUE\" At Preset 4.\"FX_LOW\" \"FX_LOW\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_LOW_BLUE",
+      "no": "5098 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"VIOLET\" At Preset 4.\"FX_LOW\" \"FX_LOW\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_LOW_VIOLET",
+      "no": "5099 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"MAGENTA\" At Preset 4.\"FX_LOW\" \"FX_LOW\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_LOW_MAGENTA",
+      "no": "5100 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"PINK\" At Preset 4.\"FX_LOW\" \"FX_LOW\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_LOW_PINK",
+      "no": "5101 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_LOW_CTO",
+      "no": "5102 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_LOW_CTB",
+      "no": "5103 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"AMBER\" At Preset 4.\"FX_LOW\" \"FX_LOW\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_LOW_AMBER",
+      "no": "5104 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\"Preset 4.\"LAVENDER\" At Preset 4.\"FX_LOW\" \"FX_LOW\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_LOW_LAVENDER",
+      "no": "5105 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX HIGH COLOR",
+      "no": "5107 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"WHITE\" At Preset 4.\"FX_HIGH\" \"FX_HIGH\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_HIGH_WHITE",
+      "no": "5108 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"RED\" At Preset 4.\"FX_HIGH\" \"FX_HIGH\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_HIGH_RED",
+      "no": "5109 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"ORANGE\" At Preset 4.\"FX_HIGH\" \"FX_HIGH\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_HIGH_ORANGE",
+      "no": "5110 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"YELLOW\" At Preset 4.\"FX_HIGH\" \"FX_HIGH\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_HIGH_YELLOW",
+      "no": "5111 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"FERN GREEN\" At Preset 4.\"FX_HIGH\" \"FX_HIGH\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_HIGH_FERNGREEN",
+      "no": "5112 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"GREEN\" At Preset 4.\"FX_HIGH\" \"FX_HIGH\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_HIGH_GREEN",
+      "no": "5113 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"SEA GREEN\" At Preset 4.\"FX_HIGH\" \"FX_HIGH\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_HIGH_SEAGREEN",
+      "no": "5114 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"CYAN\" At Preset 4.\"FX_HIGH\" \"FX_HIGH\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_HIGH_CYAN",
+      "no": "5115 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" DataPool \"DEFAULT\" Preset 4.\"BLUE\" At Preset 4.\"FX_HIGH\" \"FX_HIGH\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_HIGH_BLUE",
+      "no": "5116 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"VIOLET\" At Preset 4.\"FX_HIGH\" \"FX_HIGH\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_HIGH_VIOLET",
+      "no": "5117 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"MAGENTA\" At Preset 4.\"FX_HIGH\" \"FX_HIGH\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_HIGH_MAGENTA",
+      "no": "5118 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"PINK\" At Preset 4.\"FX_HIGH\" \"FX_HIGH\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_HIGH_PINK",
+      "no": "5119 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_HIGH_CTO",
+      "no": "5120 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_HIGH_CTB",
+      "no": "5121 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\"Preset 4.\"AMBER\" At Preset 4.\"FX_HIGH\" \"FX_HIGH\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_HIGH_AMBER",
+      "no": "5122 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Preview On",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Copy DataPool \"DEFAULT\" Preset 4.\"LAVENDER\" At Preset 4.\"FX_HIGH\" \"FX_HIGH\" /Overwrite /NoConfirmation",
+          "enabled": "Yes",
+          "wait": "Follow"
+        },
+        {
+          "command": "Preview Off",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "FX_HIGH_LAVENDER",
+      "no": "5123 (3)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Set Preset 22.*.* Property \"Enabled\" \"1\" If Tag \"STUNT DIM FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "ENABLE STUNT DIM",
+      "no": "5126 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Set Preset 22.*.* Property \"Enabled\" \"0\" If Tag \"STUNT DIM FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "DISABLE STUNT DIM",
+      "no": "5127 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Set Preset 22.*.* Property \"Enabled\" \"1\" If Tag \"STUNT COLOR FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "ENABLE STUNT COLOR",
+      "no": "5128 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Set Preset 22.*.* Property \"Enabled\" \"0\" If Tag \"STUNT COLOR FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "DISABLE STUNT COLOR",
+      "no": "5129 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Set Preset 22.*.* Property \"Enabled\" \"1\" If Tag \"STUNT ZOOM FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "ENABLE STUNT ZOOM",
+      "no": "5130 (1)"
+    },
+    {
+      "dataPool": "Default",
+      "lines": [
+        {
+          "command": "Set Preset 22.*.* Property \"Enabled\" \"0\" If Tag \"STUNT ZOOM FX\"",
+          "enabled": "Yes",
+          "wait": "Follow"
+        }
+      ],
+      "name": "DISABLE STUNT ZOOM",
+      "no": "5131 (1)"
+    }
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.10.1",
+  "software": "2.5.1.1",
+  "tool": "macros",
+  "warnings": []
+}

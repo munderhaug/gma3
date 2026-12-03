@@ -55,7 +55,7 @@ W = wash, V = VDO, P = spot, S = strobe, D = dummy (fixture type Dummy, no DMX).
 ## Decisions
 - **Method:** renumber the old fixtures, copy-paste in the Patch where a role grows (this clones the show data), then change the fixture type. No donor fixtures.
 - **Strobes:** Atomics are the strobes. They match the old strobes in family and count.
-- **Blinders and plate:** the VDO beams are the blinders and the plate. Blinder cues are **amber** and plate cues use other colours. Each cue part with a BLINDER line gets a `BLINDER group + AMBER` line.
+- **Blinders and plate:** the VDO beams are the blinders and the plate. Blinder cues are **WARMWHITE** (Preset 4.20, Martin 2026-12-03; was amber) and plate cues use other colours. Each cue part with a BLINDER line gets a `BLINDER group + WARMWHITE` line (off cues skipped; applied 2026-12-03).
 - **VDOs as strobes per cue:** add a recipe line with a BLINDER group and SHUTTER FAST, or use a `STROBE ALL` group (all the Atomics: 301–305, dummy 306 and 401–412).
 - **Spot dummy:** 206, beside the centre spot 204, keeps the spot groups at 6 entries, so spot effects are unchanged. Numbered like the strobes: riser first, then floor, then the dummy. Decided 2026-12-02.
 - **Strobe dummy:** 306, beside the centre strobe 302, so the strobe groups have an even 6 entries and mirrored effects stay even. Decided 2026-12-02.

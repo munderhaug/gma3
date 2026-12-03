@@ -37,7 +37,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.10.0"
+local VERSION = "0.10.1"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -3548,6 +3548,26 @@ local function toolColourLines(mode)
   note("applied: %d lines, %d failed, %d failed cooks", applied.lines, applied.failed, #applied.failedCook)
 end
 
+------------------------------------------------------------------------------
+-- tool: macros (read only). Every macro line's command, in every data pool.
+------------------------------------------------------------------------------
+local function toolMacros()
+  report.macros = {}
+  local okD, pools = pcall(function() return children(ShowData().DataPools) end)
+  for _, dp in ipairs((okD and pools) or {}) do
+    local okM, macros = pcall(function() return children(dp.Macros) end)
+    for _, m in ipairs((okM and macros) or {}) do
+      local rec = { dataPool = str(dp.name), no = get(m, "No"), name = str(m.name), lines = {} }
+      for _, ml in ipairs(children(m)) do
+        rec.lines[#rec.lines + 1] = { command = get(ml, "Command"), wait = get(ml, "Wait"), enabled = get(ml, "Enabled") }
+      end
+      report.macros[#report.macros + 1] = rec
+    end
+    breathe()
+  end
+  note("%d macros read", #report.macros)
+end
+
 local function outPath(tool)
   local okP, base = pcall(GetPath, Enums.PathType.Library)
   if not okP or not base then base = "" end
@@ -3576,7 +3596,7 @@ local function main(display, argument)
     SELECTION_UNDO = CreateUndo("WOT " .. name .. " (selection only)")
     fn()
   end
-  local known = { positions = true, layouts = true, stored = true, groups = true, gridprobe = true, strobes = true, timecode = true, bumps = true, recipes = true, tempo = true, cuelit = true, colourprobe = true, vdocolour = true, colourlines = true }
+  local known = { positions = true, layouts = true, stored = true, groups = true, gridprobe = true, strobes = true, timecode = true, bumps = true, recipes = true, tempo = true, cuelit = true, colourprobe = true, vdocolour = true, colourlines = true, macros = true }
   if known[tool] then
     local okRun, err = pcall(function()
       if tool == "positions" then toolPositions(apply)
@@ -3591,6 +3611,7 @@ local function main(display, argument)
       elseif tool == "recipes" then toolRecipes(apply)
       elseif tool == "tempo" then toolTempo()
       elseif tool == "cuelit" then selectionOnly("cuelit", toolCueLit)
+      elseif tool == "macros" then toolMacros()
       elseif tool == "vdocolour" then selectionOnly("vdocolour", function() toolVdoColour(apply) end)
       elseif tool == "colourlines" then toolColourLines(args[2])
       elseif tool == "colourprobe" then
@@ -3611,7 +3632,7 @@ local function main(display, argument)
     end
   else
     tool = "help"
-    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply", "strobes probe", "timecode", "bumps", "bumps apply", "bumps probe", "recipes", "recipes apply", "tempo", "cuelit", "colourprobe", "colourprobe trial", "vdocolour", "vdocolour apply", "colourlines", "colourlines probe", "colourlines apply" }
+    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply", "strobes probe", "timecode", "bumps", "bumps apply", "bumps probe", "recipes", "recipes apply", "tempo", "cuelit", "colourprobe", "colourprobe trial", "vdocolour", "vdocolour apply", "colourlines", "colourlines probe", "colourlines apply", "macros" }
     -- Discovery: where does onPC keep the loaded show's name? (no API for it in HelpLua)
     local okS, status = pcall(GetShowFileStatus)
     report.showProbe = { showFileStatus = okS and tostring(status) or nil,

@@ -57,3 +57,13 @@ Phaser 91 'Sinus Bump 1x', Phaser 92 'Chase Bump 1x' and SONG-PHASER 107 'BUILD 
 - That is the normal state: in the base show 342 such preset lines already read Matricks/empty (340 now). These three were last cooked with a selection in the base show; 5 others went the other way (11 → 13 read clean).
 - Their lines are unchanged from the base show (shape, phase, speed, no MAtricks), and no sequence line references them.
 Nothing to fix.
+
+## Sequences outside the songs (checked 2026-12-03, Martin: "check sequences not part of a song")
+The show has 214 sequences in Default (83 song-tagged, 131 others: busking FX, bumps, colour stacks, stunt targets, smoke/haze), 357 in STUNT-BUTTONS, 7 in OFF PROTECT, 1 in IMPORT.
+- **Recipe lines:** every planner run reads all 764 sequence lines in Default, songs or not, so the busking sequences went through every rule. W-DIM-FX, W-PT, S-BEAM-DIM-FX, B-DIM-FX, S-PLATE-DIM-FX were reviewed and kept (`matricks-review.md`); B-DIM-FX got the WARMWHITE line; COLORSTACKROW1–5 now colour the VDOs.
+- **Stored values** (`WOT_Tools stored`, `reports/patched/WOT_tools_stored_20261203_151550.json`): 28 parts hold hand-stored values (inngang, red, norge, goborot, Sequence 43, the old GUILTY FINALE block, haze/smoke/fan, BLINDER DIM, the song cue 0s). Every one holds every unit of each role it touches; the only gap is dummy 306 in inngang (no DMX).
+- **STUNT-BUTTONS:** 322 buttons, no stored values. They run commands: `$STUNTGO Sequence "<busking sequence>" Cue n`, colour-stack row gotos, and MAtricks setters (below). 12 recipe lines, all on BEAM LIN (the BEAM role is empty here and in the base show).
+- **Pool MAtricks:** WASH STUNT PT (STUNT pool, Group 6 + Wings 2) drives WASH SYM, STROBE SYM and PLATE SYM in W-DIM-FX, W-PT, S-BEAM-DIM-FX, S-PLATE-DIM-FX: on 8 washes it still steps one unit per group within each wing, mirrored, as on 6. SPOT STUNT PT is unchanged with the spots. SHOW PHASERS presets use Wings/Shuffle only: count-independent.
+- **Stunt MAtricks buttons:** WASH/SPOT STUNT PT GROUPS, WINGS, BLOCKS offer 0–6 (sequences 5162–5167, `Set DataPool "STUNT" MAtricks … Property XGROUP n`). With Wings 2 that still covers one-per-unit on 8 washes (Group 4 and up). With no wings, Groups 6 on 8 washes pairs 1 + 7 and 2 + 8; a Groups 8 button doesn't exist. Optional: add cue 8 to WASH STUNT PT GROUPS plus a button (needs a place on the stunt page).
+- **Macros** (`WOT_Tools macros`, 88 in Default): none names fixtures, groups or MAtricks values. Only templates (`Assign Group Xkeys At Sequence y Cue 1 Part 0.1`) and Lua DMX-invert helpers.
+- **OFF PROTECT, IMPORT:** no lines, no stored values.

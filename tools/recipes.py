@@ -15,11 +15,14 @@ import argparse
 import collections
 import gzip
 import json
+import math
 import re
 import sys
 from pathlib import Path
 
 import yaml
+
+from rig import group_targets  # tools/rig.py, same folder
 
 NBSP = " "
 MKEYS = {"XGroup": "XGROUP", "XWings": "XWINGS", "XWidth": "XWIDTH", "XBlock": "XBLOCK",
@@ -153,13 +156,15 @@ def main() -> int:
         return f"{int(c) if c == int(c) else c:g}"
 
     plan, covered = [], set()
+    bump_seqs = {norm(b["sequence"]) for b in rules.get("bumps") or []}
     for rule in rules.get("effects") or []:
         if rule.get("manual") or not rule.get("where"):
             say("")
             say(f"## {rule['id']} (manual)")
             say(f"- {rule.get('note', '')}")
             continue
-        hits = [l for l in lines if matches(rule, l, l["_group"])]
+        hits = [l for l in lines if matches(rule, l, l["_group"])
+                and not (rule.get("skip_bumps") and norm(l["_seq"]) in bump_seqs)]
         check = bool(rule.get("check"))
         say("")
         say(f"## {rule['id']}{' (check only)' if check else ''}: {len(hits)} lines")
@@ -188,6 +193,8 @@ def main() -> int:
                 plan.append({"rule": rule["id"], "owner": l["owner"], "index": l["index"], "line": l["name"],
                              "sequence": l["_seq"], "sequenceNo": l["_no"], "cue": l["_cue"], "part": l["_part"],
                              "group": l["_group"], "set": ch})
+
+    bump_plan = plan_bumps(rules, inv, lines, say, covered)
 
     # Colour per role: parts with a line on the role's groups that lack the colour line.
     for cr in rules.get("colour_by_role") or []:
@@ -246,11 +253,88 @@ def main() -> int:
     else:
         sys.stdout.write(text)
     if a.plan:
-        Path(a.plan).write_text(json.dumps({"inventory": Path(a.inventory).name, "changes": plan},
+        Path(a.plan).write_text(json.dumps({"inventory": Path(a.inventory).name, "changes": plan,
+                                            "bumps": bump_plan},
                                            ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"written: {a.plan}")
     print(f"{len(plan)} planned line changes: {dict(by_rule)}")
     return 0
+
+
+def step_order(order: str, n: int) -> list[int]:
+    if order == "sequential":
+        return list(range(1, n + 1))
+    if order == "outer_centre":
+        return [1] + ([n] if n > 1 else []) + list(range(2, n))
+    raise SystemExit(f"bumps: unknown order {order!r}")
+
+
+def plan_bumps(rules: dict, inv: dict, lines: list[dict], say, covered: set) -> list[dict]:
+    """Rotating bumps: per role its own step count (grid columns / XWings), lcm(steps) cues."""
+    if not rules.get("bumps"):
+        return []
+    targets, _ = group_targets(rules, inv)
+    cols = {norm(t["name"]): len({c["x"] for c in t["cells"]}) for t in targets}
+    out = []
+    say("")
+    say("## bumps: rotating bump sequences, each role on its own step count")
+    say("- Each hit plays the next cue (Go+ then Off, Restart Mode Next Cue). Steps per role = grid columns / XWings; "
+        "cues = lcm(steps). New cues are copies of cue 1 with Group and X set per line.")
+    for b in rules["bumps"]:
+        name = norm(b["sequence"])
+        ls = [l for l in lines if norm(l["_seq"]) == name]
+        if not ls:
+            say(f"- **{name}: no recipe lines found**")
+            continue
+        for l in ls:
+            covered.add(id(l))
+        cues = sorted({l["_cue"] for l in ls})
+        def key(l):
+            return (l["_part"], l["_group"], norm(l["props"].get("PRESET") or l["props"].get("VALUES")))
+        per_cue = {c: sorted(key(l) for l in ls if l["_cue"] == c) for c in cues}
+        template = per_cue[cues[0]]
+        if any(v != template for v in per_cue.values()):
+            say(f"- **{name}: the cues hold different lines; not planned**")
+            continue
+        steps, problems = {}, []
+        for part, g, _ in template:
+            wings = {mval(l["props"], "XWings") or 1 for l in ls if l["_group"] == g}
+            if len(wings) != 1 or g not in cols:
+                problems.append(f"{g}: wings {sorted(wings, key=str)}, columns {cols.get(g)}")
+                continue
+            w = wings.pop()
+            if cols[g] % w:
+                problems.append(f"{g}: {cols[g]} columns don't split into {w} wings")
+                continue
+            steps[g] = cols[g] // w
+        if problems:
+            say(f"- **{name}: not planned:** " + "; ".join(problems))
+            continue
+        n = math.lcm(*steps.values())
+        orders = {g: step_order(b["order"], s) for g, s in steps.items()}
+        say("")
+        say(f"### {name}: {len(cues)} → {n} cues ({b['order']}; "
+            + ", ".join(f"{g} {s} steps" for g, s in steps.items()) + ")")
+        groups = list(dict.fromkeys(g for _, g, _ in template))
+        say("| Cue | " + " | ".join(groups) + " |")
+        say("| --- |" + " --- |" * len(groups))
+        now = {(l["_cue"], l["_group"]): mval(l["props"], "X") for l in ls}
+        cue_rows = []
+        for k in range(1, n + 1):
+            cells, sets = [], []
+            for g in groups:
+                x = orders[g][(k - 1) % steps[g]]
+                was = now.get((float(k), g))
+                cells.append(f"X {x}" + (f" (was {was})" if was is not None and was != x else "")
+                             + ("" if k <= len(cues) else " new"))
+                sets.append({"group": g, "XGroup": steps[g], "X": x})
+            cue_rows.append({"cue": k, "new": k > len(cues), "lines": sets})
+            say(f"| {k} | " + " | ".join(cells) + " |")
+        seq_no = ls[0]["_no"]
+        out.append({"sequence": name, "sequenceNo": seq_no, "cuesNow": len(cues), "cues": n,
+                    "copyFrom": int(cues[0]), "parts": sorted({p for p, _, _ in template}),
+                    "steps": steps, "order": b["order"], "plan": cue_rows})
+    return out
 
 
 def group_rx_text(cr: dict) -> str:

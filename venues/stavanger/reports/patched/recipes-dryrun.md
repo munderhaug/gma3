@@ -3,36 +3,21 @@ Rules: `venues/stavanger/rules.yaml`. Offline (no onPC). 687 recipe lines in Def
 
 Unit counts (design → now): WASH 6 → 8, SPOT 6 → 6, STROBE 4 → 6, BLINDER 4 → 12, PLATE 40 → 12. Dummies count as units.
 
-## wash-width: 24 lines
+## wash-width: 9 lines
 - Change: set {'XGroup': 4}
 - Speed × 0.75 only for step-locked effects; listed so far: none (review the Preset/Speed columns below).
 
 | Sequence | Cue | Part | Line | Group | Class | Preset / values | Speed | MAtricks now | Change |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| BUMP1 KEYS SANG 3 [07] | 1 | 1 | 1 | WASH SYM | std | 100 | 60.00 BPM | XGroup 3, XWings 2, X 1 | XGroup → 4 |
-| BUMP1 KEYS SANG 3 [07] | 1 | 1 | 2 | WASH SYM | std | WHITE | 60.00 BPM | XGroup 3, XWings 2, X 1 | XGroup → 4 |
-| BUMP1 KEYS SANG 3 [07] | 2 | 1 | 1 | WASH SYM | std | 100 | 60.00 BPM | XGroup 3, XWings 2, X 2 | XGroup → 4 |
-| BUMP1 KEYS SANG 3 [07] | 2 | 1 | 2 | WASH SYM | std | WHITE | 60.00 BPM | XGroup 3, XWings 2, X 2 | XGroup → 4 |
-| BUMP1 KEYS SANG 3 [07] | 3 | 1 | 1 | WASH SYM | std | 100 | 60.00 BPM | XGroup 3, XWings 2, X 3 | XGroup → 4 |
-| BUMP1 KEYS SANG 3 [07] | 3 | 1 | 2 | WASH SYM | std | WHITE | 60.00 BPM | XGroup 3, XWings 2, X 3 | XGroup → 4 |
-| BUMP2 SHE BANGS [08] | 1 | 1 | 1 | WASH GRID | std | 100 | 60.00 BPM | XGroup 3, XWings 2, X 1 | XGroup → 4 |
-| BUMP2 SHE BANGS [08] | 2 | 1 | 2 | WASH GRID | std | 100 | 60.00 BPM | XGroup 3, XWings 2, X 3 | XGroup → 4 |
-| BUMP2 SHE BANGS [08] | 3 | 1 | 2 | WASH GRID | std | 100 | 60.00 BPM | XGroup 3, XWings 2, X 2 | XGroup → 4 |
 | CIRCLE1 LETS GET [08] | 1 | 1 | 1 | WASH SYM | phaser | Circle | 17.00 BPM | XGroup 3, XWings 2 | XGroup → 4 |
 | DIM1 LETS GET [08] | 1 | 1 | 1 | WASH SYM | phaser | Snap | 60.00 BPM | XGroup 3, XWings 2 | XGroup → 4 |
 | DIM2 FREESTYLA [08] | 1 | 1 | 1 | WASH XY | phaser | Snap | 60.00 BPM | XGroup 3, XWings 2 | XGroup → 4 |
 | FREAD VERSE 1 KNIPS [01] | 1 | 1 | 1 | WASH XY | phaser | Ramp Down | 110.00 BPM | XGroup 3, XWings 2 | XGroup → 4 |
-| INTRO BUMP LETS GET [08] | 1 | 1 | 1 | WASH GRID | std | 100 | 60.00 BPM | XGroup 3, XWings 2, X 1 | XGroup → 4 |
-| INTRO BUMP LETS GET [08] | 2 | 1 | 2 | WASH GRID | std | 100 | 60.00 BPM | XGroup 3, XWings 2, X 3 | XGroup → 4 |
-| INTRO BUMP LETS GET [08] | 3 | 1 | 2 | WASH GRID | std | 100 | 60.00 BPM | XGroup 3, XWings 2, X 2 | XGroup → 4 |
 | KEYS BUMPS 2 [07] | 1 | 1 | 1 | WASH LIN | std | 100 | 60.00 BPM | XGroup 3, XWings 2, X 1 | XGroup → 4 |
 | KEYS BUMPS 2 [07] | 2 | 1 | 1 | WASH LIN | std | 100 | 60.00 BPM | XGroup 3, XWings 2, X 2 | XGroup → 4 |
 | KEYS BUMPS 2 [07] | 3 | 1 | 1 | WASH LIN | std | 100 | 60.00 BPM | XGroup 3, XWings 2, X 1 | XGroup → 4 |
 | STROBE1 SHE BANGS [08] | 1 | 1 | 2 | WASH GRID | std | Random 3 'RND FAST' | 60.00 BPM | XGroup 3, XWings 2, X 1 | XGroup → 4 |
 | STROBE1 SHE BANGS [08] | 1 | 1 | 3 | WASH GRID | std | OPEN WIDE | 60.00 BPM | XGroup 3, XWings 2, X 1 | XGroup → 4 |
-| WASH 4 BUMP | 1 | 2 | 1 | WASH XY | std | 100 | 60.00 BPM | XGroup 3, XWings 2, X 1 | XGroup → 4 |
-| WASH 4 BUMP | 2 | 2 | 1 | WASH XY | std | 100 | 60.00 BPM | XGroup 3, XWings 2, X 2 | XGroup → 4 |
-| WASH 4 BUMP | 3 | 2 | 1 | WASH XY | std | 100 | 60.00 BPM | XGroup 3, XWings 2, X 3 | XGroup → 4 |
 
 ## stunt-matricks-range (manual)
 - STUNT macros/buttons set XBLOCK/XWINGS/XGROUP 0-6; add 8 for washes
@@ -151,6 +136,57 @@ Unit counts (design → now): WASH 6 → 8, SPOT 6 → 6, STROBE 4 → 6, BLINDE
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | INTRO SIN SANG 4 [07] | 1 | 1 | 1 | SPOT SYM | phaser | Sine | 60.00 BPM | XShuffle 3214 | check |
 
+## bumps: rotating bump sequences, each role on its own step count
+- Each hit plays the next cue (Go+ then Off, Restart Mode Next Cue). Steps per role = grid columns / XWings; cues = lcm(steps). New cues are copies of cue 1 with Group and X set per line.
+
+### BUMP1 KEYS SANG 3 [07]: 3 → 4 cues (sequential; WASH SYM 4 steps)
+| Cue | WASH SYM |
+| --- | --- |
+| 1 | X 1 |
+| 2 | X 2 |
+| 3 | X 3 |
+| 4 | X 4 new |
+
+### WASH 4 BUMP: 3 → 4 cues (sequential; WASH XY 4 steps)
+| Cue | WASH XY |
+| --- | --- |
+| 1 | X 1 |
+| 2 | X 2 |
+| 3 | X 3 |
+| 4 | X 4 new |
+
+### BUMP2 SHE BANGS [08]: 3 → 12 cues (outer_centre; SPOT GRID 3 steps, WASH GRID 4 steps)
+| Cue | SPOT GRID | WASH GRID |
+| --- | --- | --- |
+| 1 | X 1 | X 1 |
+| 2 | X 3 | X 4 (was 3) |
+| 3 | X 2 | X 2 |
+| 4 | X 1 new | X 3 new |
+| 5 | X 3 new | X 1 new |
+| 6 | X 2 new | X 4 new |
+| 7 | X 1 new | X 2 new |
+| 8 | X 3 new | X 3 new |
+| 9 | X 2 new | X 1 new |
+| 10 | X 1 new | X 4 new |
+| 11 | X 3 new | X 2 new |
+| 12 | X 2 new | X 3 new |
+
+### INTRO BUMP LETS GET [08]: 3 → 12 cues (outer_centre; SPOT GRID 3 steps, WASH GRID 4 steps)
+| Cue | SPOT GRID | WASH GRID |
+| --- | --- | --- |
+| 1 | X 1 | X 1 |
+| 2 | X 3 | X 4 (was 3) |
+| 3 | X 2 | X 2 |
+| 4 | X 1 new | X 3 new |
+| 5 | X 3 new | X 1 new |
+| 6 | X 2 new | X 4 new |
+| 7 | X 1 new | X 2 new |
+| 8 | X 3 new | X 3 new |
+| 9 | X 2 new | X 1 new |
+| 10 | X 1 new | X 4 new |
+| 11 | X 3 new | X 2 new |
+| 12 | X 2 new | X 3 new |
+
 ## colour-by-role BLINDER: add `BLINDER .*` + Preset 4."AMBER" to 43 of 43 cue parts
 - Parts that already have a line with that preset on these groups are left alone. Which group the new line uses is still open (the part's own BLINDER group, or BLINDER LIN).
 - ALLSANG KLAPP SANG 2 [07] (1), B-DIM-FX (9), BLIND G4#2 (4), BLINDER FB (1), BLINDER RND (1), CLAP 1 [07] (4), CLAP CHASE FYF[01] (1), GUILTY FINALE [08] (2), KLAPP CHASE FREDAG (1), NORSK CABARET DEL1 [01] (3), NORSK CABARET DEL2 [01] (3), SNARE 1 [07] (1), SNARE BUMP2 [07] (1), SYNTH WAVE [07] (9), TRUMPET FULL BUMP (2)
@@ -197,5 +233,5 @@ Roles: WASH (6 → 8), STROBE (4 → 6), BLINDER (4 → 12), PLATE (40 → 12). 
 | --- | --- | --- | --- | --- |
 | PLATE SYM | XGroup <6>, XWings <2> | 1 | – | S-PLATE-DIM-FX |
 
-## Plan: 61 line changes from rules that aren't check-only
-- wash-width: 24, strobe-steps: 25, strobe-thirds: 6, wash-xy-width: 6
+## Plan: 46 line changes from rules that aren't check-only
+- wash-width: 9, strobe-steps: 25, strobe-thirds: 6, wash-xy-width: 6

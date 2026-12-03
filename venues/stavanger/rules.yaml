@@ -262,6 +262,7 @@ effects:
   - id: wash-width
     role: WASH
     where: {groups: ["WASH XY", "WASH SYM", "WASH LIN", "WASH GRID"], matricks: {XGroup: 3, XWings: 2}}
+    skip_bumps: true                # the bumps rule below owns the lines of its sequences
     set: {XGroup: 4}
     speed_scale: 0.75
     apply_speed_to: step_locked     # list the step-locked effects here after review
@@ -313,6 +314,20 @@ effects:
     note: "SPOT SYM keeps dummy 206; a line without Wings steps over it (1/6 gap), e.g. INTRO SIN SANG 4 [07]"
     where: {groups: ["SPOT SYM"], matricks: {XWings: null}, has_matricks: true}
     check: true
+
+# Rotating bumps (venues/stavanger/bumps.md). The timecode fires each hit as Go+ then Off, and the
+# sequences have Restart Mode Next Cue + Wrap Around, so each hit plays the next cue. Every role on
+# the lines rotates over its own step count = grid columns of its group / XWings, and the sequence
+# gets lcm(step counts) cues, so each role cycles evenly (Martin, 2026-12-03: "12 cues, same
+# sequence"; spots keep 3 steps, washes get 4). Computed by tools/recipes.py.
+# order: sequential   = 1, 2, ..., N
+#        outer_centre = 1, N, 2, 3, ..., N-1 (outer pair, centre pair, then the rest outside in;
+#                       on 3 steps this is the base show's 1, 3, 2)
+bumps:
+  - {sequence: "BUMP1 KEYS SANG 3 [07]", order: sequential}
+  - {sequence: "WASH 4 BUMP", order: sequential}
+  - {sequence: "BUMP2 SHE BANGS [08]", order: outer_centre}
+  - {sequence: "INTRO BUMP LETS GET [08]", order: outer_centre}
 
 colour_by_role:
   - role: BLINDER

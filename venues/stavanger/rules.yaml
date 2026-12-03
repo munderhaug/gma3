@@ -248,6 +248,15 @@ groups:
   - {match: "COLOR 2|row2", fixtures: "role:SPOT"}
   # All the Atomics: Atomic 3000 (301-305, dummy 306) and VDO Atomic Bold (401-412).
   - {new: "STROBE ALL", pool_no: 67, fixtures: ["role:STROBE", "role:BLINDER"], layout: grid}   # 67: next after BLINDER FLOOR
+# Subfixture groups (Martin, 2026-12-03): for programming and stunting, not for recipes. Each mirrors a
+# parent group's grid and selects only part .2 (Atomic 3K LED [Beam Plate], VDO [Backlights]).
+# Pool number = parent + 72: four pool rows (18 wide) below the parent, same column.
+group_mirrors:
+  part: 2
+  offset: 72
+  names:                            # parent name prefix -> mirror prefix
+    "STROBE ": "STROBE BL "         # STROBE LIN -> STROBE BL LIN (also STROBE ALL -> STROBE BL ALL)
+    "BLINDER ": "BOLD BL "          # BLINDER LIN -> BOLD BL LIN (the PLATE groups hold the same VDOs)
 
 effects:
   - id: wash-width

@@ -338,8 +338,40 @@ def group_targets(rules: dict, inventory: dict) -> tuple[list[dict], list[dict]]
             seen.add(no)
             out.append({"no": no, "name": name, "new": False, "rule": rule["match"],
                         "layout": layout if fids else "empty", "cells": group_cells(rules, fids, layout)})
+    out += mirror_targets(rules, out, pool)
+    seen |= {t["no"] for t in out}
     left = [{"no": no, "name": name} for no, name in pool if no not in seen]
     return out, left
+
+
+def mirror_targets(rules: dict, parents: list[dict], pool: list[tuple[int, str]]) -> list[dict]:
+    """Subfixture groups (rules: group_mirrors): the parent's grid, one part per cell.
+
+    A parent whose name starts with a key of `names` gets a mirror named with that prefix replaced,
+    at pool number parent + offset. Empty parents get no mirror."""
+    gm = rules.get("group_mirrors")
+    if not gm:
+        return []
+    part, offset = int(gm["part"]), int(gm["offset"])
+    by_no = dict(pool)
+    out = []
+    for t in parents:
+        prefix = next((p for p in gm["names"] if t["name"].startswith(p)), None)
+        if prefix is None or not t["cells"]:
+            continue
+        name = gm["names"][prefix] + t["name"][len(prefix):]
+        no = t["no"] + offset
+        if no in by_no and by_no[no] != name:
+            raise SystemExit(f"mirror {name!r}: pool number {no} holds {by_no[no]!r}")
+        cells, seen = [], set()
+        for c in t["cells"]:
+            key = (c["fid"], c["x"], c["y"])
+            if key not in seen:
+                seen.add(key)
+                cells.append({**c, "id": f"{c['fid']}.{part}"})
+        out.append({"no": no, "name": name, "new": no not in by_no, "rule": f"mirror of {t['name']}",
+                    "layout": t["layout"], "cells": cells})
+    return out
 
 
 def lin_order_check(rules: dict) -> list[str]:

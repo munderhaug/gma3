@@ -21,3 +21,7 @@ A 4th cue fits: the rotation then covers all 4 pairs evenly, and the timecode st
 
 Open: the SPOT GRID lines in the two [08] bumps. Spots are still 6 units (3 pairs), so cue 4 needs a spot choice: no spot line (washes only on that hit), or repeat a spot step.
 Not yet known: the command form to set a recipe line's X in a copied cue (discovery step before the apply).
+
+## Dry run, 12:27 (`WOT_Tools bumps` v0.7.0, `reports/patched/WOT_tools_bumps_20261203_122734.json`)
+- BUMP1 KEYS SANG 3 [07]: 6 XGroup sets + cue 4. WASH 4 BUMP: 3 sets + cue 4. BUMP2 SHE BANGS [08]: 4 sets + cues 4–12 (24 copies and sets in all; syntax check accepted).
+- **INTRO BUMP LETS GET [08] skipped:** it has an extra cue 2.1 named "Cue 1", with no values and no lines, triggered on Go. With tracking it repeats cue 2, so the rotation today is outer, centre, centre, middle. BUMP2 SHE BANGS [08] has no such cue; looks like a stray store. Waiting for Martin.

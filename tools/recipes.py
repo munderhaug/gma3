@@ -22,7 +22,7 @@ from pathlib import Path
 
 import yaml
 
-from rig import group_targets  # tools/rig.py, same folder
+from rig import group_targets, lua_str, write_block  # tools/rig.py, same folder
 
 NBSP = " "
 MKEYS = {"XGroup": "XGROUP", "XWings": "XWINGS", "XWidth": "XWIDTH", "XBlock": "XBLOCK",
@@ -124,6 +124,7 @@ def main() -> int:
     ap.add_argument("inventory")
     ap.add_argument("--out")
     ap.add_argument("--plan")
+    ap.add_argument("--write", help="plugin file: regenerate its GENERATED bumps block")
     a = ap.parse_args()
     rules = yaml.safe_load(Path(a.rules).read_text(encoding="utf-8"))
     inv = load(a.inventory)
@@ -257,6 +258,9 @@ def main() -> int:
                                             "bumps": bump_plan},
                                            ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"written: {a.plan}")
+    if a.write:
+        write_block(Path(a.write), "bumps", lua_bumps(bump_plan, a.rules, a.inventory))
+        print(f"written: GENERATED bumps block in {a.write}")
     print(f"{len(plan)} planned line changes: {dict(by_rule)}")
     return 0
 
@@ -335,6 +339,21 @@ def plan_bumps(rules: dict, inv: dict, lines: list[dict], say, covered: set) -> 
                     "copyFrom": int(cues[0]), "parts": sorted({p for p, _, _ in template}),
                     "steps": steps, "order": b["order"], "plan": cue_rows})
     return out
+
+
+def lua_bumps(bump_plan: list[dict], rules_path: str, inv_path: str) -> str:
+    out = [f"-- BEGIN GENERATED: bumps (tools/recipes.py {rules_path} {Path(inv_path).name} --write)",
+           "-- Per sequence: cue count now and planned, the cue new cues copy, and per cue the Group/X per line group.",
+           "local BUMP_TARGETS = {"]
+    for b in bump_plan:
+        out.append(f"  {{ sequence = {lua_str(b['sequence'])}, no = {b['sequenceNo']}, cuesNow = {b['cuesNow']}, "
+                   f"cues = {b['cues']}, copyFrom = {b['copyFrom']}, plan = {{")
+        for c in b["plan"]:
+            ls = ", ".join(f"{{ group = {lua_str(l['group'])}, xgroup = {l['XGroup']}, x = {l['X']} }}" for l in c["lines"])
+            out.append(f"    {{ cue = {c['cue']}, lines = {{ {ls} }} }},")
+        out.append("  } },")
+    out += ["}", "-- END GENERATED: bumps"]
+    return "\n".join(out)
 
 
 def group_rx_text(cr: dict) -> str:

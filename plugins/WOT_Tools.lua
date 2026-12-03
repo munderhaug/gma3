@@ -37,7 +37,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.6.7"
+local VERSION = "0.7.0"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -2371,6 +2371,211 @@ local function probeBumps()
 end
 
 ------------------------------------------------------------------------------
+-- tool: bumps / bumps apply. Rotating bump sequences (venues/stavanger/bumps.md): per role its own
+-- step count, lcm(steps) cues. New cues are copies of copyFrom; every line gets its Group and X.
+-- Forms verified by `bumps probe` (2026-12-03): Set Sequence <n> Cue <c> Part <p>.<line> Property,
+-- Copy Sequence <n> Cue <c> At Sequence <n> Cue <new> /NoConfirmation.
+------------------------------------------------------------------------------
+-- BEGIN GENERATED: bumps (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_115613.json.gz --write)
+-- Per sequence: cue count now and planned, the cue new cues copy, and per cue the Group/X per line group.
+local BUMP_TARGETS = {
+  { sequence = "BUMP1 KEYS SANG 3 [07]", no = 589, cuesNow = 3, cues = 4, copyFrom = 1, plan = {
+    { cue = 1, lines = { { group = "WASH SYM", xgroup = 4, x = 1 } } },
+    { cue = 2, lines = { { group = "WASH SYM", xgroup = 4, x = 2 } } },
+    { cue = 3, lines = { { group = "WASH SYM", xgroup = 4, x = 3 } } },
+    { cue = 4, lines = { { group = "WASH SYM", xgroup = 4, x = 4 } } },
+  } },
+  { sequence = "WASH 4 BUMP", no = 5031, cuesNow = 3, cues = 4, copyFrom = 1, plan = {
+    { cue = 1, lines = { { group = "WASH XY", xgroup = 4, x = 1 } } },
+    { cue = 2, lines = { { group = "WASH XY", xgroup = 4, x = 2 } } },
+    { cue = 3, lines = { { group = "WASH XY", xgroup = 4, x = 3 } } },
+    { cue = 4, lines = { { group = "WASH XY", xgroup = 4, x = 4 } } },
+  } },
+  { sequence = "BUMP2 SHE BANGS [08]", no = 720, cuesNow = 3, cues = 12, copyFrom = 1, plan = {
+    { cue = 1, lines = { { group = "SPOT GRID", xgroup = 3, x = 1 }, { group = "WASH GRID", xgroup = 4, x = 1 } } },
+    { cue = 2, lines = { { group = "SPOT GRID", xgroup = 3, x = 3 }, { group = "WASH GRID", xgroup = 4, x = 4 } } },
+    { cue = 3, lines = { { group = "SPOT GRID", xgroup = 3, x = 2 }, { group = "WASH GRID", xgroup = 4, x = 2 } } },
+    { cue = 4, lines = { { group = "SPOT GRID", xgroup = 3, x = 1 }, { group = "WASH GRID", xgroup = 4, x = 3 } } },
+    { cue = 5, lines = { { group = "SPOT GRID", xgroup = 3, x = 3 }, { group = "WASH GRID", xgroup = 4, x = 1 } } },
+    { cue = 6, lines = { { group = "SPOT GRID", xgroup = 3, x = 2 }, { group = "WASH GRID", xgroup = 4, x = 4 } } },
+    { cue = 7, lines = { { group = "SPOT GRID", xgroup = 3, x = 1 }, { group = "WASH GRID", xgroup = 4, x = 2 } } },
+    { cue = 8, lines = { { group = "SPOT GRID", xgroup = 3, x = 3 }, { group = "WASH GRID", xgroup = 4, x = 3 } } },
+    { cue = 9, lines = { { group = "SPOT GRID", xgroup = 3, x = 2 }, { group = "WASH GRID", xgroup = 4, x = 1 } } },
+    { cue = 10, lines = { { group = "SPOT GRID", xgroup = 3, x = 1 }, { group = "WASH GRID", xgroup = 4, x = 4 } } },
+    { cue = 11, lines = { { group = "SPOT GRID", xgroup = 3, x = 3 }, { group = "WASH GRID", xgroup = 4, x = 2 } } },
+    { cue = 12, lines = { { group = "SPOT GRID", xgroup = 3, x = 2 }, { group = "WASH GRID", xgroup = 4, x = 3 } } },
+  } },
+  { sequence = "INTRO BUMP LETS GET [08]", no = 723, cuesNow = 3, cues = 12, copyFrom = 1, plan = {
+    { cue = 1, lines = { { group = "SPOT GRID", xgroup = 3, x = 1 }, { group = "WASH GRID", xgroup = 4, x = 1 } } },
+    { cue = 2, lines = { { group = "SPOT GRID", xgroup = 3, x = 3 }, { group = "WASH GRID", xgroup = 4, x = 4 } } },
+    { cue = 3, lines = { { group = "SPOT GRID", xgroup = 3, x = 2 }, { group = "WASH GRID", xgroup = 4, x = 2 } } },
+    { cue = 4, lines = { { group = "SPOT GRID", xgroup = 3, x = 1 }, { group = "WASH GRID", xgroup = 4, x = 3 } } },
+    { cue = 5, lines = { { group = "SPOT GRID", xgroup = 3, x = 3 }, { group = "WASH GRID", xgroup = 4, x = 1 } } },
+    { cue = 6, lines = { { group = "SPOT GRID", xgroup = 3, x = 2 }, { group = "WASH GRID", xgroup = 4, x = 4 } } },
+    { cue = 7, lines = { { group = "SPOT GRID", xgroup = 3, x = 1 }, { group = "WASH GRID", xgroup = 4, x = 2 } } },
+    { cue = 8, lines = { { group = "SPOT GRID", xgroup = 3, x = 3 }, { group = "WASH GRID", xgroup = 4, x = 3 } } },
+    { cue = 9, lines = { { group = "SPOT GRID", xgroup = 3, x = 2 }, { group = "WASH GRID", xgroup = 4, x = 1 } } },
+    { cue = 10, lines = { { group = "SPOT GRID", xgroup = 3, x = 1 }, { group = "WASH GRID", xgroup = 4, x = 4 } } },
+    { cue = 11, lines = { { group = "SPOT GRID", xgroup = 3, x = 3 }, { group = "WASH GRID", xgroup = 4, x = 2 } } },
+    { cue = 12, lines = { { group = "SPOT GRID", xgroup = 3, x = 2 }, { group = "WASH GRID", xgroup = 4, x = 3 } } },
+  } },
+}
+-- END GENERATED: bumps
+
+local function seqCues(seq)
+  local cues = {}
+  for _, c in ipairs(children(seq)) do
+    local n = number(get(c, "No"))
+    if class(c) == "Cue" and n and n >= 1 then cues[n] = c end
+  end
+  return cues
+end
+
+-- Lines of a cue with their command address and current Group/X, keyed by group name.
+local function cueLines(cue, seqNo, cueNo)
+  local out = {}
+  for _, pt in ipairs(children(cue)) do
+    local partNo = (addr(pt, false) or ""):match("%.(%d+)$")
+    for _, ln in ipairs(children(pt)) do
+      local g = normName(get(ln, "SELECTION") or ""):match("'(.*)'$")
+      if g then
+        out[#out + 1] = { group = g, h = ln,
+          address = string.format("Sequence %d Cue %d Part %s.%d", seqNo, cueNo, tostring(partNo), cmdlineIndex(ln) or 0),
+          xgroup = number(get(ln, "XGROUP")), x = number(get(ln, "X")) }
+      end
+    end
+  end
+  return out
+end
+
+local function bumpRows(t, seq)
+  local cues, rows, todo = seqCues(seq), {}, 0
+  for _, pc in ipairs(t.plan) do
+    local row = { cue = pc.cue, new = (cues[pc.cue] == nil), sets = {} }
+    if not row.new then
+      local ls = cueLines(cues[pc.cue], t.no, pc.cue)
+      for _, want in ipairs(pc.lines) do
+        local found = false
+        for _, l in ipairs(ls) do
+          if l.group == want.group then
+            found = true
+            if l.xgroup ~= want.xgroup then row.sets[#row.sets + 1] = { address = l.address, prop = "XGroup", from = l.xgroup, to = want.xgroup } end
+            if l.x ~= want.x then row.sets[#row.sets + 1] = { address = l.address, prop = "X", from = l.x, to = want.x } end
+          end
+        end
+        if not found then warn("%s cue %d: no line on %s", t.sequence, pc.cue, want.group) end
+      end
+    end
+    todo = todo + #row.sets + (row.new and 1 or 0)
+    rows[#rows + 1] = row
+  end
+  return rows, todo
+end
+
+local function toolBumps(apply)
+  report.sequences = {}
+  local work, total = {}, 0
+  for _, t in ipairs(BUMP_TARGETS) do
+    local no, seq = sequenceNo(t.sequence)
+    local rec = { sequence = t.sequence, no = no, cuesPlanned = t.cues }
+    report.sequences[#report.sequences + 1] = rec
+    if not seq or no ~= t.no then
+      warn("%s: sequence %s, expected %d; skipped", t.sequence, tostring(no), t.no)
+    else
+      local cues, count, maxNo = seqCues(seq), 0, 0
+      for n in pairs(cues) do count = count + 1; if n > maxNo then maxNo = n end end
+      rec.cuesNow = count
+      if count ~= t.cuesNow and count ~= t.cues then
+        warn("%s: %d cues, the plan expects %d (or %d when done); skipped", t.sequence, count, t.cuesNow, t.cues)
+      elseif maxNo ~= count then
+        warn("%s: cue numbers are not 1..%d; skipped", t.sequence, count)
+      else
+        rec.rows, rec.todo = bumpRows(t, seq)
+        total = total + rec.todo
+        work[#work + 1] = { t = t, seq = seq, rec = rec }
+      end
+    end
+  end
+  report.toDo = total
+  note("%d sequences, %d cue copies + line sets to do", #work, total)
+
+  -- Syntax check (no-op): set one line's XGroup to its own value.
+  for _, w in ipairs(work) do
+    local c1 = seqCues(w.seq)[1]
+    local l = c1 and cueLines(c1, w.t.no, 1)[1]
+    if l and l.xgroup then
+      local u = CreateUndo("WOT bumps syntax check")
+      report.syntaxCheck = { command = string.format('Set %s Property "XGroup" "%d"', l.address, l.xgroup) }
+      report.syntaxCheck.result = run(report.syntaxCheck.command, u)
+      pcall(CloseUndo, u)
+      if not isOk(report.syntaxCheck.result) then warn("syntax check refused: %s", report.syntaxCheck.result) end
+      break
+    end
+  end
+  if not apply or total == 0 then return end
+  if report.syntaxCheck and not isOk(report.syntaxCheck.result) then return end
+
+  local lines = {}
+  for _, w in ipairs(work) do
+    lines[#lines + 1] = string.format("%s: %d -> %d cues", w.t.sequence, w.rec.cuesNow, w.t.cues)
+  end
+  if not askConfirm("WOT_Tools: bumps", "Rotating bumps:\n" .. table.concat(lines, "\n") ..
+      "\nNew cues copy cue 1; every line gets its Group and X. One undo: one Oops reverts it.") then return end
+  OPEN_UNDO = CreateUndo("WOT bumps " .. tostring(VENUE))
+  local undo = OPEN_UNDO
+  local applied = { copies = 0, sets = 0, failed = 0, log = {} }
+  report.applied = applied
+  local function do_(cmd)
+    local res = run(cmd, undo)
+    applied.log[#applied.log + 1] = cmd .. " -> " .. res
+    if not isOk(res) then applied.failed = applied.failed + 1; warn("refused: %s -> %s; stopped", cmd, res) end
+    return isOk(res)
+  end
+  for _, w in ipairs(work) do
+    if applied.failed > 0 then break end
+    for _, row in ipairs(w.rec.rows) do
+      if row.new and applied.failed == 0 then
+        if do_(string.format("Copy Sequence %d Cue %d At Sequence %d Cue %d /NoConfirmation", w.t.no, w.t.copyFrom, w.t.no, row.cue)) then
+          applied.copies = applied.copies + 1
+        end
+      end
+    end
+    if applied.failed == 0 then
+      local rows = bumpRows(w.t, w.seq)       -- again, now every cue exists
+      for _, row in ipairs(rows) do
+        for _, s in ipairs(row.sets) do
+          if applied.failed == 0 and do_(string.format('Set %s Property "%s" "%d"', s.address, s.prop, s.to)) then
+            applied.sets = applied.sets + 1
+          end
+        end
+      end
+    end
+    breathe()
+  end
+  -- Read back: every planned cue and line at its target, no extra cues, cook status.
+  local mismatches = 0
+  report.readBack = {}
+  for _, w in ipairs(work) do
+    local rows, left = bumpRows(w.t, w.seq)
+    local cues, count = seqCues(w.seq), 0
+    for _ in pairs(cues) do count = count + 1 end
+    local rb = { sequence = w.t.sequence, cues = count, left = left, failedCook = {} }
+    for n, c in pairs(cues) do
+      for _, l in ipairs(cueLines(c, w.t.no, n)) do
+        local f = get(l.h, "FAILEDCOOKEDPART")
+        if f and f ~= "None" and f ~= "" then rb.failedCook[#rb.failedCook + 1] = string.format("cue %d %s: %s", n, l.group, f) end
+      end
+    end
+    if count ~= w.t.cues or left > 0 then mismatches = mismatches + 1; warn("read-back: %s has %d cues, %d sets left", w.t.sequence, count, left) end
+    report.readBack[#report.readBack + 1] = rb
+  end
+  applied.mismatches = mismatches
+  pcall(CloseUndo, undo)
+  OPEN_UNDO = nil
+  note("applied: %d cue copies, %d line sets, %d failed, %d read-back mismatches", applied.copies, applied.sets, applied.failed, mismatches)
+end
+
+------------------------------------------------------------------------------
 -- main
 ------------------------------------------------------------------------------
 local function outPath(tool)
@@ -2412,7 +2617,7 @@ local function main(display, argument)
       elseif tool == "gridprobe" then selectionOnly("gridprobe", toolGridProbe)
       elseif tool == "timecode" then toolTimecode()
       elseif tool == "bumps" then
-        if args[2] == "probe" then probeBumps() else note("bumps: only \"bumps probe\" so far") end
+        if args[2] == "probe" then probeBumps() else toolBumps(apply) end
       elseif tool == "strobes" then
         if args[2] == "probe" then selectionOnly("strobes", probeStrobeColour)
         else selectionOnly("strobes", function() toolStrobes(apply) end) end
@@ -2429,7 +2634,7 @@ local function main(display, argument)
     end
   else
     tool = "help"
-    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply", "strobes probe", "timecode", "bumps probe" }
+    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply", "strobes probe", "timecode", "bumps", "bumps apply", "bumps probe" }
     -- Discovery: where does onPC keep the loaded show's name? (no API for it in HelpLua)
     local okS, status = pcall(GetShowFileStatus)
     report.showProbe = { showFileStatus = okS and tostring(status) or nil,

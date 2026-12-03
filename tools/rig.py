@@ -4,15 +4,17 @@
 Usage:
     .venv/bin/python tools/rig.py units     venues/stavanger/rules.yaml   # FID, role, row, column, side
     .venv/bin/python tools/rig.py positions venues/stavanger/rules.yaml   # 3D targets per FID
+    .venv/bin/python tools/rig.py layouts   venues/stavanger/rules.yaml   # layout-view targets
     .venv/bin/python tools/rig.py lua       venues/stavanger/rules.yaml --write plugins/WOT_Tools.lua
 
-`lua --write` replaces the GENERATED blocks "positions" and "objects" (between
+`lua --write` replaces the GENERATED blocks "positions", "objects" and "layouts" (between
 "-- BEGIN GENERATED: <name>" and "-- END GENERATED: <name>") in the plugin.
 Read-only otherwise. Needs PyYAML.
 """
 from __future__ import annotations
 
 import argparse
+import math
 import re
 import sys
 from pathlib import Path
@@ -107,6 +109,51 @@ def objects3d(rules: dict) -> list[dict]:
     return out
 
 
+def layout_targets(rules: dict) -> list[dict]:
+    """Element targets per layout view: the fixture, then its parts right under it.
+
+    X = (column - centre) * col_units; Y = the unit's band, evenly spaced and centred on 0
+    (top band highest when y_up). Positions are element centres, rounded to whole units.
+    """
+    lv = rules["layout_view"]
+    centre = rules["layout"]["centre_column"]
+    cu, pitch = float(lv["col_units"]), float(lv["band_pitch"])
+    ew, eh, ph = float(lv["element"]["w"]), float(lv["element"]["h"]), float(lv.get("part_h", 25))
+    sign = 1 if lv.get("y_up", True) else -1
+    bands = lv["bands"]
+    band_y = {}
+    for i, band in enumerate(bands):
+        for rr in band:
+            role, row = rr.split()
+            band_y[(role, row)] = ((len(bands) - 1) / 2 - i) * pitch * sign
+    by_role: dict[str, list[dict]] = {}
+    for u in units(rules):
+        by_role.setdefault(u["role"], []).append(u)
+
+    def r(v: float) -> int:
+        return int(math.floor(v + 0.5))
+
+    out = []
+    for no, view in sorted(lv["layouts"].items(), key=lambda kv: int(kv[0])):
+        for role in view["roles"]:
+            for u in sorted(by_role.get(role, []), key=lambda u: (u["col"], u["fid"])):
+                if u["dummy"]:
+                    continue
+                key = (u["role"], u["row"])
+                if key not in band_y:
+                    raise SystemExit(f"layout_view.bands has no band for {role} {u['row']} (FID {u['fid']})")
+                x, y = (u["col"] - centre) * cu, band_y[key]
+                base = {"layout": int(no), "name": view["name"], "role": role, "row": u["row"], "col": u["col"]}
+                out.append({**base, "id": str(u["fid"]), "x": r(x), "y": r(y), "w": r(ew), "h": r(eh), "part": 0})
+                n = int((lv.get("parts") or {}).get(role, 0))
+                for k in range(1, n + 1):
+                    pw = ew / n
+                    out.append({**base, "id": f"{u['fid']}.{k}", "part": k,
+                                "x": r(x - ew / 2 + pw * (k - 0.5)), "y": r(y - sign * (eh + ph) / 2),
+                                "w": r(pw), "h": r(ph)})
+    return out
+
+
 def lua_str(s: str) -> str:
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -140,6 +187,20 @@ def lua_objects(rules: dict, rules_path: str) -> str:
     return "\n".join(lines)
 
 
+def lua_layouts(rules: dict, rules_path: str) -> str:
+    lv = rules["layout_view"]
+    lines = [f"-- BEGIN GENERATED: layouts (tools/rig.py lua {rules_path})", "local LAYOUT_VIEWS = {"]
+    for no, view in sorted(lv["layouts"].items(), key=lambda kv: int(kv[0])):
+        lines.append(f"  {{ no = {int(no)}, name = {lua_str(view['name'])} }},")
+    lines += ["}", "local LAYOUT_TARGETS = {"]
+    for t in layout_targets(rules):
+        what = f"part {t['part']}" if t["part"] else f"{t['role']} {t['row']} col {t['col']}"
+        lines.append(f"  {{ layout = {t['layout']}, id = {lua_str(t['id'])}, x = {t['x']}, y = {t['y']}, "
+                     f"w = {t['w']}, h = {t['h']}{', part = true' if t['part'] else ''} }},  -- {t['name']}: {what}")
+    lines += ["}", "-- END GENERATED: layouts"]
+    return "\n".join(lines)
+
+
 def write_block(path: Path, name: str, block: str) -> None:
     text = path.read_text(encoding="utf-8")
     pat = re.compile(rf"-- BEGIN GENERATED: {name}.*?-- END GENERATED: {name}", re.S)
@@ -150,7 +211,7 @@ def write_block(path: Path, name: str, block: str) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("what", choices=["units", "positions", "lua"])
+    ap.add_argument("what", choices=["units", "positions", "layouts", "lua"])
     ap.add_argument("rules")
     ap.add_argument("--write", metavar="PLUGIN", help="with lua: replace the GENERATED block in this file")
     a = ap.parse_args()
@@ -168,8 +229,14 @@ def main() -> int:
         for t in objects3d(rules):
             print(f"object {t['name']!r} ({t['what']}{', optional' if t['optional'] else ''}): "
                   + ", ".join(f"{k} {t[k]:g}" for k in OBJ_KEYS if k in t))
+    elif a.what == "layouts":
+        for t in layout_targets(rules):
+            print(f"Layout {t['layout']:>2} {t['name']:8} {t['id']:6} x {t['x']:5} y {t['y']:5}  {t['w']} x {t['h']}"
+                  + ("" if t["part"] else f"  {t['role']} {t['row']} col {t['col']}"))
     else:
         blocks = {"positions": lua_positions(rules, a.rules), "objects": lua_objects(rules, a.rules)}
+        if rules.get("layout_view"):
+            blocks["layouts"] = lua_layouts(rules, a.rules)
         for name, block in blocks.items():
             if a.write:
                 write_block(Path(a.write), name, block)

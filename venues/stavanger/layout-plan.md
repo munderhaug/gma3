@@ -41,17 +41,19 @@ Goal: in every layout view, each fixture sits where it is on `plot.png`, and the
 If you'd rather have your stage map's 3 rows × 17 columns (VDOs in the same row as the heads), that's a small change in the rules. The front view lets you drag across a band to select just the VDOs on one tier.
 
 ## Steps
-1. **Discover (read only).** Done 2026-12-03, see above. Run `Plugin "WOT_Tools" "layouts"` again at the next venue. It writes `WOT_tools_layouts_<stamp>.json` with each layout, each element and all its properties, plus the property names per element class. From that we learn:
+1. **Discover (read only).** Done 2026-12-03, see above. At the next venue, `Plugin "WOT_Tools" "layouts"` lists every element compactly; `"layouts dump"` writes `WOT_tools_layouts_<stamp>.json` with each layout, each element and all its properties, plus the property names per element class. From that we learn:
    - which property holds an element's fixture, which properties hold its position and size, and in what units
    - which rig fixtures have no element yet (here: 302 in STROBE, all strobes and VDOs in ALL, everything in PLATE)
    - which elements belong to fixtures outside the rig (here: `QUANTUIM`)
-2. **Rules.** Add a `layout_view` section to `rules.yaml` with the bands, the column pitch in layout units and the units per layout. `tools/rig.py` computes the target per element and writes it into `WOT_Tools.lua` as a GENERATED block, the same way as the 3D positions.
-3. **Dry run.** `layouts` then also reports current vs target: elements to move, fixtures to add, and elements outside the rig. It also sends one no-op command to check the syntax, as `positions` does.
+2. **Rules.** Done 2026-12-03 (`layout_view`; `tools/rig.py layouts` prints the 164 targets). A `layout_view` section to `rules.yaml` with the bands, the column pitch in layout units and the units per layout. `tools/rig.py` computes the target per element and writes it into `WOT_Tools.lua` as a GENERATED block, the same way as the 3D positions.
+3. **Dry run.** `layouts` reports current vs target: elements to move, fixtures to add, and elements outside the rig. It also sends one no-op command to check the syntax, as `positions` does. Done 2026-12-03 01:26 (`reports/patched/WOT_tools_layouts_20261203_012641.json`): 74 elements to move or resize, 90 to add (51 in ALL, 36 in PLATE, 302 and its parts in STROBE). `Layout <no>.<index>` passes the syntax check. Left alone: the dummy 206 and `QUANTUIM` in ALL and SPOT; in ALL both sit on 301's spot.
 4. **Apply.** `Plugin "WOT_Tools" "layouts apply"` asks first, then works under one undo:
    - moves elements with `Set <element> Property "<position property>" "<value>"`, using the element addresses and property names found in step 1
-   - adds missing fixtures, with the command form checked in the dry run (e.g. `Assign Fixture 302 At Layout "STROBE"`)
+   - adds missing fixtures with `Assign Fixture <id> At Layout <no>` (fixture first, then any part that didn't come along). The dry run can't test it without adding, so the apply stops adding at the first refusal
    - deletes nothing: it lists elements outside the rig, and you delete them by hand or tell me to
 5. **Verify.** Rerun the dry run (nothing left to move), then look at each layout view next to `plot.png`.
+
+**Assumed until seen in onPC:** `POSX`/`POSY` is the element's centre, and Y grows upwards (parts that MA3 placed step down and to the right, at +30/−30). If the bands come out upside down, set `y_up: false` and run it again.
 
 ## Why not arrange from 3D in onPC
 The 3D model has only three depth rows (LX 0, riser −1, floor −3 m), so a top view shows three lines, not the plot. The plot is a front view, so the targets come from the rules.

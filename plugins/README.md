@@ -21,7 +21,9 @@ Planned, in order (see CLAUDE.md):
 | --- | --- | --- |
 | `Plugin "WOT_Tools"` (or an unknown argument) | No | Help: writes a report that echoes the argument it received |
 | `Plugin "WOT_Tools" "stored"` | No (changes the programmer selection, then clears it) | Runs SelFix on each cue part with hand-stored values and lists its fixtures |
-| `Plugin "WOT_Tools" "layouts"` | No | Dumps the Layout pool (every element and its properties) and the Plugin pool |
+| `Plugin "WOT_Tools" "layouts"` | One no-op command, under its own undo | Dry run: current vs target per layout element (`layout_view` in the rules), fixtures to add, other elements; a compact list of every element |
+| `Plugin "WOT_Tools" "layouts apply"` | Yes: asks first, one undo (`Oops` reverts it) | Adds missing fixtures (`Assign Fixture <id> At Layout <no>`), then moves and sizes the elements, then reads them back. Deletes nothing |
+| `Plugin "WOT_Tools" "layouts dump"` | No | Dumps the Layout pool (every element and all its properties) and the Plugin pool |
 | `Plugin "WOT_Tools" "positions"` | No-op commands, each under its own undo | Dry run: current vs target 3D position per fixture and per scene object (stage deck, truss). Sets one dummy's PosY, and one scene object's property, to the value it already has, to check the command syntax and find the object address form |
 | `Plugin "WOT_Tools" "positions apply"` | Yes: asks first, one undo (`Oops` reverts it) | Sets PosX/Y/Z and RotX/Y/Z of the rig fixtures, and position and scale of the scene objects, to the targets (`space3d` in the rules), then reads them back |
 

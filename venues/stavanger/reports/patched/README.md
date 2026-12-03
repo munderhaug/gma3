@@ -23,6 +23,9 @@
 - **`positions apply`, v0.2.1** (`WOT_tools_positions_20261203_011646.json`, Martin confirmed in onPC): 84 Set commands under one undo (`WOT positions stavanger`): 74 for the fixtures, 10 for the deck and truss. 0 failed, every value read back at its target, nothing else in the patch changed.
 - **Check:** a fresh dry run (`WOT_tools_positions_20261203_011658.json`) reads 0 of 32 fixtures and 0 of 6 objects off target.
 
+## WOT_Tools layouts (v0.3.0, 2026-12-03 01:26)
+- **`layouts` dry run** (`WOT_tools_layouts_20261203_012641.json`): ALL 13 to move and 51 to add, WASH 8 to move, SPOT 5, STROBE 12 to move and 3 to add (302 and its parts), BLINDER 36 to move, PLATE 36 to add. The syntax check `Set Layout 1.3 Property "PosY" "95"` returned `OK` and changed nothing. Left alone: the dummy 206 and `QUANTUIM` (no FID) in ALL and SPOT.
+
 ## Findings
 - **Patch matches the rules:** all 32 role FIDs have the right type, mode and DMX address; the dummies 206 and 306 are unpatched.
 - **Dummies are the role's own type** (Viper / Atomic 3K LED, no DMX), not the Dummy fixture type from the stage map.

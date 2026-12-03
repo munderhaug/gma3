@@ -48,6 +48,35 @@ space3d:
     - {name: "eurotruss_FD34-300 3",   z: truss}
     - {name: "eurotruss_FD34-300 4",   z: truss}
 
+# Layout views (layout-plan.md): the plot's front view, made by tools/rig.py and set by
+# WOT_Tools layouts. X = (column - 9) * col_units, so neighbours 2 columns apart just touch.
+# Y: one band per height, top to bottom, evenly spaced (true heights would make the LX rows
+# overlap). Parts ([Beam Strb] [Beam Plate], [Beams] [Backlights]) sit right under their
+# fixture, side by side. Dummies are left out (no output). Layouts are picked by pool number
+# (names repeat: 2 and 35 are both WASH); the plugin checks the name.
+# Assumed until seen in onPC: POSX/POSY is the element's centre, and Y grows upwards.
+layout_view:
+  col_units: 25
+  y_up: true
+  element: {w: 50, h: 50}
+  part_h: 25
+  parts: {STROBE: 2, BLINDER: 2}
+  band_pitch: 100
+  bands:                                  # top to bottom
+    - [BLINDER LX]                        # VDOs on the truss
+    - [WASH LX]                           # washes under the truss
+    - [BLINDER RISER]                     # VDOs on riser stands
+    - [SPOT RISER, STROBE RISER]
+    - [BLINDER FLOOR]                     # VDOs on floor stands
+    - [SPOT FLOOR, STROBE FLOOR]
+  layouts:                                # pool number: name (checked) and the roles shown
+    1:  {name: ALL,     roles: [WASH, SPOT, STROBE, BLINDER]}
+    2:  {name: WASH,    roles: [WASH]}
+    4:  {name: SPOT,    roles: [SPOT]}
+    8:  {name: PLATE,   roles: [BLINDER]}   # PLATE plays on the same 12 VDOs
+    10: {name: STROBE,  roles: [STROBE]}
+    12: {name: BLINDER, roles: [BLINDER]}
+
 # Patched fixtures this project leaves alone.
 out_of_scope:
   701: "arena light (Martin handles it)"

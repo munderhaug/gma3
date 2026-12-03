@@ -146,6 +146,7 @@ Next, in order:
    - wash width: Groups 3 → 4, speed ×3/4 on step-locked effects
    - spot dummy
    - colour per role: an AMBER line added to blinder cues
+   - PLATE XY on 4 columns × 3 rows (X steps light a column of 3): Group 4 + Wings 2 leaves X 3/4 dark (COL STR G4 X 3, PLATE G4B#2 X 4, S-PLATE-DIM-FX); Group 3 lights columns 1 + 4 together (KEY BUMPS [07])
    - XY wave width: the WASH XY phasers with Width 12 get Width = unit count (decide the 4 SPOT XY Width 12 lines)
 4. ~~**Group and grid builder**~~ done 2026-12-03 07:32: `WOT_Tools groups` (v0.4.4) rebuilds the role groups from the rules' stage-map positions (`groups`, `group_select`; targets by `tools/rig.py groups --inventory <inventory>`), keeping numbers and names. Recipes are not re-cooked by it.
 5. **Cook and report:** cooks every sequence and lists the recipe lines that failed (red pots).

@@ -1,0 +1,59 @@
+{
+  "argument": "stuntgroups apply",
+  "confirm": {
+    "ok": true,
+    "seconds": 24,
+    "timeEnd": 1796309109.57537,
+    "timeStart": 1796309085.0734379,
+    "value": "true",
+    "valueType": "boolean"
+  },
+  "created": "2026-12-03 15:44:44",
+  "dryRun": false,
+  "log": [
+    "cue 8 'GROUP = 8' to remove: Delete Sequence 5164 Cue 8 /NoConfirmation",
+    "applied: Delete Sequence 5164 Cue 8 /NoConfirmation -> OK, read back OK (cue gone, nothing else)"
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.12.2",
+  "software": "2.5.1.1",
+  "stuntGroups": {
+    "command": "Delete Sequence 5164 Cue 8 /NoConfirmation",
+    "cuesAfter": [
+      "nil 'OffCue'",
+      "  0 'CueZero'",
+      "  0 'GROUP = 0'",
+      "  1 'GROUP = 1'",
+      "  2 'GROUP = 2'",
+      "  3 'GROUP = 3'",
+      "  4 'GROUP = 4'",
+      "  5 'GROUP = 5'",
+      "  6 'GROUP = 6'",
+      "  7 'Cue 7'"
+    ],
+    "cuesBefore": [
+      "nil 'OffCue'",
+      "  0 'CueZero'",
+      "  0 'GROUP = 0'",
+      "  1 'GROUP = 1'",
+      "  2 'GROUP = 2'",
+      "  3 'GROUP = 3'",
+      "  4 'GROUP = 4'",
+      "  5 'GROUP = 5'",
+      "  6 'GROUP = 6'",
+      "  7 'Cue 7'",
+      "  8 'GROUP = 8'"
+    ],
+    "existing": {
+      "command": "Set DataPool \"STUNT\" MAtricks \"WASH STUNT PT\" Property XGROUP 8",
+      "name": "GROUP = 8"
+    },
+    "no": 5164,
+    "ok": true,
+    "result": "OK",
+    "sequence": "WASH STUNT PT GROUPS",
+    "status": "remove"
+  },
+  "tool": "stuntgroups",
+  "warnings": []
+}

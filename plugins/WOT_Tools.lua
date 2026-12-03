@@ -37,7 +37,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.12.1"
+local VERSION = "0.12.2"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -3731,12 +3731,13 @@ local function toolNewBumps(apply)
 end
 
 ------------------------------------------------------------------------------
--- tool: stuntgroups [apply]. Adds cue 8 "GROUP = 8" to WASH STUNT PT GROUPS: a copy of
--- cue 6 whose part command sets the STUNT MAtricks "WASH STUNT PT" to XGroup 8 (one step
--- per wash on 8 washes). Copy and labels under one undo; the part command is set with Lua
--- on the new part, which the same undo removes again.
+-- tool: stuntgroups [apply]. Removes cue 8 "GROUP = 8" from WASH STUNT PT GROUPS (added
+-- 2026-12-03 15:28, v0.11.0). Martin: Groups 8 on 8 washes puts every wash in its own group,
+-- the same as no Group, so the cue adds nothing. Only a cue that still is the one we added
+-- (name and command) is deleted; Delete under one undo, read back.
 ------------------------------------------------------------------------------
-local STUNT_CUE = { sequence = "WASH STUNT PT GROUPS", no = 5164, from = 6, to = 8, name = "GROUP = 8" }
+local STUNT_CUE = { sequence = "WASH STUNT PT GROUPS", no = 5164, cue = 8, name = "GROUP = 8",
+                    command = 'Set DataPool "STUNT" MAtricks "WASH STUNT PT" Property XGROUP 8' }
 
 local function cueByNo(seq, c)
   for _, h in ipairs(children(seq)) do
@@ -3746,12 +3747,20 @@ local function cueByNo(seq, c)
   return nil
 end
 
-local function commandPart(cue)
+local function cueCommand(cue)
   for _, pt in ipairs(children(cue)) do
     local c = get(pt, "COMMAND")
-    if c and c:find("XGROUP", 1, true) then return pt, c end
+    if c and c ~= "" then return c end
   end
   return nil
+end
+
+local function cueList(seq)
+  local out = {}
+  for _, h in ipairs(children(seq)) do
+    if class(h) == "Cue" then out[#out + 1] = string.format("%s '%s'", tostring(get(h, "No")), str(h.name)) end
+  end
+  return out
 end
 
 local function toolStuntGroups(apply)
@@ -3760,59 +3769,29 @@ local function toolStuntGroups(apply)
   local r = { sequence = t.sequence, no = no }
   report.stuntGroups = r
   if not seq or no ~= t.no then warn("sequence %s is %s, expected %d", t.sequence, tostring(no), t.no); return end
-  local src = cueByNo(seq, t.from)
-  local srcPart, srcCmd
-  if src then srcPart, srcCmd = commandPart(src) end
-  if not srcPart then warn("cue %d has no XGROUP command part", t.from); return end
-  local want = srcCmd:gsub("XGROUP%s+%d+", "XGROUP " .. t.to)
-  r.sourceCommand, r.targetCommand = srcCmd, want
-  r.sourcePart = get(srcPart, "PART")
-  local cues = {}
-  for _, h in ipairs(children(seq)) do
-    if class(h) == "Cue" then cues[#cues + 1] = string.format("%s '%s'", tostring(get(h, "No")), str(h.name)) end
-  end
-  r.cuesBefore = cues
-  local dst = cueByNo(seq, t.to)
-  if dst then
-    local _, c = commandPart(dst)
-    r.status = (c == want) and "same" or "differs"
-    r.existing = { name = str(dst.name), command = c }
-    if r.status == "differs" then warn("cue %d already exists and is not the planned cue; left alone", t.to) end
-    note("cue %d: %s", t.to, r.status)
+  r.cuesBefore = cueList(seq)
+  local cue = cueByNo(seq, t.cue)
+  if not cue then r.status = "absent"; note("cue %d: absent (nothing to remove)", t.cue); return end
+  r.existing = { name = str(cue.name), command = cueCommand(cue) }
+  if normName(str(cue.name)) ~= t.name or r.existing.command ~= t.command then
+    r.status = "differs"
+    warn("cue %d is '%s' (%s), not the cue we added; left alone", t.cue, str(cue.name), tostring(r.existing.command))
     return
   end
-  r.status = "add"
-  r.commands = {
-    string.format("Copy Sequence %d Cue %d At Sequence %d Cue %d /NoConfirmation", t.no, t.from, t.no, t.to),
-    string.format('Label Sequence %d Cue %d "%s"', t.no, t.to, t.name),
-    string.format('Label Sequence %d Cue %d Part %s "%s"', t.no, t.to, tostring(r.sourcePart or 0), t.name),
-  }
-  note("cue %d to add: copy of cue %d, command %s", t.to, t.from, want)
+  r.status = "remove"
+  r.command = string.format("Delete Sequence %d Cue %d /NoConfirmation", t.no, t.cue)
+  note("cue %d '%s' to remove: %s", t.cue, t.name, r.command)
   if not apply then return end
-  if not askConfirm("WOT_Tools: stuntgroups", string.format("Add cue %d '%s' to %s:\n%s\nOne undo: one Oops reverts it.", t.to, t.name, t.sequence, want)) then return end
-  OPEN_UNDO = CreateUndo("WOT stuntgroups " .. tostring(VENUE))
-  local undo = OPEN_UNDO
-  r.log = {}
-  for _, cmd in ipairs(r.commands) do
-    local res = run(cmd, undo)
-    r.log[#r.log + 1] = cmd .. " -> " .. res
-    if not isOk(res) then warn("refused: %s -> %s; stopped", cmd, res); pcall(CloseUndo, undo); OPEN_UNDO = nil; return end
-  end
-  local new = cueByNo(seq, t.to)
-  local pt = new and commandPart(new)
-  if not pt then warn("cue %d not found after the copy", t.to); pcall(CloseUndo, undo); OPEN_UNDO = nil; return end
-  local okS, e = pcall(function() pt:Set("Command", want) end)
-  r.log[#r.log + 1] = "Lua part:Set(\"Command\") -> " .. (okS and "OK" or tostring(e))
-  pcall(CloseUndo, undo)
+  if not askConfirm("WOT_Tools: stuntgroups", string.format("Remove cue %d '%s' from %s (Groups 8 = no Group on 8 washes).\nOne undo: one Oops brings it back.", t.cue, t.name, t.sequence)) then return end
+  OPEN_UNDO = CreateUndo("WOT stuntgroups remove " .. tostring(VENUE))
+  local res = run(r.command, OPEN_UNDO)
+  r.result = res
+  pcall(CloseUndo, OPEN_UNDO)
   OPEN_UNDO = nil
-  -- Read back
-  local _, c = commandPart(new)
-  r.readBack = { cue = str(new.name), part = str(pt.name), command = c }
-  r.ok = (c == want) and normName(str(new.name)) == t.name and normName(str(pt.name)) == t.name
-  local _, c6 = commandPart(cueByNo(seq, t.from))
-  r.sourceUnchanged = (c6 == srcCmd)
-  if not r.ok or not r.sourceUnchanged then warn("read-back differs: %s / %s / %s; cue %d %s", tostring(c), str(new.name), str(pt.name), t.from, r.sourceUnchanged and "unchanged" or "CHANGED") end
-  note("applied: cue %d '%s', command %s, read back %s", t.to, str(new.name), tostring(c), r.ok and "OK" or "differs")
+  r.cuesAfter = cueList(seq)
+  r.ok = isOk(res) and cueByNo(seq, t.cue) == nil and #r.cuesAfter == #r.cuesBefore - 1
+  if not r.ok then warn("remove: %s -> %s; cue %d %s", r.command, tostring(res), t.cue, cueByNo(seq, t.cue) and "still there" or "gone") end
+  note("applied: %s -> %s, read back %s", r.command, tostring(res), r.ok and "OK (cue gone, nothing else)" or "differs")
 end
 
 local function outPath(tool)

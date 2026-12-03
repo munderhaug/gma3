@@ -37,7 +37,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.6.0"
+local VERSION = "0.6.3"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -293,16 +293,16 @@ local GROUP_TARGETS = {
   { no = 4, name = "SPOT GRID", layout = "grid", cells = { { "203", 0, 1 }, { "201", 1, 0 }, { "204", 2, 1 }, { "206", 3, 1 }, { "202", 4, 0 }, { "205", 5, 1 } } },  -- rule SPOT (GRID|XY)
   { no = 21, name = "SPOT XY", layout = "grid", cells = { { "203", 0, 1 }, { "201", 1, 0 }, { "204", 2, 1 }, { "206", 3, 1 }, { "202", 4, 0 }, { "205", 5, 1 } } },  -- rule SPOT (GRID|XY)
   { no = 22, name = "SPOT SYM", layout = "sym", cells = { { "206", 0, 0 }, { "202", 1, 0 }, { "205", 2, 0 }, { "203", 3, 0 }, { "201", 4, 0 }, { "204", 5, 0 } } },  -- rule SPOT SYM
-  { no = 39, name = "SPOT LEFT", layout = "lin", cells = { { "203", 0, 0 }, { "201", 1, 0 } } },  -- rule SPOT LEFT
-  { no = 40, name = "SPOT RIGHT", layout = "lin", cells = { { "202", 0, 0 }, { "205", 1, 0 } } },  -- rule SPOT RIGHT
+  { no = 39, name = "SPOT LEFT", layout = "lin", cells = { { "203", 0, 0 }, { "204", 1, 0 }, { "206", 2, 0 }, { "205", 3, 0 } } },  -- rule SPOT LEFT
+  { no = 40, name = "SPOT RIGHT", layout = "lin", cells = { { "201", 0, 0 }, { "202", 1, 0 } } },  -- rule SPOT RIGHT
   { no = 58, name = "SPOT FLOOR", layout = "lin", cells = { { "203", 0, 0 }, { "201", 1, 0 }, { "204", 2, 0 }, { "206", 3, 0 }, { "202", 4, 0 }, { "205", 5, 0 } } },  -- rule SPOT FLOOR
   { no = 57, name = "SPOT LX", layout = "empty", cells = {  } },  -- rule SPOT LX
   { no = 9, name = "STROBE LIN", layout = "lin", cells = { { "301.1", 0, 0 }, { "304.1", 1, 0 }, { "302.1", 2, 0 }, { "306.1", 3, 0 }, { "305.1", 4, 0 }, { "303.1", 5, 0 } } },  -- rule STROBE LIN
   { no = 10, name = "STROBE GRID", layout = "grid", cells = { { "301.1", 0, 0 }, { "304.1", 1, 1 }, { "302.1", 2, 0 }, { "306.1", 3, 0 }, { "305.1", 4, 1 }, { "303.1", 5, 0 } } },  -- rule STROBE (GRID|XY|SYM)
   { no = 27, name = "STROBE XY", layout = "grid", cells = { { "301.1", 0, 0 }, { "304.1", 1, 1 }, { "302.1", 2, 0 }, { "306.1", 3, 0 }, { "305.1", 4, 1 }, { "303.1", 5, 0 } } },  -- rule STROBE (GRID|XY|SYM)
   { no = 28, name = "STROBE SYM", layout = "grid", cells = { { "301.1", 0, 0 }, { "304.1", 1, 1 }, { "302.1", 2, 0 }, { "306.1", 3, 0 }, { "305.1", 4, 1 }, { "303.1", 5, 0 } } },  -- rule STROBE (GRID|XY|SYM)
-  { no = 45, name = "STROBE LEFT", layout = "lin", cells = { { "301.1", 0, 0 }, { "304.1", 1, 0 } } },  -- rule STROBE LEFT
-  { no = 46, name = "STROBE RIGHT", layout = "lin", cells = { { "305.1", 0, 0 }, { "303.1", 1, 0 } } },  -- rule STROBE RIGHT
+  { no = 45, name = "STROBE LEFT", layout = "lin", cells = { { "304.1", 0, 0 }, { "305.1", 1, 0 } } },  -- rule STROBE LEFT
+  { no = 46, name = "STROBE RIGHT", layout = "lin", cells = { { "301.1", 0, 0 }, { "302.1", 1, 0 }, { "306.1", 2, 0 }, { "303.1", 3, 0 } } },  -- rule STROBE RIGHT
   { no = 64, name = "STROBE FLOOR", layout = "lin", cells = { { "301.1", 0, 0 }, { "304.1", 1, 0 }, { "302.1", 2, 0 }, { "306.1", 3, 0 }, { "305.1", 4, 0 }, { "303.1", 5, 0 } } },  -- rule STROBE FLOOR
   { no = 63, name = "STROBE LX", layout = "empty", cells = {  } },  -- rule STROBE LX
   { no = 11, name = "BLINDER LIN", layout = "lin", cells = { { "401", 0, 0 }, { "401.1", 0, 0 }, { "401.2", 0, 0 }, { "405", 1, 0 }, { "405.1", 1, 0 }, { "405.2", 1, 0 }, { "409", 2, 0 }, { "409.1", 2, 0 }, { "409.2", 2, 0 }, { "402", 3, 0 }, { "402.1", 3, 0 }, { "402.2", 3, 0 }, { "406", 4, 0 }, { "406.1", 4, 0 }, { "406.2", 4, 0 }, { "410", 5, 0 }, { "410.1", 5, 0 }, { "410.2", 5, 0 }, { "403", 6, 0 }, { "403.1", 6, 0 }, { "403.2", 6, 0 }, { "407", 7, 0 }, { "407.1", 7, 0 }, { "407.2", 7, 0 }, { "411", 8, 0 }, { "411.1", 8, 0 }, { "411.2", 8, 0 }, { "404", 9, 0 }, { "404.1", 9, 0 }, { "404.2", 9, 0 }, { "408", 10, 0 }, { "408.1", 10, 0 }, { "408.2", 10, 0 }, { "412", 11, 0 }, { "412.1", 11, 0 }, { "412.2", 11, 0 } } },  -- rule BLINDER LIN
@@ -2004,33 +2004,64 @@ local function strobePlan(rec)
       local target = STROBE_TARGET .. suffix
       local have = (sig[target] or {})[attr]
       if not same then
-        warn("%s cue %d: donors differ on %s%s; skipped", rec.sequence, rec.cue, suffix, attr)
+        warn("%s cue %d: donors differ on %s%s; that part is skipped", rec.sequence, rec.cue, suffix, attr)
+        rec.conflict = rec.conflict or {}
+        rec.conflict[suffix] = true
       elseif have == first then
         -- 302 already has it
-      elseif have ~= nil then
-        warn("%s cue %d: %s %s is %s, donors %s; left as is", rec.sequence, rec.cue, target, attr, have, first)
-      elseif first:match("^preset") or first == "?" then
-        warn("%s cue %d: %s %s = %s is not a plain value; skipped", rec.sequence, rec.cue, target, attr, first)
       else
-        items[#items + 1] = { subfixture = target, attribute = attr, value = first }
+        items[#items + 1] = { subfixture = target, suffix = suffix, attribute = attr, value = first,
+                              was = have, replace = (have ~= nil) or nil }
       end
     end
   end
-  return items
+  local kept = {}
+  for _, it in ipairs(items) do
+    if not (rec.conflict and rec.conflict[it.suffix]) then kept[#kept + 1] = it end
+  end
+  return kept
 end
 
+-- Copy, don't type values: on the Atomic's Beam Plate `Attribute "ColorRGB_R" At 100` stores R 0
+-- (inverted) and pulls in the other colour channels (probe 2026-12-03). So load the donor's values
+-- from the part and copy them in the programmer (`Fixture 302.2 At Fixture 301.2`, verified).
 local function strobeCommands(rec, items)
-  local cmds, current = { "ClearAll" }, nil
+  local donor = STROBE_DONORS[1]
+  local partAddr = string.format("Sequence %d Cue %d Part %d", rec.sequenceNo, rec.cue, rec.part)
+  local cmds, done = { "ClearAll" }, {}
   for _, it in ipairs(items) do
-    if it.subfixture ~= current then
-      cmds[#cmds + 1] = "Fixture " .. it.subfixture
-      current = it.subfixture
+    if not done[it.suffix] then
+      done[it.suffix] = true
+      cmds[#cmds + 1] = "Fixture " .. donor .. it.suffix
+      cmds[#cmds + 1] = "At " .. partAddr
+      cmds[#cmds + 1] = string.format("Fixture %s%s At Fixture %s%s", STROBE_TARGET, it.suffix, donor, it.suffix)
     end
-    cmds[#cmds + 1] = string.format('Attribute "%s" At %s', it.attribute, it.value)
   end
-  cmds[#cmds + 1] = string.format("Store Sequence %d Cue %d Part %d /Merge", rec.sequenceNo, rec.cue, rec.part)
+  cmds[#cmds + 1] = "Store " .. partAddr .. " /Merge"
   cmds[#cmds + 1] = "ClearAll"
   return cmds
+end
+
+-- Probe (programmer only): which command form sets a colour channel on 302.2, read after each step.
+local PROBE_STEPS = {
+  { "ClearAll", "Fixture 302.2", 'Attribute "ColorMacro1" At 0', 'Attribute "ColorRGB_B" At 0',
+    'Attribute "ColorRGB_G" At 0', 'Attribute "ColorRGB_R" At 0' },
+  { "ClearAll", "Fixture 301.2", "At Sequence 41 Cue 1 Part 0", "Fixture 302.2 At Fixture 301.2", "Fixture 301.2 + 302.2" },
+}
+local function probeStrobeColour()
+  report.probe = {}
+  for i, steps in ipairs(PROBE_STEPS) do
+    local seq = { steps = {} }
+    for _, cmd in ipairs(steps) do
+      local res = run(cmd)
+      pcall(coroutine.yield, 0.1)
+      local vals = progValues()
+      local sig = strobeSignature(vals)
+      seq.steps[#seq.steps + 1] = { command = cmd, result = res, ["302.2"] = sig["302.2"], ["301.2"] = sig["301.2"] }
+    end
+    report.probe[i] = seq
+  end
+  run("ClearAll")
 end
 
 local function fidsKey(rec) return table.concat(rec.fids or {}, ",") end
@@ -2067,7 +2098,9 @@ local function toolStrobes(apply)
   for _, rec in ipairs(report.parts) do
     if rec.commands then
       local what = {}
-      for _, it in ipairs(rec.plan) do what[#what + 1] = it.subfixture .. " " .. it.attribute .. " " .. it.value end
+      for _, it in ipairs(rec.plan) do
+        what[#what + 1] = it.subfixture .. " " .. it.attribute .. " " .. (it.was and (it.was .. " -> ") or "") .. it.value
+      end
       lines[#lines + 1] = string.format("%s cue %d: %s", rec.sequence, rec.cue, table.concat(what, ", "))
     end
   end
@@ -2106,7 +2139,7 @@ local function toolStrobes(apply)
     local rb = { sequence = p.sequence, cue = p.cue, values = after.values }
     rb.plan = after.values and strobePlan(after) or nil
     if not after.values then warn("read-back: %s cue %d read nothing", p.sequence, p.cue); mismatches = mismatches + 1
-    elseif #rb.plan > 0 then mismatches = mismatches + 1; warn("read-back: %s cue %d still lacks %d values", p.sequence, p.cue, #rb.plan) end
+    elseif #rb.plan > 0 then mismatches = mismatches + #rb.plan; warn("read-back: %s cue %d: %d values still lacking or different", p.sequence, p.cue, #rb.plan) end
     local sb, sa = strobeSignature(before.values), strobeSignature(after.values)
     for id, m in pairs(sb) do
       if id:sub(1, #STROBE_TARGET) ~= STROBE_TARGET then
@@ -2188,7 +2221,9 @@ local function main(display, argument)
       elseif tool == "stored" then selectionOnly("stored", toolStored)
       elseif tool == "groups" then toolGroups(apply)
       elseif tool == "gridprobe" then selectionOnly("gridprobe", toolGridProbe)
-      elseif tool == "strobes" then selectionOnly("strobes", function() toolStrobes(apply) end)
+      elseif tool == "strobes" then
+        if args[2] == "probe" then selectionOnly("strobes", probeStrobeColour)
+        else selectionOnly("strobes", function() toolStrobes(apply) end) end
       end
     end)
     if not okRun then
@@ -2202,7 +2237,7 @@ local function main(display, argument)
     end
   else
     tool = "help"
-    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply" }
+    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply", "strobes probe" }
     -- Discovery: where does onPC keep the loaded show's name? (no API for it in HelpLua)
     local okS, status = pcall(GetShowFileStatus)
     report.showProbe = { showFileStatus = okS and tostring(status) or nil,

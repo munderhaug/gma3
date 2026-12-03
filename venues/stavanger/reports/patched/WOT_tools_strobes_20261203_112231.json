@@ -1,0 +1,1961 @@
+{
+  "applied": {
+    "commands": 8,
+    "failed": 0,
+    "log": [
+      "ClearAll -> OK",
+      "Fixture 302.2 -> OK",
+      "Attribute \"ColorMacro1\" At 0 -> OK",
+      "Attribute \"ColorRGB_B\" At 100 -> OK",
+      "Attribute \"ColorRGB_G\" At 100 -> OK",
+      "Attribute \"ColorRGB_R\" At 100 -> OK",
+      "Store Sequence 41 Cue 1 Part 0 /Merge -> OK",
+      "ClearAll -> OK"
+    ],
+    "mismatches": 0
+  },
+  "argument": "strobes apply",
+  "confirm": {
+    "ok": true,
+    "seconds": 83,
+    "timeEnd": 1796293351.1207809,
+    "timeStart": 1796293268.650208,
+    "value": "true",
+    "valueType": "boolean"
+  },
+  "control": {
+    "activeChannels": 10,
+    "command": "At 50",
+    "result": "OK",
+    "select": "OK"
+  },
+  "created": "2026-12-03 11:21:07",
+  "dryRun": false,
+  "log": [
+    "1 of 3 parts to store",
+    "applied: 8 commands, 0 failed, 0 read-back mismatches"
+  ],
+  "parts": [
+    {
+      "attempts": [
+        {
+          "activeChannels": 16,
+          "command": "At Sequence 41 Cue 1 Part 0",
+          "result": "OK",
+          "select": "OK",
+          "values": {
+            "301": {
+              "channels": [],
+              "class": "Fixture",
+              "selectionIndex": 31,
+              "uiChannels": 4
+            },
+            "301.1": {
+              "channels": [],
+              "class": "SubFixture",
+              "selectionIndex": 31,
+              "uiChannels": 4
+            },
+            "301.2": {
+              "channels": {
+                "ColorMacro1": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 0.0,
+                      "absoluteValue": 0,
+                      "channelFunction": 0
+                    }
+                  ]
+                },
+                "ColorRGB_B": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 100.0,
+                      "absoluteValue": 16777216,
+                      "channelFunction": 0
+                    }
+                  ]
+                },
+                "ColorRGB_G": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 100.0,
+                      "absoluteValue": 16777216,
+                      "channelFunction": 0
+                    }
+                  ]
+                },
+                "ColorRGB_R": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 100.0,
+                      "absoluteValue": 16777216,
+                      "channelFunction": 0
+                    }
+                  ]
+                }
+              },
+              "class": "SubFixture",
+              "selectionIndex": 31,
+              "uiChannels": 6
+            },
+            "302": {
+              "channels": [],
+              "class": "Fixture",
+              "selectionIndex": 37,
+              "uiChannels": 4
+            },
+            "302.1": {
+              "channels": [],
+              "class": "SubFixture",
+              "selectionIndex": 37,
+              "uiChannels": 4
+            },
+            "302.2": {
+              "channels": [],
+              "class": "SubFixture",
+              "selectionIndex": 37,
+              "uiChannels": 6
+            },
+            "303": {
+              "channels": [],
+              "class": "Fixture",
+              "selectionIndex": 28,
+              "uiChannels": 4
+            },
+            "303.1": {
+              "channels": [],
+              "class": "SubFixture",
+              "selectionIndex": 28,
+              "uiChannels": 4
+            },
+            "303.2": {
+              "channels": {
+                "ColorMacro1": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 0.0,
+                      "absoluteValue": 0,
+                      "channelFunction": 0
+                    }
+                  ]
+                },
+                "ColorRGB_B": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 100.0,
+                      "absoluteValue": 16777216,
+                      "channelFunction": 0
+                    }
+                  ]
+                },
+                "ColorRGB_G": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 100.0,
+                      "absoluteValue": 16777216,
+                      "channelFunction": 0
+                    }
+                  ]
+                },
+                "ColorRGB_R": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 100.0,
+                      "absoluteValue": 16777216,
+                      "channelFunction": 0
+                    }
+                  ]
+                }
+              },
+              "class": "SubFixture",
+              "selectionIndex": 28,
+              "uiChannels": 6
+            },
+            "304": {
+              "channels": [],
+              "class": "Fixture",
+              "selectionIndex": 22,
+              "uiChannels": 4
+            },
+            "304.1": {
+              "channels": [],
+              "class": "SubFixture",
+              "selectionIndex": 22,
+              "uiChannels": 4
+            },
+            "304.2": {
+              "channels": {
+                "ColorMacro1": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 0.0,
+                      "absoluteValue": 0,
+                      "channelFunction": 0
+                    }
+                  ]
+                },
+                "ColorRGB_B": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 100.0,
+                      "absoluteValue": 16777216,
+                      "channelFunction": 0
+                    }
+                  ]
+                },
+                "ColorRGB_G": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 100.0,
+                      "absoluteValue": 16777216,
+                      "channelFunction": 0
+                    }
+                  ]
+                },
+                "ColorRGB_R": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 100.0,
+                      "absoluteValue": 16777216,
+                      "channelFunction": 0
+                    }
+                  ]
+                }
+              },
+              "class": "SubFixture",
+              "selectionIndex": 22,
+              "uiChannels": 6
+            },
+            "305": {
+              "channels": [],
+              "class": "Fixture",
+              "selectionIndex": 25,
+              "uiChannels": 4
+            },
+            "305.1": {
+              "channels": [],
+              "class": "SubFixture",
+              "selectionIndex": 25,
+              "uiChannels": 4
+            },
+            "305.2": {
+              "channels": {
+                "ColorMacro1": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 0.0,
+                      "absoluteValue": 0,
+                      "channelFunction": 0
+                    }
+                  ]
+                },
+                "ColorRGB_B": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 100.0,
+                      "absoluteValue": 16777216,
+                      "channelFunction": 0
+                    }
+                  ]
+                },
+                "ColorRGB_G": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 100.0,
+                      "absoluteValue": 16777216,
+                      "channelFunction": 0
+                    }
+                  ]
+                },
+                "ColorRGB_R": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 100.0,
+                      "absoluteValue": 16777216,
+                      "channelFunction": 0
+                    }
+                  ]
+                }
+              },
+              "class": "SubFixture",
+              "selectionIndex": 25,
+              "uiChannels": 6
+            }
+          }
+        }
+      ],
+      "commands": [
+        "ClearAll",
+        "Fixture 302.2",
+        "Attribute \"ColorMacro1\" At 0",
+        "Attribute \"ColorRGB_B\" At 100",
+        "Attribute \"ColorRGB_G\" At 100",
+        "Attribute \"ColorRGB_R\" At 100",
+        "Store Sequence 41 Cue 1 Part 0 /Merge",
+        "ClearAll"
+      ],
+      "cue": 1,
+      "part": 0,
+      "plan": [
+        {
+          "attribute": "ColorMacro1",
+          "subfixture": "302.2",
+          "value": "0"
+        },
+        {
+          "attribute": "ColorRGB_B",
+          "subfixture": "302.2",
+          "value": "100"
+        },
+        {
+          "attribute": "ColorRGB_G",
+          "subfixture": "302.2",
+          "value": "100"
+        },
+        {
+          "attribute": "ColorRGB_R",
+          "subfixture": "302.2",
+          "value": "100"
+        }
+      ],
+      "sequence": "inngang",
+      "sequenceNo": 41,
+      "values": {
+        "301": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 31,
+          "uiChannels": 4
+        },
+        "301.1": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 31,
+          "uiChannels": 4
+        },
+        "301.2": {
+          "channels": {
+            "ColorMacro1": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_B": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_G": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_R": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 31,
+          "uiChannels": 6
+        },
+        "302": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 37,
+          "uiChannels": 4
+        },
+        "302.1": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 37,
+          "uiChannels": 4
+        },
+        "302.2": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 37,
+          "uiChannels": 6
+        },
+        "303": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 28,
+          "uiChannels": 4
+        },
+        "303.1": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 28,
+          "uiChannels": 4
+        },
+        "303.2": {
+          "channels": {
+            "ColorMacro1": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_B": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_G": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_R": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 28,
+          "uiChannels": 6
+        },
+        "304": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 22,
+          "uiChannels": 4
+        },
+        "304.1": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 22,
+          "uiChannels": 4
+        },
+        "304.2": {
+          "channels": {
+            "ColorMacro1": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_B": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_G": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_R": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 22,
+          "uiChannels": 6
+        },
+        "305": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 25,
+          "uiChannels": 4
+        },
+        "305.1": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 25,
+          "uiChannels": 4
+        },
+        "305.2": {
+          "channels": {
+            "ColorMacro1": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_B": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_G": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_R": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 25,
+          "uiChannels": 6
+        }
+      }
+    },
+    {
+      "attempts": [
+        {
+          "activeChannels": 5,
+          "command": "At Sequence 101 Cue 0 Part 0",
+          "result": "OK",
+          "select": "OK",
+          "values": {
+            "301": {
+              "channels": [],
+              "class": "Fixture",
+              "selectionIndex": 31,
+              "uiChannels": 4
+            },
+            "301.1": {
+              "channels": {
+                "Dimmer": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 0.0,
+                      "absoluteValue": 0,
+                      "channelFunction": 0
+                    }
+                  ]
+                }
+              },
+              "class": "SubFixture",
+              "selectionIndex": 31,
+              "uiChannels": 4
+            },
+            "301.2": {
+              "channels": [],
+              "class": "SubFixture",
+              "selectionIndex": 31,
+              "uiChannels": 6
+            },
+            "302": {
+              "channels": [],
+              "class": "Fixture",
+              "selectionIndex": 37,
+              "uiChannels": 4
+            },
+            "302.1": {
+              "channels": {
+                "Dimmer": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 0.0,
+                      "absoluteValue": 0,
+                      "channelFunction": 0
+                    }
+                  ]
+                }
+              },
+              "class": "SubFixture",
+              "selectionIndex": 37,
+              "uiChannels": 4
+            },
+            "302.2": {
+              "channels": [],
+              "class": "SubFixture",
+              "selectionIndex": 37,
+              "uiChannels": 6
+            },
+            "303": {
+              "channels": [],
+              "class": "Fixture",
+              "selectionIndex": 28,
+              "uiChannels": 4
+            },
+            "303.1": {
+              "channels": {
+                "Dimmer": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 0.0,
+                      "absoluteValue": 0,
+                      "channelFunction": 0
+                    }
+                  ]
+                }
+              },
+              "class": "SubFixture",
+              "selectionIndex": 28,
+              "uiChannels": 4
+            },
+            "303.2": {
+              "channels": [],
+              "class": "SubFixture",
+              "selectionIndex": 28,
+              "uiChannels": 6
+            },
+            "304": {
+              "channels": [],
+              "class": "Fixture",
+              "selectionIndex": 22,
+              "uiChannels": 4
+            },
+            "304.1": {
+              "channels": {
+                "Dimmer": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 0.0,
+                      "absoluteValue": 0,
+                      "channelFunction": 0
+                    }
+                  ]
+                }
+              },
+              "class": "SubFixture",
+              "selectionIndex": 22,
+              "uiChannels": 4
+            },
+            "304.2": {
+              "channels": [],
+              "class": "SubFixture",
+              "selectionIndex": 22,
+              "uiChannels": 6
+            },
+            "305": {
+              "channels": [],
+              "class": "Fixture",
+              "selectionIndex": 25,
+              "uiChannels": 4
+            },
+            "305.1": {
+              "channels": {
+                "Dimmer": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 0.0,
+                      "absoluteValue": 0,
+                      "channelFunction": 0
+                    }
+                  ]
+                }
+              },
+              "class": "SubFixture",
+              "selectionIndex": 25,
+              "uiChannels": 4
+            },
+            "305.2": {
+              "channels": [],
+              "class": "SubFixture",
+              "selectionIndex": 25,
+              "uiChannels": 6
+            }
+          }
+        }
+      ],
+      "cue": 0,
+      "part": 0,
+      "plan": [],
+      "sequence": "NORSK CABARET DEL1 [01]",
+      "sequenceNo": 101,
+      "values": {
+        "301": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 31,
+          "uiChannels": 4
+        },
+        "301.1": {
+          "channels": {
+            "Dimmer": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 31,
+          "uiChannels": 4
+        },
+        "301.2": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 31,
+          "uiChannels": 6
+        },
+        "302": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 37,
+          "uiChannels": 4
+        },
+        "302.1": {
+          "channels": {
+            "Dimmer": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 37,
+          "uiChannels": 4
+        },
+        "302.2": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 37,
+          "uiChannels": 6
+        },
+        "303": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 28,
+          "uiChannels": 4
+        },
+        "303.1": {
+          "channels": {
+            "Dimmer": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 28,
+          "uiChannels": 4
+        },
+        "303.2": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 28,
+          "uiChannels": 6
+        },
+        "304": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 22,
+          "uiChannels": 4
+        },
+        "304.1": {
+          "channels": {
+            "Dimmer": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 22,
+          "uiChannels": 4
+        },
+        "304.2": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 22,
+          "uiChannels": 6
+        },
+        "305": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 25,
+          "uiChannels": 4
+        },
+        "305.1": {
+          "channels": {
+            "Dimmer": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 25,
+          "uiChannels": 4
+        },
+        "305.2": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 25,
+          "uiChannels": 6
+        }
+      }
+    },
+    {
+      "attempts": [
+        {
+          "activeChannels": 5,
+          "command": "At Sequence 104 Cue 0 Part 0",
+          "result": "OK",
+          "select": "OK",
+          "values": {
+            "301": {
+              "channels": [],
+              "class": "Fixture",
+              "selectionIndex": 31,
+              "uiChannels": 4
+            },
+            "301.1": {
+              "channels": {
+                "Dimmer": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 0.0,
+                      "absoluteValue": 0,
+                      "channelFunction": 0
+                    }
+                  ]
+                }
+              },
+              "class": "SubFixture",
+              "selectionIndex": 31,
+              "uiChannels": 4
+            },
+            "301.2": {
+              "channels": [],
+              "class": "SubFixture",
+              "selectionIndex": 31,
+              "uiChannels": 6
+            },
+            "302": {
+              "channels": [],
+              "class": "Fixture",
+              "selectionIndex": 37,
+              "uiChannels": 4
+            },
+            "302.1": {
+              "channels": {
+                "Dimmer": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 0.0,
+                      "absoluteValue": 0,
+                      "channelFunction": 0
+                    }
+                  ]
+                }
+              },
+              "class": "SubFixture",
+              "selectionIndex": 37,
+              "uiChannels": 4
+            },
+            "302.2": {
+              "channels": [],
+              "class": "SubFixture",
+              "selectionIndex": 37,
+              "uiChannels": 6
+            },
+            "303": {
+              "channels": [],
+              "class": "Fixture",
+              "selectionIndex": 28,
+              "uiChannels": 4
+            },
+            "303.1": {
+              "channels": {
+                "Dimmer": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 0.0,
+                      "absoluteValue": 0,
+                      "channelFunction": 0
+                    }
+                  ]
+                }
+              },
+              "class": "SubFixture",
+              "selectionIndex": 28,
+              "uiChannels": 4
+            },
+            "303.2": {
+              "channels": [],
+              "class": "SubFixture",
+              "selectionIndex": 28,
+              "uiChannels": 6
+            },
+            "304": {
+              "channels": [],
+              "class": "Fixture",
+              "selectionIndex": 22,
+              "uiChannels": 4
+            },
+            "304.1": {
+              "channels": {
+                "Dimmer": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 0.0,
+                      "absoluteValue": 0,
+                      "channelFunction": 0
+                    }
+                  ]
+                }
+              },
+              "class": "SubFixture",
+              "selectionIndex": 22,
+              "uiChannels": 4
+            },
+            "304.2": {
+              "channels": [],
+              "class": "SubFixture",
+              "selectionIndex": 22,
+              "uiChannels": 6
+            },
+            "305": {
+              "channels": [],
+              "class": "Fixture",
+              "selectionIndex": 25,
+              "uiChannels": 4
+            },
+            "305.1": {
+              "channels": {
+                "Dimmer": {
+                  "maskPhaser": 64,
+                  "maskValue": 2,
+                  "steps": [
+                    {
+                      "absolute": 0.0,
+                      "absoluteValue": 0,
+                      "channelFunction": 0
+                    }
+                  ]
+                }
+              },
+              "class": "SubFixture",
+              "selectionIndex": 25,
+              "uiChannels": 4
+            },
+            "305.2": {
+              "channels": [],
+              "class": "SubFixture",
+              "selectionIndex": 25,
+              "uiChannels": 6
+            }
+          }
+        }
+      ],
+      "cue": 0,
+      "part": 0,
+      "plan": [],
+      "sequence": "GUILTY FINALE [08]",
+      "sequenceNo": 104,
+      "values": {
+        "301": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 31,
+          "uiChannels": 4
+        },
+        "301.1": {
+          "channels": {
+            "Dimmer": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 31,
+          "uiChannels": 4
+        },
+        "301.2": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 31,
+          "uiChannels": 6
+        },
+        "302": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 37,
+          "uiChannels": 4
+        },
+        "302.1": {
+          "channels": {
+            "Dimmer": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 37,
+          "uiChannels": 4
+        },
+        "302.2": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 37,
+          "uiChannels": 6
+        },
+        "303": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 28,
+          "uiChannels": 4
+        },
+        "303.1": {
+          "channels": {
+            "Dimmer": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 28,
+          "uiChannels": 4
+        },
+        "303.2": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 28,
+          "uiChannels": 6
+        },
+        "304": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 22,
+          "uiChannels": 4
+        },
+        "304.1": {
+          "channels": {
+            "Dimmer": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 22,
+          "uiChannels": 4
+        },
+        "304.2": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 22,
+          "uiChannels": 6
+        },
+        "305": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 25,
+          "uiChannels": 4
+        },
+        "305.1": {
+          "channels": {
+            "Dimmer": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 25,
+          "uiChannels": 4
+        },
+        "305.2": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 25,
+          "uiChannels": 6
+        }
+      }
+    }
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.6.0",
+  "rawFirst": {
+    "attribute": "Dimmer",
+    "keys": [
+      "1:table=table: 0x7a96b6b5a0",
+      "gridpos:number=0",
+      "gridposmatr:number=0",
+      "mask_active_phaser:number=64",
+      "mask_active_value:number=2",
+      "mask_cooked:number=0",
+      "mask_individual:number=64",
+      "preset_store_mode:number=0",
+      "selective:boolean=false",
+      "ui_channel_index:number=329"
+    ],
+    "subfixture": "301.1"
+  },
+  "rawSample": {
+    "attribute": "Dimmer",
+    "keys": [
+      "1:table=table: 0x7a96b6b5a0",
+      "gridpos:number=0",
+      "gridposmatr:number=0",
+      "mask_active_phaser:number=64",
+      "mask_active_value:number=2",
+      "mask_cooked:number=0",
+      "mask_individual:number=64",
+      "preset_store_mode:number=0",
+      "selective:boolean=false",
+      "ui_channel_index:number=329"
+    ],
+    "subfixture": "301.1"
+  },
+  "readBack": [
+    {
+      "cue": 1,
+      "plan": [],
+      "sequence": "inngang",
+      "values": {
+        "301": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 31,
+          "uiChannels": 4
+        },
+        "301.1": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 31,
+          "uiChannels": 4
+        },
+        "301.2": {
+          "channels": {
+            "ColorMacro1": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_B": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_G": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_R": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 31,
+          "uiChannels": 6
+        },
+        "302": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 37,
+          "uiChannels": 4
+        },
+        "302.1": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 37,
+          "uiChannels": 4
+        },
+        "302.2": {
+          "channels": {
+            "ColorMacro1": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_B": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_G": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_R": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 37,
+          "uiChannels": 6
+        },
+        "303": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 28,
+          "uiChannels": 4
+        },
+        "303.1": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 28,
+          "uiChannels": 4
+        },
+        "303.2": {
+          "channels": {
+            "ColorMacro1": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_B": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_G": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_R": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 28,
+          "uiChannels": 6
+        },
+        "304": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 22,
+          "uiChannels": 4
+        },
+        "304.1": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 22,
+          "uiChannels": 4
+        },
+        "304.2": {
+          "channels": {
+            "ColorMacro1": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_B": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_G": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_R": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 22,
+          "uiChannels": 6
+        },
+        "305": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 25,
+          "uiChannels": 4
+        },
+        "305.1": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 25,
+          "uiChannels": 4
+        },
+        "305.2": {
+          "channels": {
+            "ColorMacro1": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_B": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_G": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            },
+            "ColorRGB_R": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 100.0,
+                  "absoluteValue": 16777216,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 25,
+          "uiChannels": 6
+        }
+      }
+    },
+    {
+      "cue": 0,
+      "plan": [],
+      "sequence": "NORSK CABARET DEL1 [01]",
+      "values": {
+        "301": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 31,
+          "uiChannels": 4
+        },
+        "301.1": {
+          "channels": {
+            "Dimmer": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 31,
+          "uiChannels": 4
+        },
+        "301.2": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 31,
+          "uiChannels": 6
+        },
+        "302": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 37,
+          "uiChannels": 4
+        },
+        "302.1": {
+          "channels": {
+            "Dimmer": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 37,
+          "uiChannels": 4
+        },
+        "302.2": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 37,
+          "uiChannels": 6
+        },
+        "303": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 28,
+          "uiChannels": 4
+        },
+        "303.1": {
+          "channels": {
+            "Dimmer": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 28,
+          "uiChannels": 4
+        },
+        "303.2": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 28,
+          "uiChannels": 6
+        },
+        "304": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 22,
+          "uiChannels": 4
+        },
+        "304.1": {
+          "channels": {
+            "Dimmer": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 22,
+          "uiChannels": 4
+        },
+        "304.2": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 22,
+          "uiChannels": 6
+        },
+        "305": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 25,
+          "uiChannels": 4
+        },
+        "305.1": {
+          "channels": {
+            "Dimmer": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 25,
+          "uiChannels": 4
+        },
+        "305.2": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 25,
+          "uiChannels": 6
+        }
+      }
+    },
+    {
+      "cue": 0,
+      "plan": [],
+      "sequence": "GUILTY FINALE [08]",
+      "values": {
+        "301": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 31,
+          "uiChannels": 4
+        },
+        "301.1": {
+          "channels": {
+            "Dimmer": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 31,
+          "uiChannels": 4
+        },
+        "301.2": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 31,
+          "uiChannels": 6
+        },
+        "302": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 37,
+          "uiChannels": 4
+        },
+        "302.1": {
+          "channels": {
+            "Dimmer": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 37,
+          "uiChannels": 4
+        },
+        "302.2": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 37,
+          "uiChannels": 6
+        },
+        "303": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 28,
+          "uiChannels": 4
+        },
+        "303.1": {
+          "channels": {
+            "Dimmer": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 28,
+          "uiChannels": 4
+        },
+        "303.2": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 28,
+          "uiChannels": 6
+        },
+        "304": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 22,
+          "uiChannels": 4
+        },
+        "304.1": {
+          "channels": {
+            "Dimmer": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 22,
+          "uiChannels": 4
+        },
+        "304.2": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 22,
+          "uiChannels": 6
+        },
+        "305": {
+          "channels": [],
+          "class": "Fixture",
+          "selectionIndex": 25,
+          "uiChannels": 4
+        },
+        "305.1": {
+          "channels": {
+            "Dimmer": {
+              "maskPhaser": 64,
+              "maskValue": 2,
+              "steps": [
+                {
+                  "absolute": 0.0,
+                  "absoluteValue": 0,
+                  "channelFunction": 0
+                }
+              ]
+            }
+          },
+          "class": "SubFixture",
+          "selectionIndex": 25,
+          "uiChannels": 4
+        },
+        "305.2": {
+          "channels": [],
+          "class": "SubFixture",
+          "selectionIndex": 25,
+          "uiChannels": 6
+        }
+      }
+    }
+  ],
+  "software": "2.5.1.1",
+  "storedParts": {
+    "after": 26,
+    "before": 26,
+    "changed": [
+      {
+        "addr": "Sequence 41.1000.0",
+        "after": "101,102,103,104,105,106,107,108,201,202,203,204,205,206,301,302,303,304,305,701,702,703,704,705,706,707,708,709,710,711,712,713,714,715,716,717,718,719,720,721,722,723,724,725,726,727,728,729,730,731,732,733,734,735,736,737,738,739,740",
+        "before": "101,102,103,104,105,106,107,108,201,202,203,204,205,206,301,303,304,305,701,702,703,704,705,706,707,708,709,710,711,712,713,714,715,716,717,718,719,720,721,722,723,724,725,726,727,728,729,730,731,732,733,734,735,736,737,738,739,740",
+        "expected": true,
+        "sequence": "inngang"
+      }
+    ]
+  },
+  "toStore": 1,
+  "tool": "strobes",
+  "warnings": [
+    "inngang cue 1: 302.2 ColorRGB_B is 0, donors 100; left as is",
+    "inngang cue 1: 302.2 ColorRGB_G is 0, donors 100; left as is",
+    "inngang cue 1: 302.2 ColorRGB_R is 0, donors 100; left as is"
+  ]
+}

@@ -193,6 +193,7 @@ roles:
 #   405, 401, 402, 406). Every pair (1st/last, 2nd/second last, ...) is a mirror image, so Wings 2
 #   pairs mirror units. Dummies stay in: they pair with the centre unit under Wings.
 # - side: left / right = units left / right of centre column 9. The centre column and dummies are in neither.
+# - row: RISER / FLOOR / LX (or a list) = only units in that stage-map row, dummies included.
 # - No layout = lin (the COLOR and row groups: no recipe line on them uses MAtricks).
 # - The first matching entry wins (e.g. PLATE LIN before PLATE .*).
 # - new: a group the show doesn't have yet, stored at pool number pool_no (checked to be free).
@@ -217,14 +218,16 @@ groups:
   - {match: "SPOT LIN",              fixtures: "role:SPOT", layout: lin}
   - {match: "SPOT (GRID|XY)",        fixtures: "role:SPOT", layout: grid}
   - {match: "SPOT SYM",              fixtures: "role:SPOT", layout: sym}
-  - {match: "SPOT LEFT",             fixtures: "role:SPOT", side: left, layout: lin}
-  - {match: "SPOT RIGHT",            fixtures: "role:SPOT", side: right, layout: lin}
+  # SPOT/STROBE LEFT and RIGHT hold the floor and riser tiers, so they use every unit (Martin,
+  # 2026-12-03: "overwriting the left right group so we use all the fixtures"). Names and numbers stay.
+  - {match: "SPOT LEFT",             fixtures: "role:SPOT", row: FLOOR, layout: lin}     # floor: 203, 204, 206, 205
+  - {match: "SPOT RIGHT",            fixtures: "role:SPOT", row: RISER, layout: lin}     # riser: 201, 202
   - {match: "SPOT FLOOR",            fixtures: "role:SPOT", layout: lin}     # FLOOR = everything not on the LX
   - {match: "SPOT LX", fixtures: []}
   - {match: "STROBE LIN",            fixtures: "role:STROBE", layout: lin}
   - {match: "STROBE (GRID|XY|SYM)",  fixtures: "role:STROBE", layout: grid}  # base show: STROBE SYM = LIN order
-  - {match: "STROBE LEFT",           fixtures: "role:STROBE", side: left, layout: lin}    # 301, 304
-  - {match: "STROBE RIGHT",          fixtures: "role:STROBE", side: right, layout: lin}   # 305, 303
+  - {match: "STROBE LEFT",           fixtures: "role:STROBE", row: FLOOR, layout: lin}   # floor: 304, 305
+  - {match: "STROBE RIGHT",          fixtures: "role:STROBE", row: RISER, layout: lin}   # riser: 301, 302, 306, 303
   - {match: "STROBE FLOOR",          fixtures: "role:STROBE", layout: lin}
   - {match: "STROBE LX", fixtures: []}
   - {match: "BLINDER LIN",           fixtures: "role:BLINDER", layout: lin}

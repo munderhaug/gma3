@@ -1,0 +1,162 @@
+{
+  "argument": "strobes probe",
+  "created": "2026-12-03 11:23:32",
+  "dryRun": true,
+  "log": [],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.6.1",
+  "probe": [
+    {
+      "steps": [
+        {
+          "command": "ClearAll",
+          "result": "OK"
+        },
+        {
+          "302.2": [],
+          "command": "Fixture 302.2",
+          "result": "OK"
+        },
+        {
+          "302.2": {
+            "ColorMacro1": "0"
+          },
+          "command": "Attribute \"ColorMacro1\" At 0",
+          "result": "OK"
+        },
+        {
+          "302.2": {
+            "ColorMacro1": "0",
+            "ColorRGB_B": "0",
+            "ColorRGB_G": "100",
+            "ColorRGB_R": "100"
+          },
+          "command": "Attribute \"ColorRGB_B\" At 100",
+          "result": "OK"
+        },
+        {
+          "302.2": {
+            "ColorMacro1": "0",
+            "ColorRGB_B": "0",
+            "ColorRGB_G": "0",
+            "ColorRGB_R": "100"
+          },
+          "command": "Attribute \"ColorRGB_G\" At 100",
+          "result": "OK"
+        },
+        {
+          "302.2": {
+            "ColorMacro1": "0",
+            "ColorRGB_B": "0",
+            "ColorRGB_G": "0",
+            "ColorRGB_R": "0"
+          },
+          "command": "Attribute \"ColorRGB_R\" At 100",
+          "result": "OK"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "command": "ClearAll",
+          "result": "OK"
+        },
+        {
+          "302.2": [],
+          "command": "Fixture 302.2",
+          "result": "OK"
+        },
+        {
+          "302.2": {
+            "ColorRGB_B": "70.2",
+            "ColorRGB_G": "75.46",
+            "ColorRGB_R": "0"
+          },
+          "command": "Attribute \"ColorRGB_R\" At 100",
+          "result": "OK"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "command": "ClearAll",
+          "result": "OK"
+        },
+        {
+          "302.2": [],
+          "command": "Fixture 302.2",
+          "result": "OK"
+        },
+        {
+          "302.2": [],
+          "command": "Attribute \"ColorRGB_R\"",
+          "result": "OK"
+        },
+        {
+          "302.2": {
+            "Dimmer": "100"
+          },
+          "command": "At 100",
+          "result": "OK"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "command": "ClearAll",
+          "result": "OK"
+        },
+        {
+          "302.2": [],
+          "command": "Fixture 302.2",
+          "result": "OK"
+        },
+        {
+          "302.2": {
+            "Dimmer": "50"
+          },
+          "command": "At 50",
+          "result": "OK"
+        }
+      ]
+    }
+  ],
+  "rawFirst": {
+    "attribute": "ColorMacro1",
+    "keys": [
+      "1:table=table: 0x7a9deb4870",
+      "gridpos:number=0",
+      "gridposmatr:number=0",
+      "mask_active_phaser:number=64",
+      "mask_active_value:number=2",
+      "mask_cooked:number=0",
+      "mask_individual:number=64",
+      "preset_store_mode:number=0",
+      "selective:boolean=false",
+      "ui_channel_index:number=366"
+    ],
+    "subfixture": "302.2"
+  },
+  "rawSample": {
+    "attribute": "ColorMacro1",
+    "keys": [
+      "1:table=table: 0x7a9deb4870",
+      "gridpos:number=0",
+      "gridposmatr:number=0",
+      "mask_active_phaser:number=64",
+      "mask_active_value:number=2",
+      "mask_cooked:number=0",
+      "mask_individual:number=64",
+      "preset_store_mode:number=0",
+      "selective:boolean=false",
+      "ui_channel_index:number=366"
+    ],
+    "subfixture": "302.2"
+  },
+  "software": "2.5.1.1",
+  "tool": "strobes",
+  "warnings": []
+}

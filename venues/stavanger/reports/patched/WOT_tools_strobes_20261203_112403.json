@@ -1,0 +1,138 @@
+{
+  "argument": "strobes probe",
+  "created": "2026-12-03 11:24:02",
+  "dryRun": true,
+  "log": [],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.6.2",
+  "probe": [
+    {
+      "steps": [
+        {
+          "command": "ClearAll",
+          "result": "OK"
+        },
+        {
+          "302.2": [],
+          "command": "Fixture 302.2",
+          "result": "OK"
+        },
+        {
+          "302.2": {
+            "ColorMacro1": "0"
+          },
+          "command": "Attribute \"ColorMacro1\" At 0",
+          "result": "OK"
+        },
+        {
+          "302.2": {
+            "ColorMacro1": "0",
+            "ColorRGB_B": "100",
+            "ColorRGB_G": "100",
+            "ColorRGB_R": "100"
+          },
+          "command": "Attribute \"ColorRGB_B\" At 0",
+          "result": "OK"
+        },
+        {
+          "302.2": {
+            "ColorMacro1": "0",
+            "ColorRGB_B": "100",
+            "ColorRGB_G": "100",
+            "ColorRGB_R": "100"
+          },
+          "command": "Attribute \"ColorRGB_G\" At 0",
+          "result": "OK"
+        },
+        {
+          "302.2": {
+            "ColorMacro1": "0",
+            "ColorRGB_B": "100",
+            "ColorRGB_G": "100",
+            "ColorRGB_R": "100"
+          },
+          "command": "Attribute \"ColorRGB_R\" At 0",
+          "result": "OK"
+        }
+      ]
+    },
+    {
+      "steps": [
+        {
+          "command": "ClearAll",
+          "result": "OK"
+        },
+        {
+          "301.2": [],
+          "command": "Fixture 301.2",
+          "result": "OK"
+        },
+        {
+          "301.2": {
+            "ColorMacro1": "0",
+            "ColorRGB_B": "100",
+            "ColorRGB_G": "100",
+            "ColorRGB_R": "100"
+          },
+          "command": "At Sequence 41 Cue 1 Part 0",
+          "result": "OK"
+        },
+        {
+          "302.2": {
+            "ColorMacro1": "0",
+            "ColorRGB_B": "100",
+            "ColorRGB_G": "100",
+            "ColorRGB_R": "100"
+          },
+          "command": "Fixture 302.2 At Fixture 301.2",
+          "result": "OK"
+        },
+        {
+          "302.2": {
+            "ColorMacro1": "0",
+            "ColorRGB_B": "100",
+            "ColorRGB_G": "100",
+            "ColorRGB_R": "100"
+          },
+          "command": "Fixture 301.2 + 302.2",
+          "result": "Object not found"
+        }
+      ]
+    }
+  ],
+  "rawFirst": {
+    "attribute": "ColorMacro1",
+    "keys": [
+      "1:table=table: 0x7a9deb5620",
+      "gridpos:number=0",
+      "gridposmatr:number=0",
+      "mask_active_phaser:number=64",
+      "mask_active_value:number=2",
+      "mask_cooked:number=0",
+      "mask_individual:number=64",
+      "preset_store_mode:number=0",
+      "selective:boolean=false",
+      "ui_channel_index:number=366"
+    ],
+    "subfixture": "302.2"
+  },
+  "rawSample": {
+    "attribute": "ColorMacro1",
+    "keys": [
+      "1:table=table: 0x7a9deb5620",
+      "gridpos:number=0",
+      "gridposmatr:number=0",
+      "mask_active_phaser:number=64",
+      "mask_active_value:number=2",
+      "mask_cooked:number=0",
+      "mask_individual:number=64",
+      "preset_store_mode:number=0",
+      "selective:boolean=false",
+      "ui_channel_index:number=366"
+    ],
+    "subfixture": "302.2"
+  },
+  "software": "2.5.1.1",
+  "tool": "strobes",
+  "warnings": []
+}

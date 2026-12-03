@@ -17,7 +17,7 @@ Analysis 2026-12-03, from the baseline and patched inventories. The rules are in
 - **Six slots, left to right:** 301, 304, 302, 306 (dummy), 305, 303.
   - Used by STROBE LIN, GRID, XY and SYM. SYM was in LIN order in the base show, so it stays that way.
   - GRID and XY: X is the column rank (no empty columns) and Y is the row (riser / floor), XY stays dense too (decided 2026-12-03, see the gap check below).
-- **LEFT:** 301 and 304. **RIGHT:** 305 and 303. The centre strobe and the dummy are in neither, so L/R bumps stay symmetric and 302 stays dark in them.
+- **LEFT / RIGHT (changed 2026-12-03, Martin):** LEFT holds the floor tier (304, 305) and RIGHT the riser tier (301, 302, 306, 303), so the 10 LEFT/RIGHT bump lines use every strobe. Names and numbers stay. Before: LEFT 301 + 304, RIGHT 305 + 303.
 - **STROBE ALL (new):** all the Atomics, i.e. 301–305, dummy 306 and the 12 VDOs 401–412. The dummy keeps the grid symmetric: 5 columns on each side of the centre.
 
 ## Bumps: what six slots do to each kind of line
@@ -78,6 +78,8 @@ That puts strobes at X 0, 2, 3 and 5, with gaps at 1 and 4. Then set MAtricks X 
    - The donors are identical in all three parts, so it doesn't matter which one 302 copies.
    - **How:** no Clone (the manual scopes it to whole sequences only). `WOT_Tools strobes apply` (v0.6.0) sets what 302 lacks and all four donors share in the programmer, then `Store Sequence <n> Cue <c> Part <p> /Merge`, under one undo, and reads back (the 3 parts, plus a SelFix scan of every stored-value part before and after).
    - **Dry run** (`reports/patched/WOT_tools_strobes_20261203_111805.json`): inngang cue 1 only: 302.2 ColorMacro1 0, ColorRGB R/G/B 100. The cue 0 parts need nothing.
+   - **First apply, 11:22** (v0.6.0, `WOT_tools_strobes_20261203_112231.json`): the store went in (302 added to the part, no other stored part changed), but 302.2 read back R/G/B **0**. On the Atomic's Beam Plate `Attribute "ColorRGB_R" At 100` gives R 0 (inverted) and pulls in the other colour channels; `At 0` gives 100 (probes 112333, 112403, programmer only). The old read-back counted only missing values, so it missed this.
+   - **Fix, v0.6.3:** copy instead of typing values: `Fixture 301.2`, `At Sequence 41 Cue 1 Part 0`, `Fixture 302.2 At Fixture 301.2` (verified in the programmer), then `Store … /Merge`. Differing values count as mismatches now. Dry run 112446: 302.2 R/G/B 0 → 100.
 2. ~~Gap check, by hand~~ done 2026-12-03: gaps count (above). XY stays dense (decided).
 3. ~~Group builder~~ done 2026-12-03 07:32 (`groups apply`, `reports/patched/WOT_tools_groups_20261203_073210.json`): every strobe group holds 301, 304, 302, 306, 305, 303 (the [Beam Strb] parts) in its target cells, and STROBE ALL is group 67. The grids are dense until the gap check (step 2) says otherwise.
 4. Rules engine: dry run (a diff per line), then apply `strobe-steps` and `strobe-thirds`, and the two `check` rules once they're settled.

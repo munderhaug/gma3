@@ -310,6 +310,7 @@ def group_targets(rules: dict, inventory: dict) -> tuple[list[dict], list[dict]]
     Returns (targets, left_alone). Names are compared with NBSP read as a space."""
     roles = rules["roles"]
     side_of = {u["fid"]: u["side"] for u in units(rules)}
+    row_of = {u["fid"]: u["row"] for u in units(rules)}
     pool = sorted(((int(g["no"]), g["name"].replace(NBSP, " ")) for g in inventory["groups"]
                    if g.get("dataPool", "Default") == "Default"))
     seen: set[int] = set()
@@ -318,6 +319,9 @@ def group_targets(rules: dict, inventory: dict) -> tuple[list[dict], list[dict]]
         fids = resolve_fixtures(rule.get("fixtures"), roles)
         if rule.get("side"):
             fids = [f for f in fids if side_of.get(f) == rule["side"]]
+        if rule.get("row"):
+            want = rule["row"] if isinstance(rule["row"], list) else [rule["row"]]
+            fids = [f for f in fids if row_of.get(f) in want]
         layout = rule.get("layout") or "lin"
         if "new" in rule:
             have = [no for no, name in pool if name == rule["new"]]

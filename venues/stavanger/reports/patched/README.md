@@ -20,6 +20,8 @@
 - **Why:** the rig only spanned ±3.6 m of the 10 m stage, and the floor units sat at Y 0, just behind the deck (`Box 1`: 12 × 4 × 1 m centred at Z 0.8, top at 1.3 m). `space3d` now models the 10 × 6 m stage (`rig.md`).
 - **`positions` dry run, v0.2.0** (`WOT_tools_positions_20261203_010534.json`): 32 of 32 fixtures and 6 of 7 objects differ (the optional `RISER` box isn't in the patch). The object address from `ToAddr`, `Set Stage 1.2.10.3.2 …`, returned `Illegal object`.
 - **`positions` dry run, v0.2.1** (`WOT_tools_positions_20261203_011409.json`): the address built from `CmdlineIndex()`, `Set Stage 1.2.9.2.1 Property "PosY" "-2.100"`, returned `OK` and changed nothing. Changes waiting: X spread over the deck on all 32 fixtures, Y −1 / −3 on the riser and floor units, Z on the washes (5.8 → 5.6), the LX VDOs (6.2 → 6.1) and the riser and floor heads; `Box 1` to 10 × 6 × 0.8 m at (0, −3, 0.4); the five truss segments to Z 5.8. `Box 1#2` (2 × 2 m at Y −15, front of house) is left alone.
+- **`positions apply`, v0.2.1** (`WOT_tools_positions_20261203_011646.json`, Martin confirmed in onPC): 84 Set commands under one undo (`WOT positions stavanger`): 74 for the fixtures, 10 for the deck and truss. 0 failed, every value read back at its target, nothing else in the patch changed.
+- **Check:** a fresh dry run (`WOT_tools_positions_20261203_011658.json`) reads 0 of 32 fixtures and 0 of 6 objects off target.
 
 ## Findings
 - **Patch matches the rules:** all 32 role FIDs have the right type, mode and DMX address; the dummies 206 and 306 are unpatched.

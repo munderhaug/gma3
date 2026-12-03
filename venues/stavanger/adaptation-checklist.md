@@ -61,7 +61,8 @@ Base show: `WOT_CLEANUP2.show` (grandMA3 2.5). Work in onPC on a copy. Save befo
 - [ ] Patch DMX addresses (stage map, last year's patch in FID order: washes from 1.106, spots from 2.001, strobes from 2.171, VDOs from 6.001; confirm with the venue), or take them and the 3D positions from the venue MVR through Show Creator → Partial Show Read. Save first: Partial Show Read can't be oopsed.
 - [ ] Leave the XLEDs (701–740) in the patch, but remove their DMX addresses if they would clash with the venue patch.
 - [ ] 701–704 are now arena lights (PL-1): out of scope, Martin handles them.
-- [ ] **3D positions:** `Plugin "WOT_Tools" "positions"` (dry run), then `"positions apply"`. The targets are `space3d` in `rules.yaml`, from the plot.
+- [x] **3D positions:** `Plugin "WOT_Tools" "positions"` (dry run), then `"positions apply"`. The targets are `space3d` in `rules.yaml`, from the plot and the 10 × 6 m stage; the deck (`Box 1`) and the truss height are set too. Done 2026-12-03 01:16.
+- [ ] **Riser in the 3D (optional):** copy `Box 1` in the Patch, name it `RISER`, then run `positions apply` again.
 
 ### 2.3 Groups
 Keep every group number and name. Order units by stage position, never by FID: LIN is one row in X order, and XY/SYM/GRID are X × Y grids with the rows LX / riser / floor (`rig.md`, `rules.yaml`).

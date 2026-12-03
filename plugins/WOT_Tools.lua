@@ -37,7 +37,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.6.4"
+local VERSION = "0.6.5"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -54,15 +54,15 @@ local POSITIONS = {
   { fid = 108, x = 4.118, y = 0, z = 5.6, rx = 0, ry = 0, rz = 180 },  -- WASH LX col 16
   { fid = 201, x = -2.353, y = -1, z = 1.85, rx = 180, ry = 0, rz = 180 },  -- SPOT RISER col 5
   { fid = 202, x = 2.353, y = -1, z = 1.85, rx = 180, ry = 0, rz = 180 },  -- SPOT RISER col 13
-  { fid = 203, x = -4.706, y = -3, z = 0.85, rx = 180, ry = 0, rz = 180 },  -- SPOT FLOOR col 1
-  { fid = 204, x = 0, y = -3, z = 0.85, rx = 180, ry = 0, rz = 180 },  -- SPOT FLOOR col 9
-  { fid = 205, x = 4.706, y = -3, z = 0.85, rx = 180, ry = 0, rz = 180 },  -- SPOT FLOOR col 17
-  { fid = 206, x = 0.588, y = -3, z = 0.85, rx = 180, ry = 0, rz = 180, dummy = true },  -- SPOT FLOOR col 10
+  { fid = 203, x = -4.706, y = -1, z = 0.85, rx = 180, ry = 0, rz = 180 },  -- SPOT FLOOR col 1
+  { fid = 204, x = 0, y = -1, z = 0.85, rx = 180, ry = 0, rz = 180 },  -- SPOT FLOOR col 9
+  { fid = 205, x = 4.706, y = -1, z = 0.85, rx = 180, ry = 0, rz = 180 },  -- SPOT FLOOR col 17
+  { fid = 206, x = 0.588, y = -1, z = 0.85, rx = 180, ry = 0, rz = 180, dummy = true },  -- SPOT FLOOR col 10
   { fid = 301, x = -4.706, y = -1, z = 1.9, rx = 90, ry = 0, rz = 180 },  -- STROBE RISER col 1
   { fid = 302, x = 0, y = -1, z = 1.9, rx = 90, ry = 0, rz = 180 },  -- STROBE RISER col 9
   { fid = 303, x = 4.706, y = -1, z = 1.9, rx = 90, ry = 0, rz = 180 },  -- STROBE RISER col 17
-  { fid = 304, x = -2.353, y = -3, z = 0.9, rx = 90, ry = 0, rz = 180 },  -- STROBE FLOOR col 5
-  { fid = 305, x = 2.353, y = -3, z = 0.9, rx = 90, ry = 0, rz = 180 },  -- STROBE FLOOR col 13
+  { fid = 304, x = -2.353, y = -1, z = 0.9, rx = 90, ry = 0, rz = 180 },  -- STROBE FLOOR col 5
+  { fid = 305, x = 2.353, y = -1, z = 0.9, rx = 90, ry = 0, rz = 180 },  -- STROBE FLOOR col 13
   { fid = 306, x = 0.588, y = -1, z = 1.9, rx = 90, ry = 0, rz = 180, dummy = true },  -- STROBE RISER col 10
   { fid = 401, x = -3.529, y = 0, z = 6.1, rx = -90, ry = 0, rz = 0 },  -- BLINDER LX col 3
   { fid = 402, x = -1.176, y = 0, z = 6.1, rx = -90, ry = 0, rz = 0 },  -- BLINDER LX col 7
@@ -72,10 +72,10 @@ local POSITIONS = {
   { fid = 406, x = -1.176, y = -1, z = 2.75, rx = -90, ry = 0, rz = 0 },  -- BLINDER RISER col 7
   { fid = 407, x = 1.176, y = -1, z = 2.75, rx = -90, ry = 0, rz = 0 },  -- BLINDER RISER col 11
   { fid = 408, x = 3.529, y = -1, z = 2.75, rx = -90, ry = 0, rz = 0 },  -- BLINDER RISER col 15
-  { fid = 409, x = -3.529, y = -3, z = 1.5, rx = -90, ry = 0, rz = 0 },  -- BLINDER FLOOR col 3
-  { fid = 410, x = -1.176, y = -3, z = 1.5, rx = -90, ry = 0, rz = 0 },  -- BLINDER FLOOR col 7
-  { fid = 411, x = 1.176, y = -3, z = 1.5, rx = -90, ry = 0, rz = 0 },  -- BLINDER FLOOR col 11
-  { fid = 412, x = 3.529, y = -3, z = 1.5, rx = -90, ry = 0, rz = 0 },  -- BLINDER FLOOR col 15
+  { fid = 409, x = -3.529, y = -1, z = 1.5, rx = -90, ry = 0, rz = 0 },  -- BLINDER FLOOR col 3
+  { fid = 410, x = -1.176, y = -1, z = 1.5, rx = -90, ry = 0, rz = 0 },  -- BLINDER FLOOR col 7
+  { fid = 411, x = 1.176, y = -1, z = 1.5, rx = -90, ry = 0, rz = 0 },  -- BLINDER FLOOR col 11
+  { fid = 412, x = 3.529, y = -1, z = 1.5, rx = -90, ry = 0, rz = 0 },  -- BLINDER FLOOR col 15
 }
 -- END GENERATED: positions
 
@@ -278,7 +278,7 @@ local LAYOUT_TARGETS = {
 }
 -- END GENERATED: layouts
 
--- BEGIN GENERATED: groups (tools/rig.py lua venues/stavanger/rules.yaml --inventory WOT_inventory_20261203_001235.json.gz)
+-- BEGIN GENERATED: groups (tools/rig.py lua venues/stavanger/rules.yaml --inventory WOT_inventory_20261203_115613.json.gz)
 -- Per group: pool number and name (NBSP read as a space) as in the inventory; cells = {id, x, y}.
 local GROUP_TARGETS = {
   { no = 1, name = "WASH LIN", layout = "lin", cells = { { "101", 0, 0 }, { "102", 1, 0 }, { "103", 2, 0 }, { "104", 3, 0 }, { "105", 4, 0 }, { "106", 5, 0 }, { "107", 6, 0 }, { "108", 7, 0 } } },  -- rule WASH LIN
@@ -325,23 +325,23 @@ local GROUP_TARGETS = {
   { no = 144, name = "row1", layout = "lin", cells = { { "101", 0, 0 }, { "401", 1, 0 }, { "401.1", 1, 0 }, { "401.2", 1, 0 }, { "405", 2, 0 }, { "405.1", 2, 0 }, { "405.2", 2, 0 }, { "409", 3, 0 }, { "409.1", 3, 0 }, { "409.2", 3, 0 }, { "102", 4, 0 }, { "103", 5, 0 }, { "402", 6, 0 }, { "402.1", 6, 0 }, { "402.2", 6, 0 }, { "406", 7, 0 }, { "406.1", 7, 0 }, { "406.2", 7, 0 }, { "410", 8, 0 }, { "410.1", 8, 0 }, { "410.2", 8, 0 }, { "104", 9, 0 }, { "105", 10, 0 }, { "403", 11, 0 }, { "403.1", 11, 0 }, { "403.2", 11, 0 }, { "407", 12, 0 }, { "407.1", 12, 0 }, { "407.2", 12, 0 }, { "411", 13, 0 }, { "411.1", 13, 0 }, { "411.2", 13, 0 }, { "106", 14, 0 }, { "107", 15, 0 }, { "404", 16, 0 }, { "404.1", 16, 0 }, { "404.2", 16, 0 }, { "408", 17, 0 }, { "408.1", 17, 0 }, { "408.2", 17, 0 }, { "412", 18, 0 }, { "412.1", 18, 0 }, { "412.2", 18, 0 }, { "108", 19, 0 } } },  -- rule COLOR 1|row1
   { no = 127, name = "COLOR 2", layout = "lin", cells = { { "203", 0, 0 }, { "201", 1, 0 }, { "204", 2, 0 }, { "206", 3, 0 }, { "202", 4, 0 }, { "205", 5, 0 } } },  -- rule COLOR 2|row2
   { no = 145, name = "row2", layout = "lin", cells = { { "203", 0, 0 }, { "201", 1, 0 }, { "204", 2, 0 }, { "206", 3, 0 }, { "202", 4, 0 }, { "205", 5, 0 } } },  -- rule COLOR 2|row2
-  { no = 67, name = "STROBE ALL", new = true, layout = "grid", cells = { { "301.1", 0, 1 }, { "401", 1, 0 }, { "401.1", 1, 0 }, { "401.2", 1, 0 }, { "405", 1, 1 }, { "405.1", 1, 1 }, { "405.2", 1, 1 }, { "409", 1, 2 }, { "409.1", 1, 2 }, { "409.2", 1, 2 }, { "304.1", 2, 2 }, { "402", 3, 0 }, { "402.1", 3, 0 }, { "402.2", 3, 0 }, { "406", 3, 1 }, { "406.1", 3, 1 }, { "406.2", 3, 1 }, { "410", 3, 2 }, { "410.1", 3, 2 }, { "410.2", 3, 2 }, { "302.1", 4, 1 }, { "306.1", 5, 1 }, { "403", 6, 0 }, { "403.1", 6, 0 }, { "403.2", 6, 0 }, { "407", 6, 1 }, { "407.1", 6, 1 }, { "407.2", 6, 1 }, { "411", 6, 2 }, { "411.1", 6, 2 }, { "411.2", 6, 2 }, { "305.1", 7, 2 }, { "404", 8, 0 }, { "404.1", 8, 0 }, { "404.2", 8, 0 }, { "408", 8, 1 }, { "408.1", 8, 1 }, { "408.2", 8, 1 }, { "412", 8, 2 }, { "412.1", 8, 2 }, { "412.2", 8, 2 }, { "303.1", 9, 1 } } },  -- rule new: STROBE ALL
-  { no = 81, name = "STROBE BL LIN", new = true, layout = "lin", cells = { { "301.2", 0, 0 }, { "304.2", 1, 0 }, { "302.2", 2, 0 }, { "306.2", 3, 0 }, { "305.2", 4, 0 }, { "303.2", 5, 0 } } },  -- rule mirror of STROBE LIN
-  { no = 82, name = "STROBE BL GRID", new = true, layout = "grid", cells = { { "301.2", 0, 0 }, { "304.2", 1, 1 }, { "302.2", 2, 0 }, { "306.2", 3, 0 }, { "305.2", 4, 1 }, { "303.2", 5, 0 } } },  -- rule mirror of STROBE GRID
-  { no = 99, name = "STROBE BL XY", new = true, layout = "grid", cells = { { "301.2", 0, 0 }, { "304.2", 1, 1 }, { "302.2", 2, 0 }, { "306.2", 3, 0 }, { "305.2", 4, 1 }, { "303.2", 5, 0 } } },  -- rule mirror of STROBE XY
-  { no = 100, name = "STROBE BL SYM", new = true, layout = "grid", cells = { { "301.2", 0, 0 }, { "304.2", 1, 1 }, { "302.2", 2, 0 }, { "306.2", 3, 0 }, { "305.2", 4, 1 }, { "303.2", 5, 0 } } },  -- rule mirror of STROBE SYM
-  { no = 117, name = "STROBE BL LEFT", new = true, layout = "lin", cells = { { "304.2", 0, 0 }, { "305.2", 1, 0 } } },  -- rule mirror of STROBE LEFT
-  { no = 118, name = "STROBE BL RIGHT", new = true, layout = "lin", cells = { { "301.2", 0, 0 }, { "302.2", 1, 0 }, { "306.2", 2, 0 }, { "303.2", 3, 0 } } },  -- rule mirror of STROBE RIGHT
-  { no = 136, name = "STROBE BL FLOOR", new = true, layout = "lin", cells = { { "301.2", 0, 0 }, { "304.2", 1, 0 }, { "302.2", 2, 0 }, { "306.2", 3, 0 }, { "305.2", 4, 0 }, { "303.2", 5, 0 } } },  -- rule mirror of STROBE FLOOR
-  { no = 83, name = "BOLD BL LIN", new = true, layout = "lin", cells = { { "401.2", 0, 0 }, { "405.2", 1, 0 }, { "409.2", 2, 0 }, { "402.2", 3, 0 }, { "406.2", 4, 0 }, { "410.2", 5, 0 }, { "403.2", 6, 0 }, { "407.2", 7, 0 }, { "411.2", 8, 0 }, { "404.2", 9, 0 }, { "408.2", 10, 0 }, { "412.2", 11, 0 } } },  -- rule mirror of BLINDER LIN
-  { no = 102, name = "BOLD BL SYM", new = true, layout = "sym", cells = { { "407.2", 0, 0 }, { "403.2", 1, 0 }, { "404.2", 2, 0 }, { "408.2", 3, 0 }, { "412.2", 4, 0 }, { "411.2", 5, 0 }, { "410.2", 6, 0 }, { "409.2", 7, 0 }, { "405.2", 8, 0 }, { "401.2", 9, 0 }, { "402.2", 10, 0 }, { "406.2", 11, 0 } } },  -- rule mirror of BLINDER SYM
-  { no = 84, name = "BOLD BL GRID", new = true, layout = "grid", cells = { { "401.2", 0, 0 }, { "405.2", 0, 1 }, { "409.2", 0, 2 }, { "402.2", 1, 0 }, { "406.2", 1, 1 }, { "410.2", 1, 2 }, { "403.2", 2, 0 }, { "407.2", 2, 1 }, { "411.2", 2, 2 }, { "404.2", 3, 0 }, { "408.2", 3, 1 }, { "412.2", 3, 2 } } },  -- rule mirror of BLINDER GRID
-  { no = 101, name = "BOLD BL XY", new = true, layout = "grid", cells = { { "401.2", 0, 0 }, { "405.2", 0, 1 }, { "409.2", 0, 2 }, { "402.2", 1, 0 }, { "406.2", 1, 1 }, { "410.2", 1, 2 }, { "403.2", 2, 0 }, { "407.2", 2, 1 }, { "411.2", 2, 2 }, { "404.2", 3, 0 }, { "408.2", 3, 1 }, { "412.2", 3, 2 } } },  -- rule mirror of BLINDER XY
-  { no = 119, name = "BOLD BL LEFT", new = true, layout = "grid", cells = { { "401.2", 0, 0 }, { "405.2", 0, 1 }, { "409.2", 0, 2 }, { "402.2", 1, 0 }, { "406.2", 1, 1 }, { "410.2", 1, 2 } } },  -- rule mirror of BLINDER LEFT
-  { no = 120, name = "BOLD BL RIGHT", new = true, layout = "grid", cells = { { "403.2", 0, 0 }, { "407.2", 0, 1 }, { "411.2", 0, 2 }, { "404.2", 1, 0 }, { "408.2", 1, 1 }, { "412.2", 1, 2 } } },  -- rule mirror of BLINDER RIGHT
-  { no = 137, name = "BOLD BL LX", new = true, layout = "lin", cells = { { "401.2", 0, 0 }, { "402.2", 1, 0 }, { "403.2", 2, 0 }, { "404.2", 3, 0 } } },  -- rule mirror of BLINDER LX
-  { no = 138, name = "BOLD BL FLOOR", new = true, layout = "grid", cells = { { "405.2", 0, 0 }, { "409.2", 0, 1 }, { "406.2", 1, 0 }, { "410.2", 1, 1 }, { "407.2", 2, 0 }, { "411.2", 2, 1 }, { "408.2", 3, 0 }, { "412.2", 3, 1 } } },  -- rule mirror of BLINDER FLOOR
-  { no = 139, name = "STROBE BL ALL", new = true, layout = "grid", cells = { { "301.2", 0, 1 }, { "401.2", 1, 0 }, { "405.2", 1, 1 }, { "409.2", 1, 2 }, { "304.2", 2, 2 }, { "402.2", 3, 0 }, { "406.2", 3, 1 }, { "410.2", 3, 2 }, { "302.2", 4, 1 }, { "306.2", 5, 1 }, { "403.2", 6, 0 }, { "407.2", 6, 1 }, { "411.2", 6, 2 }, { "305.2", 7, 2 }, { "404.2", 8, 0 }, { "408.2", 8, 1 }, { "412.2", 8, 2 }, { "303.2", 9, 1 } } },  -- rule mirror of STROBE ALL
+  { no = 67, name = "STROBE ALL", layout = "grid", cells = { { "301.1", 0, 1 }, { "401", 1, 0 }, { "401.1", 1, 0 }, { "401.2", 1, 0 }, { "405", 1, 1 }, { "405.1", 1, 1 }, { "405.2", 1, 1 }, { "409", 1, 2 }, { "409.1", 1, 2 }, { "409.2", 1, 2 }, { "304.1", 2, 2 }, { "402", 3, 0 }, { "402.1", 3, 0 }, { "402.2", 3, 0 }, { "406", 3, 1 }, { "406.1", 3, 1 }, { "406.2", 3, 1 }, { "410", 3, 2 }, { "410.1", 3, 2 }, { "410.2", 3, 2 }, { "302.1", 4, 1 }, { "306.1", 5, 1 }, { "403", 6, 0 }, { "403.1", 6, 0 }, { "403.2", 6, 0 }, { "407", 6, 1 }, { "407.1", 6, 1 }, { "407.2", 6, 1 }, { "411", 6, 2 }, { "411.1", 6, 2 }, { "411.2", 6, 2 }, { "305.1", 7, 2 }, { "404", 8, 0 }, { "404.1", 8, 0 }, { "404.2", 8, 0 }, { "408", 8, 1 }, { "408.1", 8, 1 }, { "408.2", 8, 1 }, { "412", 8, 2 }, { "412.1", 8, 2 }, { "412.2", 8, 2 }, { "303.1", 9, 1 } } },  -- rule new: STROBE ALL
+  { no = 81, name = "STROBE BL LIN", layout = "lin", cells = { { "301.2", 0, 0 }, { "304.2", 1, 0 }, { "302.2", 2, 0 }, { "306.2", 3, 0 }, { "305.2", 4, 0 }, { "303.2", 5, 0 } } },  -- rule mirror of STROBE LIN
+  { no = 82, name = "STROBE BL GRID", layout = "grid", cells = { { "301.2", 0, 0 }, { "304.2", 1, 1 }, { "302.2", 2, 0 }, { "306.2", 3, 0 }, { "305.2", 4, 1 }, { "303.2", 5, 0 } } },  -- rule mirror of STROBE GRID
+  { no = 99, name = "STROBE BL XY", layout = "grid", cells = { { "301.2", 0, 0 }, { "304.2", 1, 1 }, { "302.2", 2, 0 }, { "306.2", 3, 0 }, { "305.2", 4, 1 }, { "303.2", 5, 0 } } },  -- rule mirror of STROBE XY
+  { no = 100, name = "STROBE BL SYM", layout = "grid", cells = { { "301.2", 0, 0 }, { "304.2", 1, 1 }, { "302.2", 2, 0 }, { "306.2", 3, 0 }, { "305.2", 4, 1 }, { "303.2", 5, 0 } } },  -- rule mirror of STROBE SYM
+  { no = 117, name = "STROBE BL LEFT", layout = "lin", cells = { { "304.2", 0, 0 }, { "305.2", 1, 0 } } },  -- rule mirror of STROBE LEFT
+  { no = 118, name = "STROBE BL RIGHT", layout = "lin", cells = { { "301.2", 0, 0 }, { "302.2", 1, 0 }, { "306.2", 2, 0 }, { "303.2", 3, 0 } } },  -- rule mirror of STROBE RIGHT
+  { no = 136, name = "STROBE BL FLOOR", layout = "lin", cells = { { "301.2", 0, 0 }, { "304.2", 1, 0 }, { "302.2", 2, 0 }, { "306.2", 3, 0 }, { "305.2", 4, 0 }, { "303.2", 5, 0 } } },  -- rule mirror of STROBE FLOOR
+  { no = 83, name = "BOLD BL LIN", layout = "lin", cells = { { "401.2", 0, 0 }, { "405.2", 1, 0 }, { "409.2", 2, 0 }, { "402.2", 3, 0 }, { "406.2", 4, 0 }, { "410.2", 5, 0 }, { "403.2", 6, 0 }, { "407.2", 7, 0 }, { "411.2", 8, 0 }, { "404.2", 9, 0 }, { "408.2", 10, 0 }, { "412.2", 11, 0 } } },  -- rule mirror of BLINDER LIN
+  { no = 102, name = "BOLD BL SYM", layout = "sym", cells = { { "407.2", 0, 0 }, { "403.2", 1, 0 }, { "404.2", 2, 0 }, { "408.2", 3, 0 }, { "412.2", 4, 0 }, { "411.2", 5, 0 }, { "410.2", 6, 0 }, { "409.2", 7, 0 }, { "405.2", 8, 0 }, { "401.2", 9, 0 }, { "402.2", 10, 0 }, { "406.2", 11, 0 } } },  -- rule mirror of BLINDER SYM
+  { no = 84, name = "BOLD BL GRID", layout = "grid", cells = { { "401.2", 0, 0 }, { "405.2", 0, 1 }, { "409.2", 0, 2 }, { "402.2", 1, 0 }, { "406.2", 1, 1 }, { "410.2", 1, 2 }, { "403.2", 2, 0 }, { "407.2", 2, 1 }, { "411.2", 2, 2 }, { "404.2", 3, 0 }, { "408.2", 3, 1 }, { "412.2", 3, 2 } } },  -- rule mirror of BLINDER GRID
+  { no = 101, name = "BOLD BL XY", layout = "grid", cells = { { "401.2", 0, 0 }, { "405.2", 0, 1 }, { "409.2", 0, 2 }, { "402.2", 1, 0 }, { "406.2", 1, 1 }, { "410.2", 1, 2 }, { "403.2", 2, 0 }, { "407.2", 2, 1 }, { "411.2", 2, 2 }, { "404.2", 3, 0 }, { "408.2", 3, 1 }, { "412.2", 3, 2 } } },  -- rule mirror of BLINDER XY
+  { no = 119, name = "BOLD BL LEFT", layout = "grid", cells = { { "401.2", 0, 0 }, { "405.2", 0, 1 }, { "409.2", 0, 2 }, { "402.2", 1, 0 }, { "406.2", 1, 1 }, { "410.2", 1, 2 } } },  -- rule mirror of BLINDER LEFT
+  { no = 120, name = "BOLD BL RIGHT", layout = "grid", cells = { { "403.2", 0, 0 }, { "407.2", 0, 1 }, { "411.2", 0, 2 }, { "404.2", 1, 0 }, { "408.2", 1, 1 }, { "412.2", 1, 2 } } },  -- rule mirror of BLINDER RIGHT
+  { no = 137, name = "BOLD BL LX", layout = "lin", cells = { { "401.2", 0, 0 }, { "402.2", 1, 0 }, { "403.2", 2, 0 }, { "404.2", 3, 0 } } },  -- rule mirror of BLINDER LX
+  { no = 138, name = "BOLD BL FLOOR", layout = "grid", cells = { { "405.2", 0, 0 }, { "409.2", 0, 1 }, { "406.2", 1, 0 }, { "410.2", 1, 1 }, { "407.2", 2, 0 }, { "411.2", 2, 1 }, { "408.2", 3, 0 }, { "412.2", 3, 1 } } },  -- rule mirror of BLINDER FLOOR
+  { no = 139, name = "STROBE BL ALL", layout = "grid", cells = { { "301.2", 0, 1 }, { "401.2", 1, 0 }, { "405.2", 1, 1 }, { "409.2", 1, 2 }, { "304.2", 2, 2 }, { "402.2", 3, 0 }, { "406.2", 3, 1 }, { "410.2", 3, 2 }, { "302.2", 4, 1 }, { "306.2", 5, 1 }, { "403.2", 6, 0 }, { "407.2", 6, 1 }, { "411.2", 6, 2 }, { "305.2", 7, 2 }, { "404.2", 8, 0 }, { "408.2", 8, 1 }, { "412.2", 8, 2 }, { "303.2", 9, 1 } } },  -- rule mirror of STROBE ALL
 }
 -- END GENERATED: groups
 

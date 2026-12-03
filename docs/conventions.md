@@ -29,7 +29,7 @@ These are the rules the show is built on. Plugins and rules files must respect t
 Decided with Martin, 2026-12-03. `tools/rig.py` builds every group from these rules and checks them; the `groups` tool stores them. Groups are rebuilt from the rules at each venue, never ordered by hand.
 
 - **Direction:** everything is seen from FOH. Column 1 of the stage map is on the left from FOH, and X runs left → right.
-  - 3D (`space3d`): X left → right, Y negative downstage (LX 0, riser −1, floor −3), Z up.
+  - 3D (`space3d`): X left → right, Y negative downstage (Stavanger: LX 0, riser −1, floor −1), Z up.
   - Selection grid: X 0 is the leftmost column of the group. Y follows the row list in the rules, top to bottom: Y 0 = the top row (LX), then riser, then floor.
 - **Order comes from positions, not FIDs.** The rules give each unit a row and a stage-map column. FID numbering (riser first, then floor) doesn't decide any order.
 - **One grid per fixture type.** A role's grid counts only its own columns (washes X 0–7, VDOs 4 columns × 3 rows). Only mixed groups (STROBE ALL, COLOR 1 / row1) share columns across types, by their combined stage positions.

@@ -28,7 +28,7 @@ space3d:
   stage: {width_m: 10.0, depth_m: 6.0, height_m: 0.8, back_y_m: 0.0}
   riser: {height_m: 1.0, depth_m: 2.0}
   truss_z_m: 5.8
-  rows: {LX: 0.0, RISER: -1.0, FLOOR: -3.0}          # Y (m) per stage-map row
+  rows: {LX: 0.0, RISER: -1.0, FLOOR: -1.0}          # Y (m) per stage-map row; floor at -1 too (Martin moved them in onPC, kept 2026-12-03)
   mounts:                           # Z (m) and [RotX, RotY, RotZ] per role and row
     WASH:    {LX: {z: 5.6, rot: [0, 0, 180]}}                    # hanging just under the truss (bottom 5.65)
     SPOT:    {RISER: {z: 1.85, rot: [180, 0, 180]}, FLOOR: {z: 0.85, rot: [180, 0, 180]}}   # standing

@@ -103,3 +103,4 @@
 - **Groups:** 44 rule groups match, STROBE ALL exists, and the 16 subfixture groups (STROBE BL / BOLD BL) match the rules cell for cell. `check_patch.py` now applies `row:` and checks `group_mirrors`.
 - **Recipe lines:** 1072, as in the baseline inventory (the 1060 in CLAUDE.md came from WOT_RecipeReport, which counts differently).
 - **3D:** the 10 floor units (203–206, 304, 305, 409–412) sit at Y −1 instead of the rules' −3, and 206 is rotated 0 / 86 / −9. They were at target after the 01:16 apply, so they were moved in onPC since. Waiting for Martin.
+- **Floor depth kept at −1** (Martin, 11:57): `space3d.rows.FLOOR` −3 → −1. Positions dry run 115810 (v0.6.5): 31 of 32 fixtures and all objects at target; only dummy 206's rotation differs (0 / 85.97 / −9.33, target 180 / 0 / 180).

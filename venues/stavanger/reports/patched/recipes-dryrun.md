@@ -1,5 +1,5 @@
-# Rules engine dry run: `WOT_inventory_20261203_153412.json.gz`
-Rules: `venues/stavanger/rules.yaml`. Offline (no onPC). 764 recipe lines in Default-pool sequences; skipped: 12 in STUNT-BUTTONS.
+# Rules engine dry run: `WOT_inventory_20261203_160604.json.gz`
+Rules: `venues/stavanger/rules.yaml`. Offline (no onPC). 779 recipe lines in Default-pool sequences; skipped: 12 in STUNT-BUTTONS.
 
 Unit counts (design → now): WASH 6 → 8, SPOT 6 → 6, STROBE 4 → 6, BLINDER 4 → 12, PLATE 40 → 12. Dummies count as units.
 
@@ -208,12 +208,12 @@ Unit counts (design → now): WASH 6 → 8, SPOT 6 → 6, STROBE 4 → 6, BLINDE
 | 8 | X 7 |
 
 ## New bumps: 4
-- BLIND G3 (Sequence 5121): copy of BLIND G4#2 (Sequence 5119), cues 1, 2, 3 kept, 4 deleted; cue 1: YGroup 3, Y 1, XGroup None, X None; cue 2: YGroup 3, Y 2, XGroup None, X None; cue 3: YGroup 3, Y 3, XGroup None, X None
-- COL STR G3 (Sequence 5087): copy of COL STR G4 (Sequence 5085), cues 1, 2, 3 kept, 4 deleted; cue 1: YGroup 3, Y 1, XGroup None, X None; cue 2: YGroup 3, Y 2, XGroup None, X None; cue 3: YGroup 3, Y 3, XGroup None, X None
-- BLIND L/R (Sequence 5122): copy of BLIND G4#2 (Sequence 5119), cues 1, 2 kept, 3, 4 deleted; cue 1: group BLINDER LEFT, X None, XGroup None; cue 2: group BLINDER RIGHT, X None, XGroup None
-- COL STR L/R (Sequence 5088): copy of COL STR G4 (Sequence 5085), cues 1, 2 kept, 3, 4 deleted; cue 1: group PLATE LEFT, X None, XGroup None; cue 2: group PLATE RIGHT, X None, XGroup None
+- BLIND G3 (Sequence 5121, exists): copy of BLIND G4#2 (Sequence 5119), cues 1, 2, 3 kept, 4 deleted; cue 1: YGroup 3, Y 1, XGroup None, X None; cue 2: YGroup 3, Y 2, XGroup None, X None; cue 3: YGroup 3, Y 3, XGroup None, X None
+- COL STR G3 (Sequence 5087, exists): copy of COL STR G4 (Sequence 5085), cues 1, 2, 3 kept, 4 deleted; cue 1: YGroup 3, Y 1, XGroup None, X None; cue 2: YGroup 3, Y 2, XGroup None, X None; cue 3: YGroup 3, Y 3, XGroup None, X None
+- BLIND L/R (Sequence 5122, exists): copy of BLIND G4#2 (Sequence 5119), cues 1, 2 kept, 3, 4 deleted; cue 1: group BLINDER LEFT, X None, XGroup None; cue 2: group BLINDER RIGHT, X None, XGroup None
+- COL STR L/R (Sequence 5088, exists): copy of COL STR G4 (Sequence 5085), cues 1, 2 kept, 3, 4 deleted; cue 1: group PLATE LEFT, X None, XGroup None; cue 2: group PLATE RIGHT, X None, XGroup None
 
-## colour-by-role BLINDER: add `BLINDER .*` + Preset 4."WARMWHITE" to 0 of 43 cue parts
+## colour-by-role BLINDER: add `BLINDER .*` + Preset 4."WARMWHITE" to 0 of 48 cue parts
 - Parts that already have a line with that preset on these groups are left alone. Which group the new line uses is still open (the part's own BLINDER group, or BLINDER LIN).
 - 
 - Skipped 9 parts whose BLINDER lines only go to 0 (off cues): NORSK CABARET DEL1 [01] cue 13, NORSK CABARET DEL1 [01] cue 14.1, NORSK CABARET DEL2 [01] cue 25, SYNTH WAVE [07] cue 15.1, SYNTH WAVE [07] cue 27, SYNTH WAVE [07] cue 29, SYNTH WAVE [07] cue 31, GUILTY FINALE [08] cue 6, TRUMPET FULL BUMP cue 2

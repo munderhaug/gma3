@@ -105,3 +105,11 @@
 - **3D:** the 10 floor units (203–206, 304, 305, 409–412) sit at Y −1 instead of the rules' −3, and 206 is rotated 0 / 86 / −9. They were at target after the 01:16 apply, so they were moved in onPC since. Waiting for Martin.
 - **Floor depth kept at −1** (Martin, 11:57): `space3d.rows.FLOOR` −3 → −1. Positions dry run 115810 (v0.6.5): 31 of 32 fixtures and all objects at target; only dummy 206's rotation differs (0 / 85.97 / −9.33, target 180 / 0 / 180).
 - **206 rotation reset** (12:02, `WOT_tools_positions_20261203_120214.json`): 3 commands, 0 failed; 206 reads back 180 / 0 / 180, nothing else changed. All 32 fixtures and 6 objects at target (RISER box not created yet).
+
+## Final state, 2026-12-03 16:06
+- **File:** `WOT_inventory_20261203_160604.json.gz`: 583 sequences (218 Default, 357 STUNT-BUTTONS, 7 OFF PROTECT, 1 IMPORT), 83 groups, 1164 recipe lines. Two runs at 15:58 were discarded: they ran at the same time and each holds everything twice.
+- **Patch check** (`patch-check.md`, rewritten): 0 patch problems, 0 fixtures off their 3D target.
+- **Rules** (`recipes-dryrun.md`, `recipes-plan.json`): 0 planned line changes; the 4 new bumps (BLIND G3 5121, COL STR G3 5087, BLIND L/R 5122, COL STR L/R 5088) exist; WASH STUNT PT GROUPS has cues 0–7 (cue 8 removed).
+- **Preset coverage** (`tools/preset_coverage.py`): 43 flagged lines (51 in the base show). All but two are recipe-based phaser presets with no stored data per type, flagged for every type in the base show too. Real gaps, left for Martin: Beam 'SHUTTER FAST' (VDO) and Color 'SEA GREEN' (Mini-B).
+- **Left by hand:** `../../adaptation-checklist.md`, section 6.
+

@@ -2456,7 +2456,7 @@ end
 -- Forms verified by `bumps probe` (2026-12-03): Set Sequence <n> Cue <c> Part <p>.<line> Property,
 -- Copy Sequence <n> Cue <c> At Sequence <n> Cue <new> /NoConfirmation.
 ------------------------------------------------------------------------------
--- BEGIN GENERATED: bumps (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_153412.json.gz --write)
+-- BEGIN GENERATED: bumps (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_160604.json.gz --write)
 -- Per sequence: cue count now and planned, the cue new cues copy, and per cue the Group/X per line group.
 local BUMP_TARGETS = {
   { sequence = "BUMP1 KEYS SANG 3 [07]", no = 589, cuesNow = 4, cues = 4, copyFrom = 1, plan = {
@@ -2522,7 +2522,7 @@ local BUMP_TARGETS = {
 }
 -- END GENERATED: bumps
 
--- BEGIN GENERATED: recipes (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_153412.json.gz --write)
+-- BEGIN GENERATED: recipes (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_160604.json.gz --write)
 -- Per recipe line: sequence, cue, part (Index), line (Index), line name, and per property the
 -- value the inventory read (from) and the target (to). The plugin changes a line only while it holds from.
 local RECIPE_TARGETS = {
@@ -3360,7 +3360,7 @@ end
 -- `colourlines probe`: after Confirm, under one undo, append one line to the first part, try the
 -- Selection/Preset command forms with the existing AMBER preset, read back, delete the line again.
 ------------------------------------------------------------------------------
--- BEGIN GENERATED: colourlines (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_153412.json.gz --write)
+-- BEGIN GENERATED: colourlines (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_160604.json.gz --write)
 -- Per cue part: the role group that gets a colour line (appended last) and the colour preset.
 local COLOUR_LINES = {
 }
@@ -3566,7 +3566,7 @@ end
 -- bump sequence at a free pool number, renamed, the cues past the new count deleted, then each
 -- step line set to its target (one row per cue). One undo; a dry run only reports.
 ------------------------------------------------------------------------------
--- BEGIN GENERATED: newbumps (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_153412.json.gz --write)
+-- BEGIN GENERATED: newbumps (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_160604.json.gz --write)
 -- New bumps: copy of `from` (fromNo) at Sequence no, renamed, cues in `delete` deleted, then per step
 -- line (cue, part Index, line Index, name as copied) the MAtricks targets.
 local NEW_BUMPS = {

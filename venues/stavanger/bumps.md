@@ -65,3 +65,6 @@ Dry runs 13:12 (v0.9.2): `bumps` (report 131206) 6 sequences, 23 copies and sets
   - SWEET DREAMS BLACKOUT CLAP [07]: washes (101+105), (103+107), (102+106), (104+108); strobes 301, 305, 304, 303 (no dark hit; 302 centre and dummy 306 not used, as in strobe-steps)
   - WASH 2 BUMP: 101–104 / 105–108. Verified: Block 4 + Group 2 gives halves.
 - Each of the two applies is one undo (`WOT bumps stavanger`, `WOT recipes stavanger`).
+
+## Later on 2026-12-03: blinder/plate bumps and new bumps
+Blinder/plate step bumps follow Martin's rule (4 cues = one column per cue, 3 cues = one row per cue, no dark cue), and four new bumps were made from the rules (`new_bumps`): BLIND G3 (5121), COL STR G3 (5087), BLIND L/R (5122), COL STR L/R (5088). Details and read-backs: `show-check.md`.

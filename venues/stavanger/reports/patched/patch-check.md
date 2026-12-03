@@ -1,5 +1,5 @@
-# Patch check: `WOT_inventory_20261203_115613.json.gz`
-Rules: `venues/stavanger/rules.yaml`. Inventory v0.2.1, counts {'groups': 83, 'lines': 1072, 'matricks': 18, 'presetPools': 84, 'sequences': 579, 'subfixtures': 157, 'uiChannels': 1141}.
+# Patch check: `WOT_inventory_20261203_160604.json.gz`
+Rules: `venues/stavanger/rules.yaml`. Inventory v0.2.1, counts {'groups': 83, 'lines': 1164, 'matricks': 18, 'presetPools': 84, 'sequences': 583, 'subfixtures': 157, 'uiChannels': 1141}.
 
 ## Patch per role
 | FID | Type | Mode | DMX | Expected | Status |
@@ -45,22 +45,10 @@ Rules: `venues/stavanger/rules.yaml`. Inventory v0.2.1, counts {'groups': 83, 'l
 - Subfixture groups (group_mirrors): 16 of 16 as the rules.
 
 ## 3D positions (targets from space3d in the rules)
-| FID | Now: X, Y, Z (m) / rot (°) | Target |
-| --- | --- | --- |
-| 203 | -4.706, -1, 0.85 / 180, -0, 180 | -4.706, -3, 0.85 / 180, 0, 180 |
-| 204 | 0, -1, 0.85 / 180, -0, 180 | 0, -3, 0.85 / 180, 0, 180 |
-| 205 | 4.706, -1, 0.85 / 180, -0, 180 | 4.706, -3, 0.85 / 180, 0, 180 |
-| 206 | 0.588, -1, 0.85 / 0, 85.97, -9.33 | 0.588, -3, 0.85 / 180, 0, 180 |
-| 304 | -2.353, -1, 0.9 / 90, 0, 180 | -2.353, -3, 0.9 / 90, 0, 180 |
-| 305 | 2.353, -1, 0.9 / 90, 0, 180 | 2.353, -3, 0.9 / 90, 0, 180 |
-| 409 | -3.529, -1, 1.5 / -90, 0, 0 | -3.529, -3, 1.5 / -90, 0, 0 |
-| 410 | -1.176, -1, 1.5 / -90, 0, 0 | -1.176, -3, 1.5 / -90, 0, 0 |
-| 411 | 1.176, -1, 1.5 / -90, 0, 0 | 1.176, -3, 1.5 / -90, 0, 0 |
-| 412 | 3.529, -1, 1.5 / -90, 0, 0 | 3.529, -3, 1.5 / -90, 0, 0 |
-- 22 of 32 fixtures at the target (WOT_Tools positions sets them).
+- 32 of 32 fixtures at the target.
 
 ## Presets with data per FID (baseline → now)
 - **WASH:** 101 67→65, 102 24→24, 103 24→24, 104 24→24, 105 24→24, 106 24→24, 107 0→24, 108 0→24
 - **SPOT:** 201 24→24, 202 24→24, 203 28→83, 204 25→25, 205 25→25, 206 24→24
 - **STROBE:** 301 1→1, 302 0→0, 303 17→0, 304 0→17, 305 0→0, 306 0→0
-- **BLINDER:** 401 0→0, 402 0→0, 403 0→0, 404 13→13, 405 0→0, 406 0→0, 407 0→0, 408 0→0, 409 0→0, 410 0→0, 411 0→0, 412 0→0
+- **BLINDER:** 401 0→20, 402 0→0, 403 0→0, 404 13→13, 405 0→0, 406 0→0, 407 0→0, 408 0→0, 409 0→0, 410 0→0, 411 0→0, 412 0→0

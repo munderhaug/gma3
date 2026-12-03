@@ -37,7 +37,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.7.0"
+local VERSION = "0.7.1"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -2422,13 +2422,30 @@ local BUMP_TARGETS = {
 }
 -- END GENERATED: bumps
 
+-- A hold cue has no recipe lines, no own data and no command. On Go it replays the
+-- tracked look of the cue before it. The bumps tool keeps such cues untouched and
+-- leaves them out of the cue count (INTRO BUMP LETS GET [08] cue 2.1, Martin 2026-12-03).
+local function isHoldCue(c)
+  local cmd = get(c, "CMD") or get(c, "COMMAND")
+  if cmd and cmd ~= "" and cmd ~= "None" then return false end
+  for _, pt in ipairs(children(c)) do
+    if #children(pt) > 0 then return false end
+    if (get(pt, "OWNDATAPRESENT") or ""):lower() == "yes" then return false end
+  end
+  return true
+end
+
+-- Cues numbered 1 and up, keyed by number; hold cues go to the second table instead.
 local function seqCues(seq)
-  local cues = {}
+  local cues, holds = {}, {}
   for _, c in ipairs(children(seq)) do
     local n = number(get(c, "No"))
-    if class(c) == "Cue" and n and n >= 1 then cues[n] = c end
+    if class(c) == "Cue" and n and n >= 1 then
+      if isHoldCue(c) then holds[#holds + 1] = n else cues[n] = c end
+    end
   end
-  return cues
+  table.sort(holds)
+  return cues, holds
 end
 
 -- Lines of a cue with their command address and current Group/X, keyed by group name.
@@ -2482,9 +2499,15 @@ local function toolBumps(apply)
     if not seq or no ~= t.no then
       warn("%s: sequence %s, expected %d; skipped", t.sequence, tostring(no), t.no)
     else
-      local cues, count, maxNo = seqCues(seq), 0, 0
+      local cues, holds = seqCues(seq)
+      local count, maxNo = 0, 0
       for n in pairs(cues) do count = count + 1; if n > maxNo then maxNo = n end end
       rec.cuesNow = count
+      if #holds > 0 then
+        rec.holdCues = holds
+        note("%s: hold cue(s) %s (no lines, no data) kept as they are, not counted", t.sequence,
+          table.concat(holds, ", "))
+      end
       if count ~= t.cuesNow and count ~= t.cues then
         warn("%s: %d cues, the plan expects %d (or %d when done); skipped", t.sequence, count, t.cuesNow, t.cues)
       elseif maxNo ~= count then
@@ -2517,7 +2540,8 @@ local function toolBumps(apply)
 
   local lines = {}
   for _, w in ipairs(work) do
-    lines[#lines + 1] = string.format("%s: %d -> %d cues", w.t.sequence, w.rec.cuesNow, w.t.cues)
+    lines[#lines + 1] = string.format("%s: %d -> %d cues%s", w.t.sequence, w.rec.cuesNow, w.t.cues,
+      w.rec.holdCues and (" (hold cue " .. table.concat(w.rec.holdCues, ", ") .. " kept)") or "")
   end
   if not askConfirm("WOT_Tools: bumps", "Rotating bumps:\n" .. table.concat(lines, "\n") ..
       "\nNew cues copy cue 1; every line gets its Group and X. One undo: one Oops reverts it.") then return end
@@ -2557,9 +2581,14 @@ local function toolBumps(apply)
   report.readBack = {}
   for _, w in ipairs(work) do
     local rows, left = bumpRows(w.t, w.seq)
-    local cues, count = seqCues(w.seq), 0
+    local cues, holds = seqCues(w.seq)
+    local count = 0
     for _ in pairs(cues) do count = count + 1 end
-    local rb = { sequence = w.t.sequence, cues = count, left = left, failedCook = {} }
+    local rb = { sequence = w.t.sequence, cues = count, holdCues = holds, left = left, failedCook = {} }
+    if #holds ~= #(w.rec.holdCues or {}) then
+      mismatches = mismatches + 1
+      warn("read-back: %s hold cues %d before, %d after", w.t.sequence, #(w.rec.holdCues or {}), #holds)
+    end
     for n, c in pairs(cues) do
       for _, l in ipairs(cueLines(c, w.t.no, n)) do
         local f = get(l.h, "FAILEDCOOKEDPART")

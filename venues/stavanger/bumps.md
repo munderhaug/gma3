@@ -24,4 +24,14 @@ Not yet known: the command form to set a recipe line's X in a copied cue (discov
 
 ## Dry run, 12:27 (`WOT_Tools bumps` v0.7.0, `reports/patched/WOT_tools_bumps_20261203_122734.json`)
 - BUMP1 KEYS SANG 3 [07]: 6 XGroup sets + cue 4. WASH 4 BUMP: 3 sets + cue 4. BUMP2 SHE BANGS [08]: 4 sets + cues 4–12 (24 copies and sets in all; syntax check accepted).
-- **INTRO BUMP LETS GET [08] skipped:** it has an extra cue 2.1 named "Cue 1", with no values and no lines, triggered on Go. With tracking it repeats cue 2, so the rotation today is outer, centre, centre, middle. BUMP2 SHE BANGS [08] has no such cue; looks like a stray store. Waiting for Martin.
+- **INTRO BUMP LETS GET [08] skipped:** it has an extra cue 2.1 named "Cue 1", with no values and no lines, triggered on Go. With tracking it repeats cue 2, so the rotation today is outer, centre, centre, middle. BUMP2 SHE BANGS [08] has no such cue.
+
+## Cue 2.1 kept as a hold cue (Martin, 2026-12-03: "do not delete if it is not necessary")
+- It isn't a ready cue: no values, no recipe lines, no command, no MIB. Cue 2 and 2.1 differ only in name, number, `RELEASE` (cue 2 Yes, 2.1 unset; meaning not checked in the manual) and own data.
+- The 33 timecode hits in GUILTY FINALE [08] (239.2–252.0 s) are an irregular fill, not a bar grid, so 2.1 doesn't pad the cycle to a bar length. It only repeats cue 2's look once per cycle.
+- Deleting it isn't needed. `WOT_Tools` v0.7.1 treats a cue with no lines, no own data and no command as a hold cue: it leaves the cue untouched, reports it (`holdCues`), leaves it out of the cue count, and the read-back checks it is still there.
+- After the apply, the cycle is 1, 2, 2.1 (repeat of 2), 3 … 12: 13 hits with one repeat, as today.
+
+## Dry run, 12:32 (v0.7.1, `reports/patched/WOT_tools_bumps_20261203_123236.json`)
+- 4 sequences, 37 copies and sets, no warnings, syntax check OK.
+- BUMP1 KEYS SANG 3 [07] 3 → 4 (6 sets + cue 4); WASH 4 BUMP 3 → 4 (3 + cue 4); BUMP2 SHE BANGS [08] 3 → 12 (4 + cues 4–12); INTRO BUMP LETS GET [08] 3 → 12 (4 + cues 4–12, hold cue 2.1 kept).

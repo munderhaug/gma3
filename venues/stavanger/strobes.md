@@ -43,9 +43,16 @@ This decides the XY/GRID grids and the DANS PÅ BORDET remap. The old STROBE XY 
 - **CHORUS** (Group 3 + Wings 2, X=1 and X=3) only lights two different pairs if gaps count.
 - **KEYS 3 SYNTH WAVE GO** (Group 3, X = 1…3) would have a dark X=2 step if gaps count.
 
-**Test (1 minute, by hand, on a copy):** select `Group "STROBE XY"`, set MAtricks X Group 3, step through X and note which strobes light. Then:
-- **If gaps count:** the grids keep the true stage columns (1, 5, 9, 10, 13, 17) and the rules are reworked for those.
-- **If gaps don't count:** the dense grids stand and the rules above stand.
+**Test (2 minutes, by hand, programmer only).** STROBE XY has no gaps since the group build (2026-12-03 07:32), so build a selection with gaps on the command line:
+1. `ClearSelection`
+2. `Grid 0/0`, then `Fixture 301.1`
+3. `Grid 2/0`, then `Fixture 304.1`
+4. `Grid 3/0`, then `Fixture 302.1`
+5. `Grid 5/0`, then `Fixture 305.1`
+
+That puts strobes at X 0, 2, 3 and 5, with gaps at 1 and 4. Then set MAtricks X Group 3, step through X with Next, and note which strobes light:
+- **Gaps count:** step 1 lights 301 + 302, step 2 is dark, step 3 lights 304 + 305. The grids keep the true stage columns (1, 5, 9, 10, 13, 17), the rules are reworked for those, and `groups` runs again.
+- **Gaps don't count:** step 1 lights 301 + 305, step 2 lights 304, step 3 lights 302. The dense grids stand, and so do the rules above.
 
 ## Order of work
 1. ~~`WOT_Tools stored`~~ done 2026-12-03: three parts. Decide: copy a neighbour's values to 302 there, or convert those parts to recipe lines.

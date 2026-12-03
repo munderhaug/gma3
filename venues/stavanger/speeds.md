@@ -34,3 +34,9 @@ Spots are unchanged (6 = 5 + dummy 206), so their lines are the reference and st
 - The 46 lines applied at 12:42 read as same (the plan is idempotent). 0 differ, 0 missing.
 - Syntax checks, a no-op per property, read back unchanged: `Set Sequence <n> Cue <c> Part <p>.<line> Property "XGroup"|"Measure"|"SpeedX" "<number>"` all OK (Measure reads " 2.00", SpeedX "120.00 BPM").
 - Open: how many decimals onPC keeps for Measure 2.6667. The read-back accepts ±0.006 and records the value. If it is 2.67, the drift against the spots is about 0.06 beat over DIM1's longest run (27 s).
+
+## Applied 13:08 (v0.9.0, `reports/patched/WOT_tools_recipes_20261203_130818.json`)
+- Confirmed by Martin in onPC (dialog open 164 s). One undo: `WOT recipes stavanger`.
+- 25 property sets, 0 failed, 0 read-back mismatches, 0 failed cooks; the 46 earlier lines unchanged.
+- Measure reads back with 2 decimals: 2.6667 → " 2.67", 3.3333 → " 3.33", 10.6667 → "10.67". Whether onPC keeps more internally is not known. At worst 2.67 runs 0.1 % slow against the spots (about 0.06 beat over DIM1's longest run).
+- To do: Martin plays the changed songs and checks by eye: DIM1 LETS GET (washes with spots), the SWEET DREAMS chases, SANG 2, FREAD VERSE 1 KNIPS, KLAPP CHASE FREDAG.

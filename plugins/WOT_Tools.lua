@@ -37,7 +37,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.5.4"
+local VERSION = "0.6.0"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -1793,8 +1793,9 @@ local function selFixCommand(a)
   return string.format("SelFix %s Cue %s Part %s", seq, string.format("%g", n / 1000), part)
 end
 
-local function toolStored()
-  report.parts = {}
+-- Every cue part with values stored outside recipes, with the fixtures SelFix selects in it.
+local function scanStoredParts()
+  local parts = {}
   local okD, pools = pcall(function() return children(ShowData().DataPools) end)
   if not okD or #pools == 0 then pools = { DataPool() } end
   local failures = 0
@@ -1819,7 +1820,7 @@ local function toolStored()
               rec.result = run(rec.command)
               if isOk(rec.result) then rec.fids = readSelectionFids() else failures = failures + 1 end
             end
-            report.parts[#report.parts + 1] = rec
+            parts[#parts + 1] = rec
             breathe()
           end
         end
@@ -1827,6 +1828,11 @@ local function toolStored()
     end
   end
   run("ClearSelection")
+  return parts
+end
+
+local function toolStored()
+  report.parts = scanStoredParts()
   note("%d cue parts with stored values", #report.parts)
 end
 
@@ -1926,72 +1932,220 @@ local function progValues()
   return out, active
 end
 
-local function toolStrobes()
+local STROBE_TARGET = "302"
+local STROBE_DONORS = { "301", "303", "304", "305" }
+
+-- Value of one channel as text: the preset, or step 1's absolute rounded to 0.01.
+local function chanValue(c)
+  if not c then return nil end
+  if c.absPreset then return "preset " .. c.absPreset end
+  local s = c.steps and c.steps[1]
+  if not s or s.absolute == nil then return "?" end
+  return string.format("%g", math.floor(s.absolute * 100 + 0.5) / 100)
+end
+
+-- One part: select the strobes, At the part into the programmer, read it.
+local function readStrobePart(p)
+  local rec = { sequence = p.sequence, cue = p.cue, part = p.part, attempts = {} }
+  local no = sequenceNo(p.sequence)
+  rec.sequenceNo = no
+  if no ~= p.no then
+    warn("%s: sequence number %s, expected %d; skipped", p.sequence, tostring(no), p.no)
+    return rec
+  end
+  local forms = {
+    string.format("At Sequence %d Cue %d Part %d", no, p.cue, p.part),
+    string.format("At Sequence %d Cue %d", no, p.cue),
+  }
+  for _, form in ipairs(forms) do
+    run("ClearAll")
+    local att = { command = form, select = run(STROBE_SELECT) }
+    att.result = run(form)
+    pcall(coroutine.yield, 0.2)
+    if isOk(att.result) then att.values, att.activeChannels = progValues() end
+    rec.attempts[#rec.attempts + 1] = att
+    breathe()
+    if att.activeChannels and att.activeChannels > 0 then rec.values = att.values; break end
+  end
+  run("ClearAll")
+  return rec
+end
+
+-- subfixture -> { attr -> value text }
+local function strobeSignature(values)
+  local sig = {}
+  for id, v in pairs(values or {}) do
+    sig[id] = {}
+    if type(v.channels) == "table" then
+      for attr, c in pairs(v.channels) do sig[id][attr] = chanValue(c) end
+    end
+  end
+  return sig
+end
+
+-- What 302 lacks that all four donors share, per subfixture (.1, .2 and the parent).
+local function strobePlan(rec)
+  local sig, items = strobeSignature(rec.values), {}
+  for _, suffix in ipairs({ "", ".1", ".2" }) do
+    local attrs = {}
+    for _, d in ipairs(STROBE_DONORS) do
+      for attr in pairs(sig[d .. suffix] or {}) do attrs[attr] = true end
+    end
+    local names = {}
+    for attr in pairs(attrs) do names[#names + 1] = attr end
+    table.sort(names)
+    for _, attr in ipairs(names) do
+      local first, same = nil, true
+      for _, d in ipairs(STROBE_DONORS) do
+        local v = (sig[d .. suffix] or {})[attr]
+        if first == nil then first = v end
+        if v == nil or v ~= first then same = false end
+      end
+      local target = STROBE_TARGET .. suffix
+      local have = (sig[target] or {})[attr]
+      if not same then
+        warn("%s cue %d: donors differ on %s%s; skipped", rec.sequence, rec.cue, suffix, attr)
+      elseif have == first then
+        -- 302 already has it
+      elseif have ~= nil then
+        warn("%s cue %d: %s %s is %s, donors %s; left as is", rec.sequence, rec.cue, target, attr, have, first)
+      elseif first:match("^preset") or first == "?" then
+        warn("%s cue %d: %s %s = %s is not a plain value; skipped", rec.sequence, rec.cue, target, attr, first)
+      else
+        items[#items + 1] = { subfixture = target, attribute = attr, value = first }
+      end
+    end
+  end
+  return items
+end
+
+local function strobeCommands(rec, items)
+  local cmds, current = { "ClearAll" }, nil
+  for _, it in ipairs(items) do
+    if it.subfixture ~= current then
+      cmds[#cmds + 1] = "Fixture " .. it.subfixture
+      current = it.subfixture
+    end
+    cmds[#cmds + 1] = string.format('Attribute "%s" At %s', it.attribute, it.value)
+  end
+  cmds[#cmds + 1] = string.format("Store Sequence %d Cue %d Part %d /Merge", rec.sequenceNo, rec.cue, rec.part)
+  cmds[#cmds + 1] = "ClearAll"
+  return cmds
+end
+
+local function fidsKey(rec) return table.concat(rec.fids or {}, ",") end
+
+local function toolStrobes(apply)
   report.parts = {}
   -- Control: a known programmer value, to prove the read works (programmer only).
   run("ClearAll")
   local ctl = { select = run(STROBE_SELECT), command = "At 50" }
   ctl.result = run("At 50")
   pcall(coroutine.yield, 0.2)
-  ctl.values, ctl.activeChannels = progValues()
-  -- Diagnostic: what the API returns for the first selected fixture after At 50.
-  local diag = { children = {}, channels = {} }
-  local okF, idx = pcall(SelectionFirst)
-  diag.firstIndex = okF and idx or nil
-  local okS, sf = pcall(GetSubfixture, idx or -1)
-  if okS and sf then
-    diag.subfixture = subfixtureId(sf)
-    for _, c in ipairs(children(sf)) do
-      diag.children[#diag.children + 1] = class(c) .. " " .. tostring(str(c.name)) .. " " .. tostring(addr(c, false))
-    end
-    local okI, byIdx = pcall(GetUIChannels, idx)
-    diag.uiByIndex = okI and byIdx or tostring(byIdx)
-    local okH, byH = pcall(GetUIChannels, sf)
-    diag.uiByHandle = okH and byH or tostring(byH)
-    for _, ui in ipairs((okI and type(byIdx) == "table") and byIdx or {}) do
-      local okA, a = pcall(GetAttributeByUIChannel, ui)
-      local r1ok, r1 = pcall(GetProgPhaser, ui, false)
-      local r2ok, r2 = pcall(GetProgPhaser, ui, true)
-      local r3ok, r3 = pcall(GetProgPhaserValue, ui, 1)
-      diag.channels[#diag.channels + 1] = {
-        ui = ui, attr = (okA and a) and str(a.name) or tostring(a),
-        progPhaser = r1ok and (type(r1) == "table" and rawKeys(r1) or (type(r1) .. ":" .. tostring(r1))) or ("error: " .. tostring(r1)),
-        progPhaserOnly = r2ok and (type(r2) == "table" and rawKeys(r2) or (type(r2) .. ":" .. tostring(r2))) or ("error: " .. tostring(r2)),
-        progPhaserValue1 = r3ok and (type(r3) == "table" and rawKeys(r3) or (type(r3) .. ":" .. tostring(r3))) or ("error: " .. tostring(r3)),
-      }
-    end
-  end
-  ctl.diag = diag
+  local _, active = progValues()
+  ctl.activeChannels = active
   report.control = ctl
+  run("ClearAll")
+  if active == 0 then warn("control: At 50 read back nothing; stopped"); return end
+
+  local todo = 0
   for _, p in ipairs(STROBE_PARTS) do
-    local rec = { sequence = p.sequence, cue = p.cue, part = p.part, attempts = {} }
-    local no = sequenceNo(p.sequence)
-    rec.sequenceNo = no
-    if no ~= p.no then
-      warn("%s: sequence number %s, expected %d; skipped", p.sequence, tostring(no), p.no)
+    local rec = readStrobePart(p)
+    if rec.values then
+      rec.plan = strobePlan(rec)
+      if #rec.plan > 0 then rec.commands = strobeCommands(rec, rec.plan); todo = todo + 1 end
     else
-      local forms = {
-        string.format("At Sequence %d Cue %d Part %d", no, p.cue, p.part),
-        string.format("At Sequence %d Cue %d", no, p.cue),
-      }
-      for _, form in ipairs(forms) do
-        run("ClearAll")
-        local selRes = run(STROBE_SELECT)
-        local res = run(form)
-        pcall(coroutine.yield, 0.2)
-        local att = { command = form, select = selRes, result = res }
-        if isOk(res) then
-          att.values, att.activeChannels = progValues()
-        end
-        rec.attempts[#rec.attempts + 1] = att
-        breathe()
-        if att.activeChannels and att.activeChannels > 0 then break end
-      end
+      warn("%s cue %d: no values read", p.sequence, p.cue)
     end
     report.parts[#report.parts + 1] = rec
   end
-  run("ClearAll")
-  note("programmer cleared (ClearAll)")
+  report.toStore = todo
+  note("%d of %d parts to store", todo, #STROBE_PARTS)
+  if not apply or todo == 0 then return end
+
+  local lines = {}
+  for _, rec in ipairs(report.parts) do
+    if rec.commands then
+      local what = {}
+      for _, it in ipairs(rec.plan) do what[#what + 1] = it.subfixture .. " " .. it.attribute .. " " .. it.value end
+      lines[#lines + 1] = string.format("%s cue %d: %s", rec.sequence, rec.cue, table.concat(what, ", "))
+    end
+  end
+  local storedBefore = scanStoredParts()
+  if SELECTION_UNDO then pcall(CloseUndo, SELECTION_UNDO); SELECTION_UNDO = nil end
+  if not askConfirm("WOT_Tools: strobes",
+    "Give 302 the values the other four strobes have:\n" .. table.concat(lines, "\n") ..
+    "\nStore /Merge, one undo: one Oops reverts it.") then return end
+
+  OPEN_UNDO = CreateUndo("WOT strobes 302 " .. tostring(VENUE))
+  local undo = OPEN_UNDO
+  local failed = 0
+  report.applied = { commands = 0, failed = 0, log = {} }
+  for _, rec in ipairs(report.parts) do
+    for _, cmd in ipairs(rec.commands or {}) do
+      if failed > 0 then break end
+      local res = run(cmd, undo)
+      report.applied.commands = report.applied.commands + 1
+      report.applied.log[#report.applied.log + 1] = cmd .. " -> " .. res
+      if not isOk(res) then
+        failed = failed + 1
+        warn("refused: %s -> %s; stopped", cmd, res)
+        run("ClearAll", undo)
+      end
+    end
+  end
+  report.applied.failed = failed
+
+  -- Read back under the same undo: the plan must be empty, the other strobes unchanged,
+  -- and among the stored-value parts only the stored ones may change, by 302 alone.
+  SELECTION_UNDO = undo
+  report.readBack = {}
+  local mismatches = 0
+  for i, p in ipairs(STROBE_PARTS) do
+    local before, after = report.parts[i], readStrobePart(p)
+    local rb = { sequence = p.sequence, cue = p.cue, values = after.values }
+    rb.plan = after.values and strobePlan(after) or nil
+    if not after.values then warn("read-back: %s cue %d read nothing", p.sequence, p.cue); mismatches = mismatches + 1
+    elseif #rb.plan > 0 then mismatches = mismatches + 1; warn("read-back: %s cue %d still lacks %d values", p.sequence, p.cue, #rb.plan) end
+    local sb, sa = strobeSignature(before.values), strobeSignature(after.values)
+    for id, m in pairs(sb) do
+      if id:sub(1, #STROBE_TARGET) ~= STROBE_TARGET then
+        for attr, v in pairs(m) do
+          if (sa[id] or {})[attr] ~= v then
+            mismatches = mismatches + 1
+            warn("read-back: %s cue %d %s %s was %s, now %s", p.sequence, p.cue, id, attr, v, tostring((sa[id] or {})[attr]))
+          end
+        end
+      end
+    end
+    report.readBack[#report.readBack + 1] = rb
+  end
+  local storedAfter = scanStoredParts()
+  local beforeBy, changed = {}, {}
+  for _, r in ipairs(storedBefore) do beforeBy[r.addr or "?"] = r end
+  local expected = {}
+  for _, rec in ipairs(report.parts) do
+    if rec.commands then expected[string.format("Sequence %d.%d.%d", rec.sequenceNo, rec.cue * 1000, rec.part)] = true end
+  end
+  for _, r in ipairs(storedAfter) do
+    local b = beforeBy[r.addr or "?"]
+    local was, now = b and fidsKey(b) or "(not a stored part)", fidsKey(r)
+    if was ~= now then
+      changed[#changed + 1] = { addr = r.addr, sequence = r.sequence, before = was, after = now, expected = expected[r.addr] or false }
+      if not expected[r.addr] then mismatches = mismatches + 1; warn("unexpected change: %s (%s)", tostring(r.addr), tostring(r.sequence)) end
+    end
+    beforeBy[r.addr or "?"] = nil
+  end
+  for a in pairs(beforeBy) do
+    mismatches = mismatches + 1
+    warn("stored part gone: %s", a)
+  end
+  report.storedParts = { before = #storedBefore, after = #storedAfter, changed = changed }
+  report.applied.mismatches = mismatches
+  SELECTION_UNDO = nil
+  pcall(CloseUndo, undo)
+  OPEN_UNDO = nil
+  note("applied: %d commands, %d failed, %d read-back mismatches", report.applied.commands, failed, mismatches)
 end
 
 ------------------------------------------------------------------------------
@@ -2034,7 +2188,7 @@ local function main(display, argument)
       elseif tool == "stored" then selectionOnly("stored", toolStored)
       elseif tool == "groups" then toolGroups(apply)
       elseif tool == "gridprobe" then selectionOnly("gridprobe", toolGridProbe)
-      elseif tool == "strobes" then selectionOnly("strobes", toolStrobes)
+      elseif tool == "strobes" then selectionOnly("strobes", function() toolStrobes(apply) end)
       end
     end)
     if not okRun then
@@ -2048,7 +2202,7 @@ local function main(display, argument)
     end
   else
     tool = "help"
-    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes" }
+    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply" }
     -- Discovery: where does onPC keep the loaded show's name? (no API for it in HelpLua)
     local okS, status = pcall(GetShowFileStatus)
     report.showProbe = { showFileStatus = okS and tostring(status) or nil,

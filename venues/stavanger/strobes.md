@@ -76,6 +76,8 @@ That puts strobes at X 0, 2, 3 and 5, with gaps at 1 and 4. Then set MAtricks X 
    - **inngang cue 1:** the four donors' Beam Plate (.2) are the same, white: ColorRGB R/G/B 100, ColorMacro1 0. 302.2 has nothing. Beam Strb (.1) has nothing on any of them.
    - **Cue 0 of NORSK CABARET DEL1 [01] and GUILTY FINALE [08]:** Beam Strb Dimmer 0 on all five, 302 included, and nothing on Beam Plate. So At shows nothing missing for 302 there, although `stored` (SelFix) doesn't list 302 in those parts. Not explained yet.
    - The donors are identical in all three parts, so it doesn't matter which one 302 copies.
+   - **How:** no Clone (the manual scopes it to whole sequences only). `WOT_Tools strobes apply` (v0.6.0) sets what 302 lacks and all four donors share in the programmer, then `Store Sequence <n> Cue <c> Part <p> /Merge`, under one undo, and reads back (the 3 parts, plus a SelFix scan of every stored-value part before and after).
+   - **Dry run** (`reports/patched/WOT_tools_strobes_20261203_111805.json`): inngang cue 1 only: 302.2 ColorMacro1 0, ColorRGB R/G/B 100. The cue 0 parts need nothing.
 2. ~~Gap check, by hand~~ done 2026-12-03: gaps count (above). XY stays dense (decided).
 3. ~~Group builder~~ done 2026-12-03 07:32 (`groups apply`, `reports/patched/WOT_tools_groups_20261203_073210.json`): every strobe group holds 301, 304, 302, 306, 305, 303 (the [Beam Strb] parts) in its target cells, and STROBE ALL is group 67. The grids are dense until the gap check (step 2) says otherwise.
 4. Rules engine: dry run (a diff per line), then apply `strobe-steps` and `strobe-thirds`, and the two `check` rules once they're settled.

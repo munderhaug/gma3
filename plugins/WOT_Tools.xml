@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GMA3 DataVersion="2.0.0.0">
-	<Plugin Name="WOT_Tools" Version="0.5.4">
+	<Plugin Name="WOT_Tools" Version="0.6.0">
 		<ComponentLua Name="WOT_Tools" FileName="WOT_Tools.lua" />
 	</Plugin>
 </GMA3>

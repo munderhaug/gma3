@@ -37,7 +37,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.6.6"
+local VERSION = "0.6.7"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -2252,6 +2252,125 @@ local function toolTimecode()
 end
 
 ------------------------------------------------------------------------------
+-- tool: bumps probe. Discovery for the 4/12-cue bumps (venues/stavanger/bumps.md), on WASH 4 BUMP
+-- (no timecode events). Under one undo, after Confirm: set one recipe line's X to another value
+-- and back, trying address forms until one reads back; copy cue 1 to a spare cue and delete it.
+-- Every line of the sequence is snapshotted before and after each step, to catch a wrong target.
+------------------------------------------------------------------------------
+local PROBE_SEQ, PROBE_SPARE = "WASH 4 BUMP", 99
+
+local function seqSnapshot(seq)
+  local s = {}
+  for _, c in ipairs(children(seq)) do
+    for pi, part in ipairs(children(c)) do
+      for li, line in ipairs(children(part)) do
+        s[#s + 1] = string.format("cue %s part %d line %d: X %s, XGroup %s, sel %s", tostring(get(c, "No")), pi, li,
+          tostring(get(line, "X")), tostring(get(line, "XGROUP")), normName(get(line, "SELECTION") or ""))
+      end
+    end
+  end
+  table.sort(s)
+  return s
+end
+
+local function snapDiff(a, b)
+  local d = {}
+  for _, x in ipairs(minus(a, b)) do d[#d + 1] = "- " .. x end
+  for _, x in ipairs(minus(b, a)) do d[#d + 1] = "+ " .. x end
+  return d
+end
+
+local function probeBumps()
+  local no, seq = sequenceNo(PROBE_SEQ)
+  if not seq then warn("no sequence %s", PROBE_SEQ); return end
+  report.sequence = { name = PROBE_SEQ, no = no }
+  local function cueByNo(n)
+    for _, c in ipairs(children(seq)) do
+      if class(c) == "Cue" and number(get(c, "No")) == n then return c end
+    end
+    return nil
+  end
+  local cue1 = cueByNo(1)
+  if not cue1 then warn("cue 1 not found"); return end
+  if cueByNo(PROBE_SPARE) then warn("cue %d exists already; stopped", PROBE_SPARE); return end
+  local line, part, partIdx
+  for pi, pt in ipairs(children(cue1)) do
+    for _, ln in ipairs(children(pt)) do
+      if not line and normName(get(ln, "SELECTION") or ""):find("WASH XY", 1, true) then line, part, partIdx = ln, pt, pi end
+    end
+  end
+  if not line then warn("no WASH XY line in cue 1"); return end
+  local partAddr = addr(part, false) or "?"
+  local partNo = partAddr:match("%.(%d+)$") or "?"
+  report.line = { addr = addr(line, false), addrName = addr(line, true), cmdlineIndex = cmdlineIndex(line),
+                  partAddr = partAddr, partIndex = partIdx, partCmdlineIndex = cmdlineIndex(part),
+                  partNo = get(part, "No"), cueAddr = addr(cue1, false), x = get(line, "X"), xgroup = get(line, "XGROUP") }
+  if not askConfirm("WOT_Tools: bumps probe",
+    "Discovery on sequence '" .. PROBE_SEQ .. "', one undo:\n- set one recipe line's X to 2 and back to " ..
+    tostring(get(line, "X")) .. "\n- copy cue 1 to cue " .. PROBE_SPARE .. ", check it, delete it\nOne Oops reverts all of it.") then return end
+  OPEN_UNDO = CreateUndo("WOT bumps probe")
+  local undo = OPEN_UNDO
+  local orig = tostring(get(line, "X"))
+  local probeVal = (orig == "2") and "3" or "2"
+  local li = cmdlineIndex(line) or 1
+  local forms = {
+    string.format("Sequence %d Cue 1 Part %s.%d", no, partNo, li),
+    tostring(addr(line, false)),
+    string.format("Sequence %d Cue 1 Part %s Recipe %d", no, partNo, li),
+  }
+  report.setForms = {}
+  for _, form in ipairs(forms) do
+    local before = seqSnapshot(seq)
+    local rec = { form = form }
+    rec.result = run(string.format('Set %s Property "X" "%s"', form, probeVal), undo)
+    rec.after = tostring(get(line, "X"))
+    rec.diff = snapDiff(before, seqSnapshot(seq))
+    rec.works = isOk(rec.result) and rec.after == probeVal and #rec.diff == 2
+    if rec.after == probeVal then
+      rec.restore = run(string.format('Set %s Property "X" "%s"', form, orig), undo)
+      rec.restored = tostring(get(line, "X"))
+    end
+    rec.diffAfterRestore = snapDiff(before, seqSnapshot(seq))
+    report.setForms[#report.setForms + 1] = rec
+    if #rec.diffAfterRestore > 0 then warn("form %s left changes: %s", form, table.concat(rec.diffAfterRestore, "; ")); break end
+    if rec.works then break end
+  end
+
+  report.copy = {}
+  local before = seqSnapshot(seq)
+  for _, cmd in ipairs({ string.format("Copy Sequence %d Cue 1 At Sequence %d Cue %d /NoConfirmation", no, no, PROBE_SPARE),
+                         string.format("Copy Sequence %d Cue 1 At Sequence %d Cue %d", no, no, PROBE_SPARE) }) do
+    local rec = { command = cmd }
+    rec.result = run(cmd, undo)
+    local spare = cueByNo(PROBE_SPARE)
+    rec.created = spare ~= nil
+    if spare then
+      rec.spareLines = {}
+      for _, pt in ipairs(children(spare)) do
+        for _, ln in ipairs(children(pt)) do
+          rec.spareLines[#rec.spareLines + 1] = { part = str(pt.name), name = str(ln.name), x = get(ln, "X"), xgroup = get(ln, "XGROUP") }
+        end
+      end
+      rec.spareProps = allProps(spare)
+      rec.cue1Props = allProps(cue1)
+    end
+    report.copy[#report.copy + 1] = rec
+    if spare then break end
+  end
+  if cueByNo(PROBE_SPARE) then
+    local del = { command = string.format("Delete Sequence %d Cue %d /NoConfirmation", no, PROBE_SPARE) }
+    del.result = run(del.command, undo)
+    del.gone = cueByNo(PROBE_SPARE) == nil
+    report.delete = del
+    if not del.gone then warn("spare cue %d is still there: Oops, or delete it by hand", PROBE_SPARE) end
+  end
+  report.copyDiffAfter = snapDiff(before, seqSnapshot(seq))
+  pcall(CloseUndo, undo)
+  OPEN_UNDO = nil
+  note("probe done: set forms %d tried, copy %s", #report.setForms, tostring(report.copy[#report.copy] and report.copy[#report.copy].created))
+end
+
+------------------------------------------------------------------------------
 -- main
 ------------------------------------------------------------------------------
 local function outPath(tool)
@@ -2282,7 +2401,7 @@ local function main(display, argument)
     SELECTION_UNDO = CreateUndo("WOT " .. name .. " (selection only)")
     fn()
   end
-  local known = { positions = true, layouts = true, stored = true, groups = true, gridprobe = true, strobes = true, timecode = true }
+  local known = { positions = true, layouts = true, stored = true, groups = true, gridprobe = true, strobes = true, timecode = true, bumps = true }
   if known[tool] then
     local okRun, err = pcall(function()
       if tool == "positions" then toolPositions(apply)
@@ -2292,6 +2411,8 @@ local function main(display, argument)
       elseif tool == "groups" then toolGroups(apply)
       elseif tool == "gridprobe" then selectionOnly("gridprobe", toolGridProbe)
       elseif tool == "timecode" then toolTimecode()
+      elseif tool == "bumps" then
+        if args[2] == "probe" then probeBumps() else note("bumps: only \"bumps probe\" so far") end
       elseif tool == "strobes" then
         if args[2] == "probe" then selectionOnly("strobes", probeStrobeColour)
         else selectionOnly("strobes", function() toolStrobes(apply) end) end
@@ -2308,7 +2429,7 @@ local function main(display, argument)
     end
   else
     tool = "help"
-    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply", "strobes probe", "timecode" }
+    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply", "strobes probe", "timecode", "bumps probe" }
     -- Discovery: where does onPC keep the loaded show's name? (no API for it in HelpLua)
     local okS, status = pcall(GetShowFileStatus)
     report.showProbe = { showFileStatus = okS and tostring(status) or nil,

@@ -1,0 +1,108 @@
+{
+  "argument": "bumps probe",
+  "confirm": {
+    "ok": true,
+    "seconds": 401,
+    "timeEnd": 1796297179.586777,
+    "timeStart": 1796296778.931088,
+    "value": "true",
+    "valueType": "boolean"
+  },
+  "copy": [
+    {
+      "command": "Copy Sequence 5031 Cue 1 At Sequence 5031 Cue 99 /NoConfirmation",
+      "created": true,
+      "cue1Props": {
+        "COUNT": "2",
+        "FADERENABLED": "No",
+        "HIDDEN": "No",
+        "IGNORENETWORK": "No",
+        "INDEX": "1",
+        "MEMORYFOOTPRINT": "8285",
+        "MIBPREFERENCE": "Normal",
+        "NAME": "Cue 1",
+        "NO": "  1",
+        "OWNED": "No",
+        "RELEASE": "Yes",
+        "STRUCTURELOCKED": "No",
+        "SYSTEMLOCKED": "No",
+        "TRIGTIME": "0.00",
+        "TRIGTYPE": "Go",
+        "USEREXPANDED": "Yes"
+      },
+      "result": "OK",
+      "spareLines": [
+        {
+          "name": "[19 'WASH XY'/11 '100']",
+          "part": "[100/100]",
+          "x": "1",
+          "xgroup": "3"
+        }
+      ],
+      "spareProps": {
+        "COUNT": "2",
+        "FADERENABLED": "No",
+        "HIDDEN": "No",
+        "IGNORENETWORK": "No",
+        "INDEX": "99",
+        "MEMORYFOOTPRINT": "8285",
+        "MIBPREFERENCE": "Normal",
+        "NAME": "Cue 99",
+        "NO": " 99",
+        "OWNED": "No",
+        "RELEASE": "Yes",
+        "STRUCTURELOCKED": "No",
+        "SYSTEMLOCKED": "No",
+        "TRIGTIME": "0.00",
+        "TRIGTYPE": "Go",
+        "USEREXPANDED": "Yes"
+      }
+    }
+  ],
+  "copyDiffAfter": [],
+  "created": "2026-12-03 12:19:38",
+  "delete": {
+    "command": "Delete Sequence 5031 Cue 99 /NoConfirmation",
+    "gone": true,
+    "result": "OK"
+  },
+  "dryRun": true,
+  "line": {
+    "addr": "Sequence 5031.1000.1.1",
+    "addrName": "Sequence 5031.1000.1.1",
+    "cmdlineIndex": 1,
+    "cueAddr": "Sequence 5031.1000",
+    "partAddr": "Sequence 5031.1000.1",
+    "partCmdlineIndex": 2,
+    "partIndex": 2,
+    "x": "1",
+    "xgroup": "3"
+  },
+  "log": [
+    "probe done: set forms 1 tried, copy true"
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.6.7",
+  "sequence": {
+    "name": "WASH 4 BUMP",
+    "no": 5031
+  },
+  "setForms": [
+    {
+      "after": "2",
+      "diff": [
+        "- cue   1 part 2 line 1: X 1, XGroup 3, sel Group 19 'WASH XY'",
+        "+ cue   1 part 2 line 1: X 2, XGroup 3, sel Group 19 'WASH XY'"
+      ],
+      "diffAfterRestore": [],
+      "form": "Sequence 5031 Cue 1 Part 1.1",
+      "restore": "OK",
+      "restored": "1",
+      "result": "OK",
+      "works": true
+    }
+  ],
+  "software": "2.5.1.1",
+  "tool": "bumps",
+  "warnings": []
+}

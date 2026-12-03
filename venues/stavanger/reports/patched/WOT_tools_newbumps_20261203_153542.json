@@ -1,0 +1,40 @@
+{
+  "argument": "newbumps",
+  "created": "2026-12-03 15:35:42",
+  "dryRun": true,
+  "log": [
+    "BLIND G3 (Sequence 5121): add",
+    "COL STR G3 (Sequence 5087): add"
+  ],
+  "newBumps": [
+    {
+      "commands": [
+        "Copy Sequence 5119 At Sequence 5121 /NoConfirmation",
+        "Label Sequence 5121 \"BLIND G3\"",
+        "Delete Sequence 5121 Cue 4 /NoConfirmation"
+      ],
+      "from": "BLIND G4#2",
+      "fromNo": 5119,
+      "name": "BLIND G3",
+      "no": 5121,
+      "status": "add"
+    },
+    {
+      "commands": [
+        "Copy Sequence 5085 At Sequence 5087 /NoConfirmation",
+        "Label Sequence 5087 \"COL STR G3\"",
+        "Delete Sequence 5087 Cue 4 /NoConfirmation"
+      ],
+      "from": "COL STR G4",
+      "fromNo": 5085,
+      "name": "COL STR G3",
+      "no": 5087,
+      "status": "add"
+    }
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.12.0",
+  "software": "2.5.1.1",
+  "tool": "newbumps",
+  "warnings": []
+}

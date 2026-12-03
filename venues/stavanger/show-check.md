@@ -77,3 +77,13 @@ Martin's rule: a 4-cue bump lights one column per cue, left to right (401+405+40
 - Kept: CLAP 1 [07] (already odd/even columns), KEY BUMPS [07] (5 cues, rows 1, 2, 1, 2, 3 as designed), PLATE G4B#2 (2 cues: left column, right column).
 - Dry run 15:28 (`WOT_tools_recipes_20261203_152801.json`): 8 lines, 24 sets, 0 differ, syntax checks OK. Applied 15:28 (`…_152848.json`, Martin confirmed in onPC): 4 group assigns, 32 sets, 0 failed, 0 read-back mismatches, 0 failed cooks; one undo `WOT recipes stavanger`. A dry run after it (`…_152928.json`) reads all 8 as same.
 - `cuelit` 15:29 (`WOT_tools_cuelit_20261203_152910.json`), dimmer per press: COL STR G4 401+405+409, 402+406+410, 403+407+411, 404+408+412; BLIND G4#2 401+405+409, 403+407+411, 402+406+410, 404+408+412. No dark press left (the Block 3 version had presses 2 and 4 dark).
+
+## New 3-row bumps: BLIND G3 and COL STR G3 (Martin, 2026-12-03)
+Martin: "create new bumps for plate and blinder based on 3 cues (top and down) in the same way the others are created".
+- Rules `new_bumps` (`rules.yaml`), planned by `tools/recipes.py` (GENERATED `newbumps` block), made by `WOT_Tools newbumps` (v0.12.0): a copy of the 4-cue bump (same appearance, timing, WARMWHITE line on the blinder), renamed, cue 4 deleted, the step line set to YGroup 3 + Y 1/2/3 (X and XGroup cleared).
+  - **BLIND G3**, Sequence 5121: copy of BLIND G4#2 (5119), BLINDER XY.
+  - **COL STR G3**, Sequence 5087: copy of COL STR G4 (5085), PLATE XY.
+- Fresh inventory before (`WOT_inventory_20261203_153412.json.gz`): the rules plan 0 changes, so every earlier apply holds.
+- Dry run 15:35 (`WOT_tools_newbumps_20261203_153542.json`). Applied 15:35 (`…_153550.json`, Martin confirmed in onPC): 6 commands (`Copy Sequence a At Sequence b /NoConfirmation`, `Label Sequence n "<name>"`, `Delete Sequence n Cue 4 /NoConfirmation`), 24 property sets, 0 failed, every step line at target, 0 failed cooks; one undo `WOT newbumps stavanger`. A dry run after it (`…_153619.json`) reads both as same.
+- `cuelit` 15:36 (`WOT_tools_cuelit_20261203_153613.json`), dimmer per press: 401–404 (LX row), 405–408 (riser row), 409–412 (floor row) on both; BLIND G3 also gives WARMWHITE to all 24 VDO parts. No dark press.
+- Not on an executor or button: Martin assigns them where he wants them.

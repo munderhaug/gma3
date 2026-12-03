@@ -389,3 +389,18 @@ colour_by_role:
     groups: "BLINDER .*"
     add_line: {preset: 'Preset 4."WARMWHITE"'}   # Martin 2026-12-03: a WARMWHITE preset instead of AMBER
     skip_if_all_presets: ["0"]          # off cues (blinder lines at Dimmer 0) get no colour line
+
+# New bumps (Martin, 2026-12-03: "create new bumps for plate and blinder based on 3 cues, top and down").
+# Built like the busking bumps they come from: copy of the 4-cue bump (same appearance, timing, colour
+# line), renamed, cues past `cues` deleted, the step line set to one row per cue (YGroup 3, Y 1, 2, 3).
+new_bumps:
+  - name: "BLIND G3"
+    seq: 5121
+    from: "BLIND G4#2"
+    cues: 3
+    steps: {axis: Y, count: 3, order: top_down}
+  - name: "COL STR G3"
+    seq: 5087
+    from: "COL STR G4"
+    cues: 3
+    steps: {axis: Y, count: 3, order: top_down}

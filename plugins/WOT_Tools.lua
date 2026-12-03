@@ -37,7 +37,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.11.0"
+local VERSION = "0.12.0"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -2290,7 +2290,7 @@ end
 -- and list the units that get a value, with their values. Shows what an X step lights on today's rig
 -- (MAtricks semantics such as Width are not documented). Then the timecode events of these sequences.
 ------------------------------------------------------------------------------
-local LIT_SEQUENCES = { "COL STR G4", "KEY BUMPS [07]", "PLATE G4B#2", "DANS PÅ BORDET INTRO", "BLIND G4#2", "COLORSTACKROW1" }
+local LIT_SEQUENCES = { "COL STR G4", "KEY BUMPS [07]", "PLATE G4B#2", "DANS PÅ BORDET INTRO", "BLIND G4#2", "COLORSTACKROW1", "BLIND G3", "COL STR G3" }
 local LIT_SELECT = "Fixture 101 Thru 108 + 301 Thru 306 + 401 Thru 412"
 
 local function toolCueLit()
@@ -2456,7 +2456,7 @@ end
 -- Forms verified by `bumps probe` (2026-12-03): Set Sequence <n> Cue <c> Part <p>.<line> Property,
 -- Copy Sequence <n> Cue <c> At Sequence <n> Cue <new> /NoConfirmation.
 ------------------------------------------------------------------------------
--- BEGIN GENERATED: bumps (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_150355.json.gz --write)
+-- BEGIN GENERATED: bumps (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_153412.json.gz --write)
 -- Per sequence: cue count now and planned, the cue new cues copy, and per cue the Group/X per line group.
 local BUMP_TARGETS = {
   { sequence = "BUMP1 KEYS SANG 3 [07]", no = 589, cuesNow = 4, cues = 4, copyFrom = 1, plan = {
@@ -2522,18 +2522,10 @@ local BUMP_TARGETS = {
 }
 -- END GENERATED: bumps
 
--- BEGIN GENERATED: recipes (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_150355.json.gz --write)
+-- BEGIN GENERATED: recipes (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_153412.json.gz --write)
 -- Per recipe line: sequence, cue, part (Index), line (Index), line name, and per property the
 -- value the inventory read (from) and the target (to). The plugin changes a line only while it holds from.
 local RECIPE_TARGETS = {
-  { rule = "blinder-plate-columns", sequence = "BLIND G4#2", no = 5119, cue = 1, part = 1, line = 1, name = "[30 'BLINDER SYM'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 4 }, { prop = "X", from = "1", to = 1 }, { prop = "XWings", from = "2", to = "None" }, { prop = "XBlock", from = "3", to = "None" } }, assign = { groupNo = 29, group = "BLINDER XY", toName = "[29 'BLINDER XY'/11 '100']" } },
-  { rule = "blinder-plate-columns", sequence = "BLIND G4#2", no = 5119, cue = 2, part = 1, line = 1, name = "[30 'BLINDER SYM'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 4 }, { prop = "X", from = "3", to = 3 }, { prop = "XWings", from = "2", to = "None" }, { prop = "XBlock", from = "3", to = "None" } }, assign = { groupNo = 29, group = "BLINDER XY", toName = "[29 'BLINDER XY'/11 '100']" } },
-  { rule = "blinder-plate-columns", sequence = "BLIND G4#2", no = 5119, cue = 3, part = 1, line = 1, name = "[30 'BLINDER SYM'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 4 }, { prop = "X", from = "2", to = 2 }, { prop = "XWings", from = "2", to = "None" }, { prop = "XBlock", from = "3", to = "None" } }, assign = { groupNo = 29, group = "BLINDER XY", toName = "[29 'BLINDER XY'/11 '100']" } },
-  { rule = "blinder-plate-columns", sequence = "BLIND G4#2", no = 5119, cue = 4, part = 1, line = 1, name = "[30 'BLINDER SYM'/11 '100']", sets = { { prop = "XGroup", from = "4", to = 4 }, { prop = "X", from = "4", to = 4 }, { prop = "XWings", from = "2", to = "None" }, { prop = "XBlock", from = "3", to = "None" } }, assign = { groupNo = 29, group = "BLINDER XY", toName = "[29 'BLINDER XY'/11 '100']" } },
-  { rule = "plate-columns", sequence = "COL STR G4", no = 5085, cue = 1, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "XGroup", from = "None", to = 4 }, { prop = "X", from = "None", to = 1 }, { prop = "YGroup", from = "3", to = "None" }, { prop = "Y", from = "1", to = "None" } } },
-  { rule = "plate-columns", sequence = "COL STR G4", no = 5085, cue = 2, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "XGroup", from = "None", to = 4 }, { prop = "X", from = "None", to = 2 }, { prop = "YGroup", from = "3", to = "None" }, { prop = "Y", from = "2", to = "None" } } },
-  { rule = "plate-columns", sequence = "COL STR G4", no = 5085, cue = 3, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "XGroup", from = "None", to = 4 }, { prop = "X", from = "None", to = 3 }, { prop = "YGroup", from = "3", to = "None" }, { prop = "Y", from = "3", to = "None" } } },
-  { rule = "plate-columns", sequence = "COL STR G4", no = 5085, cue = 4, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "XGroup", from = "None", to = 4 }, { prop = "X", from = "None", to = 4 }, { prop = "YGroup", from = "3", to = "None" }, { prop = "Y", from = "2", to = "None" } } },
 }
 -- END GENERATED: recipes
 
@@ -3368,7 +3360,7 @@ end
 -- `colourlines probe`: after Confirm, under one undo, append one line to the first part, try the
 -- Selection/Preset command forms with the existing AMBER preset, read back, delete the line again.
 ------------------------------------------------------------------------------
--- BEGIN GENERATED: colourlines (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_150355.json.gz --write)
+-- BEGIN GENERATED: colourlines (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_153412.json.gz --write)
 -- Per cue part: the role group that gets a colour line (appended last) and the colour preset.
 local COLOUR_LINES = {
 }
@@ -3570,6 +3562,156 @@ local function toolMacros()
 end
 
 ------------------------------------------------------------------------------
+-- tool: newbumps [apply]. New step bumps from the rules (new_bumps): a copy of an existing
+-- bump sequence at a free pool number, renamed, the cues past the new count deleted, then each
+-- step line set to its target (one row per cue). One undo; a dry run only reports.
+------------------------------------------------------------------------------
+-- BEGIN GENERATED: newbumps (tools/recipes.py venues/stavanger/rules.yaml WOT_inventory_20261203_153412.json.gz --write)
+-- New bumps: copy of `from` (fromNo) at Sequence no, renamed, cues in `delete` deleted, then per step
+-- line (cue, part Index, line Index, name as copied) the MAtricks targets.
+local NEW_BUMPS = {
+  { name = "BLIND G3", no = 5121, from = "BLIND G4#2", fromNo = 5119, delete = { 4 }, lines = {
+      { cue = 1, part = 1, line = 1, name = "[29 'BLINDER XY'/11 '100']", sets = { { prop = "YGroup", to = 3 }, { prop = "Y", to = 1 }, { prop = "XGroup", to = "None" }, { prop = "X", to = "None" } } },
+      { cue = 2, part = 1, line = 1, name = "[29 'BLINDER XY'/11 '100']", sets = { { prop = "YGroup", to = 3 }, { prop = "Y", to = 2 }, { prop = "XGroup", to = "None" }, { prop = "X", to = "None" } } },
+      { cue = 3, part = 1, line = 1, name = "[29 'BLINDER XY'/11 '100']", sets = { { prop = "YGroup", to = 3 }, { prop = "Y", to = 3 }, { prop = "XGroup", to = "None" }, { prop = "X", to = "None" } } },
+  } },
+  { name = "COL STR G3", no = 5087, from = "COL STR G4", fromNo = 5085, delete = { 4 }, lines = {
+      { cue = 1, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", to = 3 }, { prop = "Y", to = 1 }, { prop = "XGroup", to = "None" }, { prop = "X", to = "None" } } },
+      { cue = 2, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", to = 3 }, { prop = "Y", to = 2 }, { prop = "XGroup", to = "None" }, { prop = "X", to = "None" } } },
+      { cue = 3, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", to = 3 }, { prop = "Y", to = 3 }, { prop = "XGroup", to = "None" }, { prop = "X", to = "None" } } },
+  } },
+}
+-- END GENERATED: newbumps
+
+local function seqByNo(no)
+  for _, s in ipairs(children(DataPool().Sequences)) do
+    if number(get(s, "No")) == no then return s end
+  end
+  return nil
+end
+
+local function newBumpTargets(b)
+  local out = {}
+  for _, l in ipairs(b.lines) do
+    out[#out + 1] = { rule = "newbumps", sequence = b.name, no = b.no, cue = l.cue, part = l.part, line = l.line, name = l.name, sets = l.sets }
+  end
+  return out
+end
+
+-- Per step line: status of every set (same / change), read from the line.
+local function checkNewBumpLines(b, rec)
+  rec.lines = {}
+  local same, missing = 0, 0
+  for _, t in ipairs(newBumpTargets(b)) do
+    local ln, address, why = recipeLine(t)
+    local lr = { cue = t.cue, line = t.name, address = address, error = why, sets = {} }
+    if not ln then missing = missing + 1
+    else
+      local ok = true
+      for _, st in ipairs(t.sets) do
+        local now = get(ln, st.prop:upper())
+        lr.sets[#lr.sets + 1] = { prop = st.prop, now = now, to = st.to }
+        if not sameValue(now, st.to) then ok = false end
+      end
+      lr.atTarget = ok
+      if ok then same = same + 1 end
+      local f = get(ln, "FAILEDCOOKEDPART")
+      if f and f ~= "None" and f ~= "" then lr.failedCook = f end
+    end
+    rec.lines[#rec.lines + 1] = lr
+  end
+  return same, missing
+end
+
+local function toolNewBumps(apply)
+  report.newBumps = {}
+  local todo = {}
+  for _, b in ipairs(NEW_BUMPS) do
+    local rec = { name = b.name, no = b.no, from = b.from, fromNo = b.fromNo }
+    report.newBumps[#report.newBumps + 1] = rec
+    local src, dst = seqByNo(b.fromNo), seqByNo(b.no)
+    if not src or normName(str(src.name)) ~= normName(b.from) then
+      rec.status = "source missing"
+      warn("%s: Sequence %d is not %s; skipped", b.name, b.fromNo, b.from)
+    elseif dst and normName(str(dst.name)) ~= normName(b.name) then
+      rec.status = "occupied"
+      warn("%s: Sequence %d is already %s; skipped", b.name, b.no, normName(str(dst.name)))
+    elseif dst then
+      local same, missing = checkNewBumpLines(b, rec)
+      rec.status = (same == #b.lines) and "same" or "differs"
+      if rec.status == "differs" then warn("%s exists but %d of %d step lines are off target (%d missing)", b.name, #b.lines - same, #b.lines, missing) end
+    else
+      rec.status = "add"
+      rec.commands = { string.format("Copy Sequence %d At Sequence %d /NoConfirmation", b.fromNo, b.no),
+                       string.format('Label Sequence %d "%s"', b.no, b.name) }
+      for _, c in ipairs(b.delete) do
+        rec.commands[#rec.commands + 1] = string.format("Delete Sequence %d Cue %g /NoConfirmation", b.no, c)
+      end
+      todo[#todo + 1] = { b = b, rec = rec }
+    end
+    note("%s (Sequence %d): %s", b.name, b.no, rec.status)
+  end
+  if not apply or #todo == 0 then return end
+  local names = {}
+  for _, x in ipairs(todo) do names[#names + 1] = string.format("%s (Sequence %d, from %s)", x.b.name, x.b.no, x.b.from) end
+  if not askConfirm("WOT_Tools: newbumps", "Create:\n" .. table.concat(names, "\n") .. "\nOne undo: one Oops reverts it.") then return end
+  OPEN_UNDO = CreateUndo("WOT newbumps " .. tostring(VENUE))
+  local undo = OPEN_UNDO
+  local applied = { commands = 0, sets = 0, failed = 0, log = {} }
+  report.applied = applied
+  for _, x in ipairs(todo) do
+    for _, cmd in ipairs(x.rec.commands) do
+      if applied.failed == 0 then
+        local res = run(cmd, undo)
+        applied.log[#applied.log + 1] = cmd .. " -> " .. res
+        if isOk(res) then applied.commands = applied.commands + 1
+        else applied.failed = applied.failed + 1; warn("refused: %s -> %s; stopped", cmd, res) end
+      end
+    end
+    if applied.failed == 0 then
+      for _, t in ipairs(newBumpTargets(x.b)) do
+        local ln, address, why = recipeLine(t)
+        if not ln then applied.failed = applied.failed + 1; warn("%s cue %g: %s; stopped", t.sequence, t.cue, tostring(why)); break end
+        for _, st in ipairs(t.sets) do
+          local cmd = string.format('Set %s Property "%s" "%s"', address, st.prop, tostring(st.to))
+          local res = run(cmd, undo)
+          applied.log[#applied.log + 1] = cmd .. " -> " .. res
+          if isOk(res) then applied.sets = applied.sets + 1
+          else applied.failed = applied.failed + 1; warn("refused: %s -> %s; stopped", cmd, res); break end
+        end
+        if applied.failed > 0 then break end
+      end
+    end
+    breathe()
+  end
+  pcall(CloseUndo, undo)
+  OPEN_UNDO = nil
+  -- Read back: the new sequences, their cues, every step line at target.
+  local off = 0
+  for _, x in ipairs(todo) do
+    local s = seqByNo(x.b.no)
+    x.rec.readBack = { name = s and str(s.name) or nil, cues = {} }
+    if s then
+      for _, c in ipairs(children(s)) do
+        if class(c) == "Cue" then x.rec.readBack.cues[#x.rec.readBack.cues + 1] = string.format("%s '%s'", tostring(get(c, "No")), str(c.name)) end
+      end
+      local same = checkNewBumpLines(x.b, x.rec)
+      if same ~= #x.b.lines then off = off + 1; warn("read-back: %s has %d of %d step lines at target", x.b.name, same, #x.b.lines) end
+    else
+      off = off + 1; warn("read-back: Sequence %d not found", x.b.no)
+    end
+  end
+  applied.offTarget = off
+  local src = {}
+  for _, x in ipairs(todo) do
+    local s = seqByNo(x.b.fromNo)
+    src[#src + 1] = string.format("%s: %s", x.b.from, s and normName(str(s.name)) or "missing")
+  end
+  applied.sources = src
+  note("applied: %d commands, %d property sets, %d failed, %d new bumps off target", applied.commands, applied.sets, applied.failed, off)
+end
+
+------------------------------------------------------------------------------
 -- tool: stuntgroups [apply]. Adds cue 8 "GROUP = 8" to WASH STUNT PT GROUPS: a copy of
 -- cue 6 whose part command sets the STUNT MAtricks "WASH STUNT PT" to XGroup 8 (one step
 -- per wash on 8 washes). Copy and labels under one undo; the part command is set with Lua
@@ -3682,7 +3824,7 @@ local function main(display, argument)
     SELECTION_UNDO = CreateUndo("WOT " .. name .. " (selection only)")
     fn()
   end
-  local known = { positions = true, layouts = true, stored = true, groups = true, gridprobe = true, strobes = true, timecode = true, bumps = true, recipes = true, tempo = true, cuelit = true, colourprobe = true, vdocolour = true, colourlines = true, macros = true, stuntgroups = true }
+  local known = { positions = true, layouts = true, stored = true, groups = true, gridprobe = true, strobes = true, timecode = true, bumps = true, recipes = true, tempo = true, cuelit = true, colourprobe = true, vdocolour = true, colourlines = true, macros = true, stuntgroups = true, newbumps = true }
   if known[tool] then
     local okRun, err = pcall(function()
       if tool == "positions" then toolPositions(apply)
@@ -3699,6 +3841,7 @@ local function main(display, argument)
       elseif tool == "cuelit" then selectionOnly("cuelit", toolCueLit)
       elseif tool == "macros" then toolMacros()
       elseif tool == "stuntgroups" then toolStuntGroups(apply)
+      elseif tool == "newbumps" then toolNewBumps(apply)
       elseif tool == "vdocolour" then selectionOnly("vdocolour", function() toolVdoColour(apply) end)
       elseif tool == "colourlines" then toolColourLines(args[2])
       elseif tool == "colourprobe" then
@@ -3719,7 +3862,7 @@ local function main(display, argument)
     end
   else
     tool = "help"
-    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply", "strobes probe", "timecode", "bumps", "bumps apply", "bumps probe", "recipes", "recipes apply", "tempo", "cuelit", "colourprobe", "colourprobe trial", "vdocolour", "vdocolour apply", "colourlines", "colourlines probe", "colourlines apply", "macros", "stuntgroups", "stuntgroups apply" }
+    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply", "strobes probe", "timecode", "bumps", "bumps apply", "bumps probe", "recipes", "recipes apply", "tempo", "cuelit", "colourprobe", "colourprobe trial", "vdocolour", "vdocolour apply", "colourlines", "colourlines probe", "colourlines apply", "macros", "stuntgroups", "stuntgroups apply", "newbumps", "newbumps apply" }
     -- Discovery: where does onPC keep the loaded show's name? (no API for it in HelpLua)
     local okS, status = pcall(GetShowFileStatus)
     report.showProbe = { showFileStatus = okS and tostring(status) or nil,

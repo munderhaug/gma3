@@ -259,6 +259,7 @@ def main() -> int:
 
     plan += plan_phasers(rules, lines, plan, say, roles, covered, bool(base))
     bump_plan = plan_bumps(rules, inv, lines, say, covered)
+    new_bumps = plan_new_bumps(rules, inv, lines, say)
 
     # Colour per role: parts with a line on the role's groups that lack the colour line.
     colour_plan = []
@@ -342,6 +343,7 @@ def main() -> int:
                                            ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"written: {a.plan}")
     if a.write:
+        write_block(Path(a.write), "newbumps", lua_new_bumps(new_bumps, a.rules, a.inventory))
         write_block(Path(a.write), "bumps", lua_bumps(bump_plan, a.rules, a.inventory))
         write_block(Path(a.write), "recipes", lua_recipes(plan, a.rules, a.inventory))
         write_block(Path(a.write), "colourlines", lua_colourlines(colour_plan, a.rules, a.inventory))
@@ -561,6 +563,62 @@ def lua_recipes(plan: list[dict], rules_path: str, inv_path: str) -> str:
                    + (f", assign = {{ groupNo = {c['assign']['groupNo']}, group = {lua_str(c['assign']['group'])}, "
                       f"toName = {lua_str(c['assign']['toName'])} }}" if c.get("assign") else "") + " },")
     out += ["}", "-- END GENERATED: recipes"]
+    return "\n".join(out)
+
+
+def plan_new_bumps(rules: dict, inv: dict, lines: list[dict], say) -> list[dict]:
+    """New step bumps copied from an existing one: keep its first `cues` cues, one step per cue."""
+    out = []
+    used = {int(s["no"]): norm(s["name"]) for s in inv["sequences"] if s["dataPool"] == "Default"}
+    say("")
+    say(f"## New bumps: {len(rules.get('new_bumps') or [])}")
+    for nb in rules.get("new_bumps") or []:
+        src = [l for l in lines if norm(l["_seq"]) == norm(nb["from"])]
+        if not src:
+            raise SystemExit(f"new_bumps {nb['name']}: no sequence {nb['from']!r}")
+        cues = sorted({l["_cue"] for l in src if l["_cue"] >= 1})
+        if len(cues) < nb["cues"]:
+            raise SystemExit(f"new_bumps {nb['name']}: {nb['from']} has only {len(cues)} cues")
+        keep, drop = cues[:nb["cues"]], cues[nb["cues"]:]
+        if nb["seq"] in used and used[nb["seq"]] != norm(nb["name"]):
+            raise SystemExit(f"new_bumps {nb['name']}: Sequence {nb['seq']} is {used[nb['seq']]!r}")
+        st = nb["steps"]
+        order = step_order(st["order"], st["count"])
+        rule = {"steps": st}
+        tl = []
+        for l in sorted(src, key=lambda l: (l["_cue"], l["_part"], l["index"])):
+            if l["_cue"] not in keep or (mval(l["props"], "X") is None and mval(l["props"], "Y") is None):
+                continue
+            l2 = {**l, "_step": order[keep.index(l["_cue"]) % st["count"]]}
+            sets = {k: v for k, v in steps_targets(rule, l2).items()
+                    if not (v == "None" and mval(l["props"], k) is None) and mval(l["props"], k) != v}
+            tl.append({"cue": l["_cue"], "part": l["_part"], "line": l["index"], "name": l["name"], "set": sets})
+        if len(tl) != len(keep):
+            raise SystemExit(f"new_bumps {nb['name']}: {len(tl)} step lines for {len(keep)} cues")
+        out.append({"name": nb["name"], "no": nb["seq"], "from": norm(nb["from"]), "fromNo": src[0]["_no"],
+                    "delete": drop, "exists": nb["seq"] in used, "lines": tl})
+        say(f"- {nb['name']} (Sequence {nb['seq']}{', exists' if nb['seq'] in used else ''}): copy of "
+            f"{nb['from']} (Sequence {src[0]['_no']}), cues {', '.join(f'{c:g}' for c in keep)} kept"
+            + (f", {', '.join(f'{c:g}' for c in drop)} deleted" if drop else "") + "; "
+            + "; ".join(f"cue {t['cue']:g}: " + ", ".join(f"{k} {v}" for k, v in t["set"].items()) for t in tl))
+    return out
+
+
+def lua_new_bumps(plan: list[dict], rules_path: str, inv_path: str) -> str:
+    out = [f"-- BEGIN GENERATED: newbumps (tools/recipes.py {rules_path} {Path(inv_path).name} --write)",
+           "-- New bumps: copy of `from` (fromNo) at Sequence no, renamed, cues in `delete` deleted, then per step",
+           "-- line (cue, part Index, line Index, name as copied) the MAtricks targets.",
+           "local NEW_BUMPS = {"]
+    for b in plan:
+        ls = []
+        for t in b["lines"]:
+            sets = ", ".join(f"{{ prop = {lua_str(k)}, to = {lua_str(v) if isinstance(v, str) else v} }}" for k, v in t["set"].items())
+            ls.append(f"      {{ cue = {t['cue']:g}, part = {t['part']}, line = {t['line']}, name = {lua_str(t['name'])}, sets = {{ {sets} }} }},")
+        out.append(f"  {{ name = {lua_str(b['name'])}, no = {b['no']}, from = {lua_str(b['from'])}, fromNo = {b['fromNo']}, "
+                   f"delete = {{ {', '.join(f'{c:g}' for c in b['delete'])} }}, lines = {{")
+        out += ls
+        out.append("  } },")
+    out += ["}", "-- END GENERATED: newbumps"]
     return "\n".join(out)
 
 

@@ -1,0 +1,202 @@
+{
+  "argument": "newbumps",
+  "created": "2026-12-03 15:36:19",
+  "dryRun": true,
+  "log": [
+    "BLIND G3 (Sequence 5121): same",
+    "COL STR G3 (Sequence 5087): same"
+  ],
+  "newBumps": [
+    {
+      "from": "BLIND G4#2",
+      "fromNo": 5119,
+      "lines": [
+        {
+          "address": "Sequence 5121 Cue 1 Part 0.1",
+          "atTarget": true,
+          "cue": 1,
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "3",
+              "prop": "YGroup",
+              "to": 3
+            },
+            {
+              "now": "1",
+              "prop": "Y",
+              "to": 1
+            },
+            {
+              "now": "None",
+              "prop": "XGroup",
+              "to": "None"
+            },
+            {
+              "now": "None",
+              "prop": "X",
+              "to": "None"
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5121 Cue 2 Part 0.1",
+          "atTarget": true,
+          "cue": 2,
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "3",
+              "prop": "YGroup",
+              "to": 3
+            },
+            {
+              "now": "2",
+              "prop": "Y",
+              "to": 2
+            },
+            {
+              "now": "None",
+              "prop": "XGroup",
+              "to": "None"
+            },
+            {
+              "now": "None",
+              "prop": "X",
+              "to": "None"
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5121 Cue 3 Part 0.1",
+          "atTarget": true,
+          "cue": 3,
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "3",
+              "prop": "YGroup",
+              "to": 3
+            },
+            {
+              "now": "3",
+              "prop": "Y",
+              "to": 3
+            },
+            {
+              "now": "None",
+              "prop": "XGroup",
+              "to": "None"
+            },
+            {
+              "now": "None",
+              "prop": "X",
+              "to": "None"
+            }
+          ]
+        }
+      ],
+      "name": "BLIND G3",
+      "no": 5121,
+      "status": "same"
+    },
+    {
+      "from": "COL STR G4",
+      "fromNo": 5085,
+      "lines": [
+        {
+          "address": "Sequence 5087 Cue 1 Part 0.1",
+          "atTarget": true,
+          "cue": 1,
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "3",
+              "prop": "YGroup",
+              "to": 3
+            },
+            {
+              "now": "1",
+              "prop": "Y",
+              "to": 1
+            },
+            {
+              "now": "None",
+              "prop": "XGroup",
+              "to": "None"
+            },
+            {
+              "now": "None",
+              "prop": "X",
+              "to": "None"
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5087 Cue 2 Part 0.1",
+          "atTarget": true,
+          "cue": 2,
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "3",
+              "prop": "YGroup",
+              "to": 3
+            },
+            {
+              "now": "2",
+              "prop": "Y",
+              "to": 2
+            },
+            {
+              "now": "None",
+              "prop": "XGroup",
+              "to": "None"
+            },
+            {
+              "now": "None",
+              "prop": "X",
+              "to": "None"
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5087 Cue 3 Part 0.1",
+          "atTarget": true,
+          "cue": 3,
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "3",
+              "prop": "YGroup",
+              "to": 3
+            },
+            {
+              "now": "3",
+              "prop": "Y",
+              "to": 3
+            },
+            {
+              "now": "None",
+              "prop": "XGroup",
+              "to": "None"
+            },
+            {
+              "now": "None",
+              "prop": "X",
+              "to": "None"
+            }
+          ]
+        }
+      ],
+      "name": "COL STR G3",
+      "no": 5087,
+      "status": "same"
+    }
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.12.0",
+  "software": "2.5.1.1",
+  "tool": "newbumps",
+  "warnings": []
+}

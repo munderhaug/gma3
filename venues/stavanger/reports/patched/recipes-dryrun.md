@@ -1,4 +1,4 @@
-# Rules engine dry run: `WOT_inventory_20261203_150355.json.gz`
+# Rules engine dry run: `WOT_inventory_20261203_153412.json.gz`
 Rules: `venues/stavanger/rules.yaml`. Offline (no onPC). 764 recipe lines in Default-pool sequences; skipped: 12 in STUNT-BUTTONS.
 
 Unit counts (design → now): WASH 6 → 8, SPOT 6 → 6, STROBE 4 → 6, BLINDER 4 → 12, PLATE 40 → 12. Dummies count as units.
@@ -27,10 +27,10 @@ Unit counts (design → now): WASH 6 → 8, SPOT 6 → 6, STROBE 4 → 6, BLINDE
 
 | Sequence | Cue | Part | Line | Group | Class | Preset / values | Speed | MAtricks now | Change |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| BLIND G4#2 | 1 | 1 | 1 | BLINDER SYM | std | 100 | 60.00 BPM | XGroup 4, XWings 2, XBlock 3, X 1 | group → BLINDER XY, XGroup → 4, X → 1, XWings → None, XBlock → None |
-| BLIND G4#2 | 2 | 1 | 1 | BLINDER SYM | std | 100 | 60.00 BPM | XGroup 4, XWings 2, XBlock 3, X 3 | group → BLINDER XY, XGroup → 4, X → 3, XWings → None, XBlock → None |
-| BLIND G4#2 | 3 | 1 | 1 | BLINDER SYM | std | 100 | 60.00 BPM | XGroup 4, XWings 2, XBlock 3, X 2 | group → BLINDER XY, XGroup → 4, X → 2, XWings → None, XBlock → None |
-| BLIND G4#2 | 4 | 1 | 1 | BLINDER SYM | std | 100 | 60.00 BPM | XGroup 4, XWings 2, XBlock 3, X 4 | group → BLINDER XY, XGroup → 4, X → 4, XWings → None, XBlock → None |
+| BLIND G4#2 | 1 | 1 | 1 | BLINDER XY | std | 100 | 60.00 BPM | XGroup 4, X 1 | none |
+| BLIND G4#2 | 2 | 1 | 1 | BLINDER XY | std | 100 | 60.00 BPM | XGroup 4, X 3 | none |
+| BLIND G4#2 | 3 | 1 | 1 | BLINDER XY | std | 100 | 60.00 BPM | XGroup 4, X 2 | none |
+| BLIND G4#2 | 4 | 1 | 1 | BLINDER XY | std | 100 | 60.00 BPM | XGroup 4, X 4 | none |
 | CLAP 1 [07] | 1 | 1 | 1 | BLINDER XY | std | 100 | 60.00 BPM | XGroup 4, X 1 | none |
 | CLAP 1 [07] | 2 | 1 | 1 | BLINDER XY | std | 100 | 60.00 BPM | XGroup 4, X 3 | none |
 | CLAP 1 [07] | 3 | 1 | 1 | BLINDER XY | std | 100 | 60.00 BPM | XGroup 4, X 2 | none |
@@ -41,10 +41,10 @@ Unit counts (design → now): WASH 6 → 8, SPOT 6 → 6, STROBE 4 → 6, BLINDE
 
 | Sequence | Cue | Part | Line | Group | Class | Preset / values | Speed | MAtricks now | Change |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| COL STR G4 | 1 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | YGroup 3, Y 1 | XGroup → 4, X → 1, YGroup → None, Y → None |
-| COL STR G4 | 2 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | YGroup 3, Y 2 | XGroup → 4, X → 2, YGroup → None, Y → None |
-| COL STR G4 | 3 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | YGroup 3, Y 3 | XGroup → 4, X → 3, YGroup → None, Y → None |
-| COL STR G4 | 4 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | YGroup 3, Y 2 | XGroup → 4, X → 4, YGroup → None, Y → None |
+| COL STR G4 | 1 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 4, X 1 | none |
+| COL STR G4 | 2 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 4, X 2 | none |
+| COL STR G4 | 3 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 4, X 3 | none |
+| COL STR G4 | 4 | 1 | 1 | PLATE XY | std | 100 | 60.00 BPM | XGroup 4, X 4 | none |
 
 ## strobe-thirds: 0 lines
 - XGroup 3 without wings: add Wings 2, so X=1 outer pair, X=2 floor pair, X=3 centre
@@ -207,6 +207,10 @@ Unit counts (design → now): WASH 6 → 8, SPOT 6 → 6, STROBE 4 → 6, BLINDE
 | 7 | X 6 |
 | 8 | X 7 |
 
+## New bumps: 2
+- BLIND G3 (Sequence 5121): copy of BLIND G4#2 (Sequence 5119), cues 1, 2, 3 kept, 4 deleted; cue 1: YGroup 3, Y 1, XGroup None, X None; cue 2: YGroup 3, Y 2, XGroup None, X None; cue 3: YGroup 3, Y 3, XGroup None, X None
+- COL STR G3 (Sequence 5087): copy of COL STR G4 (Sequence 5085), cues 1, 2, 3 kept, 4 deleted; cue 1: YGroup 3, Y 1, XGroup None, X None; cue 2: YGroup 3, Y 2, XGroup None, X None; cue 3: YGroup 3, Y 3, XGroup None, X None
+
 ## colour-by-role BLINDER: add `BLINDER .*` + Preset 4."WARMWHITE" to 0 of 43 cue parts
 - Parts that already have a line with that preset on these groups are left alone. Which group the new line uses is still open (the part's own BLINDER group, or BLINDER LIN).
 - 
@@ -240,5 +244,5 @@ Roles: WASH (6 → 8), STROBE (4 → 6), BLINDER (4 → 12), PLATE (40 → 12). 
 | --- | --- | --- | --- | --- |
 | PLATE SYM | XGroup <6>, XWings <2> | 1 | – | S-PLATE-DIM-FX |
 
-## Plan: 8 line changes from rules that aren't check-only
-- blinder-plate-columns: 4, plate-columns: 4
+## Plan: 0 line changes from rules that aren't check-only
+- none

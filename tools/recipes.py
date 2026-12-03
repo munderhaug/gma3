@@ -567,7 +567,8 @@ def lua_recipes(plan: list[dict], rules_path: str, inv_path: str) -> str:
 
 
 def plan_new_bumps(rules: dict, inv: dict, lines: list[dict], say) -> list[dict]:
-    """New step bumps copied from an existing one: keep its first `cues` cues, one step per cue."""
+    """New bumps copied from an existing one: keep its first `cues` cues, then per cue either one MAtricks
+    step (`steps`) or its own group (`groups`, in cue order: the line moves there, its MAtricks cleared)."""
     out = []
     used = {int(s["no"]): norm(s["name"]) for s in inv["sequences"] if s["dataPool"] == "Default"}
     say("")
@@ -582,17 +583,37 @@ def plan_new_bumps(rules: dict, inv: dict, lines: list[dict], say) -> list[dict]
         keep, drop = cues[:nb["cues"]], cues[nb["cues"]:]
         if nb["seq"] in used and used[nb["seq"]] != norm(nb["name"]):
             raise SystemExit(f"new_bumps {nb['name']}: Sequence {nb['seq']} is {used[nb['seq']]!r}")
-        st = nb["steps"]
-        order = step_order(st["order"], st["count"])
-        rule = {"steps": st}
+        st = nb.get("steps")
+        groups_by_name = {norm(g["name"]): g for g in inv.get("groups") or []}
+        if st:
+            order = step_order(st["order"], st["count"])
+            rule = {"steps": st}
+        else:
+            if len(nb["groups"]) != nb["cues"]:
+                raise SystemExit(f"new_bumps {nb['name']}: {len(nb['groups'])} groups for {nb['cues']} cues")
+            targets = []
+            for gname in nb["groups"]:
+                g = groups_by_name.get(norm(gname))
+                if not g:
+                    raise SystemExit(f"new_bumps {nb['name']}: no group {gname!r}")
+                targets.append(g)
         tl = []
         for l in sorted(src, key=lambda l: (l["_cue"], l["_part"], l["index"])):
             if l["_cue"] not in keep or (mval(l["props"], "X") is None and mval(l["props"], "Y") is None):
                 continue
-            l2 = {**l, "_step": order[keep.index(l["_cue"]) % st["count"]]}
-            sets = {k: v for k, v in steps_targets(rule, l2).items()
-                    if not (v == "None" and mval(l["props"], k) is None) and mval(l["props"], k) != v}
-            tl.append({"cue": l["_cue"], "part": l["_part"], "line": l["index"], "name": l["name"], "set": sets})
+            k = keep.index(l["_cue"])
+            t = {"cue": l["_cue"], "part": l["_part"], "line": l["index"], "name": l["name"]}
+            if st:
+                l2 = {**l, "_step": order[k % st["count"]]}
+                t["set"] = {key: v for key, v in steps_targets(rule, l2).items()
+                            if not (v == "None" and mval(l["props"], key) is None) and mval(l["props"], key) != v}
+            else:
+                g = targets[k]
+                t["assign"] = {"groupNo": int(g["no"]), "group": norm(g["name"]),
+                               "toName": re.sub(r"^\[\d+ '[^']*'", f"[{g['no']} '{g['name']}'", l["name"])}
+                t["set"] = {key: "None" for key in ("X", "XGroup", "XWings", "XBlock", "XShuffle", "Y", "YGroup")
+                            if mval(l["props"], key) is not None}
+            tl.append(t)
         if len(tl) != len(keep):
             raise SystemExit(f"new_bumps {nb['name']}: {len(tl)} step lines for {len(keep)} cues")
         out.append({"name": nb["name"], "no": nb["seq"], "from": norm(nb["from"]), "fromNo": src[0]["_no"],
@@ -600,7 +621,8 @@ def plan_new_bumps(rules: dict, inv: dict, lines: list[dict], say) -> list[dict]
         say(f"- {nb['name']} (Sequence {nb['seq']}{', exists' if nb['seq'] in used else ''}): copy of "
             f"{nb['from']} (Sequence {src[0]['_no']}), cues {', '.join(f'{c:g}' for c in keep)} kept"
             + (f", {', '.join(f'{c:g}' for c in drop)} deleted" if drop else "") + "; "
-            + "; ".join(f"cue {t['cue']:g}: " + ", ".join(f"{k} {v}" for k, v in t["set"].items()) for t in tl))
+            + "; ".join(f"cue {t['cue']:g}: " + ", ".join(([f"group {t['assign']['group']}"] if t.get("assign") else [])
+                                                         + [f"{k} {v}" for k, v in t["set"].items()]) for t in tl))
     return out
 
 
@@ -613,7 +635,9 @@ def lua_new_bumps(plan: list[dict], rules_path: str, inv_path: str) -> str:
         ls = []
         for t in b["lines"]:
             sets = ", ".join(f"{{ prop = {lua_str(k)}, to = {lua_str(v) if isinstance(v, str) else v} }}" for k, v in t["set"].items())
-            ls.append(f"      {{ cue = {t['cue']:g}, part = {t['part']}, line = {t['line']}, name = {lua_str(t['name'])}, sets = {{ {sets} }} }},")
+            asg = (f", assign = {{ groupNo = {t['assign']['groupNo']}, group = {lua_str(t['assign']['group'])}, "
+                   f"toName = {lua_str(t['assign']['toName'])} }}") if t.get("assign") else ""
+            ls.append(f"      {{ cue = {t['cue']:g}, part = {t['part']}, line = {t['line']}, name = {lua_str(t['name'])}, sets = {{ {sets} }}{asg} }},")
         out.append(f"  {{ name = {lua_str(b['name'])}, no = {b['no']}, from = {lua_str(b['from'])}, fromNo = {b['fromNo']}, "
                    f"delete = {{ {', '.join(f'{c:g}' for c in b['delete'])} }}, lines = {{")
         out += ls

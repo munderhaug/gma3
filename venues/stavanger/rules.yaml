@@ -404,3 +404,15 @@ new_bumps:
     from: "COL STR G4"
     cues: 3
     steps: {axis: Y, count: 3, order: top_down}
+  # L/R bumps (Martin, 2026-12-03: "make a 2 cue LR bump for blinder and plate"), built like WASH LR BUMP and
+  # STROB L/R: cue 1 on the LEFT group, cue 2 on the RIGHT group (each half: 2 columns x 3 rows, 6 VDOs), no MAtricks.
+  - name: "BLIND L/R"
+    seq: 5122
+    from: "BLIND G4#2"
+    cues: 2
+    groups: ["BLINDER LEFT", "BLINDER RIGHT"]
+  - name: "COL STR L/R"
+    seq: 5088
+    from: "COL STR G4"
+    cues: 2
+    groups: ["PLATE LEFT", "PLATE RIGHT"]

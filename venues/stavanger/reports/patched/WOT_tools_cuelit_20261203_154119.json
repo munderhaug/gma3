@@ -1,0 +1,5104 @@
+{
+  "argument": "cuelit",
+  "classes": {
+    "CmdEvent": 4830,
+    "CmdSubTrack": 159,
+    "MarkerTrack": 13,
+    "TimeRange": 160,
+    "Track": 160,
+    "TrackGroup": 13
+  },
+  "created": "2026-12-03 15:41:01",
+  "cueLit": [
+    {
+      "activeChannels": 9,
+      "command": "At Sequence 5085 Cue 1 Part 0",
+      "cue": 1,
+      "lit": {
+        "401": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "401.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "401.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COL STR G4"
+    },
+    {
+      "activeChannels": 9,
+      "command": "At Sequence 5085 Cue 2 Part 0",
+      "cue": 2,
+      "lit": {
+        "402": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "410": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "410.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "410.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COL STR G4"
+    },
+    {
+      "activeChannels": 9,
+      "command": "At Sequence 5085 Cue 3 Part 0",
+      "cue": 3,
+      "lit": {
+        "403": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "411": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "411.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "411.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COL STR G4"
+    },
+    {
+      "activeChannels": 9,
+      "command": "At Sequence 5085 Cue 4 Part 0",
+      "cue": 4,
+      "lit": {
+        "404": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COL STR G4"
+    },
+    {
+      "activeChannels": 12,
+      "command": "At Sequence 625 Cue 1 Part 0",
+      "cue": 1,
+      "lit": {
+        "401": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "401.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "401.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "KEY BUMPS [07]"
+    },
+    {
+      "activeChannels": 12,
+      "command": "At Sequence 625 Cue 2 Part 0",
+      "cue": 2,
+      "lit": {
+        "405": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "KEY BUMPS [07]"
+    },
+    {
+      "activeChannels": 12,
+      "command": "At Sequence 625 Cue 3 Part 0",
+      "cue": 3,
+      "lit": {
+        "401": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "401.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "401.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "KEY BUMPS [07]"
+    },
+    {
+      "activeChannels": 12,
+      "command": "At Sequence 625 Cue 4 Part 0",
+      "cue": 4,
+      "lit": {
+        "405": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "KEY BUMPS [07]"
+    },
+    {
+      "activeChannels": 12,
+      "command": "At Sequence 625 Cue 5 Part 0",
+      "cue": 5,
+      "lit": {
+        "409": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "410": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "410.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "410.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "411": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "411.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "411.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "KEY BUMPS [07]"
+    },
+    {
+      "activeChannels": 9,
+      "command": "At Sequence 5086 Cue 1 Part 1",
+      "cue": 1,
+      "lit": {
+        "401": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "401.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "401.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "1",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "PLATE G4B#2"
+    },
+    {
+      "activeChannels": 9,
+      "command": "At Sequence 5086 Cue 2 Part 1",
+      "cue": 2,
+      "lit": {
+        "404": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "1",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "PLATE G4B#2"
+    },
+    {
+      "activeChannels": 1,
+      "command": "At Sequence 201 Cue 1 Part 0",
+      "cue": 1,
+      "lit": {
+        "301.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "DANS PÅ BORDET INTRO"
+    },
+    {
+      "activeChannels": 1,
+      "command": "At Sequence 201 Cue 2 Part 0",
+      "cue": 2,
+      "lit": {
+        "302.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "DANS PÅ BORDET INTRO"
+    },
+    {
+      "activeChannels": 1,
+      "command": "At Sequence 201 Cue 4 Part 0",
+      "cue": 4,
+      "lit": {
+        "303.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "DANS PÅ BORDET INTRO"
+    },
+    {
+      "activeChannels": 1,
+      "command": "At Sequence 201 Cue 5 Part 0",
+      "cue": 5,
+      "lit": {
+        "301.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "DANS PÅ BORDET INTRO"
+    },
+    {
+      "activeChannels": 81,
+      "command": "At Sequence 5119 Cue 1 Part 0",
+      "cue": 1,
+      "lit": {
+        "401": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "405": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "409": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "BLIND G4#2"
+    },
+    {
+      "activeChannels": 81,
+      "command": "At Sequence 5119 Cue 2 Part 0",
+      "cue": 2,
+      "lit": {
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "403": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "407": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "411": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "BLIND G4#2"
+    },
+    {
+      "activeChannels": 81,
+      "command": "At Sequence 5119 Cue 3 Part 0",
+      "cue": 3,
+      "lit": {
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "402": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "406": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "410": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "BLIND G4#2"
+    },
+    {
+      "activeChannels": 81,
+      "command": "At Sequence 5119 Cue 4 Part 0",
+      "cue": 4,
+      "lit": {
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "404": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "408": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "412": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "BLIND G4#2"
+    },
+    {
+      "activeChannels": 104,
+      "command": "At Sequence 5144 Cue 1 Part 0",
+      "cue": 1,
+      "lit": {
+        "101": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_W": "preset Preset 'Color'.'WHITE'"
+        },
+        "102": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_W": "preset Preset 'Color'.'WHITE'"
+        },
+        "103": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_W": "preset Preset 'Color'.'WHITE'"
+        },
+        "104": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_W": "preset Preset 'Color'.'WHITE'"
+        },
+        "105": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_W": "preset Preset 'Color'.'WHITE'"
+        },
+        "106": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_W": "preset Preset 'Color'.'WHITE'"
+        },
+        "107": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_W": "preset Preset 'Color'.'WHITE'"
+        },
+        "108": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_W": "preset Preset 'Color'.'WHITE'"
+        },
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WHITE'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COLORSTACKROW1"
+    },
+    {
+      "activeChannels": 104,
+      "command": "At Sequence 5144 Cue 2 Part 0",
+      "cue": 2,
+      "lit": {
+        "101": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'",
+          "ColorRGB_W": "preset Preset 'Color'.'RED'"
+        },
+        "102": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'",
+          "ColorRGB_W": "preset Preset 'Color'.'RED'"
+        },
+        "103": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'",
+          "ColorRGB_W": "preset Preset 'Color'.'RED'"
+        },
+        "104": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'",
+          "ColorRGB_W": "preset Preset 'Color'.'RED'"
+        },
+        "105": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'",
+          "ColorRGB_W": "preset Preset 'Color'.'RED'"
+        },
+        "106": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'",
+          "ColorRGB_W": "preset Preset 'Color'.'RED'"
+        },
+        "107": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'",
+          "ColorRGB_W": "preset Preset 'Color'.'RED'"
+        },
+        "108": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'",
+          "ColorRGB_W": "preset Preset 'Color'.'RED'"
+        },
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'RED'",
+          "ColorRGB_G": "preset Preset 'Color'.'RED'",
+          "ColorRGB_R": "preset Preset 'Color'.'RED'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COLORSTACKROW1"
+    },
+    {
+      "activeChannels": 104,
+      "command": "At Sequence 5144 Cue 3 Part 0",
+      "cue": 3,
+      "lit": {
+        "101": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_W": "preset Preset 'Color'.'ORANGE'"
+        },
+        "102": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_W": "preset Preset 'Color'.'ORANGE'"
+        },
+        "103": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_W": "preset Preset 'Color'.'ORANGE'"
+        },
+        "104": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_W": "preset Preset 'Color'.'ORANGE'"
+        },
+        "105": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_W": "preset Preset 'Color'.'ORANGE'"
+        },
+        "106": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_W": "preset Preset 'Color'.'ORANGE'"
+        },
+        "107": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_W": "preset Preset 'Color'.'ORANGE'"
+        },
+        "108": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_W": "preset Preset 'Color'.'ORANGE'"
+        },
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+          "ColorRGB_R": "preset Preset 'Color'.'ORANGE'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COLORSTACKROW1"
+    },
+    {
+      "activeChannels": 104,
+      "command": "At Sequence 5144 Cue 4 Part 0",
+      "cue": 4,
+      "lit": {
+        "101": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_W": "preset Preset 'Color'.'YELLOW'"
+        },
+        "102": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_W": "preset Preset 'Color'.'YELLOW'"
+        },
+        "103": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_W": "preset Preset 'Color'.'YELLOW'"
+        },
+        "104": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_W": "preset Preset 'Color'.'YELLOW'"
+        },
+        "105": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_W": "preset Preset 'Color'.'YELLOW'"
+        },
+        "106": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_W": "preset Preset 'Color'.'YELLOW'"
+        },
+        "107": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_W": "preset Preset 'Color'.'YELLOW'"
+        },
+        "108": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_W": "preset Preset 'Color'.'YELLOW'"
+        },
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_G": "preset Preset 'Color'.'YELLOW'",
+          "ColorRGB_R": "preset Preset 'Color'.'YELLOW'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COLORSTACKROW1"
+    },
+    {
+      "activeChannels": 104,
+      "command": "At Sequence 5144 Cue 5 Part 0",
+      "cue": 5,
+      "lit": {
+        "101": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_W": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "102": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_W": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "103": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_W": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "104": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_W": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "105": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_W": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "106": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_W": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "107": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_W": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "108": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_W": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'FERN GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'FERN GREEN'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COLORSTACKROW1"
+    },
+    {
+      "activeChannels": 104,
+      "command": "At Sequence 5144 Cue 6 Part 0",
+      "cue": 6,
+      "lit": {
+        "101": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_W": "preset Preset 'Color'.'GREEN'"
+        },
+        "102": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_W": "preset Preset 'Color'.'GREEN'"
+        },
+        "103": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_W": "preset Preset 'Color'.'GREEN'"
+        },
+        "104": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_W": "preset Preset 'Color'.'GREEN'"
+        },
+        "105": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_W": "preset Preset 'Color'.'GREEN'"
+        },
+        "106": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_W": "preset Preset 'Color'.'GREEN'"
+        },
+        "107": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_W": "preset Preset 'Color'.'GREEN'"
+        },
+        "108": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_W": "preset Preset 'Color'.'GREEN'"
+        },
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'GREEN'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COLORSTACKROW1"
+    },
+    {
+      "activeChannels": 72,
+      "command": "At Sequence 5144 Cue 7 Part 0",
+      "cue": 7,
+      "lit": {
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_G": "preset Preset 'Color'.'SEA GREEN'",
+          "ColorRGB_R": "preset Preset 'Color'.'SEA GREEN'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COLORSTACKROW1"
+    },
+    {
+      "activeChannels": 104,
+      "command": "At Sequence 5144 Cue 8 Part 0",
+      "cue": 8,
+      "lit": {
+        "101": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_W": "preset Preset 'Color'.'CYAN'"
+        },
+        "102": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_W": "preset Preset 'Color'.'CYAN'"
+        },
+        "103": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_W": "preset Preset 'Color'.'CYAN'"
+        },
+        "104": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_W": "preset Preset 'Color'.'CYAN'"
+        },
+        "105": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_W": "preset Preset 'Color'.'CYAN'"
+        },
+        "106": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_W": "preset Preset 'Color'.'CYAN'"
+        },
+        "107": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_W": "preset Preset 'Color'.'CYAN'"
+        },
+        "108": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_W": "preset Preset 'Color'.'CYAN'"
+        },
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_G": "preset Preset 'Color'.'CYAN'",
+          "ColorRGB_R": "preset Preset 'Color'.'CYAN'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COLORSTACKROW1"
+    },
+    {
+      "activeChannels": 104,
+      "command": "At Sequence 5144 Cue 9 Part 0",
+      "cue": 9,
+      "lit": {
+        "101": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_W": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "102": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_W": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "103": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_W": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "104": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_W": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "105": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_W": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "106": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_W": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "107": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_W": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "108": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_W": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_G": "preset Preset 'Color'.'LAVENDER'",
+          "ColorRGB_R": "preset Preset 'Color'.'LAVENDER'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COLORSTACKROW1"
+    },
+    {
+      "activeChannels": 104,
+      "command": "At Sequence 5144 Cue 10 Part 0",
+      "cue": 10,
+      "lit": {
+        "101": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_W": "preset Preset 'Color'.'BLUE'"
+        },
+        "102": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_W": "preset Preset 'Color'.'BLUE'"
+        },
+        "103": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_W": "preset Preset 'Color'.'BLUE'"
+        },
+        "104": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_W": "preset Preset 'Color'.'BLUE'"
+        },
+        "105": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_W": "preset Preset 'Color'.'BLUE'"
+        },
+        "106": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_W": "preset Preset 'Color'.'BLUE'"
+        },
+        "107": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_W": "preset Preset 'Color'.'BLUE'"
+        },
+        "108": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_W": "preset Preset 'Color'.'BLUE'"
+        },
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_G": "preset Preset 'Color'.'BLUE'",
+          "ColorRGB_R": "preset Preset 'Color'.'BLUE'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COLORSTACKROW1"
+    },
+    {
+      "activeChannels": 104,
+      "command": "At Sequence 5144 Cue 11 Part 0",
+      "cue": 11,
+      "lit": {
+        "101": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_W": "preset Preset 'Color'.'VIOLET'"
+        },
+        "102": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_W": "preset Preset 'Color'.'VIOLET'"
+        },
+        "103": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_W": "preset Preset 'Color'.'VIOLET'"
+        },
+        "104": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_W": "preset Preset 'Color'.'VIOLET'"
+        },
+        "105": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_W": "preset Preset 'Color'.'VIOLET'"
+        },
+        "106": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_W": "preset Preset 'Color'.'VIOLET'"
+        },
+        "107": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_W": "preset Preset 'Color'.'VIOLET'"
+        },
+        "108": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_W": "preset Preset 'Color'.'VIOLET'"
+        },
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_G": "preset Preset 'Color'.'VIOLET'",
+          "ColorRGB_R": "preset Preset 'Color'.'VIOLET'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COLORSTACKROW1"
+    },
+    {
+      "activeChannels": 104,
+      "command": "At Sequence 5144 Cue 12 Part 0",
+      "cue": 12,
+      "lit": {
+        "101": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_W": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "102": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_W": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "103": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_W": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "104": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_W": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "105": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_W": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "106": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_W": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "107": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_W": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "108": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_W": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_G": "preset Preset 'Color'.'MAGENTA'",
+          "ColorRGB_R": "preset Preset 'Color'.'MAGENTA'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COLORSTACKROW1"
+    },
+    {
+      "activeChannels": 104,
+      "command": "At Sequence 5144 Cue 13 Part 0",
+      "cue": 13,
+      "lit": {
+        "101": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_W": "preset Preset 'Color'.'PINK'"
+        },
+        "102": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_W": "preset Preset 'Color'.'PINK'"
+        },
+        "103": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_W": "preset Preset 'Color'.'PINK'"
+        },
+        "104": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_W": "preset Preset 'Color'.'PINK'"
+        },
+        "105": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_W": "preset Preset 'Color'.'PINK'"
+        },
+        "106": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_W": "preset Preset 'Color'.'PINK'"
+        },
+        "107": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_W": "preset Preset 'Color'.'PINK'"
+        },
+        "108": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_W": "preset Preset 'Color'.'PINK'"
+        },
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_G": "preset Preset 'Color'.'PINK'",
+          "ColorRGB_R": "preset Preset 'Color'.'PINK'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COLORSTACKROW1"
+    },
+    {
+      "activeChannels": 104,
+      "command": "At Sequence 5144 Cue 14 Part 0",
+      "cue": 14,
+      "lit": {
+        "101": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_W": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "102": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_W": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "103": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_W": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "104": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_W": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "105": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_W": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "106": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_W": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "107": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_W": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "108": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_W": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTO (1/2)'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTO (1/2)'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COLORSTACKROW1"
+    },
+    {
+      "activeChannels": 104,
+      "command": "At Sequence 5144 Cue 15 Part 0",
+      "cue": 15,
+      "lit": {
+        "101": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_W": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "102": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_W": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "103": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_W": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "104": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_W": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "105": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_W": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "106": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_W": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "107": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_W": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "108": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_W": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_G": "preset Preset 'Color'.'CTB FULL'",
+          "ColorRGB_R": "preset Preset 'Color'.'CTB FULL'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COLORSTACKROW1"
+    },
+    {
+      "activeChannels": 104,
+      "command": "At Sequence 5144 Cue 16 Part 0",
+      "cue": 16,
+      "lit": {
+        "101": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_W": "preset Preset 'Color'.'AMBER'"
+        },
+        "102": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_W": "preset Preset 'Color'.'AMBER'"
+        },
+        "103": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_W": "preset Preset 'Color'.'AMBER'"
+        },
+        "104": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_W": "preset Preset 'Color'.'AMBER'"
+        },
+        "105": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_W": "preset Preset 'Color'.'AMBER'"
+        },
+        "106": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_W": "preset Preset 'Color'.'AMBER'"
+        },
+        "107": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_W": "preset Preset 'Color'.'AMBER'"
+        },
+        "108": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_W": "preset Preset 'Color'.'AMBER'"
+        },
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+          "ColorRGB_R": "preset Preset 'Color'.'AMBER'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COLORSTACKROW1"
+    },
+    {
+      "activeChannels": 84,
+      "command": "At Sequence 5121 Cue 1 Part 0",
+      "cue": 1,
+      "lit": {
+        "401": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "BLIND G3"
+    },
+    {
+      "activeChannels": 84,
+      "command": "At Sequence 5121 Cue 2 Part 0",
+      "cue": 2,
+      "lit": {
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "405": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "BLIND G3"
+    },
+    {
+      "activeChannels": 84,
+      "command": "At Sequence 5121 Cue 3 Part 0",
+      "cue": 3,
+      "lit": {
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "409": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "410": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "411": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "BLIND G3"
+    },
+    {
+      "activeChannels": 12,
+      "command": "At Sequence 5087 Cue 1 Part 0",
+      "cue": 1,
+      "lit": {
+        "401": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "401.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "401.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COL STR G3"
+    },
+    {
+      "activeChannels": 12,
+      "command": "At Sequence 5087 Cue 2 Part 0",
+      "cue": 2,
+      "lit": {
+        "405": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COL STR G3"
+    },
+    {
+      "activeChannels": 12,
+      "command": "At Sequence 5087 Cue 3 Part 0",
+      "cue": 3,
+      "lit": {
+        "409": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "410": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "410.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "410.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "411": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "411.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "411.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COL STR G3"
+    },
+    {
+      "activeChannels": 90,
+      "command": "At Sequence 5122 Cue 1 Part 0",
+      "cue": 1,
+      "lit": {
+        "401": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "405": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "409": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "410": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "BLIND L/R"
+    },
+    {
+      "activeChannels": 90,
+      "command": "At Sequence 5122 Cue 2 Part 0",
+      "cue": 2,
+      "lit": {
+        "401.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "401.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "402.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "402.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "403": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "405.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "406.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "406.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "407": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "409.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "410.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "410.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'"
+        },
+        "411": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "411.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "411.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412.1": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412.2": {
+          "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+          "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "BLIND L/R"
+    },
+    {
+      "activeChannels": 18,
+      "command": "At Sequence 5088 Cue 1 Part 0",
+      "cue": 1,
+      "lit": {
+        "401": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "401.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "401.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "402.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "405.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "406.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "409.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "410": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "410.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "410.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COL STR L/R"
+    },
+    {
+      "activeChannels": 18,
+      "command": "At Sequence 5088 Cue 2 Part 0",
+      "cue": 2,
+      "lit": {
+        "403": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "403.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "404.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "407.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "408.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "411": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "411.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "411.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412.1": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        },
+        "412.2": {
+          "Dimmer": "preset Preset 'Dimmer'.'100'"
+        }
+      },
+      "part": "0",
+      "result": "OK",
+      "select": "OK",
+      "sequence": "COL STR L/R"
+    }
+  ],
+  "dryRun": true,
+  "events": [
+    {
+      "class": "Track",
+      "path": "NORSK CABARET DEL1 [01]/TrackGroup LIGHTS/Track DANS P#197 BORDET INTRO",
+      "props": {
+        "APPEARANCE": "Appearance 162 'Myelin #2D2D41'",
+        "COUNT": "1",
+        "FADERENABLED": "No",
+        "GUID": "E0 20 D6 D0 21 74 10 0B CE CB C5 09 EF A7 AC 2D",
+        "HIDDEN": "No",
+        "IGNORENETWORK": "No",
+        "INDEX": "11",
+        "MEMORYFOOTPRINT": "22745",
+        "NAME": "Track 11 'DANS P#197 BORDET INTRO'",
+        "NO": "11 (1)",
+        "OWNED": "No",
+        "STRUCTURELOCKED": "No",
+        "SYSTEMLOCKED": "No",
+        "TARGET": "Sequence 201 'DANS PÅ BORDET INTRO'",
+        "USEREXPANDED": "No"
+      },
+      "sequence": "DANS PÅ BORDET INTRO",
+      "timecode": "NORSK CABARET DEL1 [01]"
+    },
+    {
+      "class": "Track",
+      "path": "SYNTH WAVE/TrackGroup TXL20 tracks/Track INTRO KEYS  SYNTH WAVE GO ",
+      "props": {
+        "COUNT": "1",
+        "FADERENABLED": "No",
+        "GUID": "E0 20 D6 D0 8E 3E 10 04 76 39 34 63 17 23 7F 7D",
+        "HIDDEN": "No",
+        "IGNORENETWORK": "No",
+        "INDEX": "3",
+        "MEMORYFOOTPRINT": "5609",
+        "NAME": "Track 3 'INTRO KEYS  SYNTH WAVE GO '",
+        "NO": "3 (1)",
+        "OWNED": "No",
+        "STRUCTURELOCKED": "No",
+        "SYSTEMLOCKED": "No",
+        "TARGET": "Sequence 625 'KEY BUMPS [07]'",
+        "USEREXPANDED": "No"
+      },
+      "sequence": "KEY BUMPS [07]",
+      "timecode": "SYNTH WAVE"
+    },
+    {
+      "class": "Track",
+      "path": "SYNTHWAVE/TrackGroup TXL20 tracks/Track INTRO KEYS  SYNTH WAVE GO ",
+      "props": {
+        "COUNT": "1",
+        "FADERENABLED": "No",
+        "GUID": "0C 96 16 58 4C F0 46 94 8B 66 03 E4 6E FE 90 E6",
+        "HIDDEN": "No",
+        "IGNORENETWORK": "No",
+        "INDEX": "3",
+        "MEMORYFOOTPRINT": "5609",
+        "NAME": "Track 3 'INTRO KEYS  SYNTH WAVE GO '",
+        "NO": "3 (1)",
+        "OWNED": "No",
+        "STRUCTURELOCKED": "No",
+        "SYSTEMLOCKED": "No",
+        "TARGET": "Sequence 625 'KEY BUMPS [07]'",
+        "USEREXPANDED": "No"
+      },
+      "sequence": "KEY BUMPS [07]",
+      "timecode": "SYNTHWAVE"
+    }
+  ],
+  "log": [
+    "45 cue parts read",
+    "9 timecode shows, 3 events naming the bump sequences"
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.12.1",
+  "poolAccess": "DataPool().Timecodes",
+  "rawFirst": {
+    "attribute": "Dimmer",
+    "keys": [
+      "1:table=table: 0x7a9dde9740",
+      "abs_preset:userdata=Preset 1.11",
+      "gridpos:number=14",
+      "gridposmatr:number=14",
+      "mask_active_phaser:number=65",
+      "mask_active_value:number=2",
+      "mask_cooked:number=0",
+      "mask_individual:number=65",
+      "preset_store_mode:number=1",
+      "selective:boolean=true",
+      "ui_channel_index:number=642"
+    ],
+    "subfixture": "401"
+  },
+  "rawSample": {
+    "attribute": "Dimmer",
+    "keys": [
+      "1:table=table: 0x7a9dde9740",
+      "abs_preset:userdata=Preset 1.11",
+      "gridpos:number=14",
+      "gridposmatr:number=14",
+      "mask_active_phaser:number=65",
+      "mask_active_value:number=2",
+      "mask_cooked:number=0",
+      "mask_individual:number=65",
+      "preset_store_mode:number=1",
+      "selective:boolean=true",
+      "ui_channel_index:number=642"
+    ],
+    "subfixture": "401"
+  },
+  "software": "2.5.1.1",
+  "timecodes": [
+    "NORSK CABARET DEL1 [01]",
+    "NORSK CABARET DEL2 [01]",
+    "SYNTH WAVE [07]",
+    "GUILTY FINALE [08]",
+    "SYNTH WAVE",
+    "GUILTY FINALE",
+    "SYNTH WAVE [07]#2",
+    "GLITTER_OPENING",
+    "SYNTHWAVE"
+  ],
+  "tool": "cuelit",
+  "warnings": []
+}

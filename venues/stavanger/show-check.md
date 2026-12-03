@@ -87,3 +87,12 @@ Martin: "create new bumps for plate and blinder based on 3 cues (top and down) i
 - Dry run 15:35 (`WOT_tools_newbumps_20261203_153542.json`). Applied 15:35 (`…_153550.json`, Martin confirmed in onPC): 6 commands (`Copy Sequence a At Sequence b /NoConfirmation`, `Label Sequence n "<name>"`, `Delete Sequence n Cue 4 /NoConfirmation`), 24 property sets, 0 failed, every step line at target, 0 failed cooks; one undo `WOT newbumps stavanger`. A dry run after it (`…_153619.json`) reads both as same.
 - `cuelit` 15:36 (`WOT_tools_cuelit_20261203_153613.json`), dimmer per press: 401–404 (LX row), 405–408 (riser row), 409–412 (floor row) on both; BLIND G3 also gives WARMWHITE to all 24 VDO parts. No dark press.
 - Not on an executor or button: Martin assigns them where he wants them.
+
+## New L/R bumps: BLIND L/R and COL STR L/R (Martin, 2026-12-03)
+Martin: "make a 2 cue LR bump for blinder and plate as well".
+- Built like WASH LR BUMP and STROB L/R: cue 1 on the LEFT group, cue 2 on the RIGHT group, no MAtricks. Rules `new_bumps` with `groups` (per cue, in cue order): copy of the 4-cue bump, cues 3 and 4 deleted, `Assign Group <n> At <line>`, X and XGroup cleared.
+  - **BLIND L/R**, Sequence 5122: copy of BLIND G4#2 (5119), BLINDER LEFT (47) / BLINDER RIGHT (48); keeps the WARMWHITE line.
+  - **COL STR L/R**, Sequence 5088: copy of COL STR G4 (5085), PLATE LEFT (43) / PLATE RIGHT (44).
+- Dry run 15:39 (`WOT_tools_newbumps_20261203_153904.json`; BLIND G3 and COL STR G3 read same). Applied 15:40 (`…_154054.json`, Martin confirmed in onPC): 8 commands, 4 group assigns, 8 property sets, 0 failed, every line at target, 0 failed cooks; one undo `WOT newbumps stavanger`. A dry run after it reads all four new bumps as same.
+- `cuelit` 15:41 (`WOT_tools_cuelit_20261203_154119.json`), dimmer per press on both: 401 402 405 406 409 410 (left half), then 403 404 407 408 411 412 (right half).
+- Not on an executor: Martin assigns them.

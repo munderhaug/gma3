@@ -37,7 +37,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.12.0"
+local VERSION = "0.12.1"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -2290,7 +2290,7 @@ end
 -- and list the units that get a value, with their values. Shows what an X step lights on today's rig
 -- (MAtricks semantics such as Width are not documented). Then the timecode events of these sequences.
 ------------------------------------------------------------------------------
-local LIT_SEQUENCES = { "COL STR G4", "KEY BUMPS [07]", "PLATE G4B#2", "DANS PÅ BORDET INTRO", "BLIND G4#2", "COLORSTACKROW1", "BLIND G3", "COL STR G3" }
+local LIT_SEQUENCES = { "COL STR G4", "KEY BUMPS [07]", "PLATE G4B#2", "DANS PÅ BORDET INTRO", "BLIND G4#2", "COLORSTACKROW1", "BLIND G3", "COL STR G3", "BLIND L/R", "COL STR L/R" }
 local LIT_SELECT = "Fixture 101 Thru 108 + 301 Thru 306 + 401 Thru 412"
 
 local function toolCueLit()
@@ -3580,6 +3580,14 @@ local NEW_BUMPS = {
       { cue = 2, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", to = 3 }, { prop = "Y", to = 2 }, { prop = "XGroup", to = "None" }, { prop = "X", to = "None" } } },
       { cue = 3, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "YGroup", to = 3 }, { prop = "Y", to = 3 }, { prop = "XGroup", to = "None" }, { prop = "X", to = "None" } } },
   } },
+  { name = "BLIND L/R", no = 5122, from = "BLIND G4#2", fromNo = 5119, delete = { 3, 4 }, lines = {
+      { cue = 1, part = 1, line = 1, name = "[29 'BLINDER XY'/11 '100']", sets = { { prop = "X", to = "None" }, { prop = "XGroup", to = "None" } }, assign = { groupNo = 47, group = "BLINDER LEFT", toName = "[47 'BLINDER LEFT'/11 '100']" } },
+      { cue = 2, part = 1, line = 1, name = "[29 'BLINDER XY'/11 '100']", sets = { { prop = "X", to = "None" }, { prop = "XGroup", to = "None" } }, assign = { groupNo = 48, group = "BLINDER RIGHT", toName = "[48 'BLINDER RIGHT'/11 '100']" } },
+  } },
+  { name = "COL STR L/R", no = 5088, from = "COL STR G4", fromNo = 5085, delete = { 3, 4 }, lines = {
+      { cue = 1, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "X", to = "None" }, { prop = "XGroup", to = "None" } }, assign = { groupNo = 43, group = "PLATE LEFT", toName = "[43 'PLATE LEFT'/11 '100']" } },
+      { cue = 2, part = 1, line = 1, name = "[25 'PLATE XY'/11 '100']", sets = { { prop = "X", to = "None" }, { prop = "XGroup", to = "None" } }, assign = { groupNo = 44, group = "PLATE RIGHT", toName = "[44 'PLATE RIGHT'/11 '100']" } },
+  } },
 }
 -- END GENERATED: newbumps
 
@@ -3593,7 +3601,7 @@ end
 local function newBumpTargets(b)
   local out = {}
   for _, l in ipairs(b.lines) do
-    out[#out + 1] = { rule = "newbumps", sequence = b.name, no = b.no, cue = l.cue, part = l.part, line = l.line, name = l.name, sets = l.sets }
+    out[#out + 1] = { rule = "newbumps", sequence = b.name, no = b.no, cue = l.cue, part = l.part, line = l.line, name = l.name, sets = l.sets, assign = l.assign }
   end
   return out
 end
@@ -3608,6 +3616,10 @@ local function checkNewBumpLines(b, rec)
     if not ln then missing = missing + 1
     else
       local ok = true
+      if t.assign then
+        lr.group = normName(str(ln.name))
+        if lr.group ~= normName(t.assign.toName) then ok = false end
+      end
       for _, st in ipairs(t.sets) do
         local now = get(ln, st.prop:upper())
         lr.sets[#lr.sets + 1] = { prop = st.prop, now = now, to = st.to }
@@ -3672,6 +3684,13 @@ local function toolNewBumps(apply)
       for _, t in ipairs(newBumpTargets(x.b)) do
         local ln, address, why = recipeLine(t)
         if not ln then applied.failed = applied.failed + 1; warn("%s cue %g: %s; stopped", t.sequence, t.cue, tostring(why)); break end
+        if t.assign then
+          local cmd = string.format("Assign Group %d At %s", t.assign.groupNo, address)
+          local res = run(cmd, undo)
+          applied.log[#applied.log + 1] = cmd .. " -> " .. res
+          if isOk(res) then applied.assigns = (applied.assigns or 0) + 1
+          else applied.failed = applied.failed + 1; warn("refused: %s -> %s; stopped", cmd, res); break end
+        end
         for _, st in ipairs(t.sets) do
           local cmd = string.format('Set %s Property "%s" "%s"', address, st.prop, tostring(st.to))
           local res = run(cmd, undo)

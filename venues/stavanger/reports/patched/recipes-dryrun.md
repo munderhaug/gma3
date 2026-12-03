@@ -207,9 +207,11 @@ Unit counts (design → now): WASH 6 → 8, SPOT 6 → 6, STROBE 4 → 6, BLINDE
 | 7 | X 6 |
 | 8 | X 7 |
 
-## New bumps: 2
+## New bumps: 4
 - BLIND G3 (Sequence 5121): copy of BLIND G4#2 (Sequence 5119), cues 1, 2, 3 kept, 4 deleted; cue 1: YGroup 3, Y 1, XGroup None, X None; cue 2: YGroup 3, Y 2, XGroup None, X None; cue 3: YGroup 3, Y 3, XGroup None, X None
 - COL STR G3 (Sequence 5087): copy of COL STR G4 (Sequence 5085), cues 1, 2, 3 kept, 4 deleted; cue 1: YGroup 3, Y 1, XGroup None, X None; cue 2: YGroup 3, Y 2, XGroup None, X None; cue 3: YGroup 3, Y 3, XGroup None, X None
+- BLIND L/R (Sequence 5122): copy of BLIND G4#2 (Sequence 5119), cues 1, 2 kept, 3, 4 deleted; cue 1: group BLINDER LEFT, X None, XGroup None; cue 2: group BLINDER RIGHT, X None, XGroup None
+- COL STR L/R (Sequence 5088): copy of COL STR G4 (Sequence 5085), cues 1, 2 kept, 3, 4 deleted; cue 1: group PLATE LEFT, X None, XGroup None; cue 2: group PLATE RIGHT, X None, XGroup None
 
 ## colour-by-role BLINDER: add `BLINDER .*` + Preset 4."WARMWHITE" to 0 of 43 cue parts
 - Parts that already have a line with that preset on these groups are left alone. Which group the new line uses is still open (the part's own BLINDER group, or BLINDER LIN).

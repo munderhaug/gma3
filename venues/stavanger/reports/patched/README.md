@@ -28,6 +28,11 @@
 - **`layouts apply`** (`WOT_tools_layouts_20261203_012800.json`, Martin confirmed in onPC): 600 commands under one undo, 0 failed. 90 Assigns added every missing fixture and part (a fixture's parts don't come along with it); every element read back at its target; nothing else changed.
 - **Check:** a fresh dry run (`WOT_tools_layouts_20261203_012815.json`) reads all 164 elements in place. Only the left-alone 206 and `QUANTUIM` overlap anything (301's spot in ALL).
 
+## WOT_Tools layouts v0.5.0 dry run (2026-12-03 11:00)
+- **What changed in the tool:** dummies get a half-width element right beside their centre unit (206 by 204, 306 by 302), and elements named in `layout_view.remove` (QUANTUIM, in ALL and SPOT) are deleted by the apply.
+- **Dry run** (`WOT_tools_layouts_20261203_110013.json`): 206 to move (ALL, SPOT), 306 and its parts to add (ALL, STROBE), QUANTUIM to delete (2). The element syntax check passed (`Set Layout 1.1 Property "PosY" "-25"` → OK).
+- **Not applied:** it would also move 47 elements that were rearranged in onPC after the 01:28 apply: the BLINDER view (rows 100 apart instead of 200), the STROBE view (shifted about 13 units) and SPOT 201/202 (Y −150). Waiting for Martin.
+
 ## WOT_Tools groups (v0.3.1–v0.4.2, 2026-12-03 01:33–01:54)
 - **Discovery, `gridprobe`** (v0.3.1 `WOT_tools_gridprobe_20261203_013305.json.gz`, v0.3.2 `WOT_tools_gridprobe_20261203_013928.json`):
   - The Lua API reads the selection grid (`SelectionFirst`/`SelectionNext`) but can't write it.

@@ -37,7 +37,7 @@
 -- selection; it clears the selection at the end. Run it on a copy.
 -- GENERATED blocks come from venues/<venue>/rules.yaml via tools/rig.py. Don't edit them by hand.
 
-local VERSION = "0.6.5"
+local VERSION = "0.6.6"
 local OUT_DIR_NAME = "ma3-show-tools"
 local YIELD_EVERY = 25
 
@@ -2198,6 +2198,60 @@ local function toolStrobes(apply)
 end
 
 ------------------------------------------------------------------------------
+-- tool: timecode (read only): every timecode object that names one of TC_SEQUENCES, with all its
+-- properties, so we see how the 3-hit bump sequences are fired (Go+ or Goto a cue, and how often).
+------------------------------------------------------------------------------
+local TC_SEQUENCES = { "BUMP1 KEYS SANG 3 [07]", "BUMP2 SHE BANGS [08]", "INTRO BUMP LETS GET [08]",
+                       "KEYS BUMPS 2 [07]", "STROBE1 SHE BANGS [08]", "WASH 4 BUMP" }
+
+local function timecodePool()
+  local ok, pool = pcall(function() return DataPool().Timecodes end)
+  if ok and pool then return pool, "DataPool().Timecodes" end
+  for _, c in ipairs(children(DataPool())) do
+    if class(c):lower():find("timecode") then return c, "child " .. class(c) end
+  end
+  return nil, nil
+end
+
+local function toolTimecode()
+  report.events, report.timecodes = {}, {}
+  local pool, how = timecodePool()
+  report.poolAccess = how
+  if not pool then warn("no timecode pool found"); return end
+  local wanted = {}
+  for _, n in ipairs(TC_SEQUENCES) do wanted[#wanted + 1] = normName(n) end
+  local classes = {}
+  local function walk(h, path, depth, tcName)
+    if depth > 10 then return end
+    for _, c in ipairs(children(h)) do
+      local cl = class(c)
+      classes[cl] = (classes[cl] or 0) + 1
+      local here = path .. "/" .. cl .. " " .. tostring(str(c.name))
+      local props = allProps(c)
+      local hit = nil
+      for _, v in pairs(props) do
+        local s = normName(v)
+        for _, n in ipairs(wanted) do
+          if s:find(n, 1, true) then hit = n end
+        end
+      end
+      if hit and #report.events < 400 then
+        report.events[#report.events + 1] = { timecode = tcName, sequence = hit, path = here, class = cl, props = props }
+      end
+      breathe()
+      walk(c, here, depth + 1, tcName)
+    end
+  end
+  for _, tc in ipairs(children(pool)) do
+    local name = tostring(str(tc.name))
+    report.timecodes[#report.timecodes + 1] = name
+    walk(tc, name, 0, name)
+  end
+  report.classes = classes
+  note("%d timecode shows, %d events naming the bump sequences", #report.timecodes, #report.events)
+end
+
+------------------------------------------------------------------------------
 -- main
 ------------------------------------------------------------------------------
 local function outPath(tool)
@@ -2228,7 +2282,7 @@ local function main(display, argument)
     SELECTION_UNDO = CreateUndo("WOT " .. name .. " (selection only)")
     fn()
   end
-  local known = { positions = true, layouts = true, stored = true, groups = true, gridprobe = true, strobes = true }
+  local known = { positions = true, layouts = true, stored = true, groups = true, gridprobe = true, strobes = true, timecode = true }
   if known[tool] then
     local okRun, err = pcall(function()
       if tool == "positions" then toolPositions(apply)
@@ -2237,6 +2291,7 @@ local function main(display, argument)
       elseif tool == "stored" then selectionOnly("stored", toolStored)
       elseif tool == "groups" then toolGroups(apply)
       elseif tool == "gridprobe" then selectionOnly("gridprobe", toolGridProbe)
+      elseif tool == "timecode" then toolTimecode()
       elseif tool == "strobes" then
         if args[2] == "probe" then selectionOnly("strobes", probeStrobeColour)
         else selectionOnly("strobes", function() toolStrobes(apply) end) end
@@ -2253,7 +2308,7 @@ local function main(display, argument)
     end
   else
     tool = "help"
-    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply", "strobes probe" }
+    report.tools = { "positions", "positions apply", "layouts", "layouts apply", "layouts dump", "groups", "groups apply", "stored", "gridprobe", "strobes", "strobes apply", "strobes probe", "timecode" }
     -- Discovery: where does onPC keep the loaded show's name? (no API for it in HelpLua)
     local okS, status = pcall(GetShowFileStatus)
     report.showProbe = { showFileStatus = okS and tostring(status) or nil,

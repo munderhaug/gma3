@@ -171,110 +171,110 @@ local LAYOUT_TARGETS = {
   { layout = 1, id = "412", x = 150, y = -150, w = 50, h = 50 },  -- ALL: BLINDER FLOOR col 15
   { layout = 1, id = "412.1", x = 138, y = -187, w = 25, h = 25, part = true },  -- ALL: part 1
   { layout = 1, id = "412.2", x = 163, y = -187, w = 25, h = 25, part = true },  -- ALL: part 2
-  { layout = 2, id = "101", x = -175, y = 150, w = 50, h = 50 },  -- WASH: WASH LX col 2
-  { layout = 2, id = "102", x = -125, y = 150, w = 50, h = 50 },  -- WASH: WASH LX col 4
-  { layout = 2, id = "103", x = -75, y = 150, w = 50, h = 50 },  -- WASH: WASH LX col 6
-  { layout = 2, id = "104", x = -25, y = 150, w = 50, h = 50 },  -- WASH: WASH LX col 8
-  { layout = 2, id = "105", x = 25, y = 150, w = 50, h = 50 },  -- WASH: WASH LX col 10
-  { layout = 2, id = "106", x = 75, y = 150, w = 50, h = 50 },  -- WASH: WASH LX col 12
-  { layout = 2, id = "107", x = 125, y = 150, w = 50, h = 50 },  -- WASH: WASH LX col 14
-  { layout = 2, id = "108", x = 175, y = 150, w = 50, h = 50 },  -- WASH: WASH LX col 16
-  { layout = 4, id = "203", x = -200, y = -250, w = 50, h = 50 },  -- SPOT: SPOT FLOOR col 1
-  { layout = 4, id = "201", x = -100, y = -50, w = 50, h = 50 },  -- SPOT: SPOT RISER col 5
-  { layout = 4, id = "204", x = 0, y = -250, w = 50, h = 50 },  -- SPOT: SPOT FLOOR col 9
-  { layout = 4, id = "206", x = 38, y = -250, w = 25, h = 50 },  -- SPOT: SPOT FLOOR col 10 dummy
-  { layout = 4, id = "202", x = 100, y = -50, w = 50, h = 50 },  -- SPOT: SPOT RISER col 13
-  { layout = 4, id = "205", x = 200, y = -250, w = 50, h = 50 },  -- SPOT: SPOT FLOOR col 17
-  { layout = 8, id = "401", x = -150, y = 250, w = 50, h = 50 },  -- PLATE: BLINDER LX col 3
-  { layout = 8, id = "401.1", x = -162, y = 213, w = 25, h = 25, part = true },  -- PLATE: part 1
-  { layout = 8, id = "401.2", x = -137, y = 213, w = 25, h = 25, part = true },  -- PLATE: part 2
-  { layout = 8, id = "405", x = -150, y = 50, w = 50, h = 50 },  -- PLATE: BLINDER RISER col 3
-  { layout = 8, id = "405.1", x = -162, y = 13, w = 25, h = 25, part = true },  -- PLATE: part 1
-  { layout = 8, id = "405.2", x = -137, y = 13, w = 25, h = 25, part = true },  -- PLATE: part 2
-  { layout = 8, id = "409", x = -150, y = -150, w = 50, h = 50 },  -- PLATE: BLINDER FLOOR col 3
-  { layout = 8, id = "409.1", x = -162, y = -187, w = 25, h = 25, part = true },  -- PLATE: part 1
-  { layout = 8, id = "409.2", x = -137, y = -187, w = 25, h = 25, part = true },  -- PLATE: part 2
-  { layout = 8, id = "402", x = -50, y = 250, w = 50, h = 50 },  -- PLATE: BLINDER LX col 7
-  { layout = 8, id = "402.1", x = -62, y = 213, w = 25, h = 25, part = true },  -- PLATE: part 1
-  { layout = 8, id = "402.2", x = -37, y = 213, w = 25, h = 25, part = true },  -- PLATE: part 2
-  { layout = 8, id = "406", x = -50, y = 50, w = 50, h = 50 },  -- PLATE: BLINDER RISER col 7
-  { layout = 8, id = "406.1", x = -62, y = 13, w = 25, h = 25, part = true },  -- PLATE: part 1
-  { layout = 8, id = "406.2", x = -37, y = 13, w = 25, h = 25, part = true },  -- PLATE: part 2
-  { layout = 8, id = "410", x = -50, y = -150, w = 50, h = 50 },  -- PLATE: BLINDER FLOOR col 7
-  { layout = 8, id = "410.1", x = -62, y = -187, w = 25, h = 25, part = true },  -- PLATE: part 1
-  { layout = 8, id = "410.2", x = -37, y = -187, w = 25, h = 25, part = true },  -- PLATE: part 2
-  { layout = 8, id = "403", x = 50, y = 250, w = 50, h = 50 },  -- PLATE: BLINDER LX col 11
-  { layout = 8, id = "403.1", x = 38, y = 213, w = 25, h = 25, part = true },  -- PLATE: part 1
-  { layout = 8, id = "403.2", x = 63, y = 213, w = 25, h = 25, part = true },  -- PLATE: part 2
-  { layout = 8, id = "407", x = 50, y = 50, w = 50, h = 50 },  -- PLATE: BLINDER RISER col 11
-  { layout = 8, id = "407.1", x = 38, y = 13, w = 25, h = 25, part = true },  -- PLATE: part 1
-  { layout = 8, id = "407.2", x = 63, y = 13, w = 25, h = 25, part = true },  -- PLATE: part 2
-  { layout = 8, id = "411", x = 50, y = -150, w = 50, h = 50 },  -- PLATE: BLINDER FLOOR col 11
-  { layout = 8, id = "411.1", x = 38, y = -187, w = 25, h = 25, part = true },  -- PLATE: part 1
-  { layout = 8, id = "411.2", x = 63, y = -187, w = 25, h = 25, part = true },  -- PLATE: part 2
-  { layout = 8, id = "404", x = 150, y = 250, w = 50, h = 50 },  -- PLATE: BLINDER LX col 15
-  { layout = 8, id = "404.1", x = 138, y = 213, w = 25, h = 25, part = true },  -- PLATE: part 1
-  { layout = 8, id = "404.2", x = 163, y = 213, w = 25, h = 25, part = true },  -- PLATE: part 2
-  { layout = 8, id = "408", x = 150, y = 50, w = 50, h = 50 },  -- PLATE: BLINDER RISER col 15
-  { layout = 8, id = "408.1", x = 138, y = 13, w = 25, h = 25, part = true },  -- PLATE: part 1
-  { layout = 8, id = "408.2", x = 163, y = 13, w = 25, h = 25, part = true },  -- PLATE: part 2
-  { layout = 8, id = "412", x = 150, y = -150, w = 50, h = 50 },  -- PLATE: BLINDER FLOOR col 15
-  { layout = 8, id = "412.1", x = 138, y = -187, w = 25, h = 25, part = true },  -- PLATE: part 1
-  { layout = 8, id = "412.2", x = 163, y = -187, w = 25, h = 25, part = true },  -- PLATE: part 2
-  { layout = 10, id = "301", x = -200, y = -50, w = 50, h = 50 },  -- STROBE: STROBE RISER col 1
-  { layout = 10, id = "301.1", x = -212, y = -87, w = 25, h = 25, part = true },  -- STROBE: part 1
-  { layout = 10, id = "301.2", x = -187, y = -87, w = 25, h = 25, part = true },  -- STROBE: part 2
-  { layout = 10, id = "304", x = -100, y = -250, w = 50, h = 50 },  -- STROBE: STROBE FLOOR col 5
-  { layout = 10, id = "304.1", x = -112, y = -287, w = 25, h = 25, part = true },  -- STROBE: part 1
-  { layout = 10, id = "304.2", x = -87, y = -287, w = 25, h = 25, part = true },  -- STROBE: part 2
-  { layout = 10, id = "302", x = 0, y = -50, w = 50, h = 50 },  -- STROBE: STROBE RISER col 9
-  { layout = 10, id = "302.1", x = -12, y = -87, w = 25, h = 25, part = true },  -- STROBE: part 1
-  { layout = 10, id = "302.2", x = 13, y = -87, w = 25, h = 25, part = true },  -- STROBE: part 2
-  { layout = 10, id = "306", x = 38, y = -50, w = 25, h = 50 },  -- STROBE: STROBE RISER col 10 dummy
-  { layout = 10, id = "306.1", x = 31, y = -87, w = 13, h = 25, part = true },  -- STROBE: part 1
-  { layout = 10, id = "306.2", x = 44, y = -87, w = 13, h = 25, part = true },  -- STROBE: part 2
-  { layout = 10, id = "305", x = 100, y = -250, w = 50, h = 50 },  -- STROBE: STROBE FLOOR col 13
-  { layout = 10, id = "305.1", x = 88, y = -287, w = 25, h = 25, part = true },  -- STROBE: part 1
-  { layout = 10, id = "305.2", x = 113, y = -287, w = 25, h = 25, part = true },  -- STROBE: part 2
-  { layout = 10, id = "303", x = 200, y = -50, w = 50, h = 50 },  -- STROBE: STROBE RISER col 17
-  { layout = 10, id = "303.1", x = 188, y = -87, w = 25, h = 25, part = true },  -- STROBE: part 1
-  { layout = 10, id = "303.2", x = 213, y = -87, w = 25, h = 25, part = true },  -- STROBE: part 2
-  { layout = 12, id = "401", x = -150, y = 250, w = 50, h = 50 },  -- BLINDER: BLINDER LX col 3
-  { layout = 12, id = "401.1", x = -162, y = 213, w = 25, h = 25, part = true },  -- BLINDER: part 1
-  { layout = 12, id = "401.2", x = -137, y = 213, w = 25, h = 25, part = true },  -- BLINDER: part 2
-  { layout = 12, id = "405", x = -150, y = 50, w = 50, h = 50 },  -- BLINDER: BLINDER RISER col 3
-  { layout = 12, id = "405.1", x = -162, y = 13, w = 25, h = 25, part = true },  -- BLINDER: part 1
-  { layout = 12, id = "405.2", x = -137, y = 13, w = 25, h = 25, part = true },  -- BLINDER: part 2
-  { layout = 12, id = "409", x = -150, y = -150, w = 50, h = 50 },  -- BLINDER: BLINDER FLOOR col 3
-  { layout = 12, id = "409.1", x = -162, y = -187, w = 25, h = 25, part = true },  -- BLINDER: part 1
-  { layout = 12, id = "409.2", x = -137, y = -187, w = 25, h = 25, part = true },  -- BLINDER: part 2
-  { layout = 12, id = "402", x = -50, y = 250, w = 50, h = 50 },  -- BLINDER: BLINDER LX col 7
-  { layout = 12, id = "402.1", x = -62, y = 213, w = 25, h = 25, part = true },  -- BLINDER: part 1
-  { layout = 12, id = "402.2", x = -37, y = 213, w = 25, h = 25, part = true },  -- BLINDER: part 2
-  { layout = 12, id = "406", x = -50, y = 50, w = 50, h = 50 },  -- BLINDER: BLINDER RISER col 7
-  { layout = 12, id = "406.1", x = -62, y = 13, w = 25, h = 25, part = true },  -- BLINDER: part 1
-  { layout = 12, id = "406.2", x = -37, y = 13, w = 25, h = 25, part = true },  -- BLINDER: part 2
-  { layout = 12, id = "410", x = -50, y = -150, w = 50, h = 50 },  -- BLINDER: BLINDER FLOOR col 7
-  { layout = 12, id = "410.1", x = -62, y = -187, w = 25, h = 25, part = true },  -- BLINDER: part 1
-  { layout = 12, id = "410.2", x = -37, y = -187, w = 25, h = 25, part = true },  -- BLINDER: part 2
-  { layout = 12, id = "403", x = 50, y = 250, w = 50, h = 50 },  -- BLINDER: BLINDER LX col 11
-  { layout = 12, id = "403.1", x = 38, y = 213, w = 25, h = 25, part = true },  -- BLINDER: part 1
-  { layout = 12, id = "403.2", x = 63, y = 213, w = 25, h = 25, part = true },  -- BLINDER: part 2
-  { layout = 12, id = "407", x = 50, y = 50, w = 50, h = 50 },  -- BLINDER: BLINDER RISER col 11
-  { layout = 12, id = "407.1", x = 38, y = 13, w = 25, h = 25, part = true },  -- BLINDER: part 1
-  { layout = 12, id = "407.2", x = 63, y = 13, w = 25, h = 25, part = true },  -- BLINDER: part 2
-  { layout = 12, id = "411", x = 50, y = -150, w = 50, h = 50 },  -- BLINDER: BLINDER FLOOR col 11
-  { layout = 12, id = "411.1", x = 38, y = -187, w = 25, h = 25, part = true },  -- BLINDER: part 1
-  { layout = 12, id = "411.2", x = 63, y = -187, w = 25, h = 25, part = true },  -- BLINDER: part 2
-  { layout = 12, id = "404", x = 150, y = 250, w = 50, h = 50 },  -- BLINDER: BLINDER LX col 15
-  { layout = 12, id = "404.1", x = 138, y = 213, w = 25, h = 25, part = true },  -- BLINDER: part 1
-  { layout = 12, id = "404.2", x = 163, y = 213, w = 25, h = 25, part = true },  -- BLINDER: part 2
-  { layout = 12, id = "408", x = 150, y = 50, w = 50, h = 50 },  -- BLINDER: BLINDER RISER col 15
-  { layout = 12, id = "408.1", x = 138, y = 13, w = 25, h = 25, part = true },  -- BLINDER: part 1
-  { layout = 12, id = "408.2", x = 163, y = 13, w = 25, h = 25, part = true },  -- BLINDER: part 2
-  { layout = 12, id = "412", x = 150, y = -150, w = 50, h = 50 },  -- BLINDER: BLINDER FLOOR col 15
-  { layout = 12, id = "412.1", x = 138, y = -187, w = 25, h = 25, part = true },  -- BLINDER: part 1
-  { layout = 12, id = "412.2", x = 163, y = -187, w = 25, h = 25, part = true },  -- BLINDER: part 2
+  { layout = 2, id = "101", x = -175, y = 0, w = 50, h = 50 },  -- WASH: WASH LX col 2
+  { layout = 2, id = "102", x = -125, y = 0, w = 50, h = 50 },  -- WASH: WASH LX col 4
+  { layout = 2, id = "103", x = -75, y = 0, w = 50, h = 50 },  -- WASH: WASH LX col 6
+  { layout = 2, id = "104", x = -25, y = 0, w = 50, h = 50 },  -- WASH: WASH LX col 8
+  { layout = 2, id = "105", x = 25, y = 0, w = 50, h = 50 },  -- WASH: WASH LX col 10
+  { layout = 2, id = "106", x = 75, y = 0, w = 50, h = 50 },  -- WASH: WASH LX col 12
+  { layout = 2, id = "107", x = 125, y = 0, w = 50, h = 50 },  -- WASH: WASH LX col 14
+  { layout = 2, id = "108", x = 175, y = 0, w = 50, h = 50 },  -- WASH: WASH LX col 16
+  { layout = 4, id = "203", x = -200, y = -50, w = 50, h = 50 },  -- SPOT: SPOT FLOOR col 1
+  { layout = 4, id = "201", x = -100, y = 50, w = 50, h = 50 },  -- SPOT: SPOT RISER col 5
+  { layout = 4, id = "204", x = 0, y = -50, w = 50, h = 50 },  -- SPOT: SPOT FLOOR col 9
+  { layout = 4, id = "206", x = 38, y = -50, w = 25, h = 50 },  -- SPOT: SPOT FLOOR col 10 dummy
+  { layout = 4, id = "202", x = 100, y = 50, w = 50, h = 50 },  -- SPOT: SPOT RISER col 13
+  { layout = 4, id = "205", x = 200, y = -50, w = 50, h = 50 },  -- SPOT: SPOT FLOOR col 17
+  { layout = 8, id = "401", x = -150, y = 100, w = 50, h = 50 },  -- PLATE: BLINDER LX col 3
+  { layout = 8, id = "401.1", x = -162, y = 63, w = 25, h = 25, part = true },  -- PLATE: part 1
+  { layout = 8, id = "401.2", x = -137, y = 63, w = 25, h = 25, part = true },  -- PLATE: part 2
+  { layout = 8, id = "405", x = -150, y = 0, w = 50, h = 50 },  -- PLATE: BLINDER RISER col 3
+  { layout = 8, id = "405.1", x = -162, y = -37, w = 25, h = 25, part = true },  -- PLATE: part 1
+  { layout = 8, id = "405.2", x = -137, y = -37, w = 25, h = 25, part = true },  -- PLATE: part 2
+  { layout = 8, id = "409", x = -150, y = -100, w = 50, h = 50 },  -- PLATE: BLINDER FLOOR col 3
+  { layout = 8, id = "409.1", x = -162, y = -137, w = 25, h = 25, part = true },  -- PLATE: part 1
+  { layout = 8, id = "409.2", x = -137, y = -137, w = 25, h = 25, part = true },  -- PLATE: part 2
+  { layout = 8, id = "402", x = -50, y = 100, w = 50, h = 50 },  -- PLATE: BLINDER LX col 7
+  { layout = 8, id = "402.1", x = -62, y = 63, w = 25, h = 25, part = true },  -- PLATE: part 1
+  { layout = 8, id = "402.2", x = -37, y = 63, w = 25, h = 25, part = true },  -- PLATE: part 2
+  { layout = 8, id = "406", x = -50, y = 0, w = 50, h = 50 },  -- PLATE: BLINDER RISER col 7
+  { layout = 8, id = "406.1", x = -62, y = -37, w = 25, h = 25, part = true },  -- PLATE: part 1
+  { layout = 8, id = "406.2", x = -37, y = -37, w = 25, h = 25, part = true },  -- PLATE: part 2
+  { layout = 8, id = "410", x = -50, y = -100, w = 50, h = 50 },  -- PLATE: BLINDER FLOOR col 7
+  { layout = 8, id = "410.1", x = -62, y = -137, w = 25, h = 25, part = true },  -- PLATE: part 1
+  { layout = 8, id = "410.2", x = -37, y = -137, w = 25, h = 25, part = true },  -- PLATE: part 2
+  { layout = 8, id = "403", x = 50, y = 100, w = 50, h = 50 },  -- PLATE: BLINDER LX col 11
+  { layout = 8, id = "403.1", x = 38, y = 63, w = 25, h = 25, part = true },  -- PLATE: part 1
+  { layout = 8, id = "403.2", x = 63, y = 63, w = 25, h = 25, part = true },  -- PLATE: part 2
+  { layout = 8, id = "407", x = 50, y = 0, w = 50, h = 50 },  -- PLATE: BLINDER RISER col 11
+  { layout = 8, id = "407.1", x = 38, y = -37, w = 25, h = 25, part = true },  -- PLATE: part 1
+  { layout = 8, id = "407.2", x = 63, y = -37, w = 25, h = 25, part = true },  -- PLATE: part 2
+  { layout = 8, id = "411", x = 50, y = -100, w = 50, h = 50 },  -- PLATE: BLINDER FLOOR col 11
+  { layout = 8, id = "411.1", x = 38, y = -137, w = 25, h = 25, part = true },  -- PLATE: part 1
+  { layout = 8, id = "411.2", x = 63, y = -137, w = 25, h = 25, part = true },  -- PLATE: part 2
+  { layout = 8, id = "404", x = 150, y = 100, w = 50, h = 50 },  -- PLATE: BLINDER LX col 15
+  { layout = 8, id = "404.1", x = 138, y = 63, w = 25, h = 25, part = true },  -- PLATE: part 1
+  { layout = 8, id = "404.2", x = 163, y = 63, w = 25, h = 25, part = true },  -- PLATE: part 2
+  { layout = 8, id = "408", x = 150, y = 0, w = 50, h = 50 },  -- PLATE: BLINDER RISER col 15
+  { layout = 8, id = "408.1", x = 138, y = -37, w = 25, h = 25, part = true },  -- PLATE: part 1
+  { layout = 8, id = "408.2", x = 163, y = -37, w = 25, h = 25, part = true },  -- PLATE: part 2
+  { layout = 8, id = "412", x = 150, y = -100, w = 50, h = 50 },  -- PLATE: BLINDER FLOOR col 15
+  { layout = 8, id = "412.1", x = 138, y = -137, w = 25, h = 25, part = true },  -- PLATE: part 1
+  { layout = 8, id = "412.2", x = 163, y = -137, w = 25, h = 25, part = true },  -- PLATE: part 2
+  { layout = 10, id = "301", x = -200, y = 50, w = 50, h = 50 },  -- STROBE: STROBE RISER col 1
+  { layout = 10, id = "301.1", x = -212, y = 13, w = 25, h = 25, part = true },  -- STROBE: part 1
+  { layout = 10, id = "301.2", x = -187, y = 13, w = 25, h = 25, part = true },  -- STROBE: part 2
+  { layout = 10, id = "304", x = -100, y = -50, w = 50, h = 50 },  -- STROBE: STROBE FLOOR col 5
+  { layout = 10, id = "304.1", x = -112, y = -87, w = 25, h = 25, part = true },  -- STROBE: part 1
+  { layout = 10, id = "304.2", x = -87, y = -87, w = 25, h = 25, part = true },  -- STROBE: part 2
+  { layout = 10, id = "302", x = 0, y = 50, w = 50, h = 50 },  -- STROBE: STROBE RISER col 9
+  { layout = 10, id = "302.1", x = -12, y = 13, w = 25, h = 25, part = true },  -- STROBE: part 1
+  { layout = 10, id = "302.2", x = 13, y = 13, w = 25, h = 25, part = true },  -- STROBE: part 2
+  { layout = 10, id = "306", x = 38, y = 50, w = 25, h = 50 },  -- STROBE: STROBE RISER col 10 dummy
+  { layout = 10, id = "306.1", x = 31, y = 13, w = 13, h = 25, part = true },  -- STROBE: part 1
+  { layout = 10, id = "306.2", x = 44, y = 13, w = 13, h = 25, part = true },  -- STROBE: part 2
+  { layout = 10, id = "305", x = 100, y = -50, w = 50, h = 50 },  -- STROBE: STROBE FLOOR col 13
+  { layout = 10, id = "305.1", x = 88, y = -87, w = 25, h = 25, part = true },  -- STROBE: part 1
+  { layout = 10, id = "305.2", x = 113, y = -87, w = 25, h = 25, part = true },  -- STROBE: part 2
+  { layout = 10, id = "303", x = 200, y = 50, w = 50, h = 50 },  -- STROBE: STROBE RISER col 17
+  { layout = 10, id = "303.1", x = 188, y = 13, w = 25, h = 25, part = true },  -- STROBE: part 1
+  { layout = 10, id = "303.2", x = 213, y = 13, w = 25, h = 25, part = true },  -- STROBE: part 2
+  { layout = 12, id = "401", x = -150, y = 100, w = 50, h = 50 },  -- BLINDER: BLINDER LX col 3
+  { layout = 12, id = "401.1", x = -162, y = 63, w = 25, h = 25, part = true },  -- BLINDER: part 1
+  { layout = 12, id = "401.2", x = -137, y = 63, w = 25, h = 25, part = true },  -- BLINDER: part 2
+  { layout = 12, id = "405", x = -150, y = 0, w = 50, h = 50 },  -- BLINDER: BLINDER RISER col 3
+  { layout = 12, id = "405.1", x = -162, y = -37, w = 25, h = 25, part = true },  -- BLINDER: part 1
+  { layout = 12, id = "405.2", x = -137, y = -37, w = 25, h = 25, part = true },  -- BLINDER: part 2
+  { layout = 12, id = "409", x = -150, y = -100, w = 50, h = 50 },  -- BLINDER: BLINDER FLOOR col 3
+  { layout = 12, id = "409.1", x = -162, y = -137, w = 25, h = 25, part = true },  -- BLINDER: part 1
+  { layout = 12, id = "409.2", x = -137, y = -137, w = 25, h = 25, part = true },  -- BLINDER: part 2
+  { layout = 12, id = "402", x = -50, y = 100, w = 50, h = 50 },  -- BLINDER: BLINDER LX col 7
+  { layout = 12, id = "402.1", x = -62, y = 63, w = 25, h = 25, part = true },  -- BLINDER: part 1
+  { layout = 12, id = "402.2", x = -37, y = 63, w = 25, h = 25, part = true },  -- BLINDER: part 2
+  { layout = 12, id = "406", x = -50, y = 0, w = 50, h = 50 },  -- BLINDER: BLINDER RISER col 7
+  { layout = 12, id = "406.1", x = -62, y = -37, w = 25, h = 25, part = true },  -- BLINDER: part 1
+  { layout = 12, id = "406.2", x = -37, y = -37, w = 25, h = 25, part = true },  -- BLINDER: part 2
+  { layout = 12, id = "410", x = -50, y = -100, w = 50, h = 50 },  -- BLINDER: BLINDER FLOOR col 7
+  { layout = 12, id = "410.1", x = -62, y = -137, w = 25, h = 25, part = true },  -- BLINDER: part 1
+  { layout = 12, id = "410.2", x = -37, y = -137, w = 25, h = 25, part = true },  -- BLINDER: part 2
+  { layout = 12, id = "403", x = 50, y = 100, w = 50, h = 50 },  -- BLINDER: BLINDER LX col 11
+  { layout = 12, id = "403.1", x = 38, y = 63, w = 25, h = 25, part = true },  -- BLINDER: part 1
+  { layout = 12, id = "403.2", x = 63, y = 63, w = 25, h = 25, part = true },  -- BLINDER: part 2
+  { layout = 12, id = "407", x = 50, y = 0, w = 50, h = 50 },  -- BLINDER: BLINDER RISER col 11
+  { layout = 12, id = "407.1", x = 38, y = -37, w = 25, h = 25, part = true },  -- BLINDER: part 1
+  { layout = 12, id = "407.2", x = 63, y = -37, w = 25, h = 25, part = true },  -- BLINDER: part 2
+  { layout = 12, id = "411", x = 50, y = -100, w = 50, h = 50 },  -- BLINDER: BLINDER FLOOR col 11
+  { layout = 12, id = "411.1", x = 38, y = -137, w = 25, h = 25, part = true },  -- BLINDER: part 1
+  { layout = 12, id = "411.2", x = 63, y = -137, w = 25, h = 25, part = true },  -- BLINDER: part 2
+  { layout = 12, id = "404", x = 150, y = 100, w = 50, h = 50 },  -- BLINDER: BLINDER LX col 15
+  { layout = 12, id = "404.1", x = 138, y = 63, w = 25, h = 25, part = true },  -- BLINDER: part 1
+  { layout = 12, id = "404.2", x = 163, y = 63, w = 25, h = 25, part = true },  -- BLINDER: part 2
+  { layout = 12, id = "408", x = 150, y = 0, w = 50, h = 50 },  -- BLINDER: BLINDER RISER col 15
+  { layout = 12, id = "408.1", x = 138, y = -37, w = 25, h = 25, part = true },  -- BLINDER: part 1
+  { layout = 12, id = "408.2", x = 163, y = -37, w = 25, h = 25, part = true },  -- BLINDER: part 2
+  { layout = 12, id = "412", x = 150, y = -100, w = 50, h = 50 },  -- BLINDER: BLINDER FLOOR col 15
+  { layout = 12, id = "412.1", x = 138, y = -137, w = 25, h = 25, part = true },  -- BLINDER: part 1
+  { layout = 12, id = "412.2", x = 163, y = -137, w = 25, h = 25, part = true },  -- BLINDER: part 2
 }
 -- END GENERATED: layouts
 

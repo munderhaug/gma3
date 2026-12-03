@@ -118,7 +118,8 @@ def layout_targets(rules: dict) -> list[dict]:
     """Element targets per layout view: the fixture, then its parts right under it.
 
     X = (column - centre) * col_units; Y = the unit's band, evenly spaced and centred on 0
-    (top band highest when y_up). Positions are element centres, rounded to whole units.
+    (top band highest when y_up). Each view spaces only the bands it shows (Martin, 2026-12-03:
+    the single-role views were too spread out), so the BLINDER view has 3 rows band_pitch apart. Positions are element centres, rounded to whole units.
     A dummy is half as wide (dummy_w, default element w / 2) and sits right beside its role's
     centre unit, on the dummy's side, so the views show it where the groups have it.
     """
@@ -127,12 +128,15 @@ def layout_targets(rules: dict) -> list[dict]:
     cu, pitch = float(lv["col_units"]), float(lv["band_pitch"])
     ew, eh, ph = float(lv["element"]["w"]), float(lv["element"]["h"]), float(lv.get("part_h", 25))
     sign = 1 if lv.get("y_up", True) else -1
-    bands = lv["bands"]
-    band_y = {}
-    for i, band in enumerate(bands):
-        for rr in band:
-            role, row = rr.split()
-            band_y[(role, row)] = ((len(bands) - 1) / 2 - i) * pitch * sign
+    def band_ys(roles: list[str]) -> dict:
+        shown = [b for b in lv["bands"] if any(rr.split()[0] in roles for rr in b)]
+        out = {}
+        for i, band in enumerate(shown):
+            for rr in band:
+                role, row = rr.split()
+                out[(role, row)] = ((len(shown) - 1) / 2 - i) * pitch * sign
+        return out
+
     by_role: dict[str, list[dict]] = {}
     for u in units(rules):
         by_role.setdefault(u["role"], []).append(u)
@@ -143,6 +147,7 @@ def layout_targets(rules: dict) -> list[dict]:
     col_of = {u["fid"]: u["col"] for u in units(rules)}
     out = []
     for no, view in sorted(lv["layouts"].items(), key=lambda kv: int(kv[0])):
+        band_y = band_ys(view["roles"])
         for role in view["roles"]:
             for u in sorted(by_role.get(role, []), key=lambda u: (u["col"], u["fid"])):
                 key = (u["role"], u["row"])

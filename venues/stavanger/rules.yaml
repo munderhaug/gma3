@@ -62,7 +62,7 @@ layout_view:
   part_h: 25
   parts: {STROBE: 2, BLINDER: 2}
   band_pitch: 100
-  bands:                                  # top to bottom
+  bands:                                  # top to bottom; each view spaces only the bands it shows
     - [BLINDER LX]                        # VDOs on the truss
     - [WASH LX]                           # washes under the truss
     - [BLINDER RISER]                     # VDOs on riser stands

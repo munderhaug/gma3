@@ -232,3 +232,150 @@ Read-only analysis of timecodes 1–4 in `WOT_Stavanger_26-4`; evidence, times a
 - **T14. Clean-up input for B4/B6** (C5): old-only sequences 628–637 and 659–668; CLAP 1 [07] still in `rules.yaml`; name errors (TC 2 track 1, 103 cue 22, song tags on 590/701/597, typos 702/602/251; rename 251 in `TEMPO_SEQUENCES` too).
 
 **Order:** the onPC checks in `timecode-review.md` (bottom) first, then T1, T2, T3/T4, T10; T5–T9 with Martin by ear; T11–T14 with B1/B4/B6.
+
+---
+
+## Equipment review (2026-12-05): backlog E1–E8
+Read-only review of what the rig can do that the show doesn't use. Five lenses (washes, spots, strobes/VDO, LED pars and atmosphere, show structure), each checked by a skeptical reviewer, then ranked. Data: inventory 163450, structure 163400, stored 163401, beamprobe 12-04. Spot-checked by hand on 2026-12-05: `check_patch.py` now reports 22 DMX mismatches (201–205, 301–305, 401–412 moved universes) and 24 patched units outside the rules (Auras 1–8/51–54, Power Spots 752–763). 751 is unpatched but sits in LEDPAR STAGE cell 0. Teppe cue 1 stores 751–762, so 763 gets nothing. W-COL-FX, S-COL-FX and S-PLATE-COL-FX don't exist. SPOT POS#8/9/10/18/19/20 all fire S-DIM-FX cue 1. WASH POS#12/15 and DIM/COLOR/ZOOM STUNT ON/OFF have no command. W-PT has no speed master. Dropped by the reviewers: Mini-B white/CTO from its own channels, VDO shutter presets, fixture built-in strobe macros, VDO backlights keeping the song colour, a show-start reset button.
+
+### E1. Put the Atomic plates under the Grand Master and Blackout, and fix the dead STROBE fader
+- **Add:** change the Master on the Atomic 3K LED fixture type, by hand in the Patch fixture-type editor:
+  - [Beam Plate] Dimmer: from None to Grand (or Group, if a GM pull confirms that Group still follows the Grand Master).
+  - [Beam Strb] Dimmer: from Grand to Group. Only then does page 1 exec 226 'STROBE LIN' do anything. Otherwise relabel 226 as cosmetic.
+  - Also set the VDO Beam Dimmer default to 0 in the onPC copy and the base show, to match the console.
+- **Evidence:**
+  - beamprobe 20261204_175321: 301.2 Dimmer master None, 301.1 Grand, VDO parts Group.
+  - Group 9 'STROBE LIN' holds only 301.1–306.1, Mode Positive, on exec 226 (structure 163400).
+  - The plates get intensity from stored values only: 'STROBE BL' Seq 7 (page 14 exec 410) and ACROBAT cue 1 (stored 163401).
+- **Why:** a GM pull or Blackout does not take out the Atomic plates. That is a show-day safety gap, and one busking fader is dead.
+- **Test:** turn 'STROBE BL' on and pull the GM: the plates must go dark. Raise 226: the strobes must react. Confirm with the read-only beamprobe.
+- **Effort** S. **Risk** low; output at GM 100 % is unchanged. **By hand** (`Set FixtureType … Property` is refused). **Extends** B1: add a check for intensity channels with Master None and part dimmers whose default is not 0.
+
+### E2. Repair the mis-wired and dead STUNT busking buttons
+- **Add:**
+  - **Layout 18:** SPOT POS#8/9/10/18/19/20 (labelled X2 STAGE, X SPREAD, FAN OUT SPREAD…) all run `$STUNTGO Sequence "S-DIM-FX" Cue 1`. Point them at position cues instead. WASH POS#12 and #15 have no command: point them at the existing cues 'FAN OUT BLIND' and '<> BLIND' in WASH POSITION (5022). Hide #18–20, because presets 2.26–2.28 are empty.
+  - **Layout 3 ramp buttons:** STUNT-BUTTONS 512 'RAMP' and 513 'RAMP +' both call Stunt Ramp Up, and macro 5057 'STUNT RAMP DOWN' is called by nothing: point the ramp-down button at it (check which layout text is which). 511 'RAMP -' has the garbled command `Call Macro "Stunt Sine"call Macro "Stunt Linear"`.
+  - **Layout 18:** DIM/COLOR/ZOOM STUNT ON/OFF (1503–1508) have empty commands. Give them macros 5126–5131.
+  - **Layout 4:** GOBO4/5/6 play '<3>'/'<4>'/'<5>', and '<6>'/'<7>' can't be reached. Shift these buttons to cues 5–7, or relabel them.
+  - **Colour-FX rows (layout 9):** 30 buttons call W-COL-FX, S-COL-FX and S-PLATE-COL-FX, which exist in no pool and were never in the base show either. Wiring COLOR STUNT ON already enables the 'COL' line inside SHOW PHASERS 22.101–110 during the DIM FX. Build separate COL-FX sequences (from colour-only copies of 22.101–110) only if Martin wants colour without the dimmer chase. Otherwise hide the 30 buttons.
+- **Evidence:** STUNT-BUTTONS commands in inventory 163450 and STUNT layout elements in structure 163400. The FX_LOW/FX_HIGH colour presets (4.18/4.19) hold values for every rig type.
+- **Why:** these are the live surfaces. Today a press either does nothing or fires the wrong effect.
+- **Effort** S. **Risk** low; no song content changes. **Tool:** button commands by hand (about 15 min; setting Command on an existing part is not probed). New cues and sequences can be built with WOT_Tools. **Extends** Q6 (the "unreferenced" presets have labelled buttons that were never wired), Q7 and B1 (add a check that each button's target exists and matches its label).
+
+### E3. Bring rules.yaml up to the real rig: patch drift, the Power Spots, front light, and 751/763
+- **Add:**
+  - Update the patch blocks in rules.yaml: 22 addresses moved with the per-tier universes (201–205, 301–305 and 401–412 now sit on U2, U3 and U4). Update rig.md line 9 too.
+  - Add role blocks for **FRONT** (MAC Aura 1–4 and 51–54, Aura XIP 5–8) and **LEDPAR STAGE** (Power Spot 9 Q5 752–763). Get the Power Spots' stage positions from Martin.
+  - Take 751 out of group 31 'LEDPAR STAGE'. It is a 12P Hex with PATCH None in cell x0. The block 5.001–5.060 holds exactly 12 pars; the Aura XIP starts at 5.061.
+  - Rebuild group 13 'ALL LEDPAR' from the patched units. 28 of its 40 entries are unpatched, as are 24 of the 40 in row4 (147).
+  - Run `positions`, `layouts` and `groups`: the pars sit at 0/0/0, are on no layout, and their grid is in FID order.
+  - 'Teppe' (Seq 3) cue 1 stores 751–762, so 763 stays dark. Copy 762's values to 763 with At, copy and `/Merge`, the verified blinderdim pattern. Martin decided to keep 'ACROBAT' (Seq 1) as stored, so only ask him about 763 there.
+  - Store Color values for the two Aura types. Today they have 0 Color presets, so the picker and colour lines never reach the front light.
+- **Why:** the venue loop starts with `check_patch.py`, which would now report 22 false problems and miss 24 real units. One Power Spot never lights, and any chase on LEDPAR STAGE would have a dead step (MAtricks count empty cells).
+- **Effort** S–M. **Risk** low; the tools are verified and read back. **Tool:** WOT_Tools positions, layouts and groups from the new rules. Teppe and the Aura presets by hand. **Extends** Q4 and B1. Also fix the 7xx = 40 XLED line in conventions.md.
+
+### E4. Tap and fader for the FX and PT speed masters; give W-PT a master
+- **Add:**
+  - Put MasterSpeed 1 'FX' and 2 'PT' on fixed page-1 executors as LearnSpeed key + fader.
+  - Set W-PT (5020) to SpeedMaster PT, like S-PT.
+  - Optional: an 'FX = SONG' button.
+- **Evidence:**
+  - Six DIM-FX sequences run on FX; S-PT runs on PT; W-PT has no speed master (base show too).
+  - The only speed handle on any page or layout is page 14 exec 405 'SONG'. No button or macro sets FX or PT.
+- **Why:** the busked FX can't be matched to the band, and the wash PT circles can't be slowed.
+- **Effort** S. **Risk** low; label the faders so FX and SONG aren't confused. **By hand.**
+
+### E5. Tech controls: Viper lamp on/off, resets, and a rig-check chase
+- **Add:**
+  - Store Viper Control1 sets 'Lamp On' and 'Lamp Off' into STUNT Control 1/2 with /Merge. Today these presets hold only MegaPointe LampControl data and have refs 0.
+  - Add RESET presets: Viper Reset PT and Reset All; Mini-B FixtureGlobalReset; Atomic and VDO parent Control1 (reset only, as both are LED).
+  - Play each from a small sequence that returns Control to Idle after about 6 s, on a separate TECH layout, never on busking.
+  - Add a 'RIG CHECK' chase: one cue per role group at 100 % in a neutral colour (wait for the T4 WHITE re-store).
+- **Evidence:**
+  - Default pool 7 'Control' has 0 presets. No preset in any pool holds Control1, FixtureGlobalReset or Function for a patched type.
+  - The macros include no lamp or reset macro.
+  - Viper GDTF Control1 values: Lamp On 40, Lamp Off 45, Reset All 10, Reset PT 30.
+- **Why:** the 5 Vipers are the rig's only discharge lamps. Today a lamp that didn't strike, or a unit that lost position, means walking to the fixture.
+- **Effort** S. **Risk** low–medium. Never store a control value in a cue, always return to Idle, and keep Lamp Off away from busking (hot restrike). The fixture menu may need DMX reset enabled; check on the real units. **Tool:** presets by hand. The sequences and RIG CHECK can be built with WOT_Tools.
+
+### E6. Use the whole Viper: prism, iris, frost, animation, per-gobo rotation, CTO
+- **Add:**
+  - Viper presets with /Global /Merge: PRISME on Prism1/Prism1Pos (today's Beam 11 'PRISME' is EFFECTWHEEL, MegaPointe and Quantum only), PRISME ROT, BEAM (Iris + narrow Zoom), FROST, and ANIM (Gobo3 + AnimationWheel1PosRotate).
+  - A SPOT-BEAM busk sequence like SPOT-FOCUS, whose OPEN cue clears prism, frost and iris.
+  - Per-gobo ROT variants: Gobo2 in that gobo's rotation slot (35/40/45/50/55) plus a rotation speed. The current ROT presets 3.8–3.11 also select a gobo, so they can't spin whichever gobo is in.
+  - Re-store 4.14 'CTO (1/2)' and 4.15 'CTO FULL' on the Viper's own CTO filter instead of an RGB mix. Do it in the same pass as T4.
+- **Evidence:**
+  - Prism1, Iris, Frost1, Gobo3, AnimationWheel and CTO appear in 0 presets across 84 pools.
+  - Only the Mini-B uses its CTO channel.
+  - Four spot lines use CTO (1/2): DEL1 [01] cues 0.5 and 18, SYNTH WAVE [07] cues 9 and 31.
+- **Why:** the Vipers are the only profiles in the rig, and haze is in the show. Today none of their beam looks can be called up.
+- **Effort** M. **Risk** low, as everything is new. Watch LTP leftovers: no song line resets prism or frost, so add an OPEN beam line to each song's SETUP cue. **Tool:** presets by hand. Sequence and lines with WOT_Tools. **Extends** checklist §2.5, Q6 (ask first which Beam presets Martin uses live), B2/B4 (goborot, Seq 42 on exec 402, now stores values for 201–206, so it is live, not dead) and T6/T9 (spot texture for the static sections).
+
+### E7. Busking intensity for the Power Spots and Atomic plates
+- **Add:**
+  - `Set Group 31 Property "Mode" "Scaling"` plus a fixed page-1 group master. Same for 139 'STROBE BL ALL' once E1 is done.
+  - Copies of S-PLATE-DIM-FX and COL STR G4/RND12/L-R on LEDPAR STAGE (`new_bumps`, `Assign Group`), and an L-DIM-FX row on Layout 19, whose PLACEHOLDER row at y 40 is free.
+- **Evidence:**
+  - Group 31 has no Mode and is on no executor.
+  - 0 intensity lines on groups 31, 49 and 81–139.
+  - In the base show the 29 PLATE lines played on the LED pars. Now they play on the VDOs only.
+  - The Power Spots are 5-channel with a virtual dimmer: use dimmer FX, not shutter FX.
+- **Why:** 12 RGBWA pars and 6 plates are "busked by design" but can only change colour.
+- **Effort** M. **Risk** low; all new sequences. **Tool:** WOT_Tools (groups, newbumps). Executors by hand. **Depends on** E1 and E3.
+
+### E8. Pilot: Atomic RGB plates in one song
+- **Add:** a colourlines-style rule. In chosen cues of one song (pick them by look: the COLOR 1 hook gives only 3 parts in GUILTY FINALE [08]), add [81 'STROBE BL LIN'/<song colour>] plus a low static dimmer line. Read back with cuelit.
+- **Evidence:** 0 recipe lines on any group holding Atomic .2. The plates have values in 16 of 21 Color presets. The base show never used them in songs either, so this is a design choice, not a regression.
+- **Why:** 5 more RGB surfaces at the strobe positions, partly replacing the 40 XLEDs the base show had.
+- **Effort** M. **Risk** medium (a look change): one song first, and only after E1. **Tool:** WOT_Tools (part:Append + Assign, dry run, one undo).
+
+**Order (E items):**
+1. E1, E2 and E4: safety and dead controls; small, mostly by hand, no song changes.
+2. E3, then E5: tools in sync with the real rig, and show-day tech controls.
+3. E6, E7, E8: new looks, each after Martin's design call.
+
+---
+
+## Generic: what carries to every venue (2026-12-05)
+Martin runs Stavanger tonight as is (`WOT_Stavanger_26-6`). Next week has a different rig. Below, every backlog item sorted by **where** it is done. G1 is done once, in onPC on a copy of the base show (or of the show the next venue starts from), and every venue inherits it. G2 is done once in the repo. G3 is re-derived from the rules at each venue.
+
+### G1. Once in the base show (venue-independent show content)
+- **Busking surfaces:** E2 (mis-wired/dead STUNT buttons, colour-FX rows), E4 (FX/PT speed handles, W-PT speed master), Q7 (FX colour macros). The base show has the same faults.
+- **Songs and timecode:** T1 (699 never off), T2 (Swap on 710/249), T10 (Next Cue bumps start on cue 1), T11 (SYNTH WAVE tempo in cue 0.5), T12 (OFFSET TC, the OLD START SONG button, SONG-TEMPLATE), T5–T9 by ear with Martin.
+- **Fixture types (bank and patched):** E1 as a rule for every type: each intensity channel reacts to the Grand Master (Master Grand or Group, never None), and part dimmers default to 0. Atomic 3K LED needs it now: plate Master None, strobe Master Grand. The VDO Beam Dimmer default goes to 0.
+- **Tech:** E5. Control presets (lamp on/off, reset) per fixture type, stored on the bank units so any venue inherits them, played from a TECH layout. RIG CHECK chase from the role groups (tool-built, so it follows every rig).
+- **Clean-up:** B4, B5, B6, Q8.
+
+### G2. Once in the tools (repo)
+- **B1 health check, plus today's lessons:**
+  - Every button command's target exists and matches its label (E2).
+  - Intensity masters and part defaults per patched type (E1).
+  - No group holds an unpatched unit or an empty cell: 751 gave LEDPAR STAGE a dead step (E3).
+  - No stored part covers a role group except one unit: Teppe 751–762 left 763 dark (E3).
+  - Every patched unit belongs to a role in the rules: `check_patch.py` already lists them, make it a gate (E3).
+  - Preset coverage per patched type: a type with 0 presets in a pool its role uses (Q5, Q6).
+- **Turn today's Stavanger-only tools into rules:**
+  - `washform`: role, layouts, and values = divisors of the unit count; today it is hard-wired to 8 washes. The spot form buttons can use the same tool.
+  - `picker`: row → role group in rules.yaml.
+  - `newbumps` random: already rules-driven. The planner refuses a count that doesn't divide (`cues` = units / `per_cue`).
+- **XYZ positions (B7) and bump groups (B3):** both cut per-venue hand work. Decide after the next venue.
+
+### G3. Per venue, from the rules (the venue loop)
+- patch, roles, `space3d` (truss trims), groups, layouts (E3: every patched unit in a role, FRONT included)
+- count-dependent rules: wash-width and `phaser_scaling`, strobe steps, blinder/plate columns, random bumps, PT FORM values
+- colour per role on shared fixtures, picker rows
+- design items (E6–E8) per rig
+
+### Next week's rig (Martin, 2026-12-05; no drawing yet)
+Rig: 8 Aura XB, 8 Quantum Profile, 6 Atomic 3000 LED, 12 Two-Lights, 20 LED cans ("Ledkanner"). One back truss on chain hoists (trosseløftere), plus the venue's own front-light truss.
+
+| Role | Base show | Stavanger | Next week | What it means |
+| --- | --- | --- | --- | --- |
+| WASH | 6 Robin Spiider | 8 Clay Paky Mini-B | 8 Aura XB | **Aura XB replaces the Mini-Bs** (Martin): change the fixture type of 101–108 in the Patch. Presets keep the values of shared attributes (verified in 2.5.1.1). Type 57 'Mac Aura XB' is in the show with 0 presets, so check the colours (RGBW vs XB) and store what's missing. The count stays 8: wash-width, `phaser_scaling` and the 1, 2, 4, 8 form buttons fit as they are. |
+| SPOT | 6 MegaPointe | 5 Viper + dummy 206 | 8 Quantum Profile | 6 slots → 8: scale like the washes did in Stavanger (`phaser_scaling` for spots, spot PT FORM 1, 2, 4, 8, groups 8 wide, no dummy without a centre unit). Type 58 'Mac Quantum Profile' already has full preset data via the bank: 23 positions, 11 gobos, 18 colours, 5 beam, 6 focus. |
+| STROBE | 4 Atomic 3K LED | 5 Atomic + dummy 306 | 6 Atomic 3000 LED | Same 6 slots: the strobe rules stay; 306 becomes a real unit. E1 applies to this type. |
+| BLINDER | 4 ACME 2-lite | 12 VDO Atomic Bold | 12 Two-Lights | Same 12 columns: blinder columns and the RND6/RND12 bumps fit. The VDO-only structures don't (VDO MASTER/PARTS/BEAMS, BOLD BL, `vdomaster` lines, WARMWHITE colour lines if the Two-Light has no colour). Types 9 and 16 (2-channel blinders) are in the show. |
+| PLATE / LEDPAR | 40 XLED | VDOs (PLATE groups) + 12 Power Spots | 20 LED cans | Martin decides: PLATE on the 20 cans (base design 40 → 20: columns halve), or kept on the blinders. |
+| FRONT | — | Auras 1–8/51–54 (not in the rules) | the venue's front truss | Add a FRONT role this time (E3). |
+
+**Open (from Martin):** venue name; make and DMX mode of the Two-Lights and the LED cans; the drawing (positions, truss trims); PLATE mapping; which show to start from. Starting from `26-6` keeps today's fixes, and its wash, strobe and blinder counts match, but the VDO structures must be mapped to the Two-Lights. Starting from the base show has no VDO leftovers but redoes all of Stavanger.

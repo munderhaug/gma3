@@ -175,7 +175,7 @@ Next, in order:
 4. ~~**Group and grid builder**~~ done 2026-12-03 07:32: `WOT_Tools groups` (v0.4.4) rebuilds the role groups from the rules' stage-map positions (`groups`, `group_select`; targets by `tools/rig.py groups --inventory <inventory>`), keeping numbers and names. Recipes are not re-cooked by it.
 5. ~~**Cook and report**~~ done 2026-12-03: the inventory reads `FAILEDCOOKEDPART` per line; report in `venues/stavanger/show-check.md`.
 6. ~~**Preset coverage report**~~ done 2026-12-03: `tools/preset_coverage.py <inventory>`.
-7. **Next venue:** copy `venues/stavanger/` as a template (rules.yaml, rig.md), patch, then run the same loop: inventory → `check_patch.py` → `groups`/`positions`/`layouts` → `recipes.py --baseline` → dry runs → applies → cuelit → inventory.
+7. **Next venue:** copy `venues/stavanger/` as a template (rules.yaml, rig.md), patch, then run the same loop: inventory → `check_patch.py` → `groups`/`positions`/`layouts` → `recipes.py --baseline` → dry runs → applies → cuelit → inventory. Before it: `venues/improvements.md`, sections "Generic" (G1 base show once, G2 tools once, G3 per venue) and "Next week's rig" (2026-12-05: 8 Aura XB replace the Mini-Bs, 8 Quantum Profile, 6 Atomic 3000 LED, 12 Two-Lights, 20 LED cans, back truss on hoists + house front truss; drawing still to come).
 
 Later, once the venue setup is done as a whole (Martin, 2026-12-03; not before):
 - **Role remapping review:** look for lines that would play better on another role's group. First case: the STROBE XY Group 3 lines (PERC1 [07] and the like) moved to PLATE GRID with Group 3, i.e. 3 steps of 4 VDOs top to bottom, in white.

@@ -1,4 +1,4 @@
-# Rules engine dry run: `WOT_inventory_20261203_160604.json.gz`
+# Rules engine dry run: `WOT_inventory_20261203_170956.json`
 Rules: `venues/stavanger/rules.yaml`. Offline (no onPC). 779 recipe lines in Default-pool sequences; skipped: 12 in STUNT-BUTTONS.
 
 Unit counts (design → now): WASH 6 → 8, SPOT 6 → 6, STROBE 4 → 6, BLINDER 4 → 12, PLATE 40 → 12. Dummies count as units.
@@ -11,16 +11,21 @@ Unit counts (design → now): WASH 6 → 8, SPOT 6 → 6, STROBE 4 → 6, BLINDE
 - STUNT macros/buttons set XBLOCK/XWINGS/XGROUP 0-6; add 8 for washes
 
 ## strobe-steps: 0 lines
-- single-strobe bumps (X = 1..4 on 4 strobes) step over the 4 outer strobes, left to right; 302 is left out
+- single-strobe bumps (X = 1..4 on 4 strobes) step over the 4 outer strobes, left to right; the centre strobe (304 since 2026-12-04) is left out
 - Change: set {'XGroup': 6}, X map {1: 1, 2: 2, 3: 5, 4: 6}
 
 ## strobe-steps-width: 0 lines
 - same bumps written with XWidth 4 (SWEET DREAMS BLACKOUT CLAP). cuelit 2026-12-03: Width steps like Group (column modulo); today X 4 lights only dummy 306
 - Change: set {'XWidth': 6}, X map {1: 1, 2: 2, 3: 5, 4: 6}
 
-## wash-2-bump-halves: 0 lines
-- WASH 2 BUMP: X 1/2 = left/right half. Base: Group 2 + Wings 6 on the gapped 12-column XY gave halves; on the dense 8 it lights 5 vs 2 (cuelit). Halves = Block 4 (units / 2) + Group 2, one wing
-- Change: set {'XBlock': 4, 'XWings': 1}
+## wash-2-bump-odd-even: 2 lines
+- WASH 2 BUMP: X 1 = 101 103 106 108, X 2 = 102 104 105 107 (mirrored odd/even, Martin 2026-12-04, so it differs from WASH LR BUMP). Group 2 + Wings 2 on the dense 8. Was halves (Block 4 + Group 2, 2026-12-03)
+- Change: set {'XBlock': 'None', 'XWings': 2}
+
+| Sequence | Cue | Part | Line | Group | Class | Preset / values | Speed | MAtricks now | Change |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| WASH 2 BUMP | 1 | 2 | 1 | WASH XY | std | 100 | 60.00 BPM | XGroup 2, XBlock 4, X 1 | XBlock → None, XWings → 2 |
+| WASH 2 BUMP | 2 | 2 | 1 | WASH XY | std | 100 | 60.00 BPM | XGroup 2, XBlock 4, X 2 | XBlock → None, XWings → 2 |
 
 ## blinder-plate-columns: 8 lines
 - 4-cue blinder/plate bumps: one column of 3 VDOs per cue (BLINDER/PLATE XY, XGroup 4, no wings/block/shuffle)
@@ -218,6 +223,7 @@ Unit counts (design → now): WASH 6 → 8, SPOT 6 → 6, STROBE 4 → 6, BLINDE
 - 
 - Skipped 9 parts whose BLINDER lines only go to 0 (off cues): NORSK CABARET DEL1 [01] cue 13, NORSK CABARET DEL1 [01] cue 14.1, NORSK CABARET DEL2 [01] cue 25, SYNTH WAVE [07] cue 15.1, SYNTH WAVE [07] cue 27, SYNTH WAVE [07] cue 29, SYNTH WAVE [07] cue 31, GUILTY FINALE [08] cue 6, TRUMPET FULL BUMP cue 2
 - New line per part: the part's own BLINDER group (one line per group, appended last).
+- Parts without lines (rules `extra_parts`): BLINDER DIM cue 1
 
 ## Not covered yet: MAtricks lines on roles whose count changed
 Roles: WASH (6 → 8), STROBE (4 → 6), BLINDER (4 → 12), PLATE (40 → 12). Grouped by group and MAtricks; these need a rule or a look.
@@ -246,5 +252,5 @@ Roles: WASH (6 → 8), STROBE (4 → 6), BLINDER (4 → 12), PLATE (40 → 12). 
 | --- | --- | --- | --- | --- |
 | PLATE SYM | XGroup <6>, XWings <2> | 1 | – | S-PLATE-DIM-FX |
 
-## Plan: 0 line changes from rules that aren't check-only
-- none
+## Plan: 2 line changes from rules that aren't check-only
+- wash-2-bump-odd-even: 2

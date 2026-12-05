@@ -16,6 +16,7 @@ import collections
 import gzip
 import json
 import math
+import random
 import re
 import sys
 from pathlib import Path
@@ -153,6 +154,8 @@ def main() -> int:
     ap.add_argument("--out")
     ap.add_argument("--plan")
     ap.add_argument("--write", help="plugin file: regenerate its GENERATED bumps block")
+    ap.add_argument("--blocks", help="with --write: only these blocks, comma-separated (newbumps, bumps, "
+                    "recipes, colourlines, vdomaster); default all")
     ap.add_argument("--baseline", help="inventory of the unpatched base show: design values for the phaser "
                     "rule and for coverage, so the plan stays the same after an apply")
     a = ap.parse_args()
@@ -288,6 +291,26 @@ def main() -> int:
                     colour_plan.append({"role": cr["role"], "sequence": x["_seq"], "sequenceNo": x["_no"], "cue": x["_cue"],
                                         "part": x["_part"], "group": norm(gref.get("name")), "groupNo": int(gno.group(1)),
                                         "presetPool": int(pm.group(1)) if pm else None, "presetName": pm.group(2) if pm else want})
+        # Parts with no recipe lines (stored values only, e.g. a dimmer fader): listed by hand in the rules.
+        extra_done = []
+        for ep in cr.get("extra_parts") or []:
+            seq = next((sq for sq in inv["sequences"] if norm(sq.get("name")) == norm(ep["sequence"])
+                        and (sq.get("dataPool") or "Default") == "Default"), None)
+            g = groups_by_name.get(norm(ep["group"]))
+            if not seq or not g:
+                raise SystemExit(f"colour_by_role extra_parts: {ep} not found (sequence or group)")
+            cue = next((c for c in seq["cues"] if str(c.get("no", "")).strip() == str(int(ep["cue"] * 1000))), None)
+            pt = next((x for x in (cue or {}).get("parts", []) if x["index"] == ep["part"]), None)
+            if not pt:
+                raise SystemExit(f"colour_by_role extra_parts: {ep}: no such cue part")
+            ids = set(pt["lines"])
+            have = [l for l in inv["lines"] if l["id"] in ids and norm(l["props"].get("PRESET")) == want]
+            if have:
+                continue                    # applied already
+            extra_done.append(f"{ep['sequence']} cue {ep['cue']:g}")
+            colour_plan.append({"role": cr["role"], "sequence": norm(seq["name"]), "sequenceNo": int(str(seq["no"]).split()[0]),
+                                "cue": ep["cue"], "part": ep["part"], "group": norm(g["name"]), "groupNo": int(g["no"]),
+                                "presetPool": int(pm.group(1)) if pm else None, "presetName": pm.group(2) if pm else want})
         say("")
         say(f"## colour-by-role {cr['role']}: add `{group_rx_text(cr)}` + {cr['add_line']['preset']} "
             f"to {len(need)} of {len(parts)} cue parts")
@@ -299,6 +322,63 @@ def main() -> int:
             say(f"- Skipped {len(skipped)} parts whose {cr['role']} lines only go to " + ", ".join(sorted(off)) + " (off cues): "
                 + ", ".join(f"{ls[0]['_seq']} cue {ls[0]['_cue']:g}" for _, ls in skipped))
         say(f"- New line per part: the part's own {cr['role']} group (one line per group, appended last).")
+        if extra_done:
+            say(f"- Parts without lines (rules `extra_parts`): " + ", ".join(extra_done))
+
+    # VDO master (rules vdo_master): a dimmer phaser on a group holding the VDO parent and its parts runs
+    # on both, and the fixture multiplies them (sine x sine). Add <master group> at Dimmer 100 after it.
+    vdo_plan = []
+    vm = rules.get("vdo_master")
+    if vm:
+        full_rx, part_rx = re.compile(norm(vm["groups"])), re.compile(norm(vm.get("partial_groups") or "$^"))
+        skip_seqs = {norm(q) for q in vm.get("skip_sequences") or []}
+        phaser_presets = set()
+        by_id = {x["id"]: x for x in inv["lines"]}
+        for pp in inv.get("presetPools") or []:
+            for pr in pp.get("presets") or []:
+                if any((by_id.get(i) or {}).get("class") == "PhaserRecipe" for i in pr.get("lines") or []):
+                    phaser_presets.add(f"Preset {pp['index']}.{str(pr['no']).split()[0]}")
+        def is_phaser(x):
+            pre = ((x.get("refs") or {}).get("PRESET") or {}).get("addrNum", "")
+            return x["class"] == "PhaserRecipe" or pre in phaser_presets or bool((x.get("refs") or {}).get("GENERATOR"))
+        pm = re.match(r'Preset (\d+)\."(.*)"', vm["add_line"]["preset"])
+        new_nos = {norm(r["new"]): int(r["pool_no"]) for r in rules.get("groups") or [] if "new" in r}
+        def parts_target(gname):
+            for rx_, tgt in (vm.get("parts_groups") or {}).items():
+                if re.fullmatch(norm(rx_), gname):
+                    gg = groups_by_name.get(norm(tgt))
+                    return {"name": norm(tgt), "no": int(gg["no"]) if gg else new_nos.get(norm(tgt))}
+            return None
+        g = groups_by_name.get(norm(vm["group"]))
+        gno = int(g["no"]) if g else int(vm["pool_no"])
+        parts = collections.defaultdict(list)
+        for l in lines:
+            if norm(l["_seq"]) not in skip_seqs:
+                parts[l["owner"]].append(l)
+        partial, have = [], 0
+        for o, ls in sorted(parts.items(), key=lambda x: (x[1][0]["_seq"], x[1][0]["_cue"])):
+            ph = [x for x in ls if is_phaser(x) and full_rx.fullmatch(x["_group"])]
+            partial += [x for x in ls if is_phaser(x) and part_rx.fullmatch(x["_group"])]
+            if not ph:
+                continue
+            if any(x["_group"] == norm(vm["group"]) and norm(x["props"].get("PRESET")) == pm.group(2) for x in ls):
+                have += 1
+                continue
+            x = ph[0]
+            vdo_plan.append({"role": "VDO", "sequence": x["_seq"], "sequenceNo": x["_no"], "cue": x["_cue"], "part": x["_part"],
+                             "group": norm(vm["group"]), "groupNo": gno, "presetPool": int(pm.group(1)), "presetName": pm.group(2),
+                             "phaser": f"{x['_group']} > {norm(x['props'].get('PRESET') or x['props'].get('GENERATOR') or '')}",
+                             "phaserGroupNo": int(groups_by_name[x["_group"]]["no"]) if x["_group"] in groups_by_name else None,
+                             "phaserRef": ((x.get("refs") or {}).get("PRESET") or {}).get("addrNum") or ("GENERATOR" if (x.get("refs") or {}).get("GENERATOR") else ""),
+                             "partsGroup": parts_target(x["_group"])})
+        say("")
+        say(f"## vdo-master: add `{vm['group']}` (Group {gno}) + {vm['add_line']['preset']} after the dimmer phaser on VDO groups")
+        say(f"- {len(vdo_plan)} cue parts to add, {have} already have it.")
+        for v in vdo_plan:
+            say(f"  - {v['sequence']} cue {v['cue']:g} part {v['part']}: {v['phaser']}")
+        if partial:
+            say(f"- CHECK: {len(partial)} phaser lines on VDO groups that hold only some VDOs (not covered): "
+                + ", ".join(f"{x['_seq']} cue {x['_cue']:g} ({x['_group']})" for x in partial))
 
     # Lines on changed roles with MAtricks that no rule covers.
     say("")
@@ -343,11 +423,17 @@ def main() -> int:
                                            ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"written: {a.plan}")
     if a.write:
-        write_block(Path(a.write), "newbumps", lua_new_bumps(new_bumps, a.rules, a.inventory))
-        write_block(Path(a.write), "bumps", lua_bumps(bump_plan, a.rules, a.inventory))
-        write_block(Path(a.write), "recipes", lua_recipes(plan, a.rules, a.inventory))
-        write_block(Path(a.write), "colourlines", lua_colourlines(colour_plan, a.rules, a.inventory))
-        print(f"written: GENERATED bumps and recipes blocks in {a.write}")
+        blocks = {"newbumps": lambda: lua_new_bumps(new_bumps, a.rules, a.inventory),
+                  "bumps": lambda: lua_bumps(bump_plan, a.rules, a.inventory),
+                  "recipes": lambda: lua_recipes(plan, a.rules, a.inventory),
+                  "colourlines": lambda: lua_colourlines(colour_plan, a.rules, a.inventory),
+                  "vdomaster": lambda: lua_colourlines(vdo_plan, a.rules, a.inventory, "vdomaster", "XT.VDO_LINES")}
+        want = a.blocks.split(",") if a.blocks else list(blocks)
+        for name in want:
+            if name not in blocks:
+                raise SystemExit(f"--blocks: unknown block {name!r}")
+            write_block(Path(a.write), name, blocks[name]())
+        print(f"written: GENERATED blocks {', '.join(want)} in {a.write}")
     print(f"{len(plan)} planned line changes: {dict(by_rule)}")
     return 0
 
@@ -566,14 +652,44 @@ def lua_recipes(plan: list[dict], rules_path: str, inv_path: str) -> str:
     return "\n".join(out)
 
 
+def random_steps(n: int, per: int, seed: int, min_gap: int, next_gap: int) -> list[list[int]]:
+    """A fixed random order of the n grid columns, `per` columns per step, every column once per cycle.
+    Seeded, so the plan is the same on every run. Columns in one step lie at least `min_gap` apart, and
+    each step lies at least `next_gap` from the step before it (the cycle wraps), so no hit lands beside
+    the last one."""
+    rng = random.Random(seed)
+    for _ in range(200000):
+        perm = list(range(1, n + 1))
+        rng.shuffle(perm)
+        steps = [sorted(perm[i:i + per]) for i in range(0, n, per)]
+        if any(b - a < min_gap for s in steps for a, b in zip(s, s[1:])):
+            continue
+        if all(min(abs(x - y) for x in steps[i] for y in steps[(i + 1) % len(steps)]) >= next_gap
+               for i in range(len(steps))):
+            return steps
+    raise SystemExit(f"new_bumps: no random order of {n} columns in steps of {per} with gaps {min_gap}/{next_gap}")
+
+
+def group_columns(g: dict, axis: str) -> int:
+    """The number of grid columns (axis X) or rows (axis Y) a group uses."""
+    return len({f[axis.lower()] for f in g.get("fixtures") or []})
+
+
 def plan_new_bumps(rules: dict, inv: dict, lines: list[dict], say) -> list[dict]:
-    """New bumps copied from an existing one: keep its first `cues` cues, then per cue either one MAtricks
-    step (`steps`) or its own group (`groups`, in cue order: the line moves there, its MAtricks cleared)."""
+    """New bumps copied from an existing one: keep its first `cues` cues (or add copies of its last cue
+    when `cues` is more), then per cue either one MAtricks step (`steps`) or its own group (`groups`, in
+    cue order: the line moves there, its MAtricks cleared). `group` moves every step line to that group
+    first. `steps.order: random` (with `seed`, `per_cue`, `min_gap`) lights `per_cue` columns per cue in a
+    fixed random order: the copied step line takes the first, a line appended to the part each further one."""
     out = []
     used = {int(s["no"]): norm(s["name"]) for s in inv["sequences"] if s["dataPool"] == "Default"}
     say("")
     say(f"## New bumps: {len(rules.get('new_bumps') or [])}")
+    groups_by_name = {norm(g["name"]): g for g in inv.get("groups") or []}
     for nb in rules.get("new_bumps") or []:
+        if nb.get("steps", {}).get("order") == "random":
+            out.append(plan_random_bump(nb, inv, lines, used, groups_by_name, say))
+            continue
         src = [l for l in lines if norm(l["_seq"]) == norm(nb["from"])]
         if not src:
             raise SystemExit(f"new_bumps {nb['name']}: no sequence {nb['from']!r}")
@@ -584,7 +700,6 @@ def plan_new_bumps(rules: dict, inv: dict, lines: list[dict], say) -> list[dict]
         if nb["seq"] in used and used[nb["seq"]] != norm(nb["name"]):
             raise SystemExit(f"new_bumps {nb['name']}: Sequence {nb['seq']} is {used[nb['seq']]!r}")
         st = nb.get("steps")
-        groups_by_name = {norm(g["name"]): g for g in inv.get("groups") or []}
         if st:
             order = step_order(st["order"], st["count"])
             rule = {"steps": st}
@@ -617,13 +732,86 @@ def plan_new_bumps(rules: dict, inv: dict, lines: list[dict], say) -> list[dict]
         if len(tl) != len(keep):
             raise SystemExit(f"new_bumps {nb['name']}: {len(tl)} step lines for {len(keep)} cues")
         out.append({"name": nb["name"], "no": nb["seq"], "from": norm(nb["from"]), "fromNo": src[0]["_no"],
-                    "delete": drop, "exists": nb["seq"] in used, "lines": tl})
+                    "delete": drop, "add": [], "exists": nb["seq"] in used, "lines": tl})
         say(f"- {nb['name']} (Sequence {nb['seq']}{', exists' if nb['seq'] in used else ''}): copy of "
             f"{nb['from']} (Sequence {src[0]['_no']}), cues {', '.join(f'{c:g}' for c in keep)} kept"
             + (f", {', '.join(f'{c:g}' for c in drop)} deleted" if drop else "") + "; "
             + "; ".join(f"cue {t['cue']:g}: " + ", ".join(([f"group {t['assign']['group']}"] if t.get("assign") else [])
                                                          + [f"{k} {v}" for k, v in t["set"].items()]) for t in tl))
     return out
+
+
+def plan_random_bump(nb: dict, inv: dict, lines: list[dict], used: dict, groups_by_name: dict, say) -> dict:
+    """A random-order bump: copy of `from`, cue count = columns of `group` / per_cue (cues past the source's
+    last cue are copies of it), each cue's step line moved to `group` with X Group = columns and X = its
+    first column; each further column of the cue on a line appended to the same part (same group and
+    preset)."""
+    st = nb["steps"]
+    src = [l for l in lines if norm(l["_seq"]) == norm(nb["from"])]
+    if not src:
+        raise SystemExit(f"new_bumps {nb['name']}: no sequence {nb['from']!r}")
+    if nb["seq"] in used and used[nb["seq"]] != norm(nb["name"]):
+        raise SystemExit(f"new_bumps {nb['name']}: Sequence {nb['seq']} is {used[nb['seq']]!r}")
+    g = groups_by_name.get(norm(nb["group"]))
+    if not g:
+        raise SystemExit(f"new_bumps {nb['name']}: no group {nb['group']!r}")
+    if st.get("axis", "X").upper() != "X" or group_columns(g, "Y") != 1:
+        raise SystemExit(f"new_bumps {nb['name']}: random steps need axis X on a one-row group; {nb['group']} has "
+                         f"{group_columns(g, 'Y')} rows")
+    n, per = group_columns(g, "X"), st.get("per_cue", 1)
+    if n % per:
+        raise SystemExit(f"new_bumps {nb['name']}: {n} columns don't split into steps of {per}")
+    count = n // per
+    if nb.get("cues", count) != count:
+        raise SystemExit(f"new_bumps {nb['name']}: {nb['cues']} cues, but {n} columns / {per} = {count}")
+    steps = random_steps(n, per, st["seed"], st.get("min_gap", 3), st.get("next_gap", st.get("min_gap", 3)))
+    cues = sorted({l["_cue"] for l in src if l["_cue"] >= 1})
+    keep, drop = cues[:count], cues[count:]
+    if any(c != int(c) for c in cues) or cues != list(range(1, len(cues) + 1)):
+        raise SystemExit(f"new_bumps {nb['name']}: {nb['from']} cues {cues} are not 1..n")
+    last = cues[-1]
+    add = [{"from": last, "to": float(c)} for c in range(len(cues) + 1, count + 1)]
+    all_cues = keep + [a["to"] for a in add]
+    # The step line (the one with an X or Y step) and the line count of its part, from the source cues.
+    step_src = {}
+    for l in src:
+        if mval(l["props"], "X") is not None or mval(l["props"], "Y") is not None:
+            if l["_cue"] in step_src:
+                raise SystemExit(f"new_bumps {nb['name']}: {nb['from']} cue {l['_cue']:g} has two step lines")
+            step_src[l["_cue"]] = l
+    part_lines = collections.Counter((l["_cue"], l["_part"]) for l in src)
+    tl = []
+    for k, c in enumerate(all_cues):
+        l = step_src.get(c if c in step_src else last)
+        if not l:
+            raise SystemExit(f"new_bumps {nb['name']}: {nb['from']} cue {c:g} has no step line")
+        preset = ((l.get("refs") or {}).get("PRESET") or {}).get("addrNum") or ""
+        pm = re.fullmatch(r"Preset (\d+)\.(\d+)", preset)
+        if not pm:
+            raise SystemExit(f"new_bumps {nb['name']}: step line {l['name']} has no preset address ({preset!r})")
+        to_name = re.sub(r"^\[\d+ '[^']*'", f"[{g['no']} '{g['name']}'", l["name"])
+        want = {"XGroup": n, "X": steps[k][0], "YGroup": "None", "Y": "None", "XWings": "None", "XBlock": "None",
+                "XShuffle": "None", "XWidth": "None"}
+        t = {"cue": c, "part": l["_part"], "line": l["index"], "name": l["name"],
+             "assign": {"groupNo": int(g["no"]), "group": norm(g["name"]), "toName": to_name},
+             "set": {key: v for key, v in want.items()       # XGroup and X always, so the read-back checks them
+                     if key in ("XGroup", "X") or (not (v == "None" and mval(l["props"], key) is None)
+                                                   and mval(l["props"], key) != v)}}
+        tl.append(t)
+        base = part_lines[(c if c in step_src else last, l["_part"])]
+        for j, col in enumerate(steps[k][1:], start=1):
+            tl.append({"cue": c, "part": l["_part"], "line": base + j, "name": to_name,
+                       "append": {"groupNo": int(g["no"]), "group": norm(g["name"]),
+                                  "presetPool": int(pm.group(1)), "presetNo": int(pm.group(2))},
+                       "set": {"XGroup": n, "X": col}})
+    say(f"- {nb['name']} (Sequence {nb['seq']}{', exists' if nb['seq'] in used else ''}): copy of {nb['from']} "
+        f"(Sequence {src[0]['_no']}), {count} cues"
+        + (f" (cues {', '.join(f'{a['to']:g}' for a in add)} copied from cue {last:g})" if add else "")
+        + (f", cues {', '.join(f'{c:g}' for c in drop)} deleted" if drop else "")
+        + f"; step lines on {norm(g['name'])}, X Group {n}, fixed random order (seed {st['seed']}, "
+        f"{per} per cue): " + ", ".join(f"cue {c:g} X {'+'.join(map(str, s))}" for c, s in zip(all_cues, steps)))
+    return {"name": nb["name"], "no": nb["seq"], "from": norm(nb["from"]), "fromNo": src[0]["_no"],
+            "delete": drop, "add": add, "exists": nb["seq"] in used, "lines": tl, "steps": steps}
 
 
 def lua_new_bumps(plan: list[dict], rules_path: str, inv_path: str) -> str:
@@ -637,24 +825,34 @@ def lua_new_bumps(plan: list[dict], rules_path: str, inv_path: str) -> str:
             sets = ", ".join(f"{{ prop = {lua_str(k)}, to = {lua_str(v) if isinstance(v, str) else v} }}" for k, v in t["set"].items())
             asg = (f", assign = {{ groupNo = {t['assign']['groupNo']}, group = {lua_str(t['assign']['group'])}, "
                    f"toName = {lua_str(t['assign']['toName'])} }}") if t.get("assign") else ""
+            if t.get("append"):
+                ap = t["append"]
+                asg += (f", append = {{ groupNo = {ap['groupNo']}, group = {lua_str(ap['group'])}, "
+                        f"presetPool = {ap['presetPool']}, presetNo = {ap['presetNo']} }}")
             ls.append(f"      {{ cue = {t['cue']:g}, part = {t['part']}, line = {t['line']}, name = {lua_str(t['name'])}, sets = {{ {sets} }}{asg} }},")
+        adds = ", ".join(f"{{ from = {a['from']:g}, to = {a['to']:g} }}" for a in b.get("add") or [])
         out.append(f"  {{ name = {lua_str(b['name'])}, no = {b['no']}, from = {lua_str(b['from'])}, fromNo = {b['fromNo']}, "
-                   f"delete = {{ {', '.join(f'{c:g}' for c in b['delete'])} }}, lines = {{")
+                   f"delete = {{ {', '.join(f'{c:g}' for c in b['delete'])} }}, add = {{ {adds} }}, lines = {{")
         out += ls
         out.append("  } },")
     out += ["}", "-- END GENERATED: newbumps"]
     return "\n".join(out)
 
 
-def lua_colourlines(plan: list[dict], rules_path: str, inv_path: str) -> str:
-    out = [f"-- BEGIN GENERATED: colourlines (tools/recipes.py {rules_path} {Path(inv_path).name} --write)",
-           "-- Per cue part: the role group that gets a colour line (appended last) and the colour preset.",
-           "local COLOUR_LINES = {"]
+def lua_colourlines(plan: list[dict], rules_path: str, inv_path: str, block: str = "colourlines",
+                    var: str = "local COLOUR_LINES") -> str:
+    out = [f"-- BEGIN GENERATED: {block} (tools/recipes.py {rules_path} {Path(inv_path).name} --write)",
+           "-- Per cue part: the group that gets a line (appended last) and its preset.",
+           f"{var} = {{"]
     for c in plan:
         out.append(f"  {{ role = {lua_str(c['role'])}, sequence = {lua_str(c['sequence'])}, no = {c['sequenceNo']}, "
                    f"cue = {c['cue']:g}, part = {c['part']}, group = {lua_str(c['group'])}, groupNo = {c['groupNo']}, "
-                   f"presetPool = {c['presetPool']}, presetName = {lua_str(c['presetName'])} }},")
-    out += ["}", "-- END GENERATED: colourlines"]
+                   f"presetPool = {c['presetPool']}, presetName = {lua_str(c['presetName'])}"
+                   + (f", phaserGroupNo = {c['phaserGroupNo']}" if c.get("phaserGroupNo") else "")
+                   + (f", phaserRef = {lua_str(c['phaserRef'])}" if c.get("phaserRef") else "")
+                   + (f", partsGroup = {lua_str(c['partsGroup']['name'])}, partsGroupNo = {c['partsGroup']['no']}" if c.get("partsGroup") else "")
+                   + " },")
+    out += ["}", f"-- END GENERATED: {block}"]
     return "\n".join(out)
 
 

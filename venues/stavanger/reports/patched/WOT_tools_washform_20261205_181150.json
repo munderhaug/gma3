@@ -1,0 +1,38 @@
+{
+  "argument": "washform probe",
+  "confirm": {
+    "ok": true,
+    "seconds": 145,
+    "timeEnd": 1796490710.216656,
+    "timeStart": 1796490565.9063721,
+    "value": "true",
+    "valueType": "boolean"
+  },
+  "created": "2026-12-05 18:09:25",
+  "dryRun": true,
+  "log": [
+    "probe DataPool \"STUNT\" Layout 9.198: text set true / back true, visibility set true / back true, 0 of 1163 elements differ after"
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.23.0",
+  "software": "2.5.1.1",
+  "tool": "washform",
+  "warnings": [],
+  "washFormProbe": {
+    "address": "DataPool \"STUNT\" Layout 9.198",
+    "changedElsewhere": [],
+    "elements": 1163,
+    "log": [
+      "Set DataPool \"STUNT\" Layout 9.198 Property \"CustomTextText\" \"6P\" -> OK, reads 6P",
+      "Set DataPool \"STUNT\" Layout 9.198 Property \"CustomTextText\" \"6\" -> OK, reads 6",
+      "Set DataPool \"STUNT\" Layout 9.198 Property \"VisibilityElement\" \"Hidden\" -> OK, reads Hidden",
+      "Set DataPool \"STUNT\" Layout 9.198 Property \"VisibilityElement\" \"Visible\" -> OK, reads Visible"
+    ],
+    "textBack": true,
+    "textBefore": "6",
+    "textSet": true,
+    "visBack": true,
+    "visBefore": "Visible",
+    "visSet": true
+  }
+}

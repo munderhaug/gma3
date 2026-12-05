@@ -1,6 +1,45 @@
 {
- "inventory": "WOT_inventory_20261203_160604.json.gz",
- "changes": [],
+ "inventory": "WOT_inventory_20261203_170956.json",
+ "changes": [
+  {
+   "rule": "wash-2-bump-odd-even",
+   "owner": "Default/Seq 5032 'WASH 2 BUMP'/Cue 1000/Part 2",
+   "index": 1,
+   "line": "[19 'WASH XY'/11 '100']",
+   "sequence": "WASH 2 BUMP",
+   "sequenceNo": 5032,
+   "cue": 1.0,
+   "part": 2,
+   "group": "WASH XY",
+   "set": {
+    "XBlock": "None",
+    "XWings": 2
+   },
+   "from": {
+    "XBlock": "4",
+    "XWings": "None"
+   }
+  },
+  {
+   "rule": "wash-2-bump-odd-even",
+   "owner": "Default/Seq 5032 'WASH 2 BUMP'/Cue 2000/Part 2",
+   "index": 1,
+   "line": "[19 'WASH XY'/11 '100']",
+   "sequence": "WASH 2 BUMP",
+   "sequenceNo": 5032,
+   "cue": 2.0,
+   "part": 2,
+   "group": "WASH XY",
+   "set": {
+    "XBlock": "None",
+    "XWings": 2
+   },
+   "from": {
+    "XBlock": "4",
+    "XWings": "None"
+   }
+  }
+ ],
  "bumps": [
   {
    "sequence": "BUMP1 KEYS SANG 3 [07]",

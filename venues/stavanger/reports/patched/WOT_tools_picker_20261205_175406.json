@@ -1,0 +1,156 @@
+{
+  "argument": "picker stage",
+  "counts": {
+    "add": 16,
+    "same": 0,
+    "skip": 1
+  },
+  "created": "2026-12-05 17:54:06",
+  "dryRun": true,
+  "log": [
+    "COLORSTACKROW4: 16 cues get a LEDPAR STAGE line, 0 have one, 1 skipped"
+  ],
+  "pickerStage": [
+    {
+      "cue": 1,
+      "cueName": "WHITE",
+      "first": "Group 139 / Preset 4.1",
+      "lines": 1,
+      "presetNo": 1,
+      "status": "add"
+    },
+    {
+      "cue": 2,
+      "cueName": "RED",
+      "first": "Group 139 / Preset 4.2",
+      "lines": 1,
+      "presetNo": 2,
+      "status": "add"
+    },
+    {
+      "cue": 3,
+      "cueName": "ORANGE",
+      "first": "Group 139 / Preset 4.3",
+      "lines": 1,
+      "presetNo": 3,
+      "status": "add"
+    },
+    {
+      "cue": 4,
+      "cueName": "YELLOW",
+      "first": "Group 139 / Preset 4.4",
+      "lines": 1,
+      "presetNo": 4,
+      "status": "add"
+    },
+    {
+      "cue": 5,
+      "cueName": "FERN_GREEN",
+      "first": "Group 139 / Preset 4.5",
+      "lines": 1,
+      "presetNo": 5,
+      "status": "add"
+    },
+    {
+      "cue": 6,
+      "cueName": "GREEN",
+      "first": "Group 139 / Preset 4.6",
+      "lines": 1,
+      "presetNo": 6,
+      "status": "add"
+    },
+    {
+      "cue": 7,
+      "cueName": "SEA_GREEN",
+      "first": "Group 139 / Preset 4.7",
+      "lines": 1,
+      "presetNo": 7,
+      "status": "add"
+    },
+    {
+      "cue": 8,
+      "cueName": "CYAN",
+      "first": "Group 139 / Preset 4.8",
+      "lines": 1,
+      "presetNo": 8,
+      "status": "add"
+    },
+    {
+      "cue": 9,
+      "cueName": "LAVENDER",
+      "first": "Group 139 / Preset 4.9",
+      "lines": 1,
+      "presetNo": 9,
+      "status": "add"
+    },
+    {
+      "cue": 10,
+      "cueName": "BLUE",
+      "first": "Group 139 / Preset 4.10",
+      "lines": 1,
+      "presetNo": 10,
+      "status": "add"
+    },
+    {
+      "cue": 11,
+      "cueName": "VIOLET",
+      "first": "Group 139 / Preset 4.11",
+      "lines": 1,
+      "presetNo": 11,
+      "status": "add"
+    },
+    {
+      "cue": 12,
+      "cueName": "MAGENTA",
+      "first": "Group 139 / Preset 4.12",
+      "lines": 1,
+      "presetNo": 12,
+      "status": "add"
+    },
+    {
+      "cue": 13,
+      "cueName": "PINK",
+      "first": "Group 139 / Preset 4.13",
+      "lines": 1,
+      "presetNo": 13,
+      "status": "add"
+    },
+    {
+      "cue": 14,
+      "cueName": "CTO",
+      "first": "Group 139 / Preset 4.14",
+      "lines": 1,
+      "presetNo": 14,
+      "status": "add"
+    },
+    {
+      "cue": 15,
+      "cueName": "CTB",
+      "first": "Group 139 / Preset 4.16",
+      "lines": 1,
+      "presetNo": 16,
+      "status": "add"
+    },
+    {
+      "cue": 16,
+      "cueName": "AMBER",
+      "first": "Group 139 / Preset 4.17",
+      "lines": 1,
+      "presetNo": 17,
+      "status": "add"
+    },
+    {
+      "cue": 17,
+      "cueName": "Cue 17",
+      "lines": 0,
+      "status": "skip"
+    }
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.22.0",
+  "software": "2.5.1.1",
+  "tool": "picker",
+  "warnings": [
+    "COLORSTACKROW4 cue 17: 0 lines, first nil; skipped"
+  ]
+}

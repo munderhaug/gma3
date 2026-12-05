@@ -51,7 +51,7 @@ python3 tools/ma3cmd.py --dry-run 'ClearAll'
 - **No reply:** OSC over UDP gives no answer. Check the System Monitor (`OK:` / `Illegal Command`), or use `--wait` for a report file.
 
 ### Safety
-- **Only on the onPC copy of the show, never on a live console session.**
+- **Only on the onPC copy of the show, never on a live console session.** The one planned exception, live programming through onPC in the console's session, is described (and not yet tested) in `docs/live-programming.md`.
 - In onPC, turn on OSC input with **Receive Command** for `127.0.0.1:8000` only while you use the tool (onPC: Menu → In & Out → OSC; check the exact column names in 2.5).
 - **Turn Receive Command off afterwards.** onPC listens on `*:8000`, all network interfaces (seen with `lsof -nP -iUDP:8000` on 2026-12-02), not only loopback. While it is on, any device on the network that can reach this Mac on UDP 8000 can run commands. Don't leave it on when the Mac is on a shared network.
 - **Check:** `lsof -nP -iUDP:8000` shows `app_gma3 … UDP *:8000` while input is on.

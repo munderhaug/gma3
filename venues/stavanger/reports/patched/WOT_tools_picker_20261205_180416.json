@@ -1,0 +1,239 @@
+{
+  "applied": {
+    "appended": 16,
+    "failed": 0,
+    "failedCook": [
+      "cue 1: Preset"
+    ],
+    "log": [
+      "appended Sequence 5147.1000.0.2 -> Sequence 5147 Cue 1 Part 0.2",
+      "Selection assign -> OK, reads Group 31",
+      "Preset assign -> OK, reads Preset 4.1",
+      "appended Sequence 5147.2000.0.2 -> Sequence 5147 Cue 2 Part 0.2",
+      "Selection assign -> OK, reads Group 31",
+      "Preset assign -> OK, reads Preset 4.2",
+      "appended Sequence 5147.3000.0.2 -> Sequence 5147 Cue 3 Part 0.2",
+      "Selection assign -> OK, reads Group 31",
+      "Preset assign -> OK, reads Preset 4.3",
+      "appended Sequence 5147.4000.0.2 -> Sequence 5147 Cue 4 Part 0.2",
+      "Selection assign -> OK, reads Group 31",
+      "Preset assign -> OK, reads Preset 4.4",
+      "appended Sequence 5147.5000.0.2 -> Sequence 5147 Cue 5 Part 0.2",
+      "Selection assign -> OK, reads Group 31",
+      "Preset assign -> OK, reads Preset 4.5",
+      "appended Sequence 5147.6000.0.2 -> Sequence 5147 Cue 6 Part 0.2",
+      "Selection assign -> OK, reads Group 31",
+      "Preset assign -> OK, reads Preset 4.6",
+      "appended Sequence 5147.7000.0.2 -> Sequence 5147 Cue 7 Part 0.2",
+      "Selection assign -> OK, reads Group 31",
+      "Preset assign -> OK, reads Preset 4.7",
+      "appended Sequence 5147.8000.0.2 -> Sequence 5147 Cue 8 Part 0.2",
+      "Selection assign -> OK, reads Group 31",
+      "Preset assign -> OK, reads Preset 4.8",
+      "appended Sequence 5147.9000.0.2 -> Sequence 5147 Cue 9 Part 0.2",
+      "Selection assign -> OK, reads Group 31",
+      "Preset assign -> OK, reads Preset 4.9",
+      "appended Sequence 5147.10000.0.2 -> Sequence 5147 Cue 10 Part 0.2",
+      "Selection assign -> OK, reads Group 31",
+      "Preset assign -> OK, reads Preset 4.10",
+      "appended Sequence 5147.11000.0.2 -> Sequence 5147 Cue 11 Part 0.2",
+      "Selection assign -> OK, reads Group 31",
+      "Preset assign -> OK, reads Preset 4.11",
+      "appended Sequence 5147.12000.0.2 -> Sequence 5147 Cue 12 Part 0.2",
+      "Selection assign -> OK, reads Group 31",
+      "Preset assign -> OK, reads Preset 4.12",
+      "appended Sequence 5147.13000.0.2 -> Sequence 5147 Cue 13 Part 0.2",
+      "Selection assign -> OK, reads Group 31",
+      "Preset assign -> OK, reads Preset 4.13",
+      "appended Sequence 5147.14000.0.2 -> Sequence 5147 Cue 14 Part 0.2",
+      "Selection assign -> OK, reads Group 31",
+      "Preset assign -> OK, reads Preset 4.14",
+      "appended Sequence 5147.15000.0.2 -> Sequence 5147 Cue 15 Part 0.2",
+      "Selection assign -> OK, reads Group 31",
+      "Preset assign -> OK, reads Preset 4.16",
+      "appended Sequence 5147.16000.0.2 -> Sequence 5147 Cue 16 Part 0.2",
+      "Selection assign -> OK, reads Group 31",
+      "Preset assign -> OK, reads Preset 4.17"
+    ],
+    "mismatches": 0
+  },
+  "argument": "picker stage apply",
+  "confirm": {
+    "ok": true,
+    "seconds": 605,
+    "timeEnd": 1796490256.56756,
+    "timeStart": 1796489651.7034791,
+    "value": "true",
+    "valueType": "boolean"
+  },
+  "counts": {
+    "add": 16,
+    "same": 0,
+    "skip": 1
+  },
+  "created": "2026-12-05 17:54:11",
+  "dryRun": false,
+  "log": [
+    "COLORSTACKROW4: 16 cues get a LEDPAR STAGE line, 0 have one, 1 skipped",
+    "applied: 16 lines appended, 0 failed, 0 mismatches, 1 failed cooks"
+  ],
+  "pickerStage": [
+    {
+      "added": "[31 'LEDPAR STAGE'/1 'WHITE']",
+      "cue": 1,
+      "cueName": "WHITE",
+      "first": "Group 139 / Preset 4.1",
+      "lines": 1,
+      "presetNo": 1,
+      "status": "add"
+    },
+    {
+      "added": "[31 'LEDPAR STAGE'/2 'RED']",
+      "cue": 2,
+      "cueName": "RED",
+      "first": "Group 139 / Preset 4.2",
+      "lines": 1,
+      "presetNo": 2,
+      "status": "add"
+    },
+    {
+      "added": "[31 'LEDPAR STAGE'/3 'ORANGE']",
+      "cue": 3,
+      "cueName": "ORANGE",
+      "first": "Group 139 / Preset 4.3",
+      "lines": 1,
+      "presetNo": 3,
+      "status": "add"
+    },
+    {
+      "added": "[31 'LEDPAR STAGE'/4 'YELLOW']",
+      "cue": 4,
+      "cueName": "YELLOW",
+      "first": "Group 139 / Preset 4.4",
+      "lines": 1,
+      "presetNo": 4,
+      "status": "add"
+    },
+    {
+      "added": "[31 'LEDPAR STAGE'/5 'FERN GREEN']",
+      "cue": 5,
+      "cueName": "FERN_GREEN",
+      "first": "Group 139 / Preset 4.5",
+      "lines": 1,
+      "presetNo": 5,
+      "status": "add"
+    },
+    {
+      "added": "[31 'LEDPAR STAGE'/6 'GREEN']",
+      "cue": 6,
+      "cueName": "GREEN",
+      "first": "Group 139 / Preset 4.6",
+      "lines": 1,
+      "presetNo": 6,
+      "status": "add"
+    },
+    {
+      "added": "[31 'LEDPAR STAGE'/7 'SEA GREEN']",
+      "cue": 7,
+      "cueName": "SEA_GREEN",
+      "first": "Group 139 / Preset 4.7",
+      "lines": 1,
+      "presetNo": 7,
+      "status": "add"
+    },
+    {
+      "added": "[31 'LEDPAR STAGE'/8 'CYAN']",
+      "cue": 8,
+      "cueName": "CYAN",
+      "first": "Group 139 / Preset 4.8",
+      "lines": 1,
+      "presetNo": 8,
+      "status": "add"
+    },
+    {
+      "added": "[31 'LEDPAR STAGE'/9 'LAVENDER']",
+      "cue": 9,
+      "cueName": "LAVENDER",
+      "first": "Group 139 / Preset 4.9",
+      "lines": 1,
+      "presetNo": 9,
+      "status": "add"
+    },
+    {
+      "added": "[31 'LEDPAR STAGE'/10 'BLUE']",
+      "cue": 10,
+      "cueName": "BLUE",
+      "first": "Group 139 / Preset 4.10",
+      "lines": 1,
+      "presetNo": 10,
+      "status": "add"
+    },
+    {
+      "added": "[31 'LEDPAR STAGE'/11 'VIOLET']",
+      "cue": 11,
+      "cueName": "VIOLET",
+      "first": "Group 139 / Preset 4.11",
+      "lines": 1,
+      "presetNo": 11,
+      "status": "add"
+    },
+    {
+      "added": "[31 'LEDPAR STAGE'/12 'MAGENTA']",
+      "cue": 12,
+      "cueName": "MAGENTA",
+      "first": "Group 139 / Preset 4.12",
+      "lines": 1,
+      "presetNo": 12,
+      "status": "add"
+    },
+    {
+      "added": "[31 'LEDPAR STAGE'/13 'PINK']",
+      "cue": 13,
+      "cueName": "PINK",
+      "first": "Group 139 / Preset 4.13",
+      "lines": 1,
+      "presetNo": 13,
+      "status": "add"
+    },
+    {
+      "added": "[31 'LEDPAR STAGE'/14 'CTO (1/2)']",
+      "cue": 14,
+      "cueName": "CTO",
+      "first": "Group 139 / Preset 4.14",
+      "lines": 1,
+      "presetNo": 14,
+      "status": "add"
+    },
+    {
+      "added": "[31 'LEDPAR STAGE'/16 'CTB FULL']",
+      "cue": 15,
+      "cueName": "CTB",
+      "first": "Group 139 / Preset 4.16",
+      "lines": 1,
+      "presetNo": 16,
+      "status": "add"
+    },
+    {
+      "added": "[31 'LEDPAR STAGE'/17 'AMBER']",
+      "cue": 16,
+      "cueName": "AMBER",
+      "first": "Group 139 / Preset 4.17",
+      "lines": 1,
+      "presetNo": 17,
+      "status": "add"
+    },
+    {
+      "cue": 17,
+      "cueName": "Cue 17",
+      "lines": 0,
+      "status": "skip"
+    }
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.22.0",
+  "software": "2.5.1.1",
+  "tool": "picker",
+  "warnings": [
+    "COLORSTACKROW4 cue 17: 0 lines, first nil; skipped"
+  ]
+}

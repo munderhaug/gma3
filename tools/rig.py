@@ -268,7 +268,7 @@ def sym_check(rules: dict) -> list[str]:
     return msgs
 
 
-def group_cells(rules: dict, fids: list[int], layout: str | None) -> list[dict]:
+def group_cells(rules: dict, fids: list[int], layout: str | None, select_only: list | None = None) -> list[dict]:
     """Grid cells for a group: per unit its x/y, then one cell entry per selected part (group_select).
 
     lin:  one row in column order; units in the same column top to bottom (LX, RISER, FLOOR).
@@ -297,7 +297,7 @@ def group_cells(rules: dict, fids: list[int], layout: str | None) -> list[dict]:
         raise SystemExit(f"group: unknown layout {layout!r}")
     cells = []
     for u, x, y in placed:
-        for part in select.get(u["role"], ["fixture"]):
+        for part in (select_only or select.get(u["role"], ["fixture"])):   # a rule's own `select` wins
             cid = str(u["fid"]) if part == "fixture" else f"{u['fid']}.{part}"
             cells.append({"id": cid, "fid": u["fid"], "x": x, "y": y,
                           "role": u["role"], "row": u["row"], "col": u["col"], "dummy": u["dummy"]})
@@ -330,7 +330,7 @@ def group_targets(rules: dict, inventory: dict) -> tuple[list[dict], list[dict]]
                 raise SystemExit(f"new group {rule['new']!r}: pool number {no} is taken")
             seen.add(no)
             out.append({"no": no, "name": rule["new"], "new": not have, "rule": f"new: {rule['new']}",
-                        "layout": layout, "cells": group_cells(rules, fids, layout)})
+                        "layout": layout, "cells": group_cells(rules, fids, layout, rule.get("select"))})
             continue
         for no, name in pool:
             if no in seen or not re.fullmatch(rule["match"], name):

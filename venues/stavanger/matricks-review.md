@@ -32,3 +32,11 @@ Read with `WOT_Tools cuelit` (v0.9.3, read only; report `reports/patched/WOT_too
 
 ## BLIND G4#2: columns instead (Martin, 2026-12-03 15:28)
 Superseded: Martin's bump rule (4 cues = one column per cue, no dark cue) replaced Block 3. Now BLINDER XY, XGroup 4, X 1, 3, 2, 4: 401+405+409, 403+407+411, 402+406+410, 404+408+412. Details: `show-check.md` (Blinder/plate bumps).
+
+## Song phaser presets with their own MAtricks (2026-12-04, Martin: "copy both")
+Recipe lines inside presets carry MAtricks that sequence lines inherit (shown as `<6>` on the line); `recipes.py` only read line MAtricks, so two SONG-PHASER presets were missed:
+- 24.105 'FYFAEN CHORUS KLAPP [01]' (Group 3, Wings 2, Ramp Up, Measure 3, 104 BPM), used on WASH SYM and SPOT SYM in 'FYFAEN CHORUS 1 [01]'.
+- 24.106 'FYFAEN BLINDER CLAPP' (Group 3, Ramp Down, Measure 3), used on WASH XY and BLINDER XY in 'CLAP CHASE FYF[01]'.
+
+`WOT_Tools phasercopy apply` (v0.18.1, 2026-12-04 14:40, one undo, 10 commands, 0 failed, read back): copies 24.109 'FYFAEN CHORUS KLAPP [01] W8' and 24.110 'FYFAEN BLINDER CLAPP W8' with Group 4 and Measure 4 (washes keep units per step, step-locked shape Measure × 4/3); only the wash lines point at the copies (Sequence 197 Cue 1 Part 0.2, Sequence 211 Cue 1 Part 0.2), 0 failed cooks. Spot and blinder lines keep the originals. Verified forms: `Copy Preset 24.105 At Preset 24.109 /NoConfirmation`, `Label Preset …`, `Set Preset 24.109.1 Property "XGroup"/"Measure" …`, `Assign Preset 24.109 At Sequence 197 Cue 1 Part 0.2`.
+Open: `recipes.py` should read the effective MAtricks (line, else preset line) so the next venue catches these.

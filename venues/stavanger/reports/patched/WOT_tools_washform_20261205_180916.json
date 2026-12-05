@@ -1,0 +1,418 @@
+{
+  "argument": "washform",
+  "created": "2026-12-05 18:09:16",
+  "dryRun": true,
+  "log": [
+    "WASH STUNT PT BLOCKS (Sequence 5162): base",
+    "WASH STUNT PT WINGS (Sequence 5163): base",
+    "WASH STUNT PT GROUPS (Sequence 5164): base",
+    "33 button elements: 33 to change, 0 done, 0 differ"
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.23.0",
+  "software": "2.5.1.1",
+  "tool": "washform",
+  "warnings": [],
+  "washForm": {
+    "elementCounts": {
+      "base": 33,
+      "differs": 0,
+      "target": 0
+    },
+    "elements": [
+      {
+        "address": "DataPool \"STUNT\" Layout 9.150",
+        "layout": 9,
+        "name": "WASH_PT_BLOCKS_5",
+        "now": "Visible",
+        "prop": "VisibilityElement",
+        "status": "base",
+        "to": "Hidden"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 9.151",
+        "layout": 9,
+        "name": "WASH_PT_BLOCKS_6",
+        "now": "Visible",
+        "prop": "VisibilityElement",
+        "status": "base",
+        "to": "Hidden"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 9.159",
+        "layout": 9,
+        "name": "WASH_PT_BLOCKS_4",
+        "now": "4",
+        "prop": "CustomTextText",
+        "status": "base",
+        "to": "8"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 9.160",
+        "layout": 9,
+        "name": "WASH_PT_BLOCKS_3",
+        "now": "3",
+        "prop": "CustomTextText",
+        "status": "base",
+        "to": "4"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 9.188",
+        "layout": 9,
+        "name": "WASH_PT_GROUPS_3",
+        "now": "3",
+        "prop": "CustomTextText",
+        "status": "base",
+        "to": "4"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 9.189",
+        "layout": 9,
+        "name": "WASH_PT_GROUPS_4",
+        "now": "4",
+        "prop": "CustomTextText",
+        "status": "base",
+        "to": "8"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 9.190",
+        "layout": 9,
+        "name": "WASH_PT_WINGS_4",
+        "now": "4",
+        "prop": "CustomTextText",
+        "status": "base",
+        "to": "8"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 9.191",
+        "layout": 9,
+        "name": "WASH_PT_WINGS_3",
+        "now": "3",
+        "prop": "CustomTextText",
+        "status": "base",
+        "to": "4"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 9.196",
+        "layout": 9,
+        "name": "WASH_PT_WINGS_5",
+        "now": "Visible",
+        "prop": "VisibilityElement",
+        "status": "base",
+        "to": "Hidden"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 9.197",
+        "layout": 9,
+        "name": "WASH_PT_WINGS_6",
+        "now": "Visible",
+        "prop": "VisibilityElement",
+        "status": "base",
+        "to": "Hidden"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 9.198",
+        "layout": 9,
+        "name": "WASH_PT_GROUPS_6",
+        "now": "Visible",
+        "prop": "VisibilityElement",
+        "status": "base",
+        "to": "Hidden"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 9.199",
+        "layout": 9,
+        "name": "WASH_PT_GROUPS_5",
+        "now": "Visible",
+        "prop": "VisibilityElement",
+        "status": "base",
+        "to": "Hidden"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 18.16",
+        "layout": 18,
+        "name": "WASH_PT_GROUPS_3",
+        "now": "3",
+        "prop": "CustomTextText",
+        "status": "base",
+        "to": "4"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 18.17",
+        "layout": 18,
+        "name": "WASH_PT_GROUPS_4",
+        "now": "4",
+        "prop": "CustomTextText",
+        "status": "base",
+        "to": "8"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 18.20",
+        "layout": 18,
+        "name": "WASH_PT_GROUPS_6",
+        "now": "Visible",
+        "prop": "VisibilityElement",
+        "status": "base",
+        "to": "Hidden"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 18.21",
+        "layout": 18,
+        "name": "WASH_PT_WINGS_6",
+        "now": "Visible",
+        "prop": "VisibilityElement",
+        "status": "base",
+        "to": "Hidden"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 18.24",
+        "layout": 18,
+        "name": "WASH_PT_WINGS_4",
+        "now": "4",
+        "prop": "CustomTextText",
+        "status": "base",
+        "to": "8"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 18.25",
+        "layout": 18,
+        "name": "WASH_PT_WINGS_3",
+        "now": "3",
+        "prop": "CustomTextText",
+        "status": "base",
+        "to": "4"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 18.59",
+        "layout": 18,
+        "name": "WASH_PT_BLOCKS_6",
+        "now": "Visible",
+        "prop": "VisibilityElement",
+        "status": "base",
+        "to": "Hidden"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 18.62",
+        "layout": 18,
+        "name": "WASH_PT_BLOCKS_4",
+        "now": "4",
+        "prop": "CustomTextText",
+        "status": "base",
+        "to": "8"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 18.63",
+        "layout": 18,
+        "name": "WASH_PT_BLOCKS_3",
+        "now": "3",
+        "prop": "CustomTextText",
+        "status": "base",
+        "to": "4"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 19.18",
+        "layout": 19,
+        "name": "WASH_PT_GROUPS_3",
+        "now": "3",
+        "prop": "CustomTextText",
+        "status": "base",
+        "to": "4"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 19.19",
+        "layout": 19,
+        "name": "WASH_PT_GROUPS_4",
+        "now": "4",
+        "prop": "CustomTextText",
+        "status": "base",
+        "to": "8"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 19.22",
+        "layout": 19,
+        "name": "WASH_PT_GROUPS_6",
+        "now": "Visible",
+        "prop": "VisibilityElement",
+        "status": "base",
+        "to": "Hidden"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 19.23",
+        "layout": 19,
+        "name": "WASH_PT_GROUPS_5",
+        "now": "Visible",
+        "prop": "VisibilityElement",
+        "status": "base",
+        "to": "Hidden"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 19.24",
+        "layout": 19,
+        "name": "WASH_PT_WINGS_5",
+        "now": "Visible",
+        "prop": "VisibilityElement",
+        "status": "base",
+        "to": "Hidden"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 19.25",
+        "layout": 19,
+        "name": "WASH_PT_WINGS_6",
+        "now": "Visible",
+        "prop": "VisibilityElement",
+        "status": "base",
+        "to": "Hidden"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 19.28",
+        "layout": 19,
+        "name": "WASH_PT_WINGS_4",
+        "now": "4",
+        "prop": "CustomTextText",
+        "status": "base",
+        "to": "8"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 19.29",
+        "layout": 19,
+        "name": "WASH_PT_WINGS_3",
+        "now": "3",
+        "prop": "CustomTextText",
+        "status": "base",
+        "to": "4"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 19.69",
+        "layout": 19,
+        "name": "WASH_PT_BLOCKS_5",
+        "now": "Visible",
+        "prop": "VisibilityElement",
+        "status": "base",
+        "to": "Hidden"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 19.70",
+        "layout": 19,
+        "name": "WASH_PT_BLOCKS_6",
+        "now": "Visible",
+        "prop": "VisibilityElement",
+        "status": "base",
+        "to": "Hidden"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 19.73",
+        "layout": 19,
+        "name": "WASH_PT_BLOCKS_4",
+        "now": "4",
+        "prop": "CustomTextText",
+        "status": "base",
+        "to": "8"
+      },
+      {
+        "address": "DataPool \"STUNT\" Layout 19.74",
+        "layout": 19,
+        "name": "WASH_PT_BLOCKS_3",
+        "now": "3",
+        "prop": "CustomTextText",
+        "status": "base",
+        "to": "4"
+      }
+    ],
+    "sequences": [
+      {
+        "commands": [
+          "Delete Sequence 5162 Cue 3 /NoConfirmation",
+          "Copy Sequence 5162 Cue 4 At Sequence 5162 Cue 3 /NoConfirmation",
+          "Label Sequence 5162 Cue 3 \"BLOCKS = 4\"",
+          "Label Sequence 5162 Cue 3 Part 0 \"BLOCKS = 4\"",
+          "Delete Sequence 5162 Cue 4 /NoConfirmation",
+          "Copy Sequence 5162 Cue 3 At Sequence 5162 Cue 4 /NoConfirmation",
+          "Label Sequence 5162 Cue 4 \"BLOCKS = 8\"",
+          "Label Sequence 5162 Cue 4 Part 0 \"BLOCKS = 8\"",
+          "LUA cue 4 part Command = Set DataPool \"STUNT\" MAtricks \"WASH STUNT PT\" Property XBLOCK 8",
+          "Delete Sequence 5162 Cue 5 /NoConfirmation",
+          "Delete Sequence 5162 Cue 6 /NoConfirmation",
+          "Delete Sequence 5162 Cue 7 /NoConfirmation"
+        ],
+        "cuesBefore": [
+          "nil 'OffCue'",
+          "  0 'CueZero'",
+          "  0 'BLOCKS = 0'",
+          "  1 'BLOCKS = 1'",
+          "  2 'BLOCKS = 2'",
+          "  3 'BLOCKS = 3'",
+          "  4 'BLOCKS = 4'",
+          "  5 'BLOCKS = 5'",
+          "  6 'BLOCKS = 6'",
+          "  7 'Cue 7'"
+        ],
+        "no": 5162,
+        "problems": [],
+        "sequence": "WASH STUNT PT BLOCKS",
+        "status": "base"
+      },
+      {
+        "commands": [
+          "Delete Sequence 5163 Cue 3 /NoConfirmation",
+          "Copy Sequence 5163 Cue 4 At Sequence 5163 Cue 3 /NoConfirmation",
+          "Label Sequence 5163 Cue 3 \"WINGS = 4\"",
+          "Label Sequence 5163 Cue 3 Part 0 \"WINGS = 4\"",
+          "Delete Sequence 5163 Cue 4 /NoConfirmation",
+          "Copy Sequence 5163 Cue 3 At Sequence 5163 Cue 4 /NoConfirmation",
+          "Label Sequence 5163 Cue 4 \"WINGS = 8\"",
+          "Label Sequence 5163 Cue 4 Part 0 \"WINGS = 8\"",
+          "LUA cue 4 part Command = Set DataPool \"STUNT\" MAtricks \"WASH STUNT PT\" Property XWINGS 8",
+          "Delete Sequence 5163 Cue 5 /NoConfirmation",
+          "Delete Sequence 5163 Cue 6 /NoConfirmation"
+        ],
+        "cuesBefore": [
+          "nil 'OffCue'",
+          "  0 'CueZero'",
+          "  0 'WINGS = 0'",
+          "  1 'WINGS = 1'",
+          "  2 'WINGS = 2'",
+          "  3 'WINGS = 3'",
+          "  4 'WINGS = 4'",
+          "  5 'WINGS = 5'",
+          "  6 'WINGS = 6'"
+        ],
+        "no": 5163,
+        "problems": [],
+        "sequence": "WASH STUNT PT WINGS",
+        "status": "base"
+      },
+      {
+        "commands": [
+          "Delete Sequence 5164 Cue 3 /NoConfirmation",
+          "Copy Sequence 5164 Cue 4 At Sequence 5164 Cue 3 /NoConfirmation",
+          "Label Sequence 5164 Cue 3 \"GROUP = 4\"",
+          "Label Sequence 5164 Cue 3 Part 0 \"GROUP = 4\"",
+          "Delete Sequence 5164 Cue 4 /NoConfirmation",
+          "Copy Sequence 5164 Cue 3 At Sequence 5164 Cue 4 /NoConfirmation",
+          "Label Sequence 5164 Cue 4 \"GROUP = 8\"",
+          "Label Sequence 5164 Cue 4 Part 0 \"GROUP = 8\"",
+          "LUA cue 4 part Command = Set DataPool \"STUNT\" MAtricks \"WASH STUNT PT\" Property XGROUP 8",
+          "Delete Sequence 5164 Cue 5 /NoConfirmation",
+          "Delete Sequence 5164 Cue 6 /NoConfirmation",
+          "Delete Sequence 5164 Cue 7 /NoConfirmation"
+        ],
+        "cuesBefore": [
+          "nil 'OffCue'",
+          "  0 'CueZero'",
+          "  0 'GROUP = 0'",
+          "  1 'GROUP = 1'",
+          "  2 'GROUP = 2'",
+          "  3 'GROUP = 3'",
+          "  4 'GROUP = 4'",
+          "  5 'GROUP = 5'",
+          "  6 'GROUP = 6'",
+          "  7 'Cue 7'"
+        ],
+        "no": 5164,
+        "problems": [],
+        "sequence": "WASH STUNT PT GROUPS",
+        "status": "base"
+      }
+    ]
+  }
+}

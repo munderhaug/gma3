@@ -118,17 +118,19 @@ roles:
     ma_mode: "Extended"
     channels: 34
     fixtures: [201, 202, 203, 204, 205, 206]
-    dummies: [206]                  # fixture type Dummy, no DMX; beside centre 204 (next FID after the real units)
-    centre: 204
+    dummies: [206]                  # fixture type Dummy, no DMX; beside centre 202 (next FID after the real units)
+    centre: 202
+    # The local crew swapped the tiers (Martin, 2026-12-04): 3 Vipers on the riser, 2 on the floor.
+    # Numbered riser first, left to right (Martin: "riser first, L->R"); patch and DMX unchanged.
     positions:
-      201: [RISER, 5]
-      202: [RISER, 13]
-      203: [FLOOR, 1]
-      204: [FLOOR, 9]
-      205: [FLOOR, 17]
-      206: [FLOOR, 10]              # dummy beside 204
+      201: [RISER, 1]
+      202: [RISER, 9]
+      203: [RISER, 17]
+      204: [FLOOR, 5]
+      205: [FLOOR, 13]
+      206: [RISER, 10]              # dummy beside 202
     patch: {201: "2.001", 202: "2.035", 203: "2.069", 204: "2.103", 205: "2.137"}
-    lin_order: [203, 201, 204, 206, 202, 205]
+    lin_order: [201, 204, 202, 206, 205, 203]
   STROBE:
     design_count: 4
     type: "Martin Atomic 3000 LED"
@@ -137,17 +139,19 @@ roles:
     ma_mode: "Extended DMX Mode"
     channels: 14
     fixtures: [301, 302, 303, 304, 305, 306]
-    dummies: [306]                  # fixture type Dummy, no DMX; beside centre 302 (next FID after the real units)
-    centre: 302
+    dummies: [306]                  # fixture type Dummy, no DMX; beside centre 304 (next FID after the real units)
+    centre: 304
+    # Tiers swapped by the crew (Martin, 2026-12-04): 2 strobes on the riser, 3 on the floor; riser
+    # first, left to right, so 302 (the strobe added for Stavanger) is riser #2. Patch unchanged.
     positions:
-      301: [RISER, 1]
-      302: [RISER, 9]
-      303: [RISER, 17]
-      304: [FLOOR, 5]
-      305: [FLOOR, 13]
-      306: [RISER, 10]              # dummy beside 302
+      301: [RISER, 5]
+      302: [RISER, 13]
+      303: [FLOOR, 1]
+      304: [FLOOR, 9]
+      305: [FLOOR, 17]
+      306: [FLOOR, 10]              # dummy beside 304
     patch: {301: "2.171", 302: "2.185", 303: "2.199", 304: "2.213", 305: "2.227"}
-    lin_order: [301, 304, 302, 306, 305, 303]
+    lin_order: [303, 301, 304, 306, 302, 305]
   BLINDER:
     design_count: 4
     type: "Martin VDO Atomic Bold (beam part)"
@@ -220,14 +224,14 @@ groups:
   - {match: "SPOT SYM",              fixtures: "role:SPOT", layout: sym}
   # SPOT/STROBE LEFT and RIGHT hold the floor and riser tiers, so they use every unit (Martin,
   # 2026-12-03: "overwriting the left right group so we use all the fixtures"). Names and numbers stay.
-  - {match: "SPOT LEFT",             fixtures: "role:SPOT", row: FLOOR, layout: lin}     # floor: 203, 204, 206, 205
-  - {match: "SPOT RIGHT",            fixtures: "role:SPOT", row: RISER, layout: lin}     # riser: 201, 202
+  - {match: "SPOT LEFT",             fixtures: "role:SPOT", row: FLOOR, layout: lin}     # floor: 204, 205 (tiers swapped 2026-12-04)
+  - {match: "SPOT RIGHT",            fixtures: "role:SPOT", row: RISER, layout: lin}     # riser: 201, 202, 206, 203
   - {match: "SPOT FLOOR",            fixtures: "role:SPOT", layout: lin}     # FLOOR = everything not on the LX
   - {match: "SPOT LX", fixtures: []}
   - {match: "STROBE LIN",            fixtures: "role:STROBE", layout: lin}
   - {match: "STROBE (GRID|XY|SYM)",  fixtures: "role:STROBE", layout: grid}  # base show: STROBE SYM = LIN order
-  - {match: "STROBE LEFT",           fixtures: "role:STROBE", row: FLOOR, layout: lin}   # floor: 304, 305
-  - {match: "STROBE RIGHT",          fixtures: "role:STROBE", row: RISER, layout: lin}   # riser: 301, 302, 306, 303
+  - {match: "STROBE LEFT",           fixtures: "role:STROBE", row: FLOOR, layout: lin}   # floor: 303, 304, 306, 305 (tiers swapped 2026-12-04)
+  - {match: "STROBE RIGHT",          fixtures: "role:STROBE", row: RISER, layout: lin}   # riser: 301, 302
   - {match: "STROBE FLOOR",          fixtures: "role:STROBE", layout: lin}
   - {match: "STROBE LX", fixtures: []}
   - {match: "BLINDER LIN",           fixtures: "role:BLINDER", layout: lin}
@@ -248,6 +252,17 @@ groups:
   - {match: "COLOR 2|row2", fixtures: "role:SPOT"}
   # All the Atomics: Atomic 3000 (301-305, dummy 306) and VDO Atomic Bold (401-412).
   - {new: "STROBE ALL", pool_no: 67, fixtures: ["role:STROBE", "role:BLINDER"], layout: grid}   # 67: next after BLINDER FLOOR
+  # The 12 VDO parents only (master dimmer), for the vdo_master lines (Martin 2026-12-04). select: a rule's
+  # own selection instead of group_select.
+  - {new: "VDO MASTER", pool_no: 68, fixtures: "role:BLINDER", layout: lin, select: [fixture]}
+  # Parts only ([Beams] + [Backlights], no parent), same grids as the PLATE/BLINDER groups: the VDO dimmer
+  # phasers run on these, the master stays static (vdo_master). GRID also serves the XY lines (same cells).
+  - {new: "VDO PARTS LIN",  pool_no: 69, fixtures: "role:BLINDER", layout: lin,  select: [1, 2]}
+  - {new: "VDO PARTS GRID", pool_no: 70, fixtures: "role:BLINDER", layout: grid, select: [1, 2]}
+  - {new: "VDO PARTS SYM",  pool_no: 71, fixtures: "role:BLINDER", layout: sym,  select: [1, 2]}
+  # The 12 VDO [Beams] only, for colour picker row 3 'PLATE (VDO)' (Martin 2026-12-05); row 4 colours the
+  # backlights (STROBE BL ALL), so row 3 leaves them alone. 72: next free after VDO PARTS SYM.
+  - {new: "VDO BEAMS", pool_no: 72, fixtures: "role:BLINDER", layout: lin, select: [1]}
 # Subfixture groups (Martin, 2026-12-03): for programming and stunting, not for recipes. Each mirrors a
 # parent group's grid and selects only part .2 (Atomic 3K LED [Beam Plate], VDO [Backlights]).
 # Pool number = parent + 72: four pool rows (18 wide) below the parent, same column.
@@ -270,10 +285,10 @@ effects:
   - id: stunt-matricks-range
     note: "STUNT macros/buttons set XBLOCK/XWINGS/XGROUP 0-6; add 8 for washes"
     manual: true
-  # Strobes 4 -> 5 + dummy (proposal, strobes.md). New LIN slots: 1=301, 2=304, 3=302, 4=306 (dummy), 5=305, 6=303.
+  # Strobes 4 -> 5 + dummy (proposal, strobes.md). LIN slots by column (tiers swapped 2026-12-04): 1=303, 2=301, 3=304 (centre), 4=306 (dummy), 5=302, 6=305.
   - id: strobe-steps
     role: STROBE
-    note: "single-strobe bumps (X = 1..4 on 4 strobes) step over the 4 outer strobes, left to right; 302 is left out"
+    note: "single-strobe bumps (X = 1..4 on 4 strobes) step over the 4 outer strobes, left to right; the centre strobe (304 since 2026-12-04) is left out"
     where: {groups: ["STROBE LIN", "STROBE GRID"], matricks: {XGroup: [4, 5]}, has_x: true}
     set: {XGroup: 6}
     map_x: {1: 1, 2: 2, 3: 5, 4: 6}
@@ -283,11 +298,11 @@ effects:
     where: {groups: ["STROBE GRID"], matricks: {XWidth: 4}, has_x: true}
     set: {XWidth: 6}
     map_x: {1: 1, 2: 2, 3: 5, 4: 6}
-  - id: wash-2-bump-halves
+  - id: wash-2-bump-odd-even
     role: WASH
-    note: "WASH 2 BUMP: X 1/2 = left/right half. Base: Group 2 + Wings 6 on the gapped 12-column XY gave halves; on the dense 8 it lights 5 vs 2 (cuelit). Halves = Block 4 (units / 2) + Group 2, one wing"
-    where: {groups: ["WASH XY"], matricks: {XGroup: 2, XWings: 6}, has_x: true}
-    set: {XBlock: 4, XWings: 1}
+    note: "WASH 2 BUMP: X 1 = 101 103 106 108, X 2 = 102 104 105 107 (mirrored odd/even, Martin 2026-12-04, so it differs from WASH LR BUMP). Group 2 + Wings 2 on the dense 8. Was halves (Block 4 + Group 2, 2026-12-03)"
+    where: {sequences: ["WASH 2 BUMP"], groups: ["WASH XY"], matricks: {XGroup: 2}, has_x: true}
+    set: {XBlock: "None", XWings: 2}
   # Blinder/plate bumps on the 4 x 3 VDO grid (Martin, 2026-12-03): a 4-cue bump lights one column per cue,
   # left to right (X 1, 2, 3, 4) or odd/even (X 1, 3, 2, 4); a 3-cue bump lights one row per cue, top down
   # (YGroup 3, Y 1, 2, 3). No cue dark. The step comes from the cue's place in the sequence; the order keeps
@@ -312,8 +327,8 @@ effects:
     role: STROBE
     note: "XGroup 6 on the old gapped XY (DANS PÅ BORDET INTRO); remap X once the gap check is done"
     where: {groups: ["STROBE XY"], matricks: {XGroup: 6}, has_x: true}
-    # Dense XY (row 1: 301 . 302 306 . 303): X 4 hits dummy 306 (dark). Base X 1/3/4 = 301/302/303,
-    # so X 4 -> 6 (303). Decided 2026-12-03 (recommended, Martin: "come with your recommended solution").
+    # Dense XY columns (crew swap 2026-12-04): 303 301 304 306 302 305. X 4 hits dummy 306 (dark).
+    # Base X 1/3/4 = stage columns 1/9/17 (now floor 303/304/305), so X 4 -> 6 (column 17). Decided 2026-12-03 (recommended, Martin: "come with your recommended solution").
     set: {XGroup: 6}
     map_x: {1: 1, 3: 3, 4: 6, 6: 6}
   - id: wash-xy-width
@@ -389,6 +404,31 @@ colour_by_role:
     groups: "BLINDER .*"
     add_line: {preset: 'Preset 4."WARMWHITE"'}   # Martin 2026-12-03: a WARMWHITE preset instead of AMBER
     skip_if_all_presets: ["0"]          # off cues (blinder lines at Dimmer 0) get no colour line
+    # Parts with no recipe lines get the line by hand (Martin 2026-12-04: "the blind dim fader does not have
+    # warmwhite"): BLINDER DIM holds stored dimmer values only, so the line goes on BLINDER LIN.
+    extra_parts:
+      - {sequence: "BLINDER DIM", cue: 1, part: 1, group: "BLINDER LIN"}
+
+# VDO master dimmer (Martin 2026-12-04: "the FX form does not work on the plates"; "Yes, build it").
+# Every PLATE/BLINDER group holds the VDO parent (its Dimmer is the fixture's master) and both parts, so a
+# dimmer phaser runs on master and part at the same phase and the fixture multiplies them: Sine looks
+# like sine², ramps steeper (fxform read 2026-12-04 14:49: the form reaches every VDO channel). Each cue
+# part with a dimmer phaser on a full VDO group gets a line VDO MASTER + Dimmer 100 appended last, so the
+# master stays at full and the parts run the form.
+vdo_master:
+  group: "VDO MASTER"
+  pool_no: 68
+  groups: "(PLATE|BLINDER) (LIN|GRID|XY|SYM)"        # the 12-VDO groups
+  partial_groups: "(PLATE|BLINDER) (LEFT|RIGHT|LX|FLOOR)"   # flagged, not covered
+  add_line: {preset: 'Preset 1."100"'}
+  skip_sequences: ["SYNTH WAVE", "GUILTY FINALE"]
+  # A static line after the phaser does not cancel it (it overwrites step 1 only; vdomaster apply 14:57,
+  # Oopsed). So the phaser line moves to a parts-only group (Assign Group .. At <line>, verified) and the
+  # master gets the static line alone.
+  parts_groups:
+    "(PLATE|BLINDER) LIN": "VDO PARTS LIN"
+    "(PLATE|BLINDER) (GRID|XY)": "VDO PARTS GRID"
+    "(PLATE|BLINDER) SYM": "VDO PARTS SYM"
 
 # New bumps (Martin, 2026-12-03: "create new bumps for plate and blinder based on 3 cues, top and down").
 # Built like the busking bumps they come from: copy of the 4-cue bump (same appearance, timing, colour
@@ -416,3 +456,34 @@ new_bumps:
     from: "COL STR G4"
     cues: 2
     groups: ["PLATE LEFT", "PLATE RIGHT"]
+  # Random bumps (Martin, 2026-12-05: "RND 6 step (2 and 2 fixtures), RND 12 step (1 and 1 fixture)", for
+  # PLATE and BLINDER, random pairs). Copy of the 4-cue bump (cues 5.. are copies of its cue 4), the step
+  # line moved to the LIN group (12 columns, one VDO per cell). Fixed random order: every VDO lights once
+  # per cycle; the VDOs of one press lie at least min_gap columns apart, and next_gap from the press before
+  # (3 for single hits; 2 for pairs, as 3 has no solution with pairs on 12 columns). The cue
+  # count follows the unit count (columns / per_cue). The order comes from the seed, so it is the same on
+  # every run; a new seed gives a new order.
+  - name: "COL STR RND6"
+    seq: 5123
+    from: "COL STR G4"
+    group: "PLATE LIN"
+    cues: 6
+    steps: {axis: X, order: random, per_cue: 2, seed: 61, min_gap: 3, next_gap: 2}
+  - name: "COL STR RND12"
+    seq: 5124
+    from: "COL STR G4"
+    group: "PLATE LIN"
+    cues: 12
+    steps: {axis: X, order: random, per_cue: 1, seed: 121, min_gap: 3}
+  - name: "BLIND RND6"
+    seq: 5125
+    from: "BLIND G4#2"
+    group: "BLINDER LIN"
+    cues: 6
+    steps: {axis: X, order: random, per_cue: 2, seed: 62, min_gap: 3, next_gap: 2}
+  - name: "BLIND RND12"
+    seq: 5126
+    from: "BLIND G4#2"
+    group: "BLINDER LIN"
+    cues: 12
+    steps: {axis: X, order: random, per_cue: 1, seed: 122, min_gap: 3}

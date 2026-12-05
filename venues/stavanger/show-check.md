@@ -96,3 +96,45 @@ Martin: "make a 2 cue LR bump for blinder and plate as well".
 - Dry run 15:39 (`WOT_tools_newbumps_20261203_153904.json`; BLIND G3 and COL STR G3 read same). Applied 15:40 (`…_154054.json`, Martin confirmed in onPC): 8 commands, 4 group assigns, 8 property sets, 0 failed, every line at target, 0 failed cooks; one undo `WOT newbumps stavanger`. A dry run after it reads all four new bumps as same.
 - `cuelit` 15:41 (`WOT_tools_cuelit_20261203_154119.json`), dimmer per press on both: 401 402 405 406 409 410 (left half), then 403 404 407 408 411 412 (right half).
 - Not on an executor: Martin assigns them.
+
+## Show 26-4 check (2026-12-05): colour picker, BLINDER DIM, WHITE
+Martin, after a day on `WOT_Stavanger_26-4`: only picker rows 1–2 worked; the BLINDER DIM fader set and released the LEDPAR SAT colours; "see if you find anything else". Read only first: `structure`, `stored` (`WOT_tools_stored_20261205_163401.json`), fresh inventory `WOT_inventory_20261205_163450.json.gz`, diffed against 2026-12-04 14:43.
+- **Colour picker** (STUNT-BUTTONS `<COLOUR>_ROW<n>` → `Goto Sequence COLORSTACKROW<n> Cue <colour>`, one line per cue): ROW4–6 lines had no group (base show too). Martin: rows = 1 WASH, 2 SPOT, 3 PLATE (VDO), 4 backplates (Atomic + VDO), 5 LEDPAR SAT, 6 LEDPAR STAGE. Each stack now points at a role group: WASH LIN, row2, **VDO BEAMS (72, new: VDO [Beams] only, rule in `rules.yaml`)**, STROBE BL ALL, LEDPAR SAT, LEDPAR STAGE. Groups row1–row5 are no longer used by the stacks.
+  - `groups apply` 16:52 (`WOT_tools_groups_20261205_165249.json`): 1 store (VDO BEAMS), 65 same, 0 failed.
+  - `picker apply` 16:53 (`WOT_tools_picker_20261205_165328.json`, WOT_Tools v0.20.0): 80 `Assign Group <n> At Sequence <s> Cue <c> Part 0.1`, 0 failed, every other line property unchanged. Failed cooks: cue 1 WHITE on rows 1/3/5/6 (WHITE gap, below), row 4 cues 15/16 (CTB FULL, AMBER have no Atomic values).
+  - By hand: button RED_ROW5 (STUNT-BUTTONS 1001) goes to COLORSTACKROW4 (base show); should be ROW5.
+- **BLINDER DIM** (5108, exec 211, HTP): cue 1 held stored values for 301–306 .2 (Dimmer 100 + ORANGE) and 701–704 (AMBER) besides the VDOs (stored since 12-03). `blinderdim apply` 16:55 (`WOT_tools_blinderdim_20261205_165537.json`): select each set, `Remove`, `Store Sequence 5108 Cue 1 Part 0 /Merge /NoConfirmation`; read back: the removed sets hold nothing, the VDO values (Dimmer 100 + WARMWHITE) and the WARMWHITE line unchanged. 0 failed.
+- **WHITE (Preset 4.1) overwritten by hand** between 12-04 15:57 and 26-4: now only Atomic 3K LED + VDO values; every other type lost (Mini-B, Viper, PL-1, the LEDPAR types and the unpatched tour types). 11 WHITE lines read FAILEDCOOKEDPART Preset (SYNTH WAVE [07] ×2, BUMP1 KEYS SANG 3 [07] ×4, NORSK CABARET DEL2 [01], INTRO DRUMS FAST [01], FYFAEN FLICKER STROBE, WASH FULL BUMP, COLORSTACKROW2). Only the preset needs fixing. Martin re-tuned every colour preset by hand since 12-04 (`WOT_tools_colourtable_20261205_165748.json` vs `…_20261204_155722.json`), so 26-2 is not a source (Martin: "26-2 is old"). Martin stores WHITE by hand with /Merge for the missing types, VDO [Beams] included (WHITE has only the VDO [Backlights] and the Atomic [Beam Plate]). Open.
+- Hand changes since 12-04 kept (Martin): FULL STROBE WASH and PLATE RND on stored values instead of their recipe line; FRONT SIDE 17 → 15, FRONT CAT 35 → 33; new LEDPAR patch (701–704 PL-1 = LEDPAR SAT, 751–763 = LEDPAR STAGE, copied from 728–740). ACROBAT's stored values as is. The old songs' stored LEDPAR values (red, norge, inngang, GUILTY FINALE, Sequence 43) now play on 701–704 and 751–763: likely right, check red/norge/inngang by eye.
+- Not asked about yet: SHOW PHASERS 101–110 shape Snap → Sine; W-DIM-FX, W-PT, S-BEAM-DIM-FX XGroup 6 → 4 + XBlock 2; S-DIM-FX, S-PT XGroup 6 → none.
+
+## Picker row 4 also colours LEDPAR STAGE (2026-12-05, `WOT_Stavanger_26-6`)
+Martin: the picker has no 7th row, so LEDPAR STAGE joins the backplate row (Atomic [Beam Plate] + VDO [Backlights], STROBE BL ALL 139). `WOT_Tools picker stage apply` (v0.22.0, report 180416, confirmed 17:54 + 605 s): each of the 16 COLORSTACKROW4 colour cues got a second line `[31 'LEDPAR STAGE'/<the cue's colour preset>]` (`part:Append` + `Assign Group`/`Assign Preset`, read back), 0 failed, first lines unchanged. Cue 17 is empty (base show) and was skipped. Failed cook: cue 1 only (WHITE, the known gap). Row 6 still colours LEDPAR STAGE alone and is free to reuse.
+
+## STUNT PT FORM (GROUPS / WINGS / BLOCKS) for spots and washes (2026-12-05, read only)
+From inventory 163450 (26-4). Buttons: `WASH|SPOT STUNT PT GROUPS|WINGS|BLOCKS` (5162–5167), cue n sets `Set DataPool "STUNT" MAtricks "<WASH|SPOT> STUNT PT" Property XGROUP|XWINGS|XBLOCK n`, n = 1–6 (as in the base show; cue 7 of five of them is empty there too).
+- **Wiring correct:** W-PT (5020) = WASH SYM + STUNT_WASH_PT_FX, S-PT (5038) = SPOT SYM + STUNT_SPOT_PT_FX, each with its STUNT pool MAtricks; the PAN/TILT/CIRCLE/FLYOUT macros copy into those presets, and the presets carry no MAtricks of their own, so the buttons decide. Phase range 0–360°.
+- **SYM order correct:** WASH SYM X 0–7 = 105 106 107 108 | 101 102 103 104, so Wings 2 pairs 105↔104, 106↔103, 107↔102, 108↔101. SPOT SYM = 206 203 205 | 204 201 202: 206↔202 (dummy beside centre), 203↔201, 205↔204.
+- **State now (button presses persist in the show):** WASH STUNT PT Block 2 + Group 4 + Wings 2 + Mirror; SPOT STUNT PT Wings 2 (base: Group 6 + Wings 2 on both).
+- **Shared:** the WASH STUNT PT MAtricks also drive the RND3 dim FX on PLATE (VDO PARTS SYM, S-PLATE-DIM-FX) and STROBE SYM (S-BEAM-DIM-FX), as in the base show.
+- **Values on today's counts** (inferred from the verified step rules: Block groups neighbours, Group = block index modulo, Wings mirror; uneven Wings not verified). Washes 8, wing size 4 with Wings 2. Spots 6 with the dummy, wing size 3:
+
+| Button | Washes (8) | Spots (6 incl. dummy) |
+| --- | --- | --- |
+| WINGS 1 / 2 | even | even |
+| WINGS 3 | uneven (3/3/2) | even (2 per wing) |
+| WINGS 4 | even (2 per wing) | uneven |
+| WINGS 5 | uneven | uneven |
+| WINGS 6 | uneven | every unit its own wing: no spread |
+| GROUP 1 | all in phase | all in phase |
+| GROUP 2 | even | uneven (2+1 per wing) |
+| GROUP 3 | uneven (unit 1 and 4 of a wing share a phase) | = no Group |
+| GROUP 4 | = no Group (each unit its own phase) | = no Group |
+| GROUP 5 / 6 | same as 4 | = no Group |
+| BLOCKS 2 | even (pairs) | uneven |
+| BLOCKS 3 | uneven (3+1) | whole wing in phase |
+| BLOCKS 4–6 | whole wing in phase | whole wing in phase |
+
+  With Block 2 pressed (the wash state now), GROUP 2–6 all look the same (2 blocks per wing). The spots behave exactly as the 6 washes did in the base show; the washes lost evenness on 3/5/6 and gained it on WINGS 4.
+- **Options (Martin decides):** keep (1, 2 and 4 are the clean wash buttons), or relabel the wash buttons to the 8-unit divisors (WINGS/GROUPS/BLOCKS 1, 2, 4, 8, plus a reset), or scale like the recipes (wash GROUP 3 → 4, as `wash-width`).
+- **Decided and applied (Martin, 2026-12-05: 1, 2, 4, 8, option 1), `WOT_Stavanger_26-6`:** each wash row is a Go+ cycle button plus direct buttons 0–6 (STUNT-BUTTONS `WASH_PT_<ROW>_<n>`, `$STUNTGO Sequence "WASH STUNT PT <ROW>" Cue n`) on STUNT layouts 9, 18 and 19. So no button command changed: buttons 0–4 now give 0, 1, 2, 4, 8. In 5162–5164 cue 3 = value 4 and cue 4 = value 8 (copies, labels, cue 4's part command set on the copied part), cues 5, 6 and the empty 7 deleted; on the layouts the "3" buttons read "4", the "4" buttons "8", and the 5/6 buttons are hidden (`VisibilityElement`). `WOT_Tools washform` v0.23.1: probe 18:11 (`Set DataPool "STUNT" Layout 9.198 Property "CustomTextText"/"VisibilityElement"` read back and restored, 0 of 1163 other elements changed), apply 18:17 (report 181751): 68 commands, 0 failed, all 3 sequences and 33 buttons at target, no other layout element changed; dry run 18:18 reads all at target. One undo `WOT washform stavanger`. GROUPS was on cue 4 (XGroup 4) before: the pool MAtricks keep their value until the next press. Spot buttons unchanged.

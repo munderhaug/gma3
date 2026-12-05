@@ -68,3 +68,18 @@ Dry runs 13:12 (v0.9.2): `bumps` (report 131206) 6 sequences, 23 copies and sets
 
 ## Later on 2026-12-03: blinder/plate bumps and new bumps
 Blinder/plate step bumps follow Martin's rule (4 cues = one column per cue, 3 cues = one row per cue, no dark cue), and four new bumps were made from the rules (`new_bumps`): BLIND G3 (5121), COL STR G3 (5087), BLIND L/R (5122), COL STR L/R (5088). Details and read-backs: `show-check.md`.
+
+## WASH 2 BUMP odd/even (2026-12-04, Martin)
+Martin: hit 1 = 101 103 106 108, hit 2 = 102 104 105 107, so it differs from WASH LR BUMP. Rule `wash-2-bump-odd-even`: Group 2 + Wings 2, no Block (was Block 4 + Group 2 = halves). Applied 14:11 in `WOT_Stavanger_26-2` (4 sets, 0 failed); cuelit 14:12: cue 1 = 101 103 106 108, cue 2 = 102 104 105 107.
+
+## Random bumps (2026-12-05, Martin)
+Two random bumps each for PLATE and BLINDER, "like the other bumpers": 6 steps of 2 VDOs and 12 steps of 1. Made from the rules (`new_bumps`, `steps: {order: random, per_cue, seed, min_gap, next_gap}`) by `tools/recipes.py` and `WOT_Tools newbumps` (v0.21.0) in `WOT_Stavanger_26-6`. A fixed, seeded random order: every VDO plays once per cycle, the two columns of a press are at least 3 apart, and consecutive presses (wrapping) at least 2 apart for pairs and 3 for singles. Columns are PLATE LIN / BLINDER⍽LIN X order (401 405 409 402 406 410 403 407 411 404 408 412).
+
+| Bump | Seq | Columns per cue |
+| --- | --- | --- |
+| COL STR RND6 | 5123 | 1+10, 4+7, 2+12, 6+9, 3+11, 5+8 |
+| COL STR RND12 | 5124 | 12, 8, 5, 10, 4, 1, 11, 7, 2, 9, 6, 3 |
+| BLIND RND6 | 5125 | 2+10, 5+12, 1+7, 3+9, 6+11, 4+8 |
+| BLIND RND12 | 5126 | 12, 1, 7, 11, 8, 3, 6, 2, 5, 10, 4, 9 |
+
+Applied 17:51 (report 175102): 4 sequences, 28 commands, 36 assigns, 12 appended lines, 96 sets, 0 failed, all lines at target. cuelit 17:52 (report 175205): every cue lights exactly its columns (parent and both parts), each VDO once per cycle; BLIND cues keep WARMWHITE on all 12. Like the other Next Cue bumps, the pointer is not reset by START_SONG (`venues/improvements.md` T10). Martin: assign to executors, save.

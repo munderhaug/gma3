@@ -4,8 +4,9 @@ Base show: WOT_CLEANUP2. These decisions were agreed with Martin on 2026-12-02.
 
 ## Venue rig
 - **LX:** 8 × Clay Paky Mini-B, 4 × Martin VDO Atomic Bold
-- **Floor riser (1 m), upper tier:** 2 × Martin Viper, 3 × Martin Atomic 3000, 4 × VDO Atomic Bold
-- **Stage floor, lower tier:** 3 × Martin Viper (including the centre spot), 2 × Atomic 3000, 4 × VDO Atomic Bold
+- **Floor riser (1 m), upper tier:** 3 × Martin Viper (including the centre spot), 2 × Martin Atomic 3000, 4 × VDO Atomic Bold
+- **Stage floor, lower tier:** 2 × Martin Viper, 3 × Atomic 3000 (including the centre strobe), 4 × VDO Atomic Bold
+- **Crew swap (2026-12-04):** the local crew rigged the Vipers and Atomics on each other's tiers (the plot had 2 Vipers + 3 Atomics on the riser). FIDs keep the rule riser first, then floor, left to right; patch and DMX unchanged. Groups keep their column order; only 3D, grid rows and layout views change.
 - **Haze and fog:** available; no changes needed.
 
 ## Layout (from `stage-map.png`, Martin's stage map, 2026-12-02)
@@ -14,13 +15,13 @@ Drawn from `plot.png` (front elevation). All three rows share 17 columns, left t
 | Col | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **LX** | | W101 | V401 | W102 | | W103 | V402 | W104 | | W105 | V403 | W106 | | W107 | V404 | W108 | |
-| **Riser** | S301 | | V405 | | P201 | | V406 | | S302 | D306 | V407 | | P202 | | V408 | | S303 |
-| **Floor** | P203 | | V409 | | S304 | | V410 | | P204 | D206 | V411 | | S305 | | V412 | | P205 |
+| **Riser** | P201 | | V405 | | S301 | | V406 | | P202 | D206 | V407 | | S302 | | V408 | | P203 |
+| **Floor** | S303 | | V409 | | P204 | | V410 | | S304 | D306 | V411 | | P205 | | V412 | | S305 |
 
 W = wash, V = VDO, P = spot, S = strobe, D = dummy (fixture type Dummy, no DMX).
 
 - **FID numbering:** within a role, riser units first, then floor units, each tier left to right. The dummy takes the next FID after the real units: spot dummy 206, strobe dummy 306.
-- **Dummies:** in column 10, beside the centre unit in column 9 (spot 204 on the floor, strobe 302 on the riser).
+- **Dummies:** in column 10, beside the centre unit in column 9 (spot 202 on the riser, strobe 304 on the floor; since the crew swap 2026-12-04).
 
 ### Patch (stage map; DMX = last year's patch in FID order, confirm with the venue)
 | Role | Fixture type | Mode | Ch | FIDs | DMX start |
@@ -46,8 +47,8 @@ W = wash, V = VDO, P = spot, S = strobe, D = dummy (fixture type Dummy, no DMX).
 | Role | Base | Venue | FIDs |
 | --- | --- | --- | --- |
 | WASH | 6 × Spiider (101–106) | 8 × Mini-B, LX | 101–108. Old 101–106 → 102–107; 101/108 pasted from 102/107 |
-| SPOT | 6 × MegaPointe (201–206) | 5 × Viper + dummy | 201/202 riser cols 5/13, 203/204/205 floor cols 1/9/17 (204 = centre), 206 dummy in col 10 |
-| STROBE | 4 × Atomic 3000 LED (301–304) | 5 × Atomic 3000 (3 riser, 2 floor) + dummy | 301/302/303 riser cols 1/9/17 (302 = centre), 304/305 floor cols 5/13, 306 dummy in col 10. Patch: 303/304 → 304/305; 302 pasted as 303 |
+| SPOT | 6 × MegaPointe (201–206) | 5 × Viper + dummy | 201/202/203 riser cols 1/9/17 (202 = centre), 204/205 floor cols 5/13, 206 dummy in col 10 (riser). Crew swap 2026-12-04; was 2 riser + 3 floor |
+| STROBE | 4 × Atomic 3000 LED (301–304) | 5 × Atomic 3000 (2 riser, 3 floor) + dummy | 301/302 riser cols 5/13, 303/304/305 floor cols 1/9/17 (304 = centre), 306 dummy in col 10 (floor). Crew swap 2026-12-04; was 3 riser + 2 floor. Patch: 303/304 → 304/305; 302 pasted as 303 |
 | BLINDER | 4 × 1-ch (401–404) | 12 × VDO Atomic Bold, beam part | 401–404 LX, 405–408 riser, 409–412 floor, each row in cols 3/7/11/15; 401–404 pasted twice |
 | PLATE | 40 × XLED (701–740) | The same 12 VDO beams | Patch unchanged. Only the PLATE groups are overwritten with 401–412. The backlight isn't used: it isn't strong enough. |
 | BEAM | Empty | Empty | – |
@@ -57,7 +58,7 @@ W = wash, V = VDO, P = spot, S = strobe, D = dummy (fixture type Dummy, no DMX).
 - **Strobes:** Atomics are the strobes. They match the old strobes in family and count.
 - **Blinders and plate:** the VDO beams are the blinders and the plate. Blinder cues are **WARMWHITE** (Preset 4.20, Martin 2026-12-03; was amber) and plate cues use other colours. Each cue part with a BLINDER line gets a `BLINDER group + WARMWHITE` line (off cues skipped; applied 2026-12-03).
 - **VDOs as strobes per cue:** add a recipe line with a BLINDER group and SHUTTER FAST, or use a `STROBE ALL` group (all the Atomics: 301–305, dummy 306 and 401–412).
-- **Spot dummy:** 206, beside the centre spot 204, keeps the spot groups at 6 entries, so spot effects are unchanged. Numbered like the strobes: riser first, then floor, then the dummy. Decided 2026-12-02.
+- **Spot dummy:** 206, beside the centre spot (202 since the crew swap; was 204), keeps the spot groups at 6 entries, so spot effects are unchanged. Numbered like the strobes: riser first, then floor, then the dummy. Decided 2026-12-02.
 - **Strobe dummy:** 306, beside the centre strobe 302, so the strobe groups have an even 6 entries and mirrored effects stay even. Decided 2026-12-02.
 - **Washes:** use Option A, a true 8-wide layout. Effects that were Groups 3 / Wings 2 become **Groups 4 / Wings 2**, which gives 4 even steps of 2 units. Effects locked to the step get **speed × 3/4**. Effects locked to the bar or cycle keep their speed.
 - **Blinder grid:** 4 × 3. Effects built for 4 blinders keep their timing, with the three rows moving together.

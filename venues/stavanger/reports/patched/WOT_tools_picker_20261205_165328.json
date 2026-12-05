@@ -1,0 +1,1057 @@
+{
+  "applied": {
+    "commands": 80,
+    "failed": 0,
+    "failedCook": [
+      "COLORSTACKROW1 cue 1: Preset",
+      "COLORSTACKROW3 cue 1: Preset",
+      "COLORSTACKROW4 cue 15: GroupPartlyCooked",
+      "COLORSTACKROW4 cue 16: GroupPartlyCooked",
+      "COLORSTACKROW5 cue 1: Preset",
+      "COLORSTACKROW6 cue 1: Preset"
+    ],
+    "log": [
+      "Assign Group 1 At Sequence 5144 Cue 1 Part 0.1 -> OK",
+      "Assign Group 1 At Sequence 5144 Cue 2 Part 0.1 -> OK",
+      "Assign Group 1 At Sequence 5144 Cue 3 Part 0.1 -> OK",
+      "Assign Group 1 At Sequence 5144 Cue 4 Part 0.1 -> OK",
+      "Assign Group 1 At Sequence 5144 Cue 5 Part 0.1 -> OK",
+      "Assign Group 1 At Sequence 5144 Cue 6 Part 0.1 -> OK",
+      "Assign Group 1 At Sequence 5144 Cue 7 Part 0.1 -> OK",
+      "Assign Group 1 At Sequence 5144 Cue 8 Part 0.1 -> OK",
+      "Assign Group 1 At Sequence 5144 Cue 9 Part 0.1 -> OK",
+      "Assign Group 1 At Sequence 5144 Cue 10 Part 0.1 -> OK",
+      "Assign Group 1 At Sequence 5144 Cue 11 Part 0.1 -> OK",
+      "Assign Group 1 At Sequence 5144 Cue 12 Part 0.1 -> OK",
+      "Assign Group 1 At Sequence 5144 Cue 13 Part 0.1 -> OK",
+      "Assign Group 1 At Sequence 5144 Cue 14 Part 0.1 -> OK",
+      "Assign Group 1 At Sequence 5144 Cue 15 Part 0.1 -> OK",
+      "Assign Group 1 At Sequence 5144 Cue 16 Part 0.1 -> OK",
+      "Assign Group 72 At Sequence 5146 Cue 1 Part 0.1 -> OK",
+      "Assign Group 72 At Sequence 5146 Cue 2 Part 0.1 -> OK",
+      "Assign Group 72 At Sequence 5146 Cue 3 Part 0.1 -> OK",
+      "Assign Group 72 At Sequence 5146 Cue 4 Part 0.1 -> OK",
+      "Assign Group 72 At Sequence 5146 Cue 5 Part 0.1 -> OK",
+      "Assign Group 72 At Sequence 5146 Cue 6 Part 0.1 -> OK",
+      "Assign Group 72 At Sequence 5146 Cue 7 Part 0.1 -> OK",
+      "Assign Group 72 At Sequence 5146 Cue 8 Part 0.1 -> OK",
+      "Assign Group 72 At Sequence 5146 Cue 9 Part 0.1 -> OK",
+      "Assign Group 72 At Sequence 5146 Cue 10 Part 0.1 -> OK",
+      "Assign Group 72 At Sequence 5146 Cue 11 Part 0.1 -> OK",
+      "Assign Group 72 At Sequence 5146 Cue 12 Part 0.1 -> OK",
+      "Assign Group 72 At Sequence 5146 Cue 13 Part 0.1 -> OK",
+      "Assign Group 72 At Sequence 5146 Cue 14 Part 0.1 -> OK",
+      "Assign Group 72 At Sequence 5146 Cue 15 Part 0.1 -> OK",
+      "Assign Group 72 At Sequence 5146 Cue 16 Part 0.1 -> OK",
+      "Assign Group 139 At Sequence 5147 Cue 1 Part 0.1 -> OK",
+      "Assign Group 139 At Sequence 5147 Cue 2 Part 0.1 -> OK",
+      "Assign Group 139 At Sequence 5147 Cue 3 Part 0.1 -> OK",
+      "Assign Group 139 At Sequence 5147 Cue 4 Part 0.1 -> OK",
+      "Assign Group 139 At Sequence 5147 Cue 5 Part 0.1 -> OK",
+      "Assign Group 139 At Sequence 5147 Cue 6 Part 0.1 -> OK",
+      "Assign Group 139 At Sequence 5147 Cue 7 Part 0.1 -> OK",
+      "Assign Group 139 At Sequence 5147 Cue 8 Part 0.1 -> OK",
+      "Assign Group 139 At Sequence 5147 Cue 9 Part 0.1 -> OK",
+      "Assign Group 139 At Sequence 5147 Cue 10 Part 0.1 -> OK",
+      "Assign Group 139 At Sequence 5147 Cue 11 Part 0.1 -> OK",
+      "Assign Group 139 At Sequence 5147 Cue 12 Part 0.1 -> OK",
+      "Assign Group 139 At Sequence 5147 Cue 13 Part 0.1 -> OK",
+      "Assign Group 139 At Sequence 5147 Cue 14 Part 0.1 -> OK",
+      "Assign Group 139 At Sequence 5147 Cue 15 Part 0.1 -> OK",
+      "Assign Group 139 At Sequence 5147 Cue 16 Part 0.1 -> OK",
+      "Assign Group 49 At Sequence 5148 Cue 1 Part 0.1 -> OK",
+      "Assign Group 49 At Sequence 5148 Cue 2 Part 0.1 -> OK",
+      "Assign Group 49 At Sequence 5148 Cue 3 Part 0.1 -> OK",
+      "Assign Group 49 At Sequence 5148 Cue 4 Part 0.1 -> OK",
+      "Assign Group 49 At Sequence 5148 Cue 5 Part 0.1 -> OK",
+      "Assign Group 49 At Sequence 5148 Cue 6 Part 0.1 -> OK",
+      "Assign Group 49 At Sequence 5148 Cue 7 Part 0.1 -> OK",
+      "Assign Group 49 At Sequence 5148 Cue 8 Part 0.1 -> OK",
+      "Assign Group 49 At Sequence 5148 Cue 9 Part 0.1 -> OK",
+      "Assign Group 49 At Sequence 5148 Cue 10 Part 0.1 -> OK",
+      "Assign Group 49 At Sequence 5148 Cue 11 Part 0.1 -> OK",
+      "Assign Group 49 At Sequence 5148 Cue 12 Part 0.1 -> OK",
+      "Assign Group 49 At Sequence 5148 Cue 13 Part 0.1 -> OK",
+      "Assign Group 49 At Sequence 5148 Cue 14 Part 0.1 -> OK",
+      "Assign Group 49 At Sequence 5148 Cue 15 Part 0.1 -> OK",
+      "Assign Group 49 At Sequence 5148 Cue 16 Part 0.1 -> OK",
+      "Assign Group 31 At Sequence 5149 Cue 1 Part 0.1 -> OK",
+      "Assign Group 31 At Sequence 5149 Cue 2 Part 0.1 -> OK",
+      "Assign Group 31 At Sequence 5149 Cue 3 Part 0.1 -> OK",
+      "Assign Group 31 At Sequence 5149 Cue 4 Part 0.1 -> OK",
+      "Assign Group 31 At Sequence 5149 Cue 5 Part 0.1 -> OK",
+      "Assign Group 31 At Sequence 5149 Cue 6 Part 0.1 -> OK",
+      "Assign Group 31 At Sequence 5149 Cue 7 Part 0.1 -> OK",
+      "Assign Group 31 At Sequence 5149 Cue 8 Part 0.1 -> OK",
+      "Assign Group 31 At Sequence 5149 Cue 9 Part 0.1 -> OK",
+      "Assign Group 31 At Sequence 5149 Cue 10 Part 0.1 -> OK",
+      "Assign Group 31 At Sequence 5149 Cue 11 Part 0.1 -> OK",
+      "Assign Group 31 At Sequence 5149 Cue 12 Part 0.1 -> OK",
+      "Assign Group 31 At Sequence 5149 Cue 13 Part 0.1 -> OK",
+      "Assign Group 31 At Sequence 5149 Cue 14 Part 0.1 -> OK",
+      "Assign Group 31 At Sequence 5149 Cue 15 Part 0.1 -> OK",
+      "Assign Group 31 At Sequence 5149 Cue 16 Part 0.1 -> OK"
+    ],
+    "mismatches": 0
+  },
+  "argument": "picker apply",
+  "confirm": {
+    "ok": true,
+    "seconds": 32,
+    "timeEnd": 1796486008.298068,
+    "timeStart": 1796485976.7205369,
+    "value": "true",
+    "valueType": "boolean"
+  },
+  "counts": {
+    "same": 16,
+    "todo": 80
+  },
+  "created": "2026-12-05 16:52:56",
+  "dryRun": false,
+  "log": [
+    "COLORSTACKROW1 -> Group 1 WASH LIN: 16 lines, 16 to point",
+    "COLORSTACKROW2 -> Group 145 row2: 16 lines, 0 to point",
+    "COLORSTACKROW3 -> Group 72 VDO BEAMS: 16 lines, 16 to point",
+    "COLORSTACKROW4 -> Group 139 STROBE BL ALL: 16 lines, 16 to point",
+    "COLORSTACKROW5 -> Group 49 LEDPAR SAT: 16 lines, 16 to point",
+    "COLORSTACKROW6 -> Group 31 LEDPAR STAGE: 16 lines, 16 to point",
+    "96 stack lines: 80 to point at their row group, 16 same",
+    "applied: 80 commands, 0 failed, 0 mismatches, 6 lines with a failed cook"
+  ],
+  "picker": [
+    {
+      "group": "WASH LIN",
+      "groupFound": "WASH LIN",
+      "groupNo": 1,
+      "lines": [
+        {
+          "after": "Group 1",
+          "cue": 1,
+          "cueName": "WHITE",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "Preset",
+          "preset": "Preset 4.1",
+          "selection": "Group 144",
+          "status": "todo"
+        },
+        {
+          "after": "Group 1",
+          "cue": 2,
+          "cueName": "RED",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.2",
+          "selection": "Group 144",
+          "status": "todo"
+        },
+        {
+          "after": "Group 1",
+          "cue": 3,
+          "cueName": "ORANGE",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.3",
+          "selection": "Group 144",
+          "status": "todo"
+        },
+        {
+          "after": "Group 1",
+          "cue": 4,
+          "cueName": "YELLOW",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.4",
+          "selection": "Group 144",
+          "status": "todo"
+        },
+        {
+          "after": "Group 1",
+          "cue": 5,
+          "cueName": "FERN_GREEN",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.5",
+          "selection": "Group 144",
+          "status": "todo"
+        },
+        {
+          "after": "Group 1",
+          "cue": 6,
+          "cueName": "GREEN",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.6",
+          "selection": "Group 144",
+          "status": "todo"
+        },
+        {
+          "after": "Group 1",
+          "cue": 7,
+          "cueName": "SEA_GREEN",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.7",
+          "selection": "Group 144",
+          "status": "todo"
+        },
+        {
+          "after": "Group 1",
+          "cue": 8,
+          "cueName": "CYAN",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.8",
+          "selection": "Group 144",
+          "status": "todo"
+        },
+        {
+          "after": "Group 1",
+          "cue": 9,
+          "cueName": "LAVENDER",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.9",
+          "selection": "Group 144",
+          "status": "todo"
+        },
+        {
+          "after": "Group 1",
+          "cue": 10,
+          "cueName": "BLUE",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.10",
+          "selection": "Group 144",
+          "status": "todo"
+        },
+        {
+          "after": "Group 1",
+          "cue": 11,
+          "cueName": "VIOLET",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.11",
+          "selection": "Group 144",
+          "status": "todo"
+        },
+        {
+          "after": "Group 1",
+          "cue": 12,
+          "cueName": "MAGENTA",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.12",
+          "selection": "Group 144",
+          "status": "todo"
+        },
+        {
+          "after": "Group 1",
+          "cue": 13,
+          "cueName": "PINK",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.13",
+          "selection": "Group 144",
+          "status": "todo"
+        },
+        {
+          "after": "Group 1",
+          "cue": 14,
+          "cueName": "CTO",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.14",
+          "selection": "Group 144",
+          "status": "todo"
+        },
+        {
+          "after": "Group 1",
+          "cue": 15,
+          "cueName": "CTB",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.16",
+          "selection": "Group 144",
+          "status": "todo"
+        },
+        {
+          "after": "Group 1",
+          "cue": 16,
+          "cueName": "AMBER",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.17",
+          "selection": "Group 144",
+          "status": "todo"
+        }
+      ],
+      "sequence": "COLORSTACKROW1"
+    },
+    {
+      "group": "row2",
+      "groupFound": "row2",
+      "groupNo": 145,
+      "lines": [
+        {
+          "cue": 1,
+          "cueName": "WHITE",
+          "failedCook": "Preset",
+          "preset": "Preset 4.1",
+          "selection": "Group 145",
+          "status": "same"
+        },
+        {
+          "cue": 2,
+          "cueName": "RED",
+          "failedCook": "None",
+          "preset": "Preset 4.2",
+          "selection": "Group 145",
+          "status": "same"
+        },
+        {
+          "cue": 3,
+          "cueName": "ORANGE",
+          "failedCook": "None",
+          "preset": "Preset 4.3",
+          "selection": "Group 145",
+          "status": "same"
+        },
+        {
+          "cue": 4,
+          "cueName": "YELLOW",
+          "failedCook": "None",
+          "preset": "Preset 4.4",
+          "selection": "Group 145",
+          "status": "same"
+        },
+        {
+          "cue": 5,
+          "cueName": "FERN_GREEN",
+          "failedCook": "None",
+          "preset": "Preset 4.5",
+          "selection": "Group 145",
+          "status": "same"
+        },
+        {
+          "cue": 6,
+          "cueName": "GREEN",
+          "failedCook": "None",
+          "preset": "Preset 4.6",
+          "selection": "Group 145",
+          "status": "same"
+        },
+        {
+          "cue": 7,
+          "cueName": "SEA GREEN",
+          "failedCook": "None",
+          "preset": "Preset 4.7",
+          "selection": "Group 145",
+          "status": "same"
+        },
+        {
+          "cue": 8,
+          "cueName": "CYAN",
+          "failedCook": "None",
+          "preset": "Preset 4.8",
+          "selection": "Group 145",
+          "status": "same"
+        },
+        {
+          "cue": 9,
+          "cueName": "LAVENDER",
+          "failedCook": "None",
+          "preset": "Preset 4.9",
+          "selection": "Group 145",
+          "status": "same"
+        },
+        {
+          "cue": 10,
+          "cueName": "BLUE",
+          "failedCook": "None",
+          "preset": "Preset 4.10",
+          "selection": "Group 145",
+          "status": "same"
+        },
+        {
+          "cue": 11,
+          "cueName": "VIOLET",
+          "failedCook": "None",
+          "preset": "Preset 4.11",
+          "selection": "Group 145",
+          "status": "same"
+        },
+        {
+          "cue": 12,
+          "cueName": "MAGENTA",
+          "failedCook": "None",
+          "preset": "Preset 4.12",
+          "selection": "Group 145",
+          "status": "same"
+        },
+        {
+          "cue": 13,
+          "cueName": "PINK",
+          "failedCook": "None",
+          "preset": "Preset 4.13",
+          "selection": "Group 145",
+          "status": "same"
+        },
+        {
+          "cue": 14,
+          "cueName": "CTO",
+          "failedCook": "None",
+          "preset": "Preset 4.14",
+          "selection": "Group 145",
+          "status": "same"
+        },
+        {
+          "cue": 15,
+          "cueName": "CTB",
+          "failedCook": "None",
+          "preset": "Preset 4.16",
+          "selection": "Group 145",
+          "status": "same"
+        },
+        {
+          "cue": 16,
+          "cueName": "AMBER",
+          "failedCook": "None",
+          "preset": "Preset 4.17",
+          "selection": "Group 145",
+          "status": "same"
+        }
+      ],
+      "sequence": "COLORSTACKROW2"
+    },
+    {
+      "group": "VDO BEAMS",
+      "groupFound": "VDO BEAMS",
+      "groupNo": 72,
+      "lines": [
+        {
+          "after": "Group 72",
+          "cue": 1,
+          "cueName": "WHITE",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "Preset",
+          "preset": "Preset 4.1",
+          "selection": "Group 146",
+          "status": "todo"
+        },
+        {
+          "after": "Group 72",
+          "cue": 2,
+          "cueName": "RED",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.2",
+          "selection": "Group 146",
+          "status": "todo"
+        },
+        {
+          "after": "Group 72",
+          "cue": 3,
+          "cueName": "ORANGE",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.3",
+          "selection": "Group 146",
+          "status": "todo"
+        },
+        {
+          "after": "Group 72",
+          "cue": 4,
+          "cueName": "YELLOW",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.4",
+          "selection": "Group 146",
+          "status": "todo"
+        },
+        {
+          "after": "Group 72",
+          "cue": 5,
+          "cueName": "FERN_GREEN",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.5",
+          "selection": "Group 146",
+          "status": "todo"
+        },
+        {
+          "after": "Group 72",
+          "cue": 6,
+          "cueName": "GREEN",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.6",
+          "selection": "Group 146",
+          "status": "todo"
+        },
+        {
+          "after": "Group 72",
+          "cue": 7,
+          "cueName": "SEA_GREEN",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.7",
+          "selection": "Group 146",
+          "status": "todo"
+        },
+        {
+          "after": "Group 72",
+          "cue": 8,
+          "cueName": "CYAN",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.8",
+          "selection": "Group 146",
+          "status": "todo"
+        },
+        {
+          "after": "Group 72",
+          "cue": 9,
+          "cueName": "LAVENDER",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.9",
+          "selection": "Group 146",
+          "status": "todo"
+        },
+        {
+          "after": "Group 72",
+          "cue": 10,
+          "cueName": "BLUE",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.10",
+          "selection": "Group 146",
+          "status": "todo"
+        },
+        {
+          "after": "Group 72",
+          "cue": 11,
+          "cueName": "VIOLET",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.11",
+          "selection": "Group 146",
+          "status": "todo"
+        },
+        {
+          "after": "Group 72",
+          "cue": 12,
+          "cueName": "MAGENTA",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.12",
+          "selection": "Group 146",
+          "status": "todo"
+        },
+        {
+          "after": "Group 72",
+          "cue": 13,
+          "cueName": "PINK",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.13",
+          "selection": "Group 146",
+          "status": "todo"
+        },
+        {
+          "after": "Group 72",
+          "cue": 14,
+          "cueName": "CTO",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.14",
+          "selection": "Group 146",
+          "status": "todo"
+        },
+        {
+          "after": "Group 72",
+          "cue": 15,
+          "cueName": "CTB",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.16",
+          "selection": "Group 146",
+          "status": "todo"
+        },
+        {
+          "after": "Group 72",
+          "cue": 16,
+          "cueName": "AMBER",
+          "failedCook": "GroupPartlyCooked",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.17",
+          "selection": "Group 146",
+          "status": "todo"
+        }
+      ],
+      "sequence": "COLORSTACKROW3"
+    },
+    {
+      "group": "STROBE BL ALL",
+      "groupFound": "STROBE BL ALL",
+      "groupNo": 139,
+      "lines": [
+        {
+          "after": "Group 139",
+          "cue": 1,
+          "cueName": "WHITE",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.1",
+          "status": "todo"
+        },
+        {
+          "after": "Group 139",
+          "cue": 2,
+          "cueName": "RED",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.2",
+          "status": "todo"
+        },
+        {
+          "after": "Group 139",
+          "cue": 3,
+          "cueName": "ORANGE",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.3",
+          "status": "todo"
+        },
+        {
+          "after": "Group 139",
+          "cue": 4,
+          "cueName": "YELLOW",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.4",
+          "status": "todo"
+        },
+        {
+          "after": "Group 139",
+          "cue": 5,
+          "cueName": "FERN_GREEN",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.5",
+          "status": "todo"
+        },
+        {
+          "after": "Group 139",
+          "cue": 6,
+          "cueName": "GREEN",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.6",
+          "status": "todo"
+        },
+        {
+          "after": "Group 139",
+          "cue": 7,
+          "cueName": "SEA_GREEN",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.7",
+          "status": "todo"
+        },
+        {
+          "after": "Group 139",
+          "cue": 8,
+          "cueName": "CYAN",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.8",
+          "status": "todo"
+        },
+        {
+          "after": "Group 139",
+          "cue": 9,
+          "cueName": "LAVENDER",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.9",
+          "status": "todo"
+        },
+        {
+          "after": "Group 139",
+          "cue": 10,
+          "cueName": "BLUE",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.10",
+          "status": "todo"
+        },
+        {
+          "after": "Group 139",
+          "cue": 11,
+          "cueName": "VIOLET",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.11",
+          "status": "todo"
+        },
+        {
+          "after": "Group 139",
+          "cue": 12,
+          "cueName": "MAGENTA",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.12",
+          "status": "todo"
+        },
+        {
+          "after": "Group 139",
+          "cue": 13,
+          "cueName": "PINK",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.13",
+          "status": "todo"
+        },
+        {
+          "after": "Group 139",
+          "cue": 14,
+          "cueName": "CTO",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.14",
+          "status": "todo"
+        },
+        {
+          "after": "Group 139",
+          "cue": 15,
+          "cueName": "CTB",
+          "failedCook": "Matricks",
+          "failedCookAfter": "GroupPartlyCooked",
+          "preset": "Preset 4.16",
+          "status": "todo"
+        },
+        {
+          "after": "Group 139",
+          "cue": 16,
+          "cueName": "AMBER",
+          "failedCook": "Matricks",
+          "failedCookAfter": "GroupPartlyCooked",
+          "preset": "Preset 4.17",
+          "status": "todo"
+        }
+      ],
+      "sequence": "COLORSTACKROW4"
+    },
+    {
+      "group": "LEDPAR SAT",
+      "groupFound": "LEDPAR SAT",
+      "groupNo": 49,
+      "lines": [
+        {
+          "after": "Group 49",
+          "cue": 1,
+          "cueName": "WHITE",
+          "failedCook": "Matricks",
+          "failedCookAfter": "Preset",
+          "preset": "Preset 4.1",
+          "status": "todo"
+        },
+        {
+          "after": "Group 49",
+          "cue": 2,
+          "cueName": "RED",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.2",
+          "status": "todo"
+        },
+        {
+          "after": "Group 49",
+          "cue": 3,
+          "cueName": "ORANGE",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.3",
+          "status": "todo"
+        },
+        {
+          "after": "Group 49",
+          "cue": 4,
+          "cueName": "YELLOW",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.4",
+          "status": "todo"
+        },
+        {
+          "after": "Group 49",
+          "cue": 5,
+          "cueName": "FERN_GREEN",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.5",
+          "status": "todo"
+        },
+        {
+          "after": "Group 49",
+          "cue": 6,
+          "cueName": "GREEN",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.6",
+          "status": "todo"
+        },
+        {
+          "after": "Group 49",
+          "cue": 7,
+          "cueName": "SEA_GREEN",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.7",
+          "status": "todo"
+        },
+        {
+          "after": "Group 49",
+          "cue": 8,
+          "cueName": "CYAN",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.8",
+          "status": "todo"
+        },
+        {
+          "after": "Group 49",
+          "cue": 9,
+          "cueName": "LAVENDER",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.9",
+          "status": "todo"
+        },
+        {
+          "after": "Group 49",
+          "cue": 10,
+          "cueName": "BLUE",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.10",
+          "status": "todo"
+        },
+        {
+          "after": "Group 49",
+          "cue": 11,
+          "cueName": "VIOLET",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.11",
+          "status": "todo"
+        },
+        {
+          "after": "Group 49",
+          "cue": 12,
+          "cueName": "MAGENTA",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.12",
+          "status": "todo"
+        },
+        {
+          "after": "Group 49",
+          "cue": 13,
+          "cueName": "PINK",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.13",
+          "status": "todo"
+        },
+        {
+          "after": "Group 49",
+          "cue": 14,
+          "cueName": "CTO",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.14",
+          "status": "todo"
+        },
+        {
+          "after": "Group 49",
+          "cue": 15,
+          "cueName": "CTB",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.16",
+          "status": "todo"
+        },
+        {
+          "after": "Group 49",
+          "cue": 16,
+          "cueName": "AMBER",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.17",
+          "status": "todo"
+        }
+      ],
+      "sequence": "COLORSTACKROW5"
+    },
+    {
+      "group": "LEDPAR STAGE",
+      "groupFound": "LEDPAR STAGE",
+      "groupNo": 31,
+      "lines": [
+        {
+          "after": "Group 31",
+          "cue": 1,
+          "cueName": "WHITE",
+          "failedCook": "Matricks",
+          "failedCookAfter": "Preset",
+          "preset": "Preset 4.1",
+          "status": "todo"
+        },
+        {
+          "after": "Group 31",
+          "cue": 2,
+          "cueName": "RED",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.2",
+          "status": "todo"
+        },
+        {
+          "after": "Group 31",
+          "cue": 3,
+          "cueName": "ORANGE",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.3",
+          "status": "todo"
+        },
+        {
+          "after": "Group 31",
+          "cue": 4,
+          "cueName": "YELLOW",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.4",
+          "status": "todo"
+        },
+        {
+          "after": "Group 31",
+          "cue": 5,
+          "cueName": "FERN_GREEN",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.5",
+          "status": "todo"
+        },
+        {
+          "after": "Group 31",
+          "cue": 6,
+          "cueName": "GREEN",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.6",
+          "status": "todo"
+        },
+        {
+          "after": "Group 31",
+          "cue": 7,
+          "cueName": "SEA_GREEN",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.7",
+          "status": "todo"
+        },
+        {
+          "after": "Group 31",
+          "cue": 8,
+          "cueName": "CYAN",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.8",
+          "status": "todo"
+        },
+        {
+          "after": "Group 31",
+          "cue": 9,
+          "cueName": "LAVENDER",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.9",
+          "status": "todo"
+        },
+        {
+          "after": "Group 31",
+          "cue": 10,
+          "cueName": "BLUE",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.10",
+          "status": "todo"
+        },
+        {
+          "after": "Group 31",
+          "cue": 11,
+          "cueName": "VIOLET",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.11",
+          "status": "todo"
+        },
+        {
+          "after": "Group 31",
+          "cue": 12,
+          "cueName": "MAGENTA",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.12",
+          "status": "todo"
+        },
+        {
+          "after": "Group 31",
+          "cue": 13,
+          "cueName": "PINK",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.13",
+          "status": "todo"
+        },
+        {
+          "after": "Group 31",
+          "cue": 14,
+          "cueName": "CTO",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.14",
+          "status": "todo"
+        },
+        {
+          "after": "Group 31",
+          "cue": 15,
+          "cueName": "CTB",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.16",
+          "status": "todo"
+        },
+        {
+          "after": "Group 31",
+          "cue": 16,
+          "cueName": "AMBER",
+          "failedCook": "Matricks",
+          "failedCookAfter": "None",
+          "preset": "Preset 4.17",
+          "status": "todo"
+        }
+      ],
+      "sequence": "COLORSTACKROW6"
+    }
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.20.0",
+  "software": "2.5.1.1",
+  "tool": "picker",
+  "warnings": []
+}

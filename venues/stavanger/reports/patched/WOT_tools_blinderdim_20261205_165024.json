@@ -1,0 +1,539 @@
+{
+  "argument": "blinderdim",
+  "before": {
+    "keep": [
+      {
+        "active": 108,
+        "at": "OK",
+        "select": "OK",
+        "selected": 12,
+        "selection": "Fixture 401 Thru 412",
+        "units": {
+          "401": {
+            "Dimmer": "100"
+          },
+          "401.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "401.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "402": {
+            "Dimmer": "100"
+          },
+          "402.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "402.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "403": {
+            "Dimmer": "100"
+          },
+          "403.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "403.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "404": {
+            "Dimmer": "100"
+          },
+          "404.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "404.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "405": {
+            "Dimmer": "100"
+          },
+          "405.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "405.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "406": {
+            "Dimmer": "100"
+          },
+          "406.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "406.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "407": {
+            "Dimmer": "100"
+          },
+          "407.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "407.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "408": {
+            "Dimmer": "100"
+          },
+          "408.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "408.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "409": {
+            "Dimmer": "100"
+          },
+          "409.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "409.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "410": {
+            "Dimmer": "100"
+          },
+          "410.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "410.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "411": {
+            "Dimmer": "100"
+          },
+          "411.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "411.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "412": {
+            "Dimmer": "100"
+          },
+          "412.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "412.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          }
+        }
+      },
+      {
+        "active": 48,
+        "at": "OK",
+        "select": "OK",
+        "selected": 12,
+        "selection": "Fixture 401 Thru 412.1",
+        "units": {
+          "401.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "402.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "403.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "404.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "405.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "406.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "407.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "408.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "409.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "410.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "411.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "412.1": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          }
+        }
+      },
+      {
+        "active": 48,
+        "at": "OK",
+        "select": "OK",
+        "selected": 12,
+        "selection": "Fixture 401 Thru 412.2",
+        "units": {
+          "401.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "402.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "403.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "404.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "405.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "406.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "407.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "408.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "409.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "410.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "411.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          },
+          "412.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_G": "preset Preset 'Color'.'WARMWHITE'",
+            "ColorRGB_R": "preset Preset 'Color'.'WARMWHITE'",
+            "Dimmer": "100"
+          }
+        }
+      }
+    ],
+    "remove": [
+      {
+        "active": 24,
+        "at": "OK",
+        "select": "OK",
+        "selected": 6,
+        "selection": "Fixture 301 Thru 306",
+        "units": {
+          "301.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_R": "preset Preset 'Color'.'ORANGE'",
+            "Dimmer": "100"
+          },
+          "302.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_R": "preset Preset 'Color'.'ORANGE'",
+            "Dimmer": "100"
+          },
+          "303.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_R": "preset Preset 'Color'.'ORANGE'",
+            "Dimmer": "100"
+          },
+          "304.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_R": "preset Preset 'Color'.'ORANGE'",
+            "Dimmer": "100"
+          },
+          "305.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_R": "preset Preset 'Color'.'ORANGE'",
+            "Dimmer": "100"
+          },
+          "306.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_R": "preset Preset 'Color'.'ORANGE'",
+            "Dimmer": "100"
+          }
+        }
+      },
+      {
+        "active": 0,
+        "at": "OK",
+        "select": "OK",
+        "selected": 6,
+        "selection": "Fixture 301 Thru 306.1",
+        "units": []
+      },
+      {
+        "active": 24,
+        "at": "OK",
+        "select": "OK",
+        "selected": 6,
+        "selection": "Fixture 301 Thru 306.2",
+        "units": {
+          "301.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_R": "preset Preset 'Color'.'ORANGE'",
+            "Dimmer": "100"
+          },
+          "302.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_R": "preset Preset 'Color'.'ORANGE'",
+            "Dimmer": "100"
+          },
+          "303.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_R": "preset Preset 'Color'.'ORANGE'",
+            "Dimmer": "100"
+          },
+          "304.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_R": "preset Preset 'Color'.'ORANGE'",
+            "Dimmer": "100"
+          },
+          "305.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_R": "preset Preset 'Color'.'ORANGE'",
+            "Dimmer": "100"
+          },
+          "306.2": {
+            "ColorRGB_B": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_G": "preset Preset 'Color'.'ORANGE'",
+            "ColorRGB_R": "preset Preset 'Color'.'ORANGE'",
+            "Dimmer": "100"
+          }
+        }
+      },
+      {
+        "active": 16,
+        "at": "OK",
+        "select": "OK",
+        "selected": 4,
+        "selection": "Fixture 701 Thru 704",
+        "units": {
+          "701": {
+            "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+            "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+            "ColorRGB_R": "preset Preset 'Color'.'AMBER'",
+            "ColorRGB_W": "preset Preset 'Color'.'AMBER'"
+          },
+          "702": {
+            "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+            "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+            "ColorRGB_R": "preset Preset 'Color'.'AMBER'",
+            "ColorRGB_W": "preset Preset 'Color'.'AMBER'"
+          },
+          "703": {
+            "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+            "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+            "ColorRGB_R": "preset Preset 'Color'.'AMBER'",
+            "ColorRGB_W": "preset Preset 'Color'.'AMBER'"
+          },
+          "704": {
+            "ColorRGB_B": "preset Preset 'Color'.'AMBER'",
+            "ColorRGB_G": "preset Preset 'Color'.'AMBER'",
+            "ColorRGB_R": "preset Preset 'Color'.'AMBER'",
+            "ColorRGB_W": "preset Preset 'Color'.'AMBER'"
+          }
+        }
+      }
+    ]
+  },
+  "created": "2026-12-05 16:50:22",
+  "dryRun": true,
+  "log": [
+    "BLINDER DIM cue 1 part 0: 10 units to clear (301-306, 701-704); lines Group 11 / Preset 4.20"
+  ],
+  "part": {
+    "address": "Sequence 5108.1000.0",
+    "lines": "Group 11 / Preset 4.20",
+    "ownData": "Yes",
+    "partNo": "0"
+  },
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.20.0",
+  "rawFirst": {
+    "attribute": "Dimmer",
+    "keys": [
+      "1:table=table: 0x76d2393db0",
+      "gridpos:number=0",
+      "gridposmatr:number=0",
+      "mask_active_phaser:number=64",
+      "mask_active_value:number=2",
+      "mask_cooked:number=0",
+      "mask_individual:number=64",
+      "preset_store_mode:number=1",
+      "selective:boolean=true",
+      "ui_channel_index:number=545"
+    ],
+    "subfixture": "301.2"
+  },
+  "rawSample": {
+    "attribute": "Dimmer",
+    "keys": [
+      "1:table=table: 0x76d2393db0",
+      "gridpos:number=0",
+      "gridposmatr:number=0",
+      "mask_active_phaser:number=64",
+      "mask_active_value:number=2",
+      "mask_cooked:number=0",
+      "mask_individual:number=64",
+      "preset_store_mode:number=1",
+      "selective:boolean=true",
+      "ui_channel_index:number=545"
+    ],
+    "subfixture": "301.2"
+  },
+  "software": "2.5.1.1",
+  "tool": "blinderdim",
+  "warnings": []
+}

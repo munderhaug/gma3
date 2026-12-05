@@ -1,0 +1,1561 @@
+{
+  "applied": {
+    "appended": 12,
+    "assigns": 36,
+    "commands": 28,
+    "failed": 0,
+    "log": [
+      "Copy Sequence 5085 At Sequence 5123 /NoConfirmation -> OK",
+      "Label Sequence 5123 \"COL STR RND6\" -> OK",
+      "Copy Sequence 5123 Cue 4 At Sequence 5123 Cue 5 /NoConfirmation -> OK",
+      "Copy Sequence 5123 Cue 4 At Sequence 5123 Cue 6 /NoConfirmation -> OK",
+      "Assign Group 7 At Sequence 5123 Cue 1 Part 0.1 -> OK",
+      "Set Sequence 5123 Cue 1 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5123 Cue 1 Part 0.1 Property \"X\" \"1\" -> OK",
+      "appended Sequence 5123.1000.0.2 -> Sequence 5123 Cue 1 Part 0.2",
+      "Selection assign -> OK, reads Group 7",
+      "Preset assign -> OK, reads Preset 1.11",
+      "Set Sequence 5123 Cue 1 Part 0.2 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5123 Cue 1 Part 0.2 Property \"X\" \"10\" -> OK",
+      "Assign Group 7 At Sequence 5123 Cue 2 Part 0.1 -> OK",
+      "Set Sequence 5123 Cue 2 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5123 Cue 2 Part 0.1 Property \"X\" \"4\" -> OK",
+      "appended Sequence 5123.2000.0.2 -> Sequence 5123 Cue 2 Part 0.2",
+      "Selection assign -> OK, reads Group 7",
+      "Preset assign -> OK, reads Preset 1.11",
+      "Set Sequence 5123 Cue 2 Part 0.2 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5123 Cue 2 Part 0.2 Property \"X\" \"7\" -> OK",
+      "Assign Group 7 At Sequence 5123 Cue 3 Part 0.1 -> OK",
+      "Set Sequence 5123 Cue 3 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5123 Cue 3 Part 0.1 Property \"X\" \"2\" -> OK",
+      "appended Sequence 5123.3000.0.2 -> Sequence 5123 Cue 3 Part 0.2",
+      "Selection assign -> OK, reads Group 7",
+      "Preset assign -> OK, reads Preset 1.11",
+      "Set Sequence 5123 Cue 3 Part 0.2 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5123 Cue 3 Part 0.2 Property \"X\" \"12\" -> OK",
+      "Assign Group 7 At Sequence 5123 Cue 4 Part 0.1 -> OK",
+      "Set Sequence 5123 Cue 4 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5123 Cue 4 Part 0.1 Property \"X\" \"6\" -> OK",
+      "appended Sequence 5123.4000.0.2 -> Sequence 5123 Cue 4 Part 0.2",
+      "Selection assign -> OK, reads Group 7",
+      "Preset assign -> OK, reads Preset 1.11",
+      "Set Sequence 5123 Cue 4 Part 0.2 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5123 Cue 4 Part 0.2 Property \"X\" \"9\" -> OK",
+      "Assign Group 7 At Sequence 5123 Cue 5 Part 0.1 -> OK",
+      "Set Sequence 5123 Cue 5 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5123 Cue 5 Part 0.1 Property \"X\" \"3\" -> OK",
+      "appended Sequence 5123.5000.0.2 -> Sequence 5123 Cue 5 Part 0.2",
+      "Selection assign -> OK, reads Group 7",
+      "Preset assign -> OK, reads Preset 1.11",
+      "Set Sequence 5123 Cue 5 Part 0.2 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5123 Cue 5 Part 0.2 Property \"X\" \"11\" -> OK",
+      "Assign Group 7 At Sequence 5123 Cue 6 Part 0.1 -> OK",
+      "Set Sequence 5123 Cue 6 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5123 Cue 6 Part 0.1 Property \"X\" \"5\" -> OK",
+      "appended Sequence 5123.6000.0.2 -> Sequence 5123 Cue 6 Part 0.2",
+      "Selection assign -> OK, reads Group 7",
+      "Preset assign -> OK, reads Preset 1.11",
+      "Set Sequence 5123 Cue 6 Part 0.2 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5123 Cue 6 Part 0.2 Property \"X\" \"8\" -> OK",
+      "Copy Sequence 5085 At Sequence 5124 /NoConfirmation -> OK",
+      "Label Sequence 5124 \"COL STR RND12\" -> OK",
+      "Copy Sequence 5124 Cue 4 At Sequence 5124 Cue 5 /NoConfirmation -> OK",
+      "Copy Sequence 5124 Cue 4 At Sequence 5124 Cue 6 /NoConfirmation -> OK",
+      "Copy Sequence 5124 Cue 4 At Sequence 5124 Cue 7 /NoConfirmation -> OK",
+      "Copy Sequence 5124 Cue 4 At Sequence 5124 Cue 8 /NoConfirmation -> OK",
+      "Copy Sequence 5124 Cue 4 At Sequence 5124 Cue 9 /NoConfirmation -> OK",
+      "Copy Sequence 5124 Cue 4 At Sequence 5124 Cue 10 /NoConfirmation -> OK",
+      "Copy Sequence 5124 Cue 4 At Sequence 5124 Cue 11 /NoConfirmation -> OK",
+      "Copy Sequence 5124 Cue 4 At Sequence 5124 Cue 12 /NoConfirmation -> OK",
+      "Assign Group 7 At Sequence 5124 Cue 1 Part 0.1 -> OK",
+      "Set Sequence 5124 Cue 1 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5124 Cue 1 Part 0.1 Property \"X\" \"12\" -> OK",
+      "Assign Group 7 At Sequence 5124 Cue 2 Part 0.1 -> OK",
+      "Set Sequence 5124 Cue 2 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5124 Cue 2 Part 0.1 Property \"X\" \"8\" -> OK",
+      "Assign Group 7 At Sequence 5124 Cue 3 Part 0.1 -> OK",
+      "Set Sequence 5124 Cue 3 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5124 Cue 3 Part 0.1 Property \"X\" \"5\" -> OK",
+      "Assign Group 7 At Sequence 5124 Cue 4 Part 0.1 -> OK",
+      "Set Sequence 5124 Cue 4 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5124 Cue 4 Part 0.1 Property \"X\" \"10\" -> OK",
+      "Assign Group 7 At Sequence 5124 Cue 5 Part 0.1 -> OK",
+      "Set Sequence 5124 Cue 5 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5124 Cue 5 Part 0.1 Property \"X\" \"4\" -> OK",
+      "Assign Group 7 At Sequence 5124 Cue 6 Part 0.1 -> OK",
+      "Set Sequence 5124 Cue 6 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5124 Cue 6 Part 0.1 Property \"X\" \"1\" -> OK",
+      "Assign Group 7 At Sequence 5124 Cue 7 Part 0.1 -> OK",
+      "Set Sequence 5124 Cue 7 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5124 Cue 7 Part 0.1 Property \"X\" \"11\" -> OK",
+      "Assign Group 7 At Sequence 5124 Cue 8 Part 0.1 -> OK",
+      "Set Sequence 5124 Cue 8 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5124 Cue 8 Part 0.1 Property \"X\" \"7\" -> OK",
+      "Assign Group 7 At Sequence 5124 Cue 9 Part 0.1 -> OK",
+      "Set Sequence 5124 Cue 9 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5124 Cue 9 Part 0.1 Property \"X\" \"2\" -> OK",
+      "Assign Group 7 At Sequence 5124 Cue 10 Part 0.1 -> OK",
+      "Set Sequence 5124 Cue 10 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5124 Cue 10 Part 0.1 Property \"X\" \"9\" -> OK",
+      "Assign Group 7 At Sequence 5124 Cue 11 Part 0.1 -> OK",
+      "Set Sequence 5124 Cue 11 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5124 Cue 11 Part 0.1 Property \"X\" \"6\" -> OK",
+      "Assign Group 7 At Sequence 5124 Cue 12 Part 0.1 -> OK",
+      "Set Sequence 5124 Cue 12 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5124 Cue 12 Part 0.1 Property \"X\" \"3\" -> OK",
+      "Copy Sequence 5119 At Sequence 5125 /NoConfirmation -> OK",
+      "Label Sequence 5125 \"BLIND RND6\" -> OK",
+      "Copy Sequence 5125 Cue 4 At Sequence 5125 Cue 5 /NoConfirmation -> OK",
+      "Copy Sequence 5125 Cue 4 At Sequence 5125 Cue 6 /NoConfirmation -> OK",
+      "Assign Group 11 At Sequence 5125 Cue 1 Part 0.1 -> OK",
+      "Set Sequence 5125 Cue 1 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5125 Cue 1 Part 0.1 Property \"X\" \"2\" -> OK",
+      "appended Sequence 5125.1000.0.3 -> Sequence 5125 Cue 1 Part 0.3",
+      "Selection assign -> OK, reads Group 11",
+      "Preset assign -> OK, reads Preset 1.11",
+      "Set Sequence 5125 Cue 1 Part 0.3 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5125 Cue 1 Part 0.3 Property \"X\" \"10\" -> OK",
+      "Assign Group 11 At Sequence 5125 Cue 2 Part 0.1 -> OK",
+      "Set Sequence 5125 Cue 2 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5125 Cue 2 Part 0.1 Property \"X\" \"5\" -> OK",
+      "appended Sequence 5125.2000.0.3 -> Sequence 5125 Cue 2 Part 0.3",
+      "Selection assign -> OK, reads Group 11",
+      "Preset assign -> OK, reads Preset 1.11",
+      "Set Sequence 5125 Cue 2 Part 0.3 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5125 Cue 2 Part 0.3 Property \"X\" \"12\" -> OK",
+      "Assign Group 11 At Sequence 5125 Cue 3 Part 0.1 -> OK",
+      "Set Sequence 5125 Cue 3 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5125 Cue 3 Part 0.1 Property \"X\" \"1\" -> OK",
+      "appended Sequence 5125.3000.0.3 -> Sequence 5125 Cue 3 Part 0.3",
+      "Selection assign -> OK, reads Group 11",
+      "Preset assign -> OK, reads Preset 1.11",
+      "Set Sequence 5125 Cue 3 Part 0.3 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5125 Cue 3 Part 0.3 Property \"X\" \"7\" -> OK",
+      "Assign Group 11 At Sequence 5125 Cue 4 Part 0.1 -> OK",
+      "Set Sequence 5125 Cue 4 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5125 Cue 4 Part 0.1 Property \"X\" \"3\" -> OK",
+      "appended Sequence 5125.4000.0.3 -> Sequence 5125 Cue 4 Part 0.3",
+      "Selection assign -> OK, reads Group 11",
+      "Preset assign -> OK, reads Preset 1.11",
+      "Set Sequence 5125 Cue 4 Part 0.3 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5125 Cue 4 Part 0.3 Property \"X\" \"9\" -> OK",
+      "Assign Group 11 At Sequence 5125 Cue 5 Part 0.1 -> OK",
+      "Set Sequence 5125 Cue 5 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5125 Cue 5 Part 0.1 Property \"X\" \"6\" -> OK",
+      "appended Sequence 5125.5000.0.3 -> Sequence 5125 Cue 5 Part 0.3",
+      "Selection assign -> OK, reads Group 11",
+      "Preset assign -> OK, reads Preset 1.11",
+      "Set Sequence 5125 Cue 5 Part 0.3 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5125 Cue 5 Part 0.3 Property \"X\" \"11\" -> OK",
+      "Assign Group 11 At Sequence 5125 Cue 6 Part 0.1 -> OK",
+      "Set Sequence 5125 Cue 6 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5125 Cue 6 Part 0.1 Property \"X\" \"4\" -> OK",
+      "appended Sequence 5125.6000.0.3 -> Sequence 5125 Cue 6 Part 0.3",
+      "Selection assign -> OK, reads Group 11",
+      "Preset assign -> OK, reads Preset 1.11",
+      "Set Sequence 5125 Cue 6 Part 0.3 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5125 Cue 6 Part 0.3 Property \"X\" \"8\" -> OK",
+      "Copy Sequence 5119 At Sequence 5126 /NoConfirmation -> OK",
+      "Label Sequence 5126 \"BLIND RND12\" -> OK",
+      "Copy Sequence 5126 Cue 4 At Sequence 5126 Cue 5 /NoConfirmation -> OK",
+      "Copy Sequence 5126 Cue 4 At Sequence 5126 Cue 6 /NoConfirmation -> OK",
+      "Copy Sequence 5126 Cue 4 At Sequence 5126 Cue 7 /NoConfirmation -> OK",
+      "Copy Sequence 5126 Cue 4 At Sequence 5126 Cue 8 /NoConfirmation -> OK",
+      "Copy Sequence 5126 Cue 4 At Sequence 5126 Cue 9 /NoConfirmation -> OK",
+      "Copy Sequence 5126 Cue 4 At Sequence 5126 Cue 10 /NoConfirmation -> OK",
+      "Copy Sequence 5126 Cue 4 At Sequence 5126 Cue 11 /NoConfirmation -> OK",
+      "Copy Sequence 5126 Cue 4 At Sequence 5126 Cue 12 /NoConfirmation -> OK",
+      "Assign Group 11 At Sequence 5126 Cue 1 Part 0.1 -> OK",
+      "Set Sequence 5126 Cue 1 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5126 Cue 1 Part 0.1 Property \"X\" \"12\" -> OK",
+      "Assign Group 11 At Sequence 5126 Cue 2 Part 0.1 -> OK",
+      "Set Sequence 5126 Cue 2 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5126 Cue 2 Part 0.1 Property \"X\" \"1\" -> OK",
+      "Assign Group 11 At Sequence 5126 Cue 3 Part 0.1 -> OK",
+      "Set Sequence 5126 Cue 3 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5126 Cue 3 Part 0.1 Property \"X\" \"7\" -> OK",
+      "Assign Group 11 At Sequence 5126 Cue 4 Part 0.1 -> OK",
+      "Set Sequence 5126 Cue 4 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5126 Cue 4 Part 0.1 Property \"X\" \"11\" -> OK",
+      "Assign Group 11 At Sequence 5126 Cue 5 Part 0.1 -> OK",
+      "Set Sequence 5126 Cue 5 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5126 Cue 5 Part 0.1 Property \"X\" \"8\" -> OK",
+      "Assign Group 11 At Sequence 5126 Cue 6 Part 0.1 -> OK",
+      "Set Sequence 5126 Cue 6 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5126 Cue 6 Part 0.1 Property \"X\" \"3\" -> OK",
+      "Assign Group 11 At Sequence 5126 Cue 7 Part 0.1 -> OK",
+      "Set Sequence 5126 Cue 7 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5126 Cue 7 Part 0.1 Property \"X\" \"6\" -> OK",
+      "Assign Group 11 At Sequence 5126 Cue 8 Part 0.1 -> OK",
+      "Set Sequence 5126 Cue 8 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5126 Cue 8 Part 0.1 Property \"X\" \"2\" -> OK",
+      "Assign Group 11 At Sequence 5126 Cue 9 Part 0.1 -> OK",
+      "Set Sequence 5126 Cue 9 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5126 Cue 9 Part 0.1 Property \"X\" \"5\" -> OK",
+      "Assign Group 11 At Sequence 5126 Cue 10 Part 0.1 -> OK",
+      "Set Sequence 5126 Cue 10 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5126 Cue 10 Part 0.1 Property \"X\" \"10\" -> OK",
+      "Assign Group 11 At Sequence 5126 Cue 11 Part 0.1 -> OK",
+      "Set Sequence 5126 Cue 11 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5126 Cue 11 Part 0.1 Property \"X\" \"4\" -> OK",
+      "Assign Group 11 At Sequence 5126 Cue 12 Part 0.1 -> OK",
+      "Set Sequence 5126 Cue 12 Part 0.1 Property \"XGroup\" \"12\" -> OK",
+      "Set Sequence 5126 Cue 12 Part 0.1 Property \"X\" \"9\" -> OK"
+    ],
+    "offTarget": 0,
+    "sets": 96,
+    "sources": [
+      "COL STR G4: COL STR G4",
+      "COL STR G4: COL STR G4",
+      "BLIND G4#2: BLIND G4#2",
+      "BLIND G4#2: BLIND G4#2"
+    ]
+  },
+  "argument": "newbumps apply",
+  "confirm": {
+    "ok": true,
+    "seconds": 2,
+    "timeEnd": 1796489461.981678,
+    "timeStart": 1796489459.7862871,
+    "value": "true",
+    "valueType": "boolean"
+  },
+  "created": "2026-12-05 17:50:59",
+  "dryRun": false,
+  "log": [
+    "BLIND G3 (Sequence 5121): same",
+    "COL STR G3 (Sequence 5087): same",
+    "BLIND L/R (Sequence 5122): same",
+    "COL STR L/R (Sequence 5088): same",
+    "COL STR RND6 (Sequence 5123): add",
+    "COL STR RND12 (Sequence 5124): add",
+    "BLIND RND6 (Sequence 5125): add",
+    "BLIND RND12 (Sequence 5126): add",
+    "applied: 28 commands, 96 property sets, 0 failed, 0 new bumps off target"
+  ],
+  "newBumps": [
+    {
+      "from": "BLIND G4#2",
+      "fromNo": 5119,
+      "lines": [
+        {
+          "address": "Sequence 5121 Cue 1 Part 0.1",
+          "atTarget": true,
+          "cue": 1,
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "3",
+              "prop": "YGroup",
+              "to": 3
+            },
+            {
+              "now": "1",
+              "prop": "Y",
+              "to": 1
+            },
+            {
+              "now": "None",
+              "prop": "XGroup",
+              "to": "None"
+            },
+            {
+              "now": "None",
+              "prop": "X",
+              "to": "None"
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5121 Cue 2 Part 0.1",
+          "atTarget": true,
+          "cue": 2,
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "3",
+              "prop": "YGroup",
+              "to": 3
+            },
+            {
+              "now": "2",
+              "prop": "Y",
+              "to": 2
+            },
+            {
+              "now": "None",
+              "prop": "XGroup",
+              "to": "None"
+            },
+            {
+              "now": "None",
+              "prop": "X",
+              "to": "None"
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5121 Cue 3 Part 0.1",
+          "atTarget": true,
+          "cue": 3,
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "3",
+              "prop": "YGroup",
+              "to": 3
+            },
+            {
+              "now": "3",
+              "prop": "Y",
+              "to": 3
+            },
+            {
+              "now": "None",
+              "prop": "XGroup",
+              "to": "None"
+            },
+            {
+              "now": "None",
+              "prop": "X",
+              "to": "None"
+            }
+          ]
+        }
+      ],
+      "name": "BLIND G3",
+      "no": 5121,
+      "status": "same"
+    },
+    {
+      "from": "COL STR G4",
+      "fromNo": 5085,
+      "lines": [
+        {
+          "address": "Sequence 5087 Cue 1 Part 0.1",
+          "atTarget": true,
+          "cue": 1,
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "3",
+              "prop": "YGroup",
+              "to": 3
+            },
+            {
+              "now": "1",
+              "prop": "Y",
+              "to": 1
+            },
+            {
+              "now": "None",
+              "prop": "XGroup",
+              "to": "None"
+            },
+            {
+              "now": "None",
+              "prop": "X",
+              "to": "None"
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5087 Cue 2 Part 0.1",
+          "atTarget": true,
+          "cue": 2,
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "3",
+              "prop": "YGroup",
+              "to": 3
+            },
+            {
+              "now": "2",
+              "prop": "Y",
+              "to": 2
+            },
+            {
+              "now": "None",
+              "prop": "XGroup",
+              "to": "None"
+            },
+            {
+              "now": "None",
+              "prop": "X",
+              "to": "None"
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5087 Cue 3 Part 0.1",
+          "atTarget": true,
+          "cue": 3,
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "3",
+              "prop": "YGroup",
+              "to": 3
+            },
+            {
+              "now": "3",
+              "prop": "Y",
+              "to": 3
+            },
+            {
+              "now": "None",
+              "prop": "XGroup",
+              "to": "None"
+            },
+            {
+              "now": "None",
+              "prop": "X",
+              "to": "None"
+            }
+          ]
+        }
+      ],
+      "name": "COL STR G3",
+      "no": 5087,
+      "status": "same"
+    },
+    {
+      "from": "BLIND G4#2",
+      "fromNo": 5119,
+      "lines": [
+        {
+          "address": "Sequence 5122 Cue 1 Part 0.1",
+          "atTarget": true,
+          "cue": 1,
+          "group": "[47 'BLINDER LEFT'/11 '100']",
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "None",
+              "prop": "X",
+              "to": "None"
+            },
+            {
+              "now": "None",
+              "prop": "XGroup",
+              "to": "None"
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5122 Cue 2 Part 0.1",
+          "atTarget": true,
+          "cue": 2,
+          "group": "[48 'BLINDER RIGHT'/11 '100']",
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "None",
+              "prop": "X",
+              "to": "None"
+            },
+            {
+              "now": "None",
+              "prop": "XGroup",
+              "to": "None"
+            }
+          ]
+        }
+      ],
+      "name": "BLIND L/R",
+      "no": 5122,
+      "status": "same"
+    },
+    {
+      "from": "COL STR G4",
+      "fromNo": 5085,
+      "lines": [
+        {
+          "address": "Sequence 5088 Cue 1 Part 0.1",
+          "atTarget": true,
+          "cue": 1,
+          "group": "[43 'PLATE LEFT'/11 '100']",
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "None",
+              "prop": "X",
+              "to": "None"
+            },
+            {
+              "now": "None",
+              "prop": "XGroup",
+              "to": "None"
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5088 Cue 2 Part 0.1",
+          "atTarget": true,
+          "cue": 2,
+          "group": "[44 'PLATE RIGHT'/11 '100']",
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "None",
+              "prop": "X",
+              "to": "None"
+            },
+            {
+              "now": "None",
+              "prop": "XGroup",
+              "to": "None"
+            }
+          ]
+        }
+      ],
+      "name": "COL STR L/R",
+      "no": 5088,
+      "status": "same"
+    },
+    {
+      "appendLines": 6,
+      "commands": [
+        "Copy Sequence 5085 At Sequence 5123 /NoConfirmation",
+        "Label Sequence 5123 \"COL STR RND6\"",
+        "Copy Sequence 5123 Cue 4 At Sequence 5123 Cue 5 /NoConfirmation",
+        "Copy Sequence 5123 Cue 4 At Sequence 5123 Cue 6 /NoConfirmation"
+      ],
+      "from": "COL STR G4",
+      "fromNo": 5085,
+      "lines": [
+        {
+          "address": "Sequence 5123 Cue 1 Part 0.1",
+          "atTarget": true,
+          "cue": 1,
+          "group": "[7 'PLATE LIN'/11 '100']",
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "1",
+              "prop": "X",
+              "to": 1
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5123 Cue 1 Part 0.2",
+          "atTarget": true,
+          "cue": 1,
+          "line": "[7 'PLATE LIN'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "10",
+              "prop": "X",
+              "to": 10
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5123 Cue 2 Part 0.1",
+          "atTarget": true,
+          "cue": 2,
+          "group": "[7 'PLATE LIN'/11 '100']",
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "4",
+              "prop": "X",
+              "to": 4
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5123 Cue 2 Part 0.2",
+          "atTarget": true,
+          "cue": 2,
+          "line": "[7 'PLATE LIN'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "7",
+              "prop": "X",
+              "to": 7
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5123 Cue 3 Part 0.1",
+          "atTarget": true,
+          "cue": 3,
+          "group": "[7 'PLATE LIN'/11 '100']",
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "2",
+              "prop": "X",
+              "to": 2
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5123 Cue 3 Part 0.2",
+          "atTarget": true,
+          "cue": 3,
+          "line": "[7 'PLATE LIN'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "12",
+              "prop": "X",
+              "to": 12
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5123 Cue 4 Part 0.1",
+          "atTarget": true,
+          "cue": 4,
+          "group": "[7 'PLATE LIN'/11 '100']",
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "6",
+              "prop": "X",
+              "to": 6
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5123 Cue 4 Part 0.2",
+          "atTarget": true,
+          "cue": 4,
+          "line": "[7 'PLATE LIN'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "9",
+              "prop": "X",
+              "to": 9
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5123 Cue 5 Part 0.1",
+          "atTarget": true,
+          "cue": 5,
+          "group": "[7 'PLATE LIN'/11 '100']",
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "3",
+              "prop": "X",
+              "to": 3
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5123 Cue 5 Part 0.2",
+          "atTarget": true,
+          "cue": 5,
+          "line": "[7 'PLATE LIN'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "11",
+              "prop": "X",
+              "to": 11
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5123 Cue 6 Part 0.1",
+          "atTarget": true,
+          "cue": 6,
+          "group": "[7 'PLATE LIN'/11 '100']",
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "5",
+              "prop": "X",
+              "to": 5
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5123 Cue 6 Part 0.2",
+          "atTarget": true,
+          "cue": 6,
+          "line": "[7 'PLATE LIN'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "8",
+              "prop": "X",
+              "to": 8
+            }
+          ]
+        }
+      ],
+      "name": "COL STR RND6",
+      "no": 5123,
+      "readBack": {
+        "cues": [
+          "nil 'OffCue'",
+          "  0 'CueZero'",
+          "  1 '[100/100/100]'",
+          "  2 '[100/100/100]'",
+          "  3 '[100/100/100]'",
+          "  4 '[100/100/100]'",
+          "  5 '[100/100/100]'",
+          "  6 '[100/100/100]'"
+        ],
+        "name": "COL STR RND6"
+      },
+      "status": "add"
+    },
+    {
+      "commands": [
+        "Copy Sequence 5085 At Sequence 5124 /NoConfirmation",
+        "Label Sequence 5124 \"COL STR RND12\"",
+        "Copy Sequence 5124 Cue 4 At Sequence 5124 Cue 5 /NoConfirmation",
+        "Copy Sequence 5124 Cue 4 At Sequence 5124 Cue 6 /NoConfirmation",
+        "Copy Sequence 5124 Cue 4 At Sequence 5124 Cue 7 /NoConfirmation",
+        "Copy Sequence 5124 Cue 4 At Sequence 5124 Cue 8 /NoConfirmation",
+        "Copy Sequence 5124 Cue 4 At Sequence 5124 Cue 9 /NoConfirmation",
+        "Copy Sequence 5124 Cue 4 At Sequence 5124 Cue 10 /NoConfirmation",
+        "Copy Sequence 5124 Cue 4 At Sequence 5124 Cue 11 /NoConfirmation",
+        "Copy Sequence 5124 Cue 4 At Sequence 5124 Cue 12 /NoConfirmation"
+      ],
+      "from": "COL STR G4",
+      "fromNo": 5085,
+      "lines": [
+        {
+          "address": "Sequence 5124 Cue 1 Part 0.1",
+          "atTarget": true,
+          "cue": 1,
+          "group": "[7 'PLATE LIN'/11 '100']",
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "12",
+              "prop": "X",
+              "to": 12
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5124 Cue 2 Part 0.1",
+          "atTarget": true,
+          "cue": 2,
+          "group": "[7 'PLATE LIN'/11 '100']",
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "8",
+              "prop": "X",
+              "to": 8
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5124 Cue 3 Part 0.1",
+          "atTarget": true,
+          "cue": 3,
+          "group": "[7 'PLATE LIN'/11 '100']",
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "5",
+              "prop": "X",
+              "to": 5
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5124 Cue 4 Part 0.1",
+          "atTarget": true,
+          "cue": 4,
+          "group": "[7 'PLATE LIN'/11 '100']",
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "10",
+              "prop": "X",
+              "to": 10
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5124 Cue 5 Part 0.1",
+          "atTarget": true,
+          "cue": 5,
+          "group": "[7 'PLATE LIN'/11 '100']",
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "4",
+              "prop": "X",
+              "to": 4
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5124 Cue 6 Part 0.1",
+          "atTarget": true,
+          "cue": 6,
+          "group": "[7 'PLATE LIN'/11 '100']",
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "1",
+              "prop": "X",
+              "to": 1
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5124 Cue 7 Part 0.1",
+          "atTarget": true,
+          "cue": 7,
+          "group": "[7 'PLATE LIN'/11 '100']",
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "11",
+              "prop": "X",
+              "to": 11
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5124 Cue 8 Part 0.1",
+          "atTarget": true,
+          "cue": 8,
+          "group": "[7 'PLATE LIN'/11 '100']",
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "7",
+              "prop": "X",
+              "to": 7
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5124 Cue 9 Part 0.1",
+          "atTarget": true,
+          "cue": 9,
+          "group": "[7 'PLATE LIN'/11 '100']",
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "2",
+              "prop": "X",
+              "to": 2
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5124 Cue 10 Part 0.1",
+          "atTarget": true,
+          "cue": 10,
+          "group": "[7 'PLATE LIN'/11 '100']",
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "9",
+              "prop": "X",
+              "to": 9
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5124 Cue 11 Part 0.1",
+          "atTarget": true,
+          "cue": 11,
+          "group": "[7 'PLATE LIN'/11 '100']",
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "6",
+              "prop": "X",
+              "to": 6
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5124 Cue 12 Part 0.1",
+          "atTarget": true,
+          "cue": 12,
+          "group": "[7 'PLATE LIN'/11 '100']",
+          "line": "[25 'PLATE XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "3",
+              "prop": "X",
+              "to": 3
+            }
+          ]
+        }
+      ],
+      "name": "COL STR RND12",
+      "no": 5124,
+      "readBack": {
+        "cues": [
+          "nil 'OffCue'",
+          "  0 'CueZero'",
+          "  1 '[100/100]'",
+          "  2 '[100/100]'",
+          "  3 '[100/100]'",
+          "  4 '[100/100]'",
+          "  5 '[100/100]'",
+          "  6 '[100/100]'",
+          "  7 '[100/100]'",
+          "  8 '[100/100]'",
+          "  9 '[100/100]'",
+          " 10 '[100/100]'",
+          " 11 '[100/100]'",
+          " 12 '[100/100]'"
+        ],
+        "name": "COL STR RND12"
+      },
+      "status": "add"
+    },
+    {
+      "appendLines": 6,
+      "commands": [
+        "Copy Sequence 5119 At Sequence 5125 /NoConfirmation",
+        "Label Sequence 5125 \"BLIND RND6\"",
+        "Copy Sequence 5125 Cue 4 At Sequence 5125 Cue 5 /NoConfirmation",
+        "Copy Sequence 5125 Cue 4 At Sequence 5125 Cue 6 /NoConfirmation"
+      ],
+      "from": "BLIND G4#2",
+      "fromNo": 5119,
+      "lines": [
+        {
+          "address": "Sequence 5125 Cue 1 Part 0.1",
+          "atTarget": true,
+          "cue": 1,
+          "group": "[11 'BLINDER LIN'/11 '100']",
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "2",
+              "prop": "X",
+              "to": 2
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5125 Cue 1 Part 0.3",
+          "atTarget": true,
+          "cue": 1,
+          "line": "[11 'BLINDER LIN'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "10",
+              "prop": "X",
+              "to": 10
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5125 Cue 2 Part 0.1",
+          "atTarget": true,
+          "cue": 2,
+          "group": "[11 'BLINDER LIN'/11 '100']",
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "5",
+              "prop": "X",
+              "to": 5
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5125 Cue 2 Part 0.3",
+          "atTarget": true,
+          "cue": 2,
+          "line": "[11 'BLINDER LIN'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "12",
+              "prop": "X",
+              "to": 12
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5125 Cue 3 Part 0.1",
+          "atTarget": true,
+          "cue": 3,
+          "group": "[11 'BLINDER LIN'/11 '100']",
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "1",
+              "prop": "X",
+              "to": 1
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5125 Cue 3 Part 0.3",
+          "atTarget": true,
+          "cue": 3,
+          "line": "[11 'BLINDER LIN'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "7",
+              "prop": "X",
+              "to": 7
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5125 Cue 4 Part 0.1",
+          "atTarget": true,
+          "cue": 4,
+          "group": "[11 'BLINDER LIN'/11 '100']",
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "3",
+              "prop": "X",
+              "to": 3
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5125 Cue 4 Part 0.3",
+          "atTarget": true,
+          "cue": 4,
+          "line": "[11 'BLINDER LIN'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "9",
+              "prop": "X",
+              "to": 9
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5125 Cue 5 Part 0.1",
+          "atTarget": true,
+          "cue": 5,
+          "group": "[11 'BLINDER LIN'/11 '100']",
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "6",
+              "prop": "X",
+              "to": 6
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5125 Cue 5 Part 0.3",
+          "atTarget": true,
+          "cue": 5,
+          "line": "[11 'BLINDER LIN'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "11",
+              "prop": "X",
+              "to": 11
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5125 Cue 6 Part 0.1",
+          "atTarget": true,
+          "cue": 6,
+          "group": "[11 'BLINDER LIN'/11 '100']",
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "4",
+              "prop": "X",
+              "to": 4
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5125 Cue 6 Part 0.3",
+          "atTarget": true,
+          "cue": 6,
+          "line": "[11 'BLINDER LIN'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "8",
+              "prop": "X",
+              "to": 8
+            }
+          ]
+        }
+      ],
+      "name": "BLIND RND6",
+      "no": 5125,
+      "readBack": {
+        "cues": [
+          "nil 'OffCue'",
+          "  0 'CueZero'",
+          "  1 '[100/WARMWHITE]'",
+          "  2 '[100/WARMWHITE]'",
+          "  3 '[100/WARMWHITE]'",
+          "  4 '[100/WARMWHITE]'",
+          "  5 '[100/WARMWHITE]'",
+          "  6 '[100/WARMWHITE]'"
+        ],
+        "name": "BLIND RND6"
+      },
+      "status": "add"
+    },
+    {
+      "commands": [
+        "Copy Sequence 5119 At Sequence 5126 /NoConfirmation",
+        "Label Sequence 5126 \"BLIND RND12\"",
+        "Copy Sequence 5126 Cue 4 At Sequence 5126 Cue 5 /NoConfirmation",
+        "Copy Sequence 5126 Cue 4 At Sequence 5126 Cue 6 /NoConfirmation",
+        "Copy Sequence 5126 Cue 4 At Sequence 5126 Cue 7 /NoConfirmation",
+        "Copy Sequence 5126 Cue 4 At Sequence 5126 Cue 8 /NoConfirmation",
+        "Copy Sequence 5126 Cue 4 At Sequence 5126 Cue 9 /NoConfirmation",
+        "Copy Sequence 5126 Cue 4 At Sequence 5126 Cue 10 /NoConfirmation",
+        "Copy Sequence 5126 Cue 4 At Sequence 5126 Cue 11 /NoConfirmation",
+        "Copy Sequence 5126 Cue 4 At Sequence 5126 Cue 12 /NoConfirmation"
+      ],
+      "from": "BLIND G4#2",
+      "fromNo": 5119,
+      "lines": [
+        {
+          "address": "Sequence 5126 Cue 1 Part 0.1",
+          "atTarget": true,
+          "cue": 1,
+          "group": "[11 'BLINDER LIN'/11 '100']",
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "12",
+              "prop": "X",
+              "to": 12
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5126 Cue 2 Part 0.1",
+          "atTarget": true,
+          "cue": 2,
+          "group": "[11 'BLINDER LIN'/11 '100']",
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "1",
+              "prop": "X",
+              "to": 1
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5126 Cue 3 Part 0.1",
+          "atTarget": true,
+          "cue": 3,
+          "group": "[11 'BLINDER LIN'/11 '100']",
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "7",
+              "prop": "X",
+              "to": 7
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5126 Cue 4 Part 0.1",
+          "atTarget": true,
+          "cue": 4,
+          "group": "[11 'BLINDER LIN'/11 '100']",
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "11",
+              "prop": "X",
+              "to": 11
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5126 Cue 5 Part 0.1",
+          "atTarget": true,
+          "cue": 5,
+          "group": "[11 'BLINDER LIN'/11 '100']",
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "8",
+              "prop": "X",
+              "to": 8
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5126 Cue 6 Part 0.1",
+          "atTarget": true,
+          "cue": 6,
+          "group": "[11 'BLINDER LIN'/11 '100']",
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "3",
+              "prop": "X",
+              "to": 3
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5126 Cue 7 Part 0.1",
+          "atTarget": true,
+          "cue": 7,
+          "group": "[11 'BLINDER LIN'/11 '100']",
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "6",
+              "prop": "X",
+              "to": 6
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5126 Cue 8 Part 0.1",
+          "atTarget": true,
+          "cue": 8,
+          "group": "[11 'BLINDER LIN'/11 '100']",
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "2",
+              "prop": "X",
+              "to": 2
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5126 Cue 9 Part 0.1",
+          "atTarget": true,
+          "cue": 9,
+          "group": "[11 'BLINDER LIN'/11 '100']",
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "5",
+              "prop": "X",
+              "to": 5
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5126 Cue 10 Part 0.1",
+          "atTarget": true,
+          "cue": 10,
+          "group": "[11 'BLINDER LIN'/11 '100']",
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "10",
+              "prop": "X",
+              "to": 10
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5126 Cue 11 Part 0.1",
+          "atTarget": true,
+          "cue": 11,
+          "group": "[11 'BLINDER LIN'/11 '100']",
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "4",
+              "prop": "X",
+              "to": 4
+            }
+          ]
+        },
+        {
+          "address": "Sequence 5126 Cue 12 Part 0.1",
+          "atTarget": true,
+          "cue": 12,
+          "group": "[11 'BLINDER LIN'/11 '100']",
+          "line": "[29 'BLINDER XY'/11 '100']",
+          "sets": [
+            {
+              "now": "12",
+              "prop": "XGroup",
+              "to": 12
+            },
+            {
+              "now": "9",
+              "prop": "X",
+              "to": 9
+            }
+          ]
+        }
+      ],
+      "name": "BLIND RND12",
+      "no": 5126,
+      "readBack": {
+        "cues": [
+          "nil 'OffCue'",
+          "  0 'CueZero'",
+          "  1 '[100/WARMWHITE]'",
+          "  2 '[100/WARMWHITE]'",
+          "  3 '[100/WARMWHITE]'",
+          "  4 '[100/WARMWHITE]'",
+          "  5 '[100/WARMWHITE]'",
+          "  6 '[100/WARMWHITE]'",
+          "  7 '[100/WARMWHITE]'",
+          "  8 '[100/WARMWHITE]'",
+          "  9 '[100/WARMWHITE]'",
+          " 10 '[100/WARMWHITE]'",
+          " 11 '[100/WARMWHITE]'",
+          " 12 '[100/WARMWHITE]'"
+        ],
+        "name": "BLIND RND12"
+      },
+      "status": "add"
+    }
+  ],
+  "plugin": "WOT_Tools",
+  "pluginVersion": "0.21.0",
+  "software": "2.5.1.1",
+  "tool": "newbumps",
+  "warnings": []
+}
